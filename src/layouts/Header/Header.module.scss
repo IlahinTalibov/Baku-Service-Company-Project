@@ -1,0 +1,67 @@
+#header {
+  border-bottom: 1px solid #00000061;
+  .header_top {
+    background: #f6f5f3;
+    padding: 8px 0;
+    .header_top_content {
+      display: flex;
+      align-items: center;
+      justify-content: end;
+      column-gap: 24px;
+      .header_end {
+        display: flex;
+        column-gap: 8px;
+        align-items: center;
+        .end_text {
+          font-weight: 550;
+        }
+      }
+    }
+  }
+  .header_bottom {
+    .header_bottom_content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      .navbar {
+        .navlink_lists {
+          display: flex;
+          column-gap: 24px;
+          align-items: center;
+          .nav_list {
+            .link {
+              color: #00000099;
+              font-weight: 550;
+            }
+          }
+        }
+      }
+      .header_bottom_end {
+        display: flex;
+        align-items: center;
+        column-gap: 24px;
+        .functional_icons {
+          display: flex;
+          align-items: center;
+          column-gap: 24px;
+          cursor: pointer;
+          .icon_box {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            background: #f6f5f3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+        }
+        .header_login_btn {
+          .login_btn {
+            color: #000;
+            background: #fff;
+          }
+        }
+      }
+    }
+  }
+}

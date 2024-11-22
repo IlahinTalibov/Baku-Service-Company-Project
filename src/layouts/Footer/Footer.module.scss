@@ -1,0 +1,111 @@
+#footer {
+  background: #1c1c1c;
+  color: #fff;
+  padding-top: 32px;
+  .footer_top {
+    .footer_top_content {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      column-gap: 32px;
+      .subscribe_us {
+        width: 45%;
+        display: flex;
+        flex-direction: column;
+        row-gap: 24px;
+        .subscribe_title {
+          font-size: 24px;
+          line-height: 32px;
+          font-weight: 450;
+        }
+        .subscribe_form {
+          display: flex;
+          align-items: center;
+          column-gap: 16px;
+          width: 100%;
+          .input_control {
+            width: 100%;
+            input {
+              width: 100%;
+              border: 1px solid #eef2ff;
+              padding: 12px 24px;
+              height: 48px;
+              border-radius: 4px;
+              background: transparent;
+              font-size: 20px;
+              outline: 0;
+              }
+          }
+          .form_btn {
+            .subscribe_btn {
+              width: 117px;
+              background: #edebe7;
+              border-color: #edebe7;
+              color: #000000de;
+            }
+          }
+        }
+      }
+
+      .footer_navlinks {
+        display: flex;
+        column-gap: 32px;
+        .category {
+          width: 100%;
+          .category_title {
+            font-size: 20px;
+            font-weight: 550;
+            margin-bottom: 8px;
+          }
+          .navlinks_lists {
+            display: flex;
+            flex-direction: column;
+            row-gap: 8px;
+            .nav_item {
+              .footer_link {
+                font-size: 14px;
+                color: #fff;
+                letter-spacing: 0.1px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .footer_bottom {
+    padding-bottom: 20px;
+    .footer_bottom_content {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      .smedia_rights {
+        display: flex;
+        flex-direction: column;
+        row-gap: 12px;
+        .social_media {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          column-gap: 12px;
+          .icon_box {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            background: #f6f5f3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+          }
+        }
+        .copy_rights {
+          display: flex;
+          align-items: center;
+          column-gap: 24px;
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}

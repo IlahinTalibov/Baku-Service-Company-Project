@@ -1,0 +1,33 @@
+#services_section {
+  padding-top: 48px;
+  .services_section {
+    .section_head {
+      .title {
+        text-align: center;
+        margin-bottom: 28px;
+        font-size: 40px;
+        line-height: 56px;
+        font-weight: 700;
+        color: #1f1b4b;
+      }
+    }
+    .services_slider {
+      background: #f6f5f3;
+      padding: 44px 0;
+      .mySwiper {
+        width: 100%;
+        .slide {
+          opacity: 0.3;
+          transition: opacity 1s ease;
+        }
+        .active_slide {
+          opacity: 1;
+          transition: opacity 1s ease;
+        }
+        img {
+          object-fit: cover;
+        }
+      }
+    }
+  }
+}
