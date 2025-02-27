@@ -6,6 +6,7 @@ const selected_services_slider: any = [
     content:
       "Böyük və kiçik bütün məişət texnikasının təmiri. Baku Servis Company (Baku Electronics-in rəsmi Servis Mərkəzi) - Samsung, Bosch, Siemens, Zanussi, Electrolux, Midea, Whirlpool, Haier, Finlux, Schub Lorens, İndesit, Hotpoint-Ariston və digər istehsalçıların həm zəmanətli həm də zəmanətsiz paltaryuyanlarının təmiri üzrə yüksək keyfiyyətli xidmət göstərir. ",
     icon: icon,
+    bgColor: "#E5ECFA",
   },
   {
     id: 1,
@@ -13,6 +14,7 @@ const selected_services_slider: any = [
     content:
       "Böyük və kiçik bütün məişət texnikasının təmiri. Baku Servis Company (Baku Electronics-in rəsmi Servis Mərkəzi) - Samsung, Bosch, Siemens, Zanussi, Electrolux, Midea, Whirlpool, Haier, Finlux, Schub Lorens, İndesit, Hotpoint-Ariston və digər istehsalçıların həm zəmanətli həm də zəmanətsiz paltaryuyanlarının təmiri üzrə yüksək keyfiyyətli xidmət göstərir. ",
     icon: icon,
+    bgColor: "#FFEFEB",
   },
   {
     id: 2,
@@ -20,6 +22,7 @@ const selected_services_slider: any = [
     content:
       "Böyük və kiçik bütün məişət texnikasının təmiri. Baku Servis Company (Baku Electronics-in rəsmi Servis Mərkəzi) - Samsung, Bosch, Siemens, Zanussi, Electrolux, Midea, Whirlpool, Haier, Finlux, Schub Lorens, İndesit, Hotpoint-Ariston və digər istehsalçıların həm zəmanətli həm də zəmanətsiz paltaryuyanlarının təmiri üzrə yüksək keyfiyyətli xidmət göstərir. ",
     icon: icon,
+    bgColor: "#DBEBFE",
   },
   {
     id: 3,
@@ -27,6 +30,7 @@ const selected_services_slider: any = [
     content:
       "Böyük və kiçik bütün məişət texnikasının təmiri. Baku Servis Company (Baku Electronics-in rəsmi Servis Mərkəzi) - Samsung, Bosch, Siemens, Zanussi, Electrolux, Midea, Whirlpool, Haier, Finlux, Schub Lorens, İndesit, Hotpoint-Ariston və digər istehsalçıların həm zəmanətli həm də zəmanətsiz paltaryuyanlarının təmiri üzrə yüksək keyfiyyətli xidmət göstərir. ",
     icon: icon,
+    bgColor: "#E5ECFA",
   },
   {
     id: 4,
@@ -34,6 +38,7 @@ const selected_services_slider: any = [
     content:
       "Böyük və kiçik bütün məişət texnikasının təmiri. Baku Servis Company (Baku Electronics-in rəsmi Servis Mərkəzi) - Samsung, Bosch, Siemens, Zanussi, Electrolux, Midea, Whirlpool, Haier, Finlux, Schub Lorens, İndesit, Hotpoint-Ariston və digər istehsalçıların həm zəmanətli həm də zəmanətsiz paltaryuyanlarının təmiri üzrə yüksək keyfiyyətli xidmət göstərir. ",
     icon: icon,
+    bgColor: "#FFEFEB",
   },
   {
     id: 5,
@@ -41,6 +46,7 @@ const selected_services_slider: any = [
     content:
       "Böyük və kiçik bütün məişət texnikasının təmiri. Baku Servis Company (Baku Electronics-in rəsmi Servis Mərkəzi) - Samsung, Bosch, Siemens, Zanussi, Electrolux, Midea, Whirlpool, Haier, Finlux, Schub Lorens, İndesit, Hotpoint-Ariston və digər istehsalçıların həm zəmanətli həm də zəmanətsiz paltaryuyanlarının təmiri üzrə yüksək keyfiyyətli xidmət göstərir. ",
     icon: icon,
+    bgColor: "#DBEBFE",
   },
 ];
 

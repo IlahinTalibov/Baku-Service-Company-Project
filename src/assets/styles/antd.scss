@@ -1,0 +1,56 @@
+.ant-select {
+  width: 100%;
+  .ant-select-selector {
+    padding: 20px !important ;
+    border-radius: 16px;
+    border: 1px solid #d1d1d1;
+  }
+}
+
+.ant-select-item-option {
+  background-color: transparent !important;
+  font-weight: 400 !important;
+}
+
+.ant-select-item-option-active {
+  background-color: #3983f4 !important;
+  color: #fff !important;
+}
+
+.ant-select-item {
+  border-radius: 12px !important;
+  padding: 7px !important;
+  :hover {
+    background-color: transparent;
+    color: #000;
+  }
+}
+
+.ant-collapse {
+  border: none;
+  background-color: transparent !important;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .ant-collapse-item {
+    border: none !important;
+  }
+
+  .ant-collapse-content {
+    border: none;
+  }
+
+  .ant-collapse-header {
+    padding: 12px 24px !important;
+    align-items: center !important;
+    border-radius: 20px !important;
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+  }
+
+  .ant-collapse-content-box {
+    padding-inline: 0px !important;
+    padding-bottom: 0px !important;
+  }
+}

@@ -1,3 +1,63 @@
+// fonts
+@font-face {
+  font-family: "TT Hoves";
+  src: url("./assets/fonts/TTHoves-Thin.ttf");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TT Hoves";
+  src: url("./assets/fonts/TTHoves-ExtraLight.ttf");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TT Hoves";
+  src: url("./assets/fonts/TTHoves-Light.ttf");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TT Hoves";
+  src: url("./assets/fonts/TTHoves-Regular.ttf");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TT Hoves";
+  src: url("./assets/fonts/TTHoves-Medium.ttf");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "TT Hoves";
+  src: url("./assets/fonts/TTHoves-Bold.ttf");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "TT Hoves";
+  src: url("./assets/fonts/TTHoves-Black.ttf");
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "TT Hoves";
+  src: url("./assets/fonts/TTHoves-DemiBold.ttf");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "TT Hoves";
+  src: url("./assets/fonts/TTHoves-ExtraBold.ttf");
+  font-weight: 800;
+  font-style: normal;
+}
+
 // for all
 * {
   margin: 0;
@@ -12,13 +72,13 @@ body {
   height: 100%;
   min-width: 340px;
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 body {
   font-size: 16px;
   line-height: 24px;
   letter-spacing: 0.15px;
-  overflow-x: hidden;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "TT Hoves", sans-serif;
 }
 input,
 button,
@@ -26,10 +86,12 @@ textarea,
 label {
   font-size: inherit;
   color: inherit;
+  font-family: "TT Hoves", sans-serif;
 }
 button {
   cursor: pointer;
   background-color: inherit;
+  font-family: "TT Hoves", sans-serif;
   color: inherit;
   font-size: 16px;
   font-weight: 450;

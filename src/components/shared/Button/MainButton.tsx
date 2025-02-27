@@ -1,4 +1,4 @@
-import React from "react";
+import React, {ReactNode} from "react";
 import styles from "./MainButton.module.scss";
 
 type ButtonProps = {
@@ -7,6 +7,7 @@ type ButtonProps = {
   className?: string;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
+  icon?:ReactNode
 };
 
 const Button: React.FC<ButtonProps> = ({
@@ -15,6 +16,7 @@ const Button: React.FC<ButtonProps> = ({
   className = "",
   type = "button",
   disabled = false,
+   icon
 }) => {
   return (
     <button
@@ -23,6 +25,9 @@ const Button: React.FC<ButtonProps> = ({
       type={type}
       disabled={disabled}
     >
+      {
+        icon ? icon :null
+      }
       <span>{text}</span>
     </button>
   );

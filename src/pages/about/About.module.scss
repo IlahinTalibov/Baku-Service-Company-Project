@@ -1,0 +1,29 @@
+#about_page {
+  padding-top: 40px;
+  .our_mission {
+    .our_mission_box {
+      width: 100%;
+      padding: 40px 40px 0px 40px;
+      border-radius: 16px;
+      .about_title {
+        font-weight: 550;
+        font-size: 32px;
+        line-height: 48px;
+        letter-spacing: 0.25px;
+        color: #000000de;
+        margin-bottom: 32px;
+      }
+      .text_title {
+        font-weight: 550;
+        font-size: 20px;
+        line-height: 24px;
+        letter-spacing: 0.15px;
+        color: #000000de;
+        margin-bottom: 12px;
+      }
+      .our_mission_text {
+        color: #000000de;
+      }
+    }
+  }
+}

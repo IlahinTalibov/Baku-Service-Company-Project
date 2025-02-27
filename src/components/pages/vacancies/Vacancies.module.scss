@@ -1,0 +1,248 @@
+.images_container {
+  display: flex;
+  gap: 24px;
+
+  .three_images {
+    flex: 1;
+    display: flex;
+    gap: 24px;
+
+    .two_images {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .image {
+      flex: 1;
+      border-radius: 12px;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+}
+
+.content_container {
+  margin-top: 60px;
+  margin-bottom: 100px;
+
+  .content_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 150px;
+    margin-bottom: 40px;
+
+    h1 {
+      color: #191b32;
+      font-size: 32px;
+    }
+
+    span {
+      flex: 1;
+      color: #00000099;
+    }
+  }
+
+  .job_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+
+    :first-child {
+      border-top: 1px solid #c7c7c7;
+    }
+    .job_item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border-bottom: 1px solid #c7c7c7;
+
+      :first-child {
+        border-top: none;
+      }
+
+      p {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .arrow_btn {
+        border: none;
+      }
+    }
+  }
+}
+
+.vacancy_detail_img {
+  border-radius: 24px;
+  margin-bottom: 24px;
+
+  img {
+    width: 100%;
+  }
+}
+
+.vacancy_detail_container {
+  background-color: #f5f5f5;
+  border-radius: 24px;
+  padding: 40px 60px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  ul {
+    padding-left: 20px;
+  }
+
+  h1 {
+    color: #000000de;
+    font-size: 24px;
+  }
+
+  h2 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    color: #000000de;
+  }
+
+  p {
+    color: #000000de;
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+.apply_btn {
+  background-color: #3983f4;
+  border-radius: 16px;
+  padding: 12px 24px;
+  color: #fff;
+  border: none;
+  align-self: flex-start;
+}
+
+.apply_form_container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  input[type="file"] {
+    display: none;
+  }
+
+  .custom_file_upload {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    span {
+      margin-bottom: 4px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+      color: rgba(0, 0, 0, 0.6);
+    }
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 9px 16px;
+      background-color: #fff;
+      border: 1px dashed #3983f4;
+      border-radius: 16px;
+      color: #3983f4;
+      cursor: pointer;
+      gap: 12px;
+    }
+  }
+}
+
+.apply_complate_container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .text_container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    margin-bottom: 40px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  p {
+    color: #00000099;
+    font-weight: 700;
+  }
+
+  .apply_btn {
+    text-align: center;
+  }
+}
+
+.swiper_vacancy {
+  display: none;
+  img {
+    width: 95%;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 993px) {
+  .images_container {
+    display: none;
+  }
+
+  .content_container {
+    margin-block: 20px;
+    .content_header {
+      margin-bottom: 20px;
+      span {
+        display: none;
+      }
+      h1 {
+        font-size: 16px;
+      }
+    }
+
+    .job_list {
+      padding: 0;
+
+      .job_title {
+        font-size: 16px !important;
+        font-weight: 500 !important;
+      }
+      .job_duration {
+        display: none;
+      }
+    }
+  }
+
+  .swiper_vacancy {
+    display: block;
+  }
+
+  .apply_form_container {
+    width: 100%;
+  }
+
+  .vacancy_detail_container {
+    padding: 20px 30px;
+  }
+}

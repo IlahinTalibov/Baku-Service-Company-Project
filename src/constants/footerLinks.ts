@@ -1,6 +1,6 @@
 const footer_links = [
   {
-    category: "Vakansiyalar",
+    category: "Məlumatlar",
     items: [
       {
         name: "Xəbərlər",
@@ -15,38 +15,42 @@ const footer_links = [
         path: "",
       },
       {
-        name: "Xəbərlər",
-        path: "",
+        name: "Zəmanət şərtləri",
+        path: "warrantyTerms",
       },
     ],
   },
   {
-    category: "Vakansiyalar",
+    category: "Gizlilik",
     items: [
       {
-        name: "Xəbərlər",
-        path: "",
+        name: "Güzəştli servis xidməti",
+        path: "serviceSolutions",
       },
       {
-        name: "Xəbərlər",
-        path: "",
+        name: "Video təlimlər",
+        path: "videoTutorials",
       },
       {
-        name: "Xəbərlər",
-        path: "",
+        name: "Blog",
+        path: "blog",
       },
     ],
   },
   {
-    category: "Vakansiyalar",
+    category: "Haqqımızda",
     items: [
       {
-        name: "Xəbərlər",
+        name: "Əlaqə",
         path: "",
       },
       {
-        name: "Xəbərlər",
+        name: "Ünvanlar",
         path: "",
+      },
+      {
+        name: "Kariyera",
+        path: "career",
       },
       {
         name: "Xəbərlər",

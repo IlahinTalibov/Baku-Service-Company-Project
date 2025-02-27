@@ -1,0 +1,38 @@
+.phoneInput {
+  gap: 20px;
+
+  .labelInput {
+    font-size: 14px;
+    color: #000;
+    letter-spacing: 0.25px;
+    margin-bottom: 4px;
+  }
+
+  .phoneInputGroup {
+    display: flex;
+    gap: 12px;
+
+    .phoneCodeSelect {
+      width: 102px;
+      font-size: 16px;
+      border: 1.5px solid #d1d1d1;
+      border-radius: 16px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .liveSupportFormInput {
+      width: 100%;
+      font-size: 16px;
+      padding: 12px 16px;
+      border: 1.5px solid #d1d1d1;
+      border-radius: 16px;
+      transition: border-color 0.2s;
+
+      &:focus {
+        outline: none;
+        border-color: #007bff;
+      }
+    }
+  }
+}

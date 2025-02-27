@@ -1,0 +1,32 @@
+.exit_container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+  min-width: 350px;
+  text-align: center;
+
+  p {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .buttons_container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    .logout_btn {
+      border-radius: 16px;
+      padding: 12px 24px;
+      background-color: #f44336;
+      color: #fff;
+    }
+
+    button {
+      border-radius: 16px;
+      padding: 12px 24px;
+      border: 2px solid #3983f4;
+      color: #3983f4;
+    }
+  }
+}

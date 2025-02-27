@@ -1,0 +1,292 @@
+.liveSupport {
+  position: fixed;
+  z-index: 999;
+  bottom: 20px;
+  right: 20px;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 36px 24px;
+  border: 1.5px solid #3983f4;
+  max-width: 400px;
+  font-family: Arial, sans-serif;
+}
+
+.headerLiveSupport {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.closeIcon {
+  cursor: pointer;
+}
+
+.liveSupportTitle {
+  font-size: 32px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+  color: #333;
+}
+
+.liveSupportUserName {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  margin-bottom: 8px;
+}
+
+.liveSupportText {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.15px;
+  color: #555;
+  margin-bottom: 36px;
+}
+
+.supportForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.startChatBtn {
+  background: #3983f4;
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.startChatBtn:hover {
+  background: #0056b3;
+}
+.liveChatForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.liveBotButton {
+  width: 80%;
+  padding: 10px 15px;
+  border: 1.5px solid #3983f4;
+  border-radius: 16px;
+  background-color: #fff;
+  color: #3983f4;
+  cursor: pointer;
+}
+
+.liveChatButton {
+  width: 80%;
+  padding: 10px 15px;
+  border: 1.5px solid #3983f4;
+  border-radius: 16px;
+  background-color: #3983f4;
+  color: #fff;
+  cursor: pointer;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.messages {
+  width: 100%;
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.messages::-webkit-scrollbar {
+  display: none;
+}
+
+.timestamp {
+  margin-bottom: 12px;
+  align-self: center;
+  font-size: 16px;
+  letter-spacing: 0.15px;
+  font-weight: 500;
+  color: #00000060;
+}
+
+.message {
+  max-width: 75%;
+  padding: 5px 10px;
+  background-color: #fff;
+  border: 1.5px solid #ebebeb;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.15px;
+  color: #000;
+}
+
+.botMessage {
+  max-width: 75%;
+  overflow: hidden;
+  background: #f5f5f5;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.15px;
+  color: #000;
+}
+
+.previewImageContainer {
+  position: relative;
+  max-width: 80px;
+  max-height: 80px;
+}
+.previewFileContainer {
+  position: relative;
+  width: 75%;
+}
+.previewContent {
+  .filePreview {
+    width: 100%;
+  }
+  .removePreviewBtn {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: -10px;
+    right: -3px;
+    border-radius: 999px;
+    background: #f5f5f5;
+    box-shadow: 0 0 3px 0 rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+  }
+}
+
+.inputArea {
+  display: flex;
+  position: relative;
+  gap: 10px;
+  border: 1.5px solid #d1d1d1;
+  border-radius: 16px;
+  padding: 12px;
+
+  .dropDown {
+    padding: 8px;
+    top: -90px;
+    right: 0;
+    position: absolute;
+    background: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    box-shadow: -2px 0px 12px -1px rgba(0, 0, 0, 0.75);
+
+    .dropDownContent {
+      display: flex;
+      gap: 12px;
+      padding: 8px;
+      border-radius: 12px;
+      cursor: pointer;
+
+      &:hover {
+        transition: 0.5s all ease-in-out;
+        background: #d3d2d2;
+      }
+    }
+  }
+}
+
+.liveChatInput {
+  flex: 1;
+  padding: 3px;
+  border: none;
+  outline: none;
+  border-radius: 16px;
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: pre-wrap;
+  height: auto;
+  overflow-y: auto;
+  max-height: 150px;
+  resize: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.liveChatInput::-webkit-scrollbar {
+  display: none;
+}
+
+.sendButton {
+  color: #fff;
+  cursor: pointer;
+}
+
+.messageIcon {
+  position: fixed;
+  z-index: 999;
+  bottom: 20px;
+  right: 20px;
+  cursor: pointer;
+}
+
+@media (max-width: 993px) {
+  .liveSupport {
+    right: 10px;
+    margin: 0 auto;
+    padding: 18px 12px;
+    .liveSupportTitle {
+      font-size: 16px;
+    }
+    .liveSupportUserName,
+    .liveSupportText {
+      font-size: 14px;
+      line-height: 18px;
+    }
+
+    .content {
+      .liveChatForm {
+        .liveBotButton,
+        .liveChatButton {
+          width: 100%;
+          font-size: 14px;
+        }
+      }
+    }
+
+    .supportForm {
+      .startChatBtn {
+        font-size: 14px;
+      }
+    }
+    .messages {
+      font-size: 13px;
+
+      .message {
+        font-size: 13px;
+      }
+    }
+  }
+}

@@ -27,18 +27,6 @@ const services_slider: any = [
     id: 5,
     image: tefal,
   },
-  {
-    id: 6,
-    image: samsung,
-  },
-  {
-    id: 7,
-    image: lg,
-  },
-  {
-    id: 8,
-    image: tefal,
-  },
 ];
 
 export default services_slider;

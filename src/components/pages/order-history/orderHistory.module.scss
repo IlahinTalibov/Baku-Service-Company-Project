@@ -1,0 +1,15 @@
+.buttons_container {
+  display: flex;
+  gap: 16px;
+
+  button {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid #3983f4;
+  }
+
+  .selected_btn {
+    background-color: #3983f4;
+    color: #fff;
+  }
+}

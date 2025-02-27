@@ -1,0 +1,28 @@
+.blog_item {
+  padding: 12px 24px;
+  background-color: #f5f5f5;
+  border-radius: 24px;
+  .blog_image {
+    height: 200px;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 24px;
+
+    img {
+      object-fit: cover;
+    }
+  }
+
+  .title_btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .arrow_btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 100px;
+      padding: 8px;
+      background-color: #191b32;
+    }
+  }
+}

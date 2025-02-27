@@ -1,177 +1,141 @@
 #hero_section {
   width: 100%;
-  background-image: url("../../../../assets/images/pages/home/hero-section/hero_bg.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
   color: #fff;
-  padding: 60px 0;
-  position: relative;
-  overflow: hidden;
-
-  .hero_section {
-    width: 100%;
-    height: 60vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    z-index: 222;
-    .hero_section_content {
-      .hero_title {
-        font-size: 40px;
-        font-weight: 700;
-        line-height: 56px;
-        text-align: center;
-        margin-bottom: 12px;
-      }
-      .hero_info {
+  overflow-x: hidden !important;
+  .heroSwiper {
+    overflow: unset;
+    .heroSwiperSlide {
+      border-radius: 20px;
+      .cardDate {
+        position: absolute;
+        top: 24px;
+        left: 24px;
+        background: #fff;
+        border-radius: 16px;
+        color: #000000de;
+        font-weight: 500;
+        font-size: 20px;
+        line-height: 24px;
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        row-gap: 12px;
-        .hero_text {
-          font-size: 20px;
-          font-weight: 550;
-          text-align: center;
+        align-items: "center";
+        justify-content: "center";
+        padding: 8px 16px;
+      }
+      .img {
+        img {
+          width: 100%;
+          height: 480px;
+          border-radius: 20px;
+          object-fit: cover;
         }
       }
-      .hero_button {
-        width: 100%;
+      .cardDiscount {
+        position: absolute;
+        top: 24px;
+        right: 24px;
         display: flex;
-        align-items: center;
         justify-content: center;
-        margin-top: 52px;
-        .hero_btn {
-          width: 174px;
+        align-items: center;
+        width: 112px;
+        height: 112px;
+        background: #de3d31;
+        border-radius: 9999px;
+        .discount {
+          font-size: 32px;
+          line-height: 48px;
+          font-weight: 600;
+        }
+      }
+      .cardBottom {
+        position: absolute;
+        bottom: 24px;
+        left: 24px;
+        background: #ffffffcc;
+        color: #000000de;
+        border-radius: 24px;
+        padding: 20px 24px;
+        width: 500px;
+        .cardBottomTitle {
+          color: #000000de;
+          font-weight: 600;
+          font-size: 32px;
+          list-style: 48px;
+          letter-spacing: 0.25;
+          margin-bottom: 8px;
+        }
+        .cardBottomText {
+          color: #000000de;
+          font-weight: 500;
+          font-size: 24px;
+          line-height: 32px;
+          letter-spacing: 0.25;
         }
       }
     }
   }
-  .animation_shapes {
-    .shape1 {
-      position: absolute;
-      top: 3%;
-      left: -3%;
-      animation: rotate 5s linear infinite;
-      img {
-        width: 670px;
-        height: 100%;
-        object-fit: cover;
-      }
-    }
-    .shape2 {
-      position: absolute;
-      top: -20%;
-      left: 20%;
-      animation: animo-x 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-
-      img {
-        width: 340px;
-        height: 100%;
-        object-fit: cover;
-      }
-    }
-    .shape3 {
-      position: absolute;
-      top: -28%;
-      left: -7%;
-      animation: rotate 5s linear infinite;
-      img {
-        width: 400px;
-        height: 100%;
-        object-fit: cover;
-      }
-    }
-    .shape4 {
-      position: absolute;
-      bottom: -55%;
-      right: -18%;
-      transform: rotate(200deg);
-      animation: rotate 5s linear infinite;
-      img {
-        width: 670px;
-        height: 100%;
-        object-fit: cover;
-      }
-    }
-    .shape5 {
-      position: absolute;
-      bottom: 40%;
-      right: -5%;
-      animation: rotate 5s linear infinite;
-      img {
-        width: 340px;
-        height: 100%;
-        object-fit: cover;
-      }
-    }
-    .shape6 {
-      position: absolute;
-      bottom: 35%;
-      right: 8%;
-      animation: rotate 5s linear infinite;
-      img {
-        width: 400px;
-        height: 100%;
-        object-fit: cover;
+  @media (max-width: 993px) {
+    .heroSwiper {
+      .heroSwiperSlide {
+        .img {
+          img {
+            height: 350px;
+          }
+        }
+        .cardBottom {
+          width: 420px;
+          .cardBottomTitle {
+            font-size: 28px;
+          }
+          .cardBottomText {
+            font-size: 20px;
+          }
+        }
       }
     }
   }
-  .animation_image2 {
-    position: absolute;
-    bottom: -48%;
-    right: -15%;
-    transform: rotate(200deg);
-    animation: rotate 5s linear infinite;
-    img {
-      width: 670px;
-      height: 100%;
-      object-fit: cover;
+
+  @media (max-width: 576px) {
+    .heroSwiper {
+      .heroSwiperSlide {
+        .img {
+          img {
+            height: 152px;
+          }
+        }
+        .cardDate {
+          left: 16px;
+          top: 16px;
+          font-size: 12px;
+          line-height: 16px;
+        }
+        .cardDiscount {
+          top: 16px;
+          right: 16px;
+          width: 40px;
+          height: 40px;
+          .discount {
+            font-size: 14px;
+            line-height: 24px;
+            font-weight: 400;
+          }
+        }
+        .cardBottom {
+          width: 200px;
+          padding: 8px 16px;
+          left: 16px;
+          bottom: 16px;
+          border-radius: 12px;
+          .cardBottomTitle {
+            font-size: 14px;
+            line-height: 24px;
+            margin: 0;
+          }
+          .cardBottomText {
+            font-size: 12px;
+            line-height: 16px;
+          }
+        }
+      }
     }
-  }
-}
-@keyframes rotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes animo-x {
-  50% {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes animo-y {
-  50% {
-    transform: translateY(15px);
-  }
-}
-
-@keyframes swing-anim {
-  65% {
-    transform: translateY(-50px) rotate(-75deg);
-  }
-}
-
-@keyframes particalAnimation {
-  50% {
-    transform: translate(20px, 100px);
-  }
-}
-
-@keyframes semi-rotate-anim {
-  50% {
-    transform: translateY(25px) rotate(-55deg);
-  }
-}
-
-@keyframes up-down-anim {
-  40% {
-    transform: translateY(40px) rotate(-1deg);
   }
 }

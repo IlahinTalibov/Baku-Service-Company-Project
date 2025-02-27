@@ -1,0 +1,106 @@
+import React from "react";
+import styles from "./OrderFollowModal.module.scss";
+import CloseIcon from "../../../assets/images/login/CloseButton.png";
+import PackageIcon from "../../../assets/images/order-history/Package.svg";
+import LockIcon from "../../../assets/images/order-history/Lock.svg";
+import Traking from "../../../assets/images/order-history/traking.svg";
+import TrakingRed from "../../../assets/images/order-history/trakingRed.svg";
+import TrakingGreen from "../../../assets/images/order-history/trakingGreen.svg";
+import { Link } from "react-router-dom";
+
+interface Step {
+  label: string;
+  date: string;
+  status: "completed" | "current" | "canceled";
+}
+
+const steps: Step[] = [
+  { label: "Sifariş qeydə alındı", date: "20.06.2024", status: "completed" },
+  { label: "Usta yoldadır", date: "20.06.2024", status: "completed" },
+  { label: "Təmir prosesi", date: "20.06.2024", status: "completed" },
+  { label: "Təmir olundu", date: "20.06.2024", status: "current" },
+  { label: "Sifariş ləğv olundu", date: "20.06.2024", status: "canceled" },
+];
+
+interface OrderFollowModalProps {
+  setIsModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+export default function OrderFollowModal({
+  setIsModalVisible,
+}: OrderFollowModalProps) {
+  return (
+    <div className={styles.overlay}>
+      <div className={styles.container}>
+        <div className={styles.display_flex}>
+          <h2>Xidmət sifarişinin detalları</h2>
+
+          <button onClick={() => setIsModalVisible(false)}>
+            <img src={CloseIcon} alt="" />
+          </button>
+        </div>
+
+        <div className={styles.detail_container}>
+          <div className={styles.display_flex} style={{ gap: "60px" }}>
+            <div className={styles.icon_text_container}>
+              <img src={PackageIcon} alt="" />
+
+              <div>
+                <p>Sifarişin kodu</p>
+                <p>123498609h9</p>
+              </div>
+            </div>
+
+            <div className={styles.icon_text_container}>
+              <img src={LockIcon} alt="" />
+
+              <div>
+                <p>Fin kod</p>
+                <p>123498609h9</p>
+              </div>
+            </div>
+          </div>
+
+          <Link to={"/cancelOrder"} className={styles.cancel_order_btn}>
+            <img src={CloseIcon} width={24} alt="close" />
+
+            <span>Sifarişi ləğv et</span>
+          </Link>
+        </div>
+
+        <div>
+          <h2>Sifarişinizi izləyin</h2>
+
+          <div className={styles.steps_container}>
+            {steps.map((step, index) => (
+              <div key={index} className={styles.step_item_line}>
+                <div className={styles.step_item}>
+                  <div className={styles.step_label}>{step.label}</div>
+
+                  {step.status === "completed" && (
+                    <img src={TrakingGreen} alt="traking" />
+                  )}
+                  {step.status === "current" && (
+                    <img src={Traking} alt="traking" />
+                  )}
+                  {step.status === "canceled" && (
+                    <img src={TrakingRed} alt="traking" />
+                  )}
+
+                  <div className={styles.step_label_date_cont}>
+                    <div className={styles.step_label}>{step.label}</div>
+                    <div className={styles.step_date}>{step.date}</div>
+                  </div>
+                </div>
+
+                {index < steps.length - 1 && (
+                  <div className={styles.step_line}></div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

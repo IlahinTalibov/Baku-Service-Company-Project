@@ -1,0 +1,82 @@
+.dropdownContainer {
+  position: absolute;
+  padding: 24px;
+  border-radius: 24px;
+  z-index: 1000;
+  display: flex;
+  height: 75vh;
+  top: 120%;
+  width: 100%;
+  left: 0;
+  background: #f5f5f5;
+  overflow: hidden;
+  .dropDownContent {
+    width: 100%;
+    .searchInputContent {
+      width: 100%;
+      position: relative;
+      .searchInput {
+        width: 100%;
+        height: 64px;
+        border-radius: 12px;
+        border: none;
+        outline: none;
+        padding: 16px 24px;
+        font-weight: 500;
+        font-size: 24px;
+        line-height: 32px;
+        &::placeholder {
+          color: #00000075;
+        }
+      }
+      .xicons {
+        width: 24px;
+        height: 24px;
+        position: absolute;
+        top: 18px;
+        right: 13px;
+      }
+    }
+    .endSearch {
+      width: 100%;
+      margin-top: 12px;
+
+      .endSearchTitleContend {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        .endSearchTitle {
+          line-height: 32px;
+          size: 24px;
+          font-weight: 500;
+          color: #00000060;
+        }
+        .searchEndAllDelete {
+          line-height: 24px;
+          letter-spacing: 0.15;
+          size: 20px;
+          font-weight: 500;
+          color: #000000;
+        }
+      }
+      .endSearchContendTexts {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow-y: auto;
+        max-height: 400px;
+        scrollbar-width: none;
+        .endSearchContendText {
+          border: 1px solid #c7c7c7;
+          border-radius: 12px;
+          padding: 8px 12px;
+          display: block;
+          width: fit-content;
+          max-width: 100%;
+          word-wrap: break-word;
+        }
+      }
+    }
+  }
+}

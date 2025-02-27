@@ -1,0 +1,30 @@
+#terms_page {
+  padding-top: 40px;
+  .warrant_terms {
+    .terms {
+      width: 100%;
+      padding: 36px 40px 40px 40px;
+      border-radius: 16px;
+      background: #f6f5f3;
+      .terms_title {
+        font-weight: 550;
+        font-size: 32px;
+        line-height: 48px;
+        letter-spacing: 0.25px;
+        color: #000000de;
+        margin-bottom: 36px;
+      }
+      .text_title {
+        font-weight: 550;
+        font-size: 20px;
+        line-height: 24px;
+        letter-spacing: 0.15px;
+        color: #000000de;
+        margin-bottom: 12px;
+      }
+      .terms_list{
+        margin-bottom: 36px;
+      }
+    }
+  }
+}

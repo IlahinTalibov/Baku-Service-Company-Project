@@ -13,6 +13,7 @@ const ServicesSection = () => {
       centerIndex + 1,
       centerIndex + 2,
       centerIndex + 3,
+      centerIndex + 4,
     ].filter((idx) => idx < services_slider.length);
     setActiveIndexes(newActiveIndexes);
   };
@@ -35,16 +36,16 @@ const ServicesSection = () => {
               onSwiper={handleSlideChange}
               breakpoints={{
                 0: {
-                  slidesPerView: 1,
-                },
-                480: {
                   slidesPerView: 2,
                 },
-                768: {
+                576: {
                   slidesPerView: 3,
                 },
-                1024: {
+                768: {
                   slidesPerView: 4,
+                },
+                1024: {
+                  slidesPerView: 6,
                 },
                 1280: {
                   slidesPerView: 6,

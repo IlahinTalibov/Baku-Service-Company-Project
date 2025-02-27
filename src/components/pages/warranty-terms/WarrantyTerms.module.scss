@@ -1,0 +1,21 @@
+.terms_container {
+  background-color: #f5f5f5;
+  border-radius: 24px;
+  padding: 20px 40px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin-bottom: 40px;
+
+  h1 {
+    font-size: 32px;
+    color: #000000de;
+  }
+
+  .title {
+    font-size: 20px;
+    color: #000000de;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+}

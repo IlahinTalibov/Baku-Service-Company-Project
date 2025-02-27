@@ -1,12 +1,13 @@
-<svg width="33" height="32" viewBox="0 0 33 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_297_1690)">
-<path d="M4.5 22L16.5 29L28.5 22" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M4.5 16L16.5 23L28.5 16" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M4.5 10L16.5 17L28.5 10L16.5 3L4.5 10Z" fill="#C7C7C7" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg width="57" height="56" viewBox="0 0 57 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" width="56" height="56" rx="28" fill="white"/>
+<g clip-path="url(#clip0_1163_8207)">
+<path d="M16.5 34L28.5 41L40.5 34" stroke="#191B32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.5 28L28.5 35L40.5 28" stroke="#191B32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.5 22L28.5 29L40.5 22L28.5 15L16.5 22Z" fill="#F5F5F5" stroke="#191B32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <defs>
-<clipPath id="clip0_297_1690">
-<rect width="32" height="32" fill="white" transform="translate(0.5)"/>
+<clipPath id="clip0_1163_8207">
+<rect width="32" height="32" fill="white" transform="translate(12.5 12)"/>
 </clipPath>
 </defs>
 </svg>

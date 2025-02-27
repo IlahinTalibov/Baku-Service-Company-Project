@@ -1,0 +1,247 @@
+.welcomeLogin {
+  display: flex;
+  gap: 100px;
+  margin-bottom: 36px;
+  margin-right: 42px;
+  margin-left: 42px;
+  .closeButton {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    cursor: pointer;
+  }
+  .welcomeLoginContentContainer {
+    display: flex;
+    gap: 100px;
+
+    .welcomeLoginContent {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      .backLogin {
+        display: none;
+      }
+      .welcomeLoginTitle {
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 32px;
+        color: #000000;
+      }
+      .logoIcon {
+        width: 240px;
+      }
+      .registerNowText {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+        letter-spacing: 0.15px;
+        display: flex;
+        gap: 12px;
+        .registerNowLink {
+          font-size: 16px;
+          font-weight: 500;
+          line-height: 24px;
+          letter-spacing: 0.15px;
+          color: #3983f4;
+        }
+      }
+      .form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        .input_container {
+          width: 100%;
+          .inputText {
+            margin-bottom: 4px;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 20px;
+            letter-spacing: 0.25px;
+          }
+          .input_control {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            column-gap: 24px;
+            position: relative;
+            input {
+              width: 100%;
+              border-radius: 16px;
+              border: 1.5px solid #878787;
+              padding: 12px 24px;
+              height: 48px;
+              outline: 0;
+            }
+            .passwordIcon {
+              position: absolute;
+              right: 10px;
+              top: 12px;
+            }
+            .country_code {
+              width: 25%;
+              cursor: pointer;
+            }
+            textarea {
+              width: 100%;
+              border-radius: 4px;
+              border: 2px solid #191b32;
+              padding: 12px 24px;
+              border-radius: 16px;
+              height: 152px;
+              outline: 0;
+            }
+            input::placeholder,
+            textarea::placeholder {
+              color: #000000de;
+              font-weight: 500;
+            }
+          }
+        }
+
+        .send_button {
+          .send_btn {
+            background: #3983f4;
+            border: 2px solid #3983f4;
+            border-radius: 16px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+        }
+        .checkBoxContainer {
+          display: flex;
+          width: 100%;
+          justify-content: space-between;
+          .checkBox {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 23px;
+            .checkBoxImg {
+              width: 24px;
+              height: 24px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 2px;
+              border-radius: 999px;
+              border: 2px solid #3983f4;
+              cursor: pointer;
+            }
+            .checkBoxText {
+              font-size: 16px;
+              font-weight: 500;
+              line-height: 24px;
+              letter-spacing: 0.15px;
+            }
+          }
+          .forgetPasswordBtn {
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 24px;
+            letter-spacing: 0.15px;
+            color: #3983f4;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+  }
+  .registerNowTextBottom {
+    display: none;
+  }
+
+  @media (max-width: 993px) {
+    flex-direction: column;
+    gap: 4px;
+    margin-inline: 0px;
+    justify-content: space-between;
+    height: 100%;
+
+    .closeButton {
+      display: none;
+    }
+
+    .welcomeLoginContentContainer {
+      flex-direction: column;
+      gap: 0;
+      .welcomeLoginContent {
+        .welcomeLoginTitle {
+          text-align: center;
+          font-size: 16px;
+          line-height: 24px;
+          letter-spacing: 0.15px;
+          font-weight: 600;
+          margin-bottom: 12px !important;
+        }
+        .welcomeHeader {
+          display: flex;
+          gap: 8px;
+          justify-content: center;
+          position: relative;
+
+          .backLogin {
+            display: block;
+            position: absolute;
+            left: 10px;
+            top: 15px;
+            z-index: 1000;
+            cursor: pointer;
+          }
+
+          .titleImg {
+            display: flex;
+            flex-direction: column-reverse;
+            .welcomeLoginTitle {
+              text-align: center;
+              font-size: 16px;
+              line-height: 24px;
+              letter-spacing: 0.15px;
+              font-weight: 500;
+            }
+          }
+        }
+        .logoIcon {
+          width: 60px;
+          height: 41px;
+          margin: 0 auto;
+        }
+
+        .registerNowText {
+          display: none;
+        }
+
+        .form {
+          .checkBoxContainer {
+            .checkBox {
+              .checkBoxText {
+                font-size: 14px;
+              }
+            }
+            .forgetPasswordBtn {
+              font-size: 14px;
+            }
+          }
+        }
+      }
+    }
+
+    .registerNowTextBottom {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      letter-spacing: 0.15px;
+      display: flex;
+      gap: 12px;
+      margin: 0 auto;
+      .registerNowLink {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+        letter-spacing: 0.15px;
+        color: #3983f4;
+      }
+    }
+  }
+}

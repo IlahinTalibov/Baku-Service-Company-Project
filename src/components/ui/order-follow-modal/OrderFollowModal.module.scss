@@ -1,0 +1,197 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+  .container {
+    background-color: #fff;
+    border-radius: 20px;
+    padding: 20px 40px 60px 40px;
+    width: 90%;
+
+    button {
+      border: none;
+    }
+
+    .detail_container {
+      background-color: #f5f5f5;
+      border-radius: 16px;
+      padding: 20px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 32px 0 60px 0;
+
+      .icon_text_container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .cancel_order_btn {
+        border: 1px solid #3983f4;
+        border-radius: 16px;
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #3983f4;
+      }
+    }
+
+    .steps_container {
+      display: flex;
+      align-items: "flex-start";
+      margin-top: 24px;
+
+      .step_item_line {
+        display: flex;
+        align-items: center;
+      }
+
+      .step_item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
+
+        .step_label {
+          color: #00000099;
+          font-size: 14px;
+        }
+
+        .step_label_date_cont {
+          .step_label {
+            display: none;
+          }
+          .step_date {
+            color: #000;
+            font-size: 14px;
+          }
+        }
+      }
+
+      .step_line {
+        width: 72px;
+        height: 4px;
+        border-radius: 20px;
+        background-color: #000;
+      }
+    }
+  }
+
+  .display_flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (max-width: 993px) {
+  .container {
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: 550px;
+    white-space: normal;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+      border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 10px;
+    }
+
+    h2 {
+      font-size: 16px;
+    }
+    .detail_container {
+      flex-direction: column;
+      background-color: transparent !important;
+      padding: 0px !important;
+      gap: 24px;
+
+      .display_flex {
+        background-color: #f5f5f5;
+        width: 100%;
+        padding: 8px 12px;
+        border-radius: 12px;
+        gap: 10px !important;
+        flex-wrap: wrap;
+
+        p {
+          font-weight: 500;
+          font-size: 14px;
+        }
+
+        img {
+          width: 32px;
+          height: 32px;
+        }
+      }
+
+      .cancel_order_btn {
+        font-size: 16px;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    .steps_container {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .step_item_line {
+        flex-direction: column;
+        align-items: flex-start !important;
+
+        .step_item {
+          flex-direction: row;
+          .step_label {
+            display: none;
+          }
+
+          .step_label_date_cont {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            .step_label {
+              display: block !important;
+              font-weight: 600;
+              color: #000000de;
+              font-size: 13px;
+            }
+            .step_date {
+              color: #00000099;
+              font-size: 13px;
+            }
+          }
+        }
+
+        .step_line {
+          height: 40px;
+          width: 2px;
+          margin-left: 15px;
+        }
+      }
+    }
+  }
+}

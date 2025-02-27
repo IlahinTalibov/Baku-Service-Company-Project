@@ -1,0 +1,88 @@
+#facts_counter_section {
+  padding: 100px 60px;
+  .facts_section {
+    .facts_container {
+      width: 100%;
+      .facts_contents {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        .fact_card {
+          background-color: #191b32;
+          width: 23%;
+          border-radius: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          padding: 20px 0;
+          .fact_counter {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-direction: column;
+            .counter_number {
+              font-size: 58px;
+              line-height: 80px;
+              color: #fff;
+              font-weight: 700;
+            }
+            .fact_title {
+              font-size: 16px;
+              line-height: 24px;
+              color: #ffffffa6;
+              margin-top: 5px;
+              margin-top: -4px;
+            }
+          }
+          &:last-child {
+            border: 0;
+            padding: 15px 5px;
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1024px) {
+    padding: 100px 0;
+    .facts_section {
+      .facts_container {
+        .facts_contents {
+          .fact_card {
+            width: 47%;
+          }
+        }
+      }
+    }
+  }
+  @media (max-width: 576px) {
+    padding: 36px 0;
+    .facts_section {
+      .facts_container {
+        .facts_contents {
+          .fact_card {
+            width: 100%;
+            border-radius: 16px;
+            padding: 8px 0;
+            .fact_counter {
+              .counter_number {
+                font-size: 24px;
+                line-height: 32px;
+                font-weight: 500;
+              }
+              .fact_title {
+                font-size: 16px;
+                line-height: 24px;
+                font-weight: 500;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,47 +1,113 @@
-import Button from "../../../shared/Button/MainButton";
+import React from "react";
 import styles from "./HeroSection.module.scss";
-import hero_anime1 from "../../../../assets/images/pages/home/hero-section//1.svg";
-import hero_anime2 from "../../../../assets/images/pages/home/hero-section/2.svg";
-import hero_anime3 from "../../../../assets/images/pages/home/hero-section/3.svg";
-const HeroSection = () => {
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import { Link } from "react-router-dom";
+import HomeHeroCard from "../../../../assets/images/pages/home/hero-section/homeheroCard.jpeg";
+
+const HeroSection: React.FC = () => {
+  const cardData = [
+    {
+      id: 1,
+      date: "21.11.2024",
+      discount: "-70%",
+      title: "Kampaniyadan yararlanın",
+      text: "20-30 Noyabr fürsətləri",
+      image: HomeHeroCard,
+    },
+    {
+      id: 2,
+      date: "21.11.2024",
+      discount: "-70%",
+      title: "Kampaniyadan yararlanın",
+      text: "20-30 Noyabr fürsətləri",
+      image: HomeHeroCard,
+    },
+    {
+      id: 3,
+      date: "21.11.2024",
+      discount: "-70%",
+      title: "Kampaniyadan yararlanın",
+      text: "20-30 Noyabr fürsətləri",
+      image: HomeHeroCard,
+    },
+    {
+      id: 4,
+      date: "21.11.2024",
+      discount: "-70%",
+      title: "Kampaniyadan yararlanın",
+      text: "20-30 Noyabr fürsətləri",
+      image: HomeHeroCard,
+    },
+    {
+      id: 5,
+      date: "21.11.2024",
+      discount: "-70%",
+      title: "Kampaniyadan yararlanın",
+      text: "20-30 Noyabr fürsətləri",
+      image: HomeHeroCard,
+    },
+    {
+      id: 6,
+      date: "21.11.2024",
+      discount: "-70%",
+      title: "Kampaniyadan yararlanın",
+      text: "20-30 Noyabr fürsətləri",
+      image: HomeHeroCard,
+    },
+  ];
+
   return (
     <section id={styles.hero_section}>
-      <div className={styles.animation_shapes}>
-        <div className={styles.shape1}>
-          <img src={hero_anime1} alt="" />
-        </div>
-        <div className={styles.shape2}>
-          <img src={hero_anime2} alt="" />
-        </div>
-        <div className={styles.shape3}>
-          <img src={hero_anime3} alt="" />
-        </div>
-        <div className={styles.shape4}>
-          <img src={hero_anime1} alt="" />
-        </div>
-        <div className={styles.shape5}>
-          <img src={hero_anime2} alt="" />
-        </div>
-        <div className={styles.shape6}>
-          <img src={hero_anime3} alt="" />
-        </div>
-      </div>
       <div className="container">
-        <div className={styles.hero_section}>
-          <div className={styles.hero_section_content}>
-            <h1 className={styles.hero_title}>
-              Etibarlı xidmət sizin seçiminiz!
-            </h1>
-            <div className={styles.hero_info}>
-              <p className={styles.hero_text}>
-                Hər hansı avadanlığınız nasaz işləyir?
-              </p>
-            </div>
-            <div className={styles.hero_button}>
-              <Button className={styles.hero_btn} text="Müraciət et"></Button>
-            </div>
-          </div>
-        </div>
+        <Swiper
+          className={styles.heroSwiper}
+          rewind={true}
+          navigation={true}
+          modules={[Navigation]}
+          slidesPerView={"auto"}
+          spaceBetween={30}
+          allowTouchMove={true}
+          breakpoints={{
+            1200: {
+              slidesPerView: 1.5,
+            },
+            1024: {
+              slidesPerView: 1.3,
+            },
+            994: {
+              slidesPerView: 1.1,
+            },
+            576: {
+              slidesPerView: 1,
+            },
+            0: {
+              slidesPerView: 1,
+            },
+          }}
+        >
+          {cardData.map((card, index) => (
+            <SwiperSlide className={styles.heroSwiperSlide} key={index}>
+              <Link to="/campaigns">
+                <div className={styles.card}>
+                  <div className={styles.cardDate}>{card.date}</div>
+                  <div className={styles.img}>
+                    <img src={card.image} alt="hero" />
+                  </div>
+                  <div className={styles.cardDiscount}>
+                    <p className={styles.discount}>{card.discount}</p>
+                  </div>
+                  <div className={styles.cardBottom}>
+                    <p className={styles.cardBottomTitle}>{card.title}</p>
+                    <p className={styles.cardBottomText}>{card.text}</p>
+                  </div>
+                </div>
+              </Link>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </div>
     </section>
   );

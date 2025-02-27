@@ -1,0 +1,75 @@
+import style from "../product-detail/productDetail.module.scss";
+import PlusIcon from "../../assets/images/product-detail/Plus.svg";
+import MinusIcon from "../../assets/images/product-detail/Minus.svg";
+import { Collapse, CollapseProps } from "antd";
+
+const InfoAccordion = () => {
+  const onChange = (key: string | string[]) => {
+    console.log(key);
+  };
+
+  const items: CollapseProps["items"] = [
+    {
+      key: "1",
+      label: (
+        <div className={style.collapse_header_text_container}>
+          <p>Xüsusiyyətlər</p>
+          <span>Xüsusiyyətləri görmək üçün kilikləyin</span>
+        </div>
+      ),
+
+      children: (
+        <div className={style.open_collapse}>
+          {[...Array(3)].map((_, index) => (
+            <div className={style.collapse_content} key={index}>
+              <p>Zəmanət</p>
+              <span>2 il</span>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+    {
+      key: "2",
+      label: (
+        <div className={style.collapse_header_text_container}>
+          <p>Çatdırılma şərtləri</p>
+          <span>Xüsusiyyətləri görmək üçün kilikləyin</span>
+        </div>
+      ),
+
+      children: (
+        <div className={style.open_collapse}>
+          {[...Array(3)].map((_, index) => (
+            <div className={style.collapse_content} key={index}>
+              <p>Zəmanət</p>
+              <span>2 il</span>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+  ];
+
+  const customExpandIcon = (panelProps: any) => {
+    return panelProps.isActive ? (
+      <img src={MinusIcon} alt="Collapse Icon" />
+    ) : (
+      <img src={PlusIcon} alt="Expand Icon" />
+    );
+  };
+
+  return (
+    <div className={style.extraInfo}>
+      <Collapse
+        defaultActiveKey={["1"]}
+        onChange={onChange}
+        expandIconPosition={"end"}
+        items={items}
+        expandIcon={customExpandIcon}
+      />
+    </div>
+  );
+};
+
+export default InfoAccordion;

@@ -1,0 +1,252 @@
+button {
+  border: none;
+}
+
+.products_page_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+
+  .title {
+    color: #191b32;
+    font-size: 24px;
+  }
+
+  .tabs_icons {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    .tab_buttons {
+      border-radius: 16px;
+      padding: 16px 24px;
+      background-color: #f6f5f3;
+      display: flex;
+      gap: 61px;
+
+      .tab_button {
+        font-size: 20px;
+        color: #00000099;
+      }
+      .tab_button_active {
+        color: #000000de;
+      }
+    }
+
+    .header_icons {
+      display: flex;
+      gap: 15px;
+      button {
+        line-height: 0;
+      }
+    }
+  }
+}
+
+.tags_container {
+  display: flex;
+  gap: 24px;
+  margin-block: 24px;
+
+  .tag {
+    border: 1px solid #c7c7c7;
+    padding: 8px 12px;
+    border-radius: 16px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+
+    span {
+      font-size: 20px;
+    }
+
+    button {
+      font-weight: bold;
+      font-size: 14px;
+    }
+  }
+}
+
+.filter_products {
+  display: flex;
+  gap: 23px;
+  margin-bottom: 20px;
+}
+
+.filter_container {
+  border-radius: 16px;
+  background-color: #f5f5f5;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 350px;
+
+  .title {
+    font-size: 20px;
+    color: #000000de;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .subtitle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    p {
+      color: #000000de;
+    }
+  }
+
+  .filter_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .filter_price_content {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 32px;
+
+    .price_input {
+      outline: none;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      box-sizing: border-box;
+      flex: 1;
+      min-width: 100px;
+      max-width: calc(50%);
+    }
+  }
+
+  .filter_content {
+    .search_input_container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 8px;
+      input {
+        outline: none;
+        border: none;
+        background-color: transparent;
+      }
+    }
+  }
+
+  .items_container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+  }
+
+  .check_box {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 2px solid #191b32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    div {
+      width: 18px;
+      height: 18px;
+      border: none;
+      border-radius: 999px;
+    }
+  }
+}
+
+.cards_box {
+  flex: 2;
+}
+
+.pagination_controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-block: 20px;
+  width: 100%;
+
+  .pagination_btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 100px;
+    border: none;
+  }
+
+  .pagination_item {
+    border: 1px solid #c7c7c7;
+    font-size: 14px;
+  }
+
+  .pagination_active_item {
+    background-color: #191b32;
+    border-color: #191b32;
+    color: #fff;
+  }
+}
+
+.more_btn_container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .more_btn {
+    border: 1px solid #3983f4;
+    padding: 12px 24px;
+    border-radius: 16px;
+    color: #3983f4;
+  }
+}
+
+@media (max-width: 993px) {
+  .products_page_header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    .tabs_icons {
+      gap: 10px;
+      .header_icons {
+        display: none;
+      }
+      .tab_buttons {
+        padding: 10px;
+        gap: 15px;
+
+        .tab_button {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+
+  .tags_container {
+    gap: 10px;
+
+    .tag {
+      span {
+        font-size: 16px;
+      }
+    }
+  }
+
+  .filter_products {
+    flex-direction: column;
+  }
+
+  .filter_container {
+    width: 100%;
+  }
+}
