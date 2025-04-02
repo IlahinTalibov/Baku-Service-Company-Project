@@ -1,85 +1,64 @@
 import HomeProductCard from "../../../product-card-home/HomeProductCard";
 import styles from "./ProductSection.module.scss";
 import HomeHeroCardImage from "../../../../assets/images/pages/home/hero-section/homeheroCard.jpeg";
+import { useEffect, useState } from "react";
+import HomeServices from "../../../../pages/home/homeService/HomeService";
+import { useNavigate } from "react-router-dom";
+import BasketServices from "../../../basket/basketService/BasketService";
+import { fetchBasketData } from "../../../../redux/Slices/BasketSlice";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "../../../../redux/store";
 
 const ProductSection = () => {
-  const productData = [
-    {
-      id: 1,
-      image: HomeHeroCardImage,
-      title: "Apple Airpods pro 2 new generation",
-      price: "6.48 azn",
-      oldPrice: "16.48 azn",
-      discount: "-50%",
-      buttonText: "Səbətə əlavə et",
-    },
-    {
-      id: 2,
-      image: HomeHeroCardImage,
-      title: "Samsung Galaxy Buds Pro",
-      price: "9999.99 azn",
-      oldPrice: "9999.99 azn",
-      discount: "-53%",
-      buttonText: "Səbətə əlavə et",
-    },
-    {
-      id: 3,
-      image: HomeHeroCardImage,
-      title: "Sony WH-1000XM4",
-      price: "12.48 azn",
-      oldPrice: "22.48 azn",
-      discount: "-45%",
-      buttonText: "Səbətə əlavə et",
-    },
-    {
-      id: 4,
-      image: HomeHeroCardImage,
-      title: "Bose QuietComfort 35 II",
-      price: "10.99 azn",
-      oldPrice: "20.99 azn",
-      discount: "-47%",
-      buttonText: "Səbətə əlavə et",
-    },
-    {
-      id: 5,
-      image: HomeHeroCardImage,
-      title: "JBL Flip 5 Bluetooth Speaker",
-      price: "5444.48 azn",
-      oldPrice: "1522.48 azn",
-      discount: "-60%",
-      buttonText: "Səbətə əlavə et",
-    },
-    {
-      id: 6,
-      image: HomeHeroCardImage,
-      title: "Beats by Dre Studio3 Wireless",
-      price: "1566.99 azn",
-      oldPrice: "25333.99 azn",
-      discount: "-38%",
-      buttonText: "Səbətə əlavə et",
-    },
-    {
-      id: 7,
-      image: HomeHeroCardImage,
-      title: "Beats by Dre Studio3 Wireless",
-      price: "15.99 azn",
-      oldPrice: "25.99 azn",
-      discount: "-38%",
-      buttonText: "Səbətə əlavə et",
-    },
-    {
-      id: 8,
-      image: HomeHeroCardImage,
-      title: "Beats by Dre Studio3 Wireless",
-      price: "15.99 azn",
-      oldPrice: "25.99 azn",
-      discount: "-38%",
-      buttonText: "Səbətə əlavə et",
-    },
-  ];
-  const handleButtonClick = (productId: number) => {
-    console.log(`Product ${productId} added to basket`);
+  const [bestSelData, setBestSel] = useState<any[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const [loadingBasketAdd, setLoadingBasketAdd] = useState(false);
+  const dispatch = useDispatch<AppDispatch>();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const res = await HomeServices.MostSellerData();
+        if (res.status && Array.isArray(res.data)) {
+          setBestSel(res.data);
+        } else {
+          setError("Error");
+        }
+      } catch (error) {
+        setError("xeta");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const handleAddBasket = async (id: number, event: React.MouseEvent): Promise<void> => {
+    event.preventDefault();
+    event.stopPropagation();
+    setLoadingBasketAdd(true);
+    try {
+      const response = await BasketServices.AddBasket({
+        product_id: id,
+        quantity: 1,
+      });
+      dispatch(fetchBasketData());
+      console.log(response, "Basket add");
+    } catch (error) {
+      console.log("Basket add zamanı xəta baş verdi:", error);
+    } finally {
+      setLoadingBasketAdd(false);
+    }
   };
+
+  const handleButtonClick = (productId: number) => {
+    navigate(`/product-details/${productId}`);
+  };
+
   return (
     <section className={styles.productSection}>
       <div className="container">
@@ -87,22 +66,34 @@ const ProductSection = () => {
           <p className={styles.text}>Ən çox satılan məhsullar</p>
           <h2 className={styles.title}>Məhsullar</h2>
         </div>
+
         <div className={styles.cardBox}>
-          {productData.map((product) => (
-            <HomeProductCard
-              key={product.id}
-              image={product.image}
-              title={product.title}
-              price={product.price}
-              oldPrice={product.oldPrice}
-              discount={product.discount}
-              buttonText={product.buttonText}
-              onButtonClick={() => handleButtonClick(product.id)}
-            />
-          ))}
+          {loading ? (
+            <p>Loading...</p>
+          ) : error ? (
+            <p>{error}</p>
+          ) : bestSelData.length > 0 ? (
+            bestSelData.map((product) => (
+              <HomeProductCard
+                key={product.id}
+                productId={product.id}
+                image={product.cover_image || HomeHeroCardImage}
+                title={product.name}
+                discount_percentage={product.discount_percentage}
+                discount_price={product.discount_price}
+                price={product.price}
+                discount={product.discount_price}
+                buttonText={"Elave et"}
+                wishlistStatus={product.wishlist_status}
+              />
+            ))
+          ) : (
+            <p>məhsul tapılmadı</p>
+          )}
         </div>
       </div>
     </section>
   );
 };
+
 export default ProductSection;

@@ -1,74 +1,101 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./Campaigns.module.scss";
 import HomeCard from "../../home-card/HomeCard";
 import SwipperComponent from "../../ui/swipper-component/SwipperComponent";
-import swiperimg from "../../../assets/images/services-swipper/fixed-height.png";
 import basketIcon from "../../../assets/images/product-section/icon/basket.svg";
 import OffersWeek from "../home/offers-of-the-week/OffersWeek";
-
-const data = [
-  {
-    id: 1,
-    title: "Güzəştli xidmətlə bağlı yeniliklər",
-    image: swiperimg,
-  },
-  {
-    id: 1,
-    title: "Güzəştli xidmətlə bağlı yeniliklər",
-    image: swiperimg,
-  },
-  {
-    id: 1,
-    title: "Güzəştli xidmətlə bağlı yeniliklər",
-    image: swiperimg,
-  },
-  {
-    id: 1,
-    title: "Güzəştli xidmətlə bağlı yeniliklər",
-    image: swiperimg,
-  },
-  {
-    id: 1,
-    title: "Güzəştli xidmətlə bağlı yeniliklər",
-    image: swiperimg,
-  },
-  {
-    id: 1,
-    title: "Güzəştli xidmətlə bağlı yeniliklər",
-    image: swiperimg,
-  },
-];
+import CampaignsServices from "../../../pages/campaigns/campaignsSevice/CampaignsService";
+import HomeServices from "../../../pages/home/homeService/HomeService";
+import { useParams } from "react-router-dom";
+import LoadingComponent from "../../LodingComponent/LoadingComponent";
 
 export default function CampaignsComponent() {
+  const [products, setProducts] = useState<any[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [showCamaing, setShowCamaing] = useState<{
+    name: string | undefined;
+    text: string | undefined;
+    discount: string | undefined;
+    date: string | undefined;
+    cover_image: string | undefined;
+    description: string | undefined;
+  }>();
+  const { id } = useParams();
+
+  useEffect(() => {
+    fetchLastViewedProducts();
+  }, []);
+
+  const fetchLastViewedProducts = async () => {
+    try {
+      const response = await CampaignsServices.lastViewProducts();
+      if (response.success && response.related_products) {
+        setProducts(response.related_products);
+      } else {
+        setProducts([]);
+      }
+    } catch (error) {
+      console.error("Error fetching products:", error);
+      setProducts([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const getShowCampaing = async (camapingId: string | undefined) => {
+      setLoading(true);
+      try {
+        const res = await HomeServices.ShowCamaing(camapingId);
+        setShowCamaing(res.data);
+      } catch (err) {
+        console.log(err, "err");
+      } finally {
+        setLoading(false);
+      }
+    };
+    getShowCampaing(id);
+  }, [id]);
+
   const renderItem = (item: any) => {
     return (
       <button className={styles.swiper_item_service}>
         <div className={styles.swiper_image}>
-          <img src={item.image} alt={item.title} />
+          <img src={item.cover_image} alt={item.name} />
         </div>
 
         <p className={styles.item_text}>Yeni</p>
 
-        <p className={styles.item_title}>
-          Qabyuyanlar üçün təmizləyi maye yuyucu
-        </p>
+        <p className={styles.item_title}>{item.name}</p>
 
         <div className={styles.price_container}>
-          <p className={styles.current_price}>40.00 azn</p>
-
-          <span>60.00 azn</span>
-
-          <div className={styles.percent}>-50%</div>
+          {item.discount_price > 0 ? (
+            <>
+              <p className={styles.current_price}>{item.discount_price} AZN</p>
+              {item.price !== item.discount_price && (
+                <>
+                  <span>{item.price} AZN</span>
+                  <div className={styles.percent}>
+                    -{item.discount_percentage}%
+                  </div>
+                </>
+              )}
+            </>
+          ) : (
+            <p className={styles.current_price}>{item.price} AZN</p>
+          )}
         </div>
 
         <button className={styles.order_btn}>
-          <img src={basketIcon} />
+          <img src={basketIcon} alt="Səbətə əlavə et" />
           Səbətə əlavə et
         </button>
       </button>
     );
   };
-
+  if (loading) {
+    return <LoadingComponent bgColor={"#fff"} />;
+  }
   return (
     <section>
       <div className="container">
@@ -82,7 +109,7 @@ export default function CampaignsComponent() {
               height: 100,
               color: "#fff",
               fontSize: "32px",
-              fontWeight: 600,
+              fontWeight: 500,
             },
             cardDate: {
               width: 137,
@@ -92,41 +119,43 @@ export default function CampaignsComponent() {
               alignItems: "center",
               justifyContent: "center",
             },
-            cardContentBottom: {
-              width: "70%",
-              marginTop: "150px",
-            },
+            cardContentBottom: {},
             cardBottomTitle: {
               color: "#000000",
-              fontWeight: "600",
-              fontSize: 32,
+              fontWeight: 500,
+              fontSize: 28,
               letterSpacing: 0.25,
               marginBottom: 8,
             },
             cardBottomText: {
               color: "#000000",
-              fontWeight: "500",
+              fontWeight: "400",
               fontSize: 24,
               letterSpacing: 0.25,
             },
           }}
           id={1}
-          date={"21.11.2024"}
-          discount={"-70%"}
-          title={"Kampaniyadan yararlanın"}
+          date={showCamaing?.date}
+          discount={showCamaing?.discount}
+          title={showCamaing?.text}
           text={"20-30 Noyabr fürsətləri"}
+          HomeHeroCard={showCamaing?.cover_image || "fallback-image-path.jpg"} // Fallback şəkil
         />
       </div>
 
       <OffersWeek isControlBtnsVisible={false} />
 
       <div className="container">
-        <SwipperComponent
-          data={data}
-          title="Son baxdıqlarınız"
-          renderItem={renderItem}
-          slidesPerView={4}
-        />
+        {products.length > 0 ? (
+          <SwipperComponent
+            data={products}
+            title="Son baxdıqlarınız"
+            renderItem={renderItem}
+            slidesPerView={4}
+          />
+        ) : (
+          <p>Son baxdığınız məhsullar mövcud deyil.</p>
+        )}
       </div>
     </section>
   );

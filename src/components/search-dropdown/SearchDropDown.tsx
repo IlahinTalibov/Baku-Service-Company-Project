@@ -10,13 +10,23 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
   onMouseEnter,
   onMouseLeave,
 }) => {
+  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [searchValue, setSearchValue] = useState("");
+
+  const handleMouseEnter = (itemName: string) => {
+    setHoveredItem(itemName);
+  };
+
+  const handleMouseLeave = () => {
+    setHoveredItem(null);
+  };
+
   return (
     <div
       className={styles.dropdownContainer}
       style={{ height: "60vh" }}
       onMouseEnter={onMouseEnter}
-      // onMouseLeave={onMouseLeave}
+      onMouseLeave={onMouseLeave}
     >
       <div className={styles.dropDownContent}>
         <div className={styles.searchInputContent}>

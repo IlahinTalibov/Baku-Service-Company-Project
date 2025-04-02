@@ -96,10 +96,7 @@ const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
                 Xidmət sifarişlərim
               </NavLink>
             </li>
-            <li
-              className={styles.item}
-              onClick={() => dispatch(setIsUser(!isUser))}
-            >
+            <li className={styles.item}>
               <NavLink
                 to={"/exit"}
                 className={styles.link}

@@ -69,19 +69,136 @@ const productData = [
   {
     id: 7,
     image: HomeHeroCardImage,
-    title: "Beats by Dre Studio3 Wireless",
-    price: "15.99 azn",
-    oldPrice: "25.99 azn",
-    discount: "-38%",
+    title: "Anker Soundcore Liberty Air 2",
+    price: "7.99 azn",
+    oldPrice: "17.99 azn",
+    discount: "-55%",
     buttonText: "Səbətə əlavə et",
   },
   {
     id: 8,
     image: HomeHeroCardImage,
-    title: "Beats by Dre Studio3 Wireless",
-    price: "15.99 azn",
-    oldPrice: "25.99 azn",
+    title: "Marshall Major IV Wireless",
+    price: "13.99 azn",
+    oldPrice: "23.99 azn",
+    discount: "-42%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 9,
+    image: HomeHeroCardImage,
+    title: "Xiaomi Redmi Buds 3 Pro",
+    price: "6.99 azn",
+    oldPrice: "16.99 azn",
+    discount: "-59%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 10,
+    image: HomeHeroCardImage,
+    title: "Sennheiser Momentum 3 Wireless",
+    price: "17.99 azn",
+    oldPrice: "27.99 azn",
+    discount: "-36%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 11,
+    image: HomeHeroCardImage,
+    title: "Logitech G Pro X Wireless",
+    price: "14.99 azn",
+    oldPrice: "24.99 azn",
+    discount: "-40%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 12,
+    image: HomeHeroCardImage,
+    title: "HyperX Cloud Alpha Wireless",
+    price: "11.99 azn",
+    oldPrice: "21.99 azn",
+    discount: "-45%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 13,
+    image: HomeHeroCardImage,
+    title: "Sony WF-1000XM4",
+    price: "9.99 azn",
+    oldPrice: "19.99 azn",
+    discount: "-50%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 14,
+    image: HomeHeroCardImage,
+    title: "Jabra Elite 85t",
+    price: "10.49 azn",
+    oldPrice: "20.49 azn",
+    discount: "-48%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 15,
+    image: HomeHeroCardImage,
+    title: "Shure AONIC 50",
+    price: "18.49 azn",
+    oldPrice: "28.49 azn",
+    discount: "-35%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 16,
+    image: HomeHeroCardImage,
+    title: "AKG N60NC Wireless",
+    price: "12.99 azn",
+    oldPrice: "22.99 azn",
+    discount: "-43%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 17,
+    image: HomeHeroCardImage,
+    title: "SoundPEATS TrueAir2",
+    price: "4.99 azn",
+    oldPrice: "14.99 azn",
+    discount: "-67%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 18,
+    image: HomeHeroCardImage,
+    title: "Edifier TWS NB2 Pro",
+    price: "7.49 azn",
+    oldPrice: "17.49 azn",
+    discount: "-57%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 19,
+    image: HomeHeroCardImage,
+    title: "Bang & Olufsen Beoplay HX",
+    price: "19.99 azn",
+    oldPrice: "29.99 azn",
+    discount: "-33%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 20,
+    image: HomeHeroCardImage,
+    title: "Corsair Virtuoso RGB Wireless",
+    price: "16.49 azn",
+    oldPrice: "26.49 azn",
     discount: "-38%",
+    buttonText: "Səbətə əlavə et",
+  },
+  {
+    id: 21,
+    image: HomeHeroCardImage,
+    title: "SteelSeries Arctis Pro Wireless",
+    price: "20.99 azn",
+    oldPrice: "30.99 azn",
+    discount: "-32%",
     buttonText: "Səbətə əlavə et",
   },
 ];
@@ -89,7 +206,7 @@ const productData = [
 export default function ProductsComponent() {
   const [activeTab, setActiveTab] = useState("Popular");
   const [tags, setTags] = useState(["Göy", "Göy", "Göy", "Göy"]);
-  const [columns, setColumns] = useState<number>(2);
+  const [columns, setColumns] = useState<number>(3);
 
   const handleTabClick = (tab: string) => {
     setActiveTab(tab);
@@ -101,11 +218,11 @@ export default function ProductsComponent() {
 
   const renderCard = (item: any) => (
     <HomeProductCard
-      key={item.id}
+    productId={item.id}
       image={item.image}
       title={item.title}
       price={item.price}
-      oldPrice={item.oldPrice}
+      discount_price={item.discount_price}
       discount={item.discount}
       buttonText={item.buttonText}
       onButtonClick={() => {}}

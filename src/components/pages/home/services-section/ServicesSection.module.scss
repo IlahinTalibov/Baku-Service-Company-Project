@@ -4,10 +4,10 @@
     .section_head {
       .title {
         text-align: left;
-        margin-bottom: 40px;
-        font-size: 32px;
-        line-height: 48px;
-        font-weight: 600;
+        margin-bottom: 28px;
+        font-size: 40px;
+        line-height: 56px;
+        font-weight: 700;
         color: #1f1b4b;
       }
     }
@@ -38,21 +38,9 @@
     .services_section {
       .section_head {
         .title {
-          font-size: 26px;
-          margin-bottom: 24px;
-        }
-      }
-    }
-  }
-  @media (max-width: 576px) {
-    padding: 36px 0;
-    .services_section {
-      .section_head {
-        .title {
           font-size: 20px;
           font-weight: 500;
           line-height: 24px;
-          margin-bottom: 16px;
         }
       }
     }

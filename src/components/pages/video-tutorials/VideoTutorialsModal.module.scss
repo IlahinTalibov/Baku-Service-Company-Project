@@ -1,0 +1,57 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .modal {
+    position: relative;
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .iframe {
+    width: 1200px;
+    max-width: 90vw;
+    height: 80vh;
+    outline: none;
+    border-radius: 8px;
+  }
+  
+  .closeButton {
+    position: absolute;
+    top: -2px;
+    right: -23px;
+    background: none;
+    border: none;
+    z-index: 1;
+    cursor: pointer;
+    color: white;
+    img{
+        width: 37px;
+        filter: invert(1);
+    }
+  }
+  
+  .pauseButton {
+    margin-top: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    bottom: 56px;
+    left: 34px;
+    color: white;
+    position: absolute;
+  }
+  

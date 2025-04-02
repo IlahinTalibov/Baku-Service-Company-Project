@@ -107,11 +107,10 @@
       justify-content: center;
       .apply_btn {
         width: 174px;
+        border: 1px solid #3983f4;
+        background-color: #3983f4;
         border-radius: 16px;
         margin-top: 24px;
-        font-size: 16px;
-        line-height: 24px;
-        font-weight: 500;
       }
     }
   }
@@ -151,6 +150,9 @@
       }
       .selected_services_slider {
         .slider {
+          .apply_button {
+            display: none;
+          }
           .mySwiper {
             .slide {
               border-radius: 16px;
@@ -186,8 +188,7 @@
     padding-top: 36px;
     .selected_services_section {
       .section_head {
-        margin-bottom: 0;
-        margin-bottom: 16px;
+        margin-bottom: 10px;
         .title {
           font-size: 20px;
           line-height: 24px;
@@ -195,17 +196,9 @@
         }
       }
       .subtitle {
-        margin-top: 0;
         font-size: 14px;
         line-height: 20px;
         font-weight: 400;
-        margin-bottom: 16px;
-      }
-      .apply_button {
-        display: block;
-        .apply_btn {
-          width: 100%;
-        }
       }
     }
     .next_prev_buttons {

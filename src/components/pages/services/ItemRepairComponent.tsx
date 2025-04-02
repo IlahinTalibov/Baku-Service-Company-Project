@@ -1,37 +1,37 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";  
 import styles from "./Services.module.scss";
 import heroImg from "../../../assets/images/pages/blog/bg.png";
+import HomeServices from "../../../pages/home/homeService/HomeService";
 
 export default function ItemRepairComponent() {
+  const { id } = useParams<{ id: string }>(); 
+  console.log(id,'id');
+
+  const [serviceDetailsData, setserviceDetailsData] = useState<any>(null);
+
+   useEffect(() => {
+     const fetchData = async () => {
+       try {
+         const res = await HomeServices.serviceDetails({ service_id: id });
+ 
+         setserviceDetailsData(res.data);
+       } catch (error) {
+         console.log(error, " data error");
+       }
+     };
+     fetchData();
+   }, []);
+  
+
   return (
-    <section className="container">
-      <img className={styles.hero_img} src={heroImg} />
+    <section className="container" id="item-repair-section">
+      { serviceDetailsData?.image && <img className={styles.hero_img} src={serviceDetailsData?.image} alt="Hero Image" />}
 
       <div className={styles.service_solutions_content}>
-        <h2>Paltaryuyan təmiri</h2>
-
+        <h2>{serviceDetailsData?.name}</h2>
         <div>
-          <p className={styles.title}>Hörmətli Müştərimiz! </p>
-
-          <p>
-            İlk növbədə Baku Electronics-in rəsmi Servis Mərkəzi olan Baku
-            Service Company-ni seçdiyiniz və məhz bizim Müştəri olduğunuz üçün
-            Sizə öz dərin minnətdarlığımızı bildiririk.
-          </p>
-
-          <span>
-            Sizə zəmanəti bitmiş cihazlara göstərilən servis xidmətlərinə görə
-            Pulsuz 20% endirimi olan Standart 30% endirimi olan Silver 50%
-            endirimi olan Gold kartlarını təqdim edirik! Bütün servis xidmətləri
-            professional peşəkarlar tərəfindən qısa bir zamanda aparılır. Təmir
-            zamanı tam orjinal ehtiyat hissələrindən istifadə olunur və görülən
-            işlərə 6 aydan 12 ayadək zəmanət verilir. Müraciət zamanı kartınızı
-            təqdim edin və güzəştlərdən yararlanın! Eyni zamanda zəmanət müddəti
-            bitən cihazlarınıza az bir məbləğ (45-50 AZN) ödəməklə 2 illik (24
-            ay) əlavə zəmanət əldə edə bilərsiniz. Əlavə zəmanət müddəti ərzində
-            Sizə tam olaraq ödənişsiz servis xidməti göstəriləcək. Daha ətraflı
-            və Sizi maraqlandıran məlumatlar üçün: 012143 (daxili 3), 0554143900
-          </span>
+          <span>{serviceDetailsData?.description}</span>
         </div>
 
         <button>Müraciət et</button>

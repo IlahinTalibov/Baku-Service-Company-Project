@@ -1,4 +1,6 @@
+import React, { useState } from "react";
 import OrderTable from "../../ui/order-table/OrderTable";
+import OrdersFollowModal from "./OrdersFollowModal";
 
 const columns = [
   { key: "orderCode", label: "Sifariş kodu" },

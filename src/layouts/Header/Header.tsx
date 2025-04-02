@@ -16,12 +16,16 @@ import { Link, NavLink } from "react-router-dom";
 import Button from "../../components/shared/Button/MainButton";
 import UserInfoDropdown from "../../components/user-info-dropdown/UserInfoDropdown";
 import SearchDropDown from "../../components/search-dropdown/SearchDropDown";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import BasketDrawer from "../../components/ui/basket-drawer/BasketDrawer";
 import { useLocation } from "react-router-dom";
+import { setIsUser } from "../../redux/Slices/userSlice";
 import HeaderDropdownProducts from "../../components/header/header-dropdown/HeaderDropdownProducts";
 import HeaderDropDownMobile from "../../components/header/header-dropdown-mobile/HeaderDropDownMobile";
+import { Flex } from "antd";
+import { fetchFavorites, selectFavorites } from "../../redux/Slices/FavoriteSlice";
+
 const lang = [
   {
     id: 1,
@@ -53,6 +57,8 @@ interface Item {
 
 const Header: React.FC = () => {
   const location = useLocation();
+  const dispatch = useDispatch();
+
   const [activeCategory, setActiveCategory] = useState<Category[] | null>(null);
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
   const [activeItems, setActiveItems] = useState<SubCategory[] | null>(null);
@@ -74,6 +80,10 @@ const Header: React.FC = () => {
   const [showMore, setShowMore] = useState(false);
   const navbarRef = useRef<HTMLDivElement>(null);
   const otherLinksRef = useRef<HTMLUListElement>(null);
+  const totalQuantity = useSelector(
+    (state: RootState) => state.basket.totalQuantity
+  );
+  const favorites = useSelector((state: RootState) => state.favorites.favorites); 
   const handleLanguageSelect = (lang: {
     id: number;
     lang: string;
@@ -82,6 +92,20 @@ const Header: React.FC = () => {
     setSelectedLanguage(lang);
     setIsDropdownOpen(false);
   };
+
+
+
+  useEffect(() => {
+    const getToken = () => {
+      const token = localStorage.getItem("BscToken");
+      if (token) {
+        dispatch(setIsUser(true));
+      } else {
+        dispatch(setIsUser(false));
+      }
+    };
+    getToken();
+  }, []);
 
   const toggleDropdown = () => {
     setLangOpen((prevState) => !prevState);
@@ -112,7 +136,7 @@ const Header: React.FC = () => {
     setIsUserInfoDropdown(false);
     setIsSearchDropdown(false);
   }, [location]);
-  // menu icon click edende mehsullar kateqoriyanin avtomatik gelmesi ucun
+
   useEffect(() => {
     if (mobileNavbar) {
       const firstCategory = navigation.find((nav) => nav.dropdown);
@@ -124,7 +148,6 @@ const Header: React.FC = () => {
     }
   }, [mobileNavbar]);
 
-  // mobile navbar control ucun
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 993) {
@@ -135,7 +158,7 @@ const Header: React.FC = () => {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-  // 1280 den asagi sadece 3 navlinksi gosterib diger buttonu qoymaq ucun
+
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 1279px)");
     setNavlinks(mediaQuery.matches);
@@ -143,7 +166,7 @@ const Header: React.FC = () => {
     mediaQuery.addEventListener("change", handleChange);
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
-  // mobile navbardan kenara click edende navbarin baglanmasi ucun
+
   useEffect(() => {
     const handleClickOutside = (event: any) => {
       if (navbarRef.current && !navbarRef.current.contains(event.target)) {
@@ -161,6 +184,7 @@ const Header: React.FC = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
   return (
     <header id={styles.header}>
       <div className={styles.header_top}>
@@ -428,6 +452,29 @@ const Header: React.FC = () => {
                   <img src={search_icon} alt="search" />
                 </div>
                 <div className={styles.icon_box}>
+                <div
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: -4,
+                      width: 20,
+                      height: 20,
+                      borderRadius: 999,
+                      background: "red",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <p
+                      style={{
+                        color: "#fff",
+                        fontSize:12,
+                      }}
+                    >
+                      {favorites.length}
+                    </p>
+                  </div>
                   <Link to={"/favourites"}>
                     <img src={heart_icon} alt="heart" />
                   </Link>
@@ -436,6 +483,30 @@ const Header: React.FC = () => {
                   className={styles.icon_box}
                   onClick={() => setIsBasketOpen(true)}
                 >
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: -4,
+                      width: 20,
+                      height: 20,
+                      borderRadius: 999,
+                      background: "red",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <p
+                      style={{
+                        color: "#fff",
+                        fontSize:12,
+                      }}
+                    >
+                      {totalQuantity}
+                    </p>
+                  </div>
+
                   <a
                     href="/"
                     className={styles.homeProductCard}
@@ -446,15 +517,6 @@ const Header: React.FC = () => {
                 </div>
               </div>
               {isUser ? (
-                <div className={styles.header_login_btn}>
-                  <Link to={"/login"}>
-                    <Button
-                      text="Daxil ol"
-                      className={styles.login_btn}
-                    ></Button>
-                  </Link>
-                </div>
-              ) : (
                 <div className={styles.functional_icons}>
                   <div
                     className={styles.icon_box}
@@ -470,6 +532,15 @@ const Header: React.FC = () => {
                       />
                     </a>
                   </div>
+                </div>
+              ) : (
+                <div className={styles.header_login_btn}>
+                  <Link to={"/login"}>
+                    <Button
+                      text="Daxil ol"
+                      className={styles.login_btn}
+                    ></Button>
+                  </Link>
                 </div>
               )}
             </div>

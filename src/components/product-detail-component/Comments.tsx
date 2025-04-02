@@ -115,11 +115,11 @@ export default function Comments({ isModalOpen, setIsModalOpen }: any) {
 
           <div className={style.icon_text}>
             <span>4.5/10 rəy</span>
-            <img src={start_icon_fill} alt="" />
-            <img src={start_icon_fill} alt="" />
-            <img src={start_icon_fill} alt="" />
-            <img src={start_icon_fill} alt="" />
-            <img src={star_icon} alt="" />
+            <img src={start_icon_fill} />
+            <img src={start_icon_fill} />
+            <img src={start_icon_fill} />
+            <img src={start_icon_fill} />
+            <img src={star_icon} />
           </div>
 
           <div className={style.comments_container}>
@@ -127,10 +127,10 @@ export default function Comments({ isModalOpen, setIsModalOpen }: any) {
               <div key={comment.id}>
                 <div className={style.icon_text}>
                   {[...Array(comment.rating)].map((_, i) => (
-                    <img key={i} src={start_icon_fill} alt="" />
+                    <img key={i} src={start_icon_fill} />
                   ))}
                   {[...Array(5 - comment.rating)].map((_, i) => (
-                    <img key={i} src={star_icon} alt="" />
+                    <img key={i} src={star_icon} />
                   ))}
                 </div>
 

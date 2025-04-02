@@ -3,6 +3,7 @@ import Register from "../register/Register";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import ForgetPassword from "../forget-password/ForgetPassword";
+import { setIsRecoveryPassword } from "../../redux/Slices/userSlice";
 import PasswordRecovery from "../password-recovery/PasswordRecovery";
 
 const LoginComponents = () => {

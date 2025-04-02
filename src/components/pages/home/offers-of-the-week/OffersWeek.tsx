@@ -1,15 +1,18 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import arrow_right from "../../../../assets/images/pages/home/selected-services-section/ArrowRight.svg";
 import { Link } from "react-router-dom";
-import HomeHeroCard from "../../../../assets/images/pages/home/hero-section/homeheroCard.jpeg";
 import styles from "./OffersWeek.module.scss";
+import HomeServices from "../../../../pages/home/homeService/HomeService";
+
 const OffersWeek = ({
   isControlBtnsVisible = false,
 }: {
   isControlBtnsVisible?: boolean;
 }) => {
   const [activeCenterIndex, setActiveCenterIndex] = useState<number>(0);
+  const [offerWeek, setOfferWeek] = useState<any[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
   const swiperRef = useRef<any>(null);
 
   const handleSlideChange = (swiper: any) => {
@@ -30,56 +33,28 @@ const OffersWeek = ({
       swiperRef.current.swiper.slidePrev();
     }
   };
-  const cardData = [
-    {
-      id: 1,
-      date: "21.11.2024",
-      discount: "-50%",
-      title: "500.00 AZN",
-      text: "250.00 AZN",
-      image: HomeHeroCard,
-    },
-    {
-      id: 2,
-      date: "21.11.2024",
-      discount: "-70%",
-      title: "500.00 AZN",
-      text: "250.00 AZN",
-      image: HomeHeroCard,
-    },
-    {
-      id: 3,
-      date: "21.11.2024",
-      discount: "-50%",
-      title: "500.00 AZN",
-      text: "250.00 AZN",
-      image: HomeHeroCard,
-    },
-    {
-      id: 4,
-      date: "21.11.2024",
-      discount: "-70%",
-      title: "500.00 AZN",
-      text: "250.00 AZN",
-      image: HomeHeroCard,
-    },
-    {
-      id: 5,
-      date: "21.11.2024",
-      discount: "-70%",
-      title: "500.00 AZN",
-      text: "250.00 AZN",
-      image: HomeHeroCard,
-    },
-    {
-      id: 6,
-      date: "21.11.2024",
-      discount: "-70%",
-      title: "500.00 AZN",
-      text: "250.00 AZN",
-      image: HomeHeroCard,
-    },
-  ];
+
+  useEffect(() => {
+    const fetchOfferWeek = async () => {
+      try {
+        const response = await HomeServices.getOfferWeek();
+
+        if (response) {
+          setOfferWeek(response.data);
+        } else {
+          setOfferWeek([]);
+        }
+      } catch (error) {
+        console.error("Məhsul gəlmədi", error);
+        setOfferWeek([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchOfferWeek();
+  }, []);
+if(offerWeek.length>0){
   return (
     <section id={styles.offers_week_section}>
       <div className="container">
@@ -101,72 +76,89 @@ const OffersWeek = ({
               </div>
             </div>
             <div className={styles.slider}>
-              <Swiper
-                ref={swiperRef}
-                loop
-                watchSlidesProgress={true}
-                slidesPerView={3}
-                spaceBetween={24}
-                className={styles.heroSwiper}
-                onSlideChange={handleSlideChange}
-                onSwiper={handleSlideChange}
-                breakpoints={{
-                  0: {
-                    slidesPerView: 1.2,
-                  },
-                  480: {
-                    slidesPerView: 1.2,
-                  },
-                  576: {
-                    slidesPerView: 1.2,
-                  },
-                  768: {
-                    slidesPerView: 2,
-                  },
-                  1024: {
-                    slidesPerView: 2.3,
-                  },
-                  1280: {
-                    slidesPerView: 3.3,
-                  },
-                }}
-              >
-                {cardData.map((card: any, idx: number) => {
-                  const isActive = idx === activeCenterIndex;
-                  return (
-                    <SwiperSlide
-                      className={`${styles.heroSwiperSlide} ${
-                        isActive ? styles.active_slide : ""
-                      }`}
-                      key={idx}
-                    >
-                      <Link to="/productDetail">
-                        <div className={styles.card}>
-                          <div className={styles.cardDate}>{card.date}</div>
-                          <div className={styles.img}>
-                            <img src={card.image} alt="hero" />
+              {loading ? (
+                <p>Yüklənir...</p>
+              ) : (
+                <Swiper
+                  ref={swiperRef}
+                  loop={offerWeek.length > 3} 
+                  watchSlidesProgress={true}
+                  slidesPerView={3}
+                  spaceBetween={24}
+                  className={styles.heroSwiper}
+                  onSlideChange={handleSlideChange}
+                  onSwiper={handleSlideChange}
+                  loopAdditionalSlides={offerWeek.length > 3 ? 3 : 0} 
+                  breakpoints={{
+                    0: { slidesPerView: 1.2 },
+                    480: { slidesPerView: 1.2 },
+                    576: { slidesPerView: 1.2 },
+                    768: { slidesPerView: 2 },
+                    1024: { slidesPerView: 2.3 },
+                    1280: { slidesPerView: 3.3 },
+                  }}
+                >
+                  {offerWeek.map((offer: any, idx: number) => {
+                    const isActive = idx === activeCenterIndex;
+                    return (
+                      <SwiperSlide
+                        className={`${styles.heroSwiperSlide} ${
+                          isActive ? styles.active_slide : ""
+                        }`}
+                        key={offer.id}
+                      >
+                        <Link to={`/productDetail/${offer.product.id}`}>
+                          <div className={styles.card}>
+                            <div className={styles.cardDate}>
+                              {offer.product.date}
+                            </div>
+                            <div className={styles.img}>
+                              <img
+                                src={offer.product.cover_image}
+                                alt={offer.product.name}
+                              />
+                            </div>
+                              {/* {offer.product.discount_percentage && (
+                            <div className={styles.cardDiscount}>
+                                <p className={styles.discount}>
+                                  {offer.product.discount_percentage}%
+                                </p>
+                            </div>
+                              )} */}
+
+                            <div className={styles.cardBottom}>
+                              {offer.product.discount_price > 0 ? (
+                                <>
+                                  <p className={styles.cardBottomTitle}>
+                                    {offer.product.price} AZN
+                                  </p>
+
+                                  <p className={styles.cardBottomText}>
+                                    {offer.product.discount_price} azn
+                                  </p>
+                                </>
+                              ) : (
+                                <p className={styles.cardBottomText}>
+                                  {offer.product.price} AZN
+                                </p>
+                              )}
+                            </div>
                           </div>
-                          <div className={styles.cardDiscount}>
-                            <p className={styles.discount}>{card.discount}</p>
-                          </div>
-                          <div className={styles.cardBottom}>
-                            <p className={styles.cardBottomTitle}>
-                              {card.title}
-                            </p>
-                            <p className={styles.cardBottomText}>{card.text}</p>
-                          </div>
-                        </div>
-                      </Link>
-                    </SwiperSlide>
-                  );
-                })}
-              </Swiper>
+                        </Link>
+                      </SwiperSlide>
+                    );
+                  })}
+                </Swiper>
+              )}
             </div>
           </div>
         </div>
       </div>
     </section>
   );
+}else{
+  return null;
+}
 };
 
 export default OffersWeek;

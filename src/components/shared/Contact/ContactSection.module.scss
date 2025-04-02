@@ -57,6 +57,7 @@
         justify-content: center;
         .contact_btn {
           width: 174px;
+          background: #3983f4;
           border: 0;
           border-radius: 16px;
         }
@@ -81,6 +82,12 @@
             font-weight: 400;
           }
         }
+        // .contact_button {
+        //   padding: 0 20px;
+        //   .contact_btn {
+        //     width: 100%;
+        //   }
+        // }
       }
     }
   }

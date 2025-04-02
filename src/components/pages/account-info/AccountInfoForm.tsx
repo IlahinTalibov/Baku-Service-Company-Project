@@ -1,42 +1,64 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import style from "./accountInfoComponent.module.scss";
 import InputComponent from "../../input/InputComponent";
 import PhoneInputComponent from "../../input-phone-component/PhoneInputComponent";
+import ProfileServices from "./profileService/ProfileService";
 
 export default function AccountInfoForm() {
+  const [profileData, setProfileData] = useState<any>({});
+  const [profileDataLoading, setProfileDataLoading] = useState<boolean>(true);
   const [formValues, setFormValues] = useState({
     name: "",
     surname: "",
     email: "",
     phoneIndex: "",
     phoneNumber: "",
-    finNumber: "",
+    fin: "",
     currentPassword: "",
     newPassword: "",
     confirmPassword: "",
     address: "",
   });
 
+  useEffect(() => {
+    fetchProfileData();
+  }, []);
+
+  const fetchProfileData = async () => {
+    try {
+      const response = await ProfileServices.ProfileData();
+      setProfileData(response.name);
+
+      setFormValues((prevValues) => ({
+        ...prevValues,
+        name: response.name || prevValues.name,
+        surname: response.surname || prevValues.surname,
+        email: response.email || prevValues.email,
+        phoneNumber: response.number || prevValues.phoneNumber,
+        fin: response.fin || prevValues.fin,
+        address: response.address || prevValues.address,
+      }));
+    } catch (error) {
+      console.error("Məlumat alınmadı", error);
+      setProfileData({});
+    } finally {
+      setProfileDataLoading(false);
+    }
+  };
+
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
 
-    if (e.target instanceof HTMLSelectElement) {
-      setFormValues((prevValues) => ({
-        ...prevValues,
-        [name]: value,
-      }));
-    } else {
-      setFormValues((prevValues) => ({
-        ...prevValues,
-        [name]: value,
-      }));
-    }
+    setFormValues((prevValues) => ({
+      ...prevValues,
+      [name]: value,
+    }));
   };
 
   const handleSubmit = () => {
-    console.log(formValues, ">>>");
+    console.log(formValues, ">>> Form submitted!");
   };
 
   return (
@@ -80,7 +102,6 @@ export default function AccountInfoForm() {
               placeholder="00 000 00 00"
               value={formValues.phoneNumber}
               onChange={handleInputChange}
-              countryCodes={["+994", "+90", "+1", "+44"]}
               selectedCode={formValues.phoneIndex}
               onCodeChange={handleInputChange}
             />
@@ -90,7 +111,7 @@ export default function AccountInfoForm() {
               type="text"
               name="finNumber"
               placeholder="34HPLK"
-              value={formValues.finNumber}
+              value={formValues.fin}
               onChange={handleInputChange}
             />
           </div>

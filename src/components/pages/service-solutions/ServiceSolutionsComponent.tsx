@@ -5,7 +5,7 @@ import heroImg from "../../../assets/images/pages/blog/bg.png";
 export default function ServiceSolutionsComponent() {
   return (
     <section className="container">
-      <img className={styles.hero_img} src={heroImg} alt="" />
+      <img className={styles.hero_img} src={heroImg} />
 
       <div className={styles.service_solutions_content}>
         <h2>Güzəştli servis xidməti</h2>

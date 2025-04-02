@@ -1,3 +1,4 @@
+import React from "react";
 import style from "./products.module.scss";
 import MinusIcon from "../../../assets/images/product-detail/Minus.svg";
 import PlusIcon from "../../../assets/images/product-detail/Plus.svg";
@@ -36,7 +37,6 @@ export default function FilterSection({
           <img
             style={{ objectFit: "contain", width: "100%", height: "100%" }}
             src={openSections[category] ? MinusIcon : PlusIcon}
-            alt=""
           />
         </button>
       </div>
@@ -44,7 +44,7 @@ export default function FilterSection({
       {openSections[category] && (
         <div className={style.filter_content}>
           <div className={style.search_input_container}>
-            <img src={SearchIcon} alt=""/>
+            <img src={SearchIcon} />
             <input type="text" placeholder="Axtar" />
           </div>
 
@@ -67,7 +67,7 @@ export default function FilterSection({
                   )}
 
                   {selectedItems.includes(item) && isMultipleSelect && (
-                    <img src={CheckedIcon} style={{ width: 24, height: 24 }} alt="" />
+                    <img src={CheckedIcon} style={{ width: 24, height: 24 }} />
                   )}
                 </div>
                 {item}

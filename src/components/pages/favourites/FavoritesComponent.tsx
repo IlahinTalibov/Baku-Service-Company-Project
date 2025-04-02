@@ -1,79 +1,106 @@
+import React, { useState, useEffect } from "react";
 import ProductsItemList from "../products/ProductsItemList";
 import styles from "./Favorites.module.scss";
 import basketIcon from "../../../assets/images/product-section/icon/basket.svg";
 import HomeHeroCard from "../../../assets/images/pages/home/hero-section/homeheroCard.jpeg";
-
 import CloseIcon from "../../../assets/images/Close.svg";
-const data = [
-  {
-    id: 1,
-    title: "Güzəştli xidmətlə bağlı yeniliklər",
-    image: HomeHeroCard,
-  },
-  {
-    id: 1,
-    title: "Güzəştli xidmətlə bağlı yeniliklər",
-    image: HomeHeroCard,
-  },
-  {
-    id: 1,
-    title: "Güzəştli xidmətlə bağlı yeniliklər",
-    image: HomeHeroCard,
-  },
-  {
-    id: 1,
-    title: "Güzəştli xidmətlə bağlı yeniliklər",
-    image: HomeHeroCard,
-  },
-  {
-    id: 1,
-    title: "Güzəştli xidmətlə bağlı yeniliklər",
-    image: HomeHeroCard,
-  },
-  {
-    id: 1,
-    title: "Güzəştli xidmətlə bağlı yeniliklər",
-    image: HomeHeroCard,
-  },
-];
+import HomeServices from "../../../pages/home/homeService/HomeService";
 
-export default function FavoritesComponent() {
+const FavoritesComponent = () => {
+  const [loading, setLoading] = useState(false);
+  const [favorites, setFavorites] = useState([]);
+
+  useEffect(() => {
+    const fetchFavorites = async () => {
+      try {
+        const response = await HomeServices.getFavorites();
+
+        if (response.status) {
+          setFavorites(response.data);
+        }
+      } catch (error) {
+        console.error("Mehsul gelmedi", error);
+        setFavorites([]);
+      }
+    };
+
+    fetchFavorites();
+  }, []);
+
+  const handleRemoveFromFavorites = async (productId: number) => {
+    try {
+      await HomeServices.removeFromWishlist(productId);
+      setFavorites((prevFavorites) =>
+        prevFavorites.filter((item: any) => item.id !== productId)
+      );
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
+
+  const handleClearFavorites = async () => {
+    try {
+      const res = await HomeServices.clearWishlist();
+      console.log(res, "result");
+      setFavorites([]);
+    } catch (error) {
+      console.error("Tüm favoriler silinirken hata oluştu:", error);
+    }
+  };
+
   const renderItem = (item: any) => {
     return (
-      <button onClick={() => {}} className={styles.swiper_item_service}>
+      <div className={styles.swiper_item_service}>
         <div className={styles.swiper_image}>
-          <img src={item.image} alt={item.title} />
-          <div className={styles.percent}>-50%</div>
-          <div className={styles.close_btn}>
-            <img src={CloseIcon} alt="" />
+          <img src={item.cover_image || HomeHeroCard} alt={item.title} />
+          <div className={styles.percent}>-{item.discount_percentage}%</div>
+          <div
+            className={styles.close_btn}
+            onClick={() => handleRemoveFromFavorites(item.id)}
+          >
+            <img src={CloseIcon} alt="Close Icon" />
           </div>
         </div>
 
         <p className={styles.item_text}>Yeni</p>
 
-        <p className={styles.item_title}>Paltar yuyan təmiri</p>
+        <p className={styles.item_title}>{item.title}</p>
 
         <div className={styles.price_container}>
-          <span>60.00 azn</span>
-
-          <p className={styles.current_price}>40.00 azn</p>
+          <span>{item.price} azn</span>
+          <p className={styles.current_price}>{item.discount_price} azn</p>
         </div>
 
         <button className={styles.order_btn}>
-          <img src={basketIcon} alt=""/>
+          <img src={basketIcon} alt="Basket Icon" />
           Sifariş et
         </button>
-      </button>
+      </div>
     );
   };
 
   return (
     <div className="container">
-      <h1 className={styles.favorites_title}>Sevimlilərim</h1>
+      <div className={styles.favorites_title_Cont}>
+        <h1 className={styles.favorites_title}>Sevimlilərim</h1>
 
+        <button className={styles.clear_all_btn} onClick={handleClearFavorites}>
+          Hamısını Sil
+        </button>
+      </div>
       <div className={styles.favorites_items_container}>
-        <ProductsItemList columns={4} data={data} renderCard={renderItem} />
+        {loading ? (
+          <p>Yükleniyor...</p>
+        ) : (
+          <ProductsItemList
+            columns={4}
+            data={favorites}
+            renderCard={renderItem}
+          />
+        )}
       </div>
     </div>
   );
-}
+};
+
+export default FavoritesComponent;

@@ -44,7 +44,6 @@ const ForgetPassword = () => {
     dispach(setIsLogin(true));
   };
   const GoToRecoveryPassword = () => {
-    console.log('hello')
     dispach(setIsForgetPassword(false));
     dispach(setIsRecoveryPassword(true));
   };
@@ -77,7 +76,6 @@ const ForgetPassword = () => {
           placeholder="00 000 00 00"
           value={formValues.phone}
           onChange={handleInputChange}
-          countryCodes={["+994", "+90", "+1", "+44"]}
           selectedCode={formValues.countryCode}
           onCodeChange={handleInputChange}
         />

@@ -36,7 +36,7 @@ const DeliveryDetails = () => {
     <div>
       <p className={style.delivery_title}>Təslimat ünvanı</p>
 
-      <div className={style.delivery_form}>
+      <div  className={style.delivery_form}>
         <div className={style.form_header}>
           <div
             className={style.delivery_branch_address}
@@ -53,7 +53,7 @@ const DeliveryDetails = () => {
                   style={{ display: "flex", alignItems: "center", gap: "14px" }}
                 >
                   <div className={style.check_box}>
-                    {deliveryOption === "branch" && <img src={CheckBox} alt=""/>}
+                    {deliveryOption === "branch" && <img src={CheckBox} />}
                   </div>
 
                   <div style={{ textAlign: "start" }}>
@@ -64,7 +64,7 @@ const DeliveryDetails = () => {
                 </div>
 
                 <div>
-                  <img src={CaretDown} alt="" />
+                  <img src={CaretDown} />
                 </div>
               </button>
             </div>
@@ -81,7 +81,7 @@ const DeliveryDetails = () => {
                   style={{ display: "flex", alignItems: "center", gap: "14px" }}
                 >
                   <div className={style.check_box}>
-                    {deliveryOption === "branch" && <img src={CheckBox} alt="checkbox" />}
+                    {deliveryOption === "branch" && <img src={CheckBox} />}
                   </div>
 
                   <div style={{ textAlign: "start" }}>
@@ -92,7 +92,7 @@ const DeliveryDetails = () => {
                 </div>
 
                 <div>
-                  <img src={PlusSvg} alt="" />
+                  <img src={PlusSvg} />
                 </div>
               </button>
             </div>
@@ -180,7 +180,6 @@ const DeliveryDetails = () => {
                 placeholder="00 000 00 00"
                 value={formData.phone}
                 onChange={handleInputChange}
-                countryCodes={["+994", "+90", "+1", "+44"]}
                 selectedCode={formData.countryCode}
                 onCodeChange={handleInputChange}
               />

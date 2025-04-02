@@ -75,7 +75,7 @@ const Register = () => {
           <img className={styles.logoIcon} src={Logo} alt="Logo" />
           <p className={styles.registerNowText}>
             Hesabınız var?
-            <a href="/" className={styles.registerNowLink} onClick={RegisterNavigation}>
+            <a className={styles.registerNowLink} onClick={RegisterNavigation}>
               Daxil ol
             </a>
           </p>
@@ -125,7 +125,6 @@ const Register = () => {
               placeholder="00 000 00 00"
               value={formValues.phone}
               onChange={handleInputChange}
-              countryCodes={["+994", "+90", "+1", "+44"]}
               selectedCode={formValues.countryCode}
               onCodeChange={handleInputChange}
             />
@@ -180,7 +179,7 @@ const Register = () => {
 
           <p className={styles.registerNowTextBottom}>
             Hesabınız var?
-            <a href="/" className={styles.registerNowLink} onClick={RegisterNavigation}>
+            <a className={styles.registerNowLink} onClick={RegisterNavigation}>
               Daxil ol
             </a>
           </p>

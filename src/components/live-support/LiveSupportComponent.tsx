@@ -203,7 +203,6 @@ const LiveSupportComponent: React.FC = () => {
                                 onChange={(e) =>
                                     setFormData({ ...formData, phone: e.target.value })
                                 }
-                                countryCodes={["+994", "+90", "+1", "+44"]}
                                 selectedCode={formData.countryCode}
                                 onCodeChange={(e) =>
                                     setFormData({ ...formData, countryCode: e.target.value })

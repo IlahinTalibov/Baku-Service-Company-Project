@@ -3,7 +3,11 @@ import PlusIcon from "../../assets/images/product-detail/Plus.svg";
 import MinusIcon from "../../assets/images/product-detail/Minus.svg";
 import { Collapse, CollapseProps } from "antd";
 
-const InfoAccordion = () => {
+interface InfoAccordionProps {
+  data: { key: string; info: string }[];
+}
+
+const InfoAccordion: React.FC<InfoAccordionProps> = ({ data }) => {
   const onChange = (key: string | string[]) => {
     console.log(key);
   };
@@ -20,10 +24,10 @@ const InfoAccordion = () => {
 
       children: (
         <div className={style.open_collapse}>
-          {[...Array(3)].map((_, index) => (
+          {data.map((item, index) => (
             <div className={style.collapse_content} key={index}>
-              <p>Zəmanət</p>
-              <span>2 il</span>
+              <p>{item.key}</p>
+              <span>{item.info}</span>
             </div>
           ))}
         </div>

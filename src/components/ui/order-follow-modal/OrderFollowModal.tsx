@@ -62,7 +62,7 @@ export default function OrderFollowModal({
           </div>
 
           <Link to={"/cancelOrder"} className={styles.cancel_order_btn}>
-            <img src={CloseIcon} width={24} alt="close" />
+            <img src={CloseIcon} width={24} />
 
             <span>Sifarişi ləğv et</span>
           </Link>

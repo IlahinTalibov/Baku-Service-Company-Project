@@ -89,7 +89,7 @@ export default function OrderTable({
           className={`${style.pagination_btn}`}
           style={{ backgroundColor: "#F6F5F3", transform: " rotate(180deg)" }}
         >
-          <img src={arrow_right} alt="order-img" />
+          <img src={arrow_right} />
         </button>
 
         {Array.from(Array(totalPages).keys()).map((_, index) => (
@@ -110,7 +110,7 @@ export default function OrderTable({
           className={`${style.pagination_btn}`}
           style={{ backgroundColor: "#F6F5F3" }}
         >
-          <img src={arrow_right} alt="order-img" />
+          <img src={arrow_right} />
         </button>
       </div>
 
@@ -170,7 +170,7 @@ export default function OrderTable({
               <div className={style.order_rows_container}>
                 <div className={style.display_flex}>
                   <div className={style.order_card_column_item}>
-                    <img src={order_code_icon} alt="order" />
+                    <img src={order_code_icon} />
 
                     <div>
                       <span>Sifarşin kodu</span>
@@ -178,7 +178,7 @@ export default function OrderTable({
                     </div>
                   </div>
                   <div className={style.order_card_column_item}>
-                    <img src={person_icon} alt="order" />
+                    <img src={person_icon} />
 
                     <div>
                       <span>Alıcı</span>
@@ -188,7 +188,7 @@ export default function OrderTable({
                 </div>
                 <div className={style.display_flex}>
                   <div className={style.order_card_column_item}>
-                    <img src={quantity_icon} alt="order" />
+                    <img src={quantity_icon} />
 
                     <div>
                       <span>Ədəd</span>
@@ -197,7 +197,7 @@ export default function OrderTable({
                   </div>
 
                   <div className={style.order_card_column_item}>
-                    <img src={price_icon} alt="order" />
+                    <img src={price_icon} />
 
                     <div>
                       <span>Qiymət</span>
@@ -208,7 +208,7 @@ export default function OrderTable({
 
                 <div className={style.display_flex}>
                   <div className={style.order_card_column_item}>
-                    <img src={date_icon} alt="order" />
+                    <img src={date_icon} />
 
                     <div>
                       <span>Tarix</span>
@@ -217,7 +217,7 @@ export default function OrderTable({
                   </div>
 
                   <div className={style.order_card_column_item}>
-                    <img src={status_icon} alt="order" />
+                    <img src={status_icon} />
 
                     <div>
                       <span>Status</span>

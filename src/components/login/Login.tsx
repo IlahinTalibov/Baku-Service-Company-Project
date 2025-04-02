@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styles from "./login.module.scss";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import CloseIcon from "../../assets/images/login/CloseButton.png";
 import Logo from "../../assets/images/header/icons/LogoDropDownpng.png";
 import CheckBox from "../../assets/images/login/checkBox.png";
@@ -14,27 +14,32 @@ import {
 import InputComponent from "../input/InputComponent";
 import PhoneInputComponent from "../input-phone-component/PhoneInputComponent";
 import BackIcon from "../../assets/images/login/backIcon.png";
+import LoginService from "../../pages/login/loginService/LoginService";
+import LoadingComponent from "../LodingComponent/LoadingComponent";
+import { setIsUser } from "../../redux/Slices/userSlice";
 
 const Login = () => {
-  const dispach = useDispatch();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [isCheck, setIsCheck] = useState(false);
   const [isShowPassword, setIsShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [formValues, setFormValues] = useState({
-    countryCode: "",
-    phone: "",
+    email: "",
     password: "",
   });
+
   const LoginNavigation = () => {
-    dispach(setIsRegister(true));
-    dispach(setIsLogin(false));
+    dispatch(setIsRegister(true));
+    dispatch(setIsLogin(false));
   };
   const LoginClose = () => {
-    dispach(setIsRegister(false));
-    dispach(setIsLogin(true));
+    dispatch(setIsRegister(false));
+    dispatch(setIsLogin(true));
   };
   const ForgetPassword = () => {
-    dispach(setIsForgetPassword(true));
-    dispach(setIsLogin(false));
+    dispatch(setIsForgetPassword(true));
+    dispatch(setIsLogin(false));
   };
 
   const handleInputChange = (
@@ -55,8 +60,29 @@ const Login = () => {
     }
   };
 
+  const login = async () => {
+    setLoading(true);
+    try {
+      console.log(formValues);
+      const res = await LoginService.login(formValues);
+
+      if (res.status) {
+        localStorage.setItem("BscToken", res.token);
+        dispatch(setIsUser(true));
+        navigate("/");
+      } else {
+        console.log("Login failed, status not true");
+      }
+    } catch (err) {
+      console.error("Login error:", err); 
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className={styles.welcomeLogin}>
+      {loading ? <LoadingComponent /> : null}
       <div className={styles.welcomeLoginContentContainer}>
         <div className={styles.welcomeLoginContent}>
           <div className={styles.welcomeHeader}>
@@ -97,16 +123,23 @@ const Login = () => {
             </Link>
           </div>
           <form action="" className={styles.form}>
-            <PhoneInputComponent
+            {/* <PhoneInputComponent
               label="Nömrə"
               id="phone"
               name="phone"
               placeholder="00 000 00 00"
               value={formValues.phone}
               onChange={handleInputChange}
-              countryCodes={["+994", "+90", "+1", "+44"]}
               selectedCode={formValues.countryCode}
               onCodeChange={handleInputChange}
+            /> */}
+            <InputComponent
+              label="Email"
+              type="text"
+              name="email"
+              placeholder="Email"
+              value={formValues.email}
+              onChange={handleInputChange}
             />
             <InputComponent
               label="Şifrə"
@@ -134,7 +167,11 @@ const Login = () => {
               </p>
             </div>
             <div className={styles.send_button}>
-              <Button className={styles.send_btn} text="Daxil ol"></Button>
+              <Button
+                className={styles.send_btn}
+                text="Daxil ol"
+                onClick={login}
+              ></Button>
             </div>
           </form>
         </div>

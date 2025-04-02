@@ -60,7 +60,6 @@ export default function OfferComplaintForm({
             placeholder="00 000 00 00"
             value={formValues.phoneNumber}
             onChange={handleInputChange}
-            countryCodes={["+994", "+90", "+1", "+44"]}
             selectedCode={formValues.phoneIndex}
             onCodeChange={handleInputChange}
           />

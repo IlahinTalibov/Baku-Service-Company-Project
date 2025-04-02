@@ -8,6 +8,7 @@ interface SwipperComponentProps {
   data: any;
   renderItem: (item: any) => JSX.Element;
   slidesPerView?: number;
+  id?: string;
 }
 
 export default function SwipperComponent({
@@ -50,11 +51,11 @@ export default function SwipperComponent({
               transform: " rotate(180deg)",
             }}
           >
-            <img src={arrow_right} alt="" />
+            <img src={arrow_right} />
           </button>
 
           <button onClick={goToNextSlide}>
-            <img src={arrow_right} alt="" />
+            <img src={arrow_right} />
           </button>
         </div>
       </div>

@@ -2,38 +2,69 @@ import React, { useState } from "react";
 import styles from "../Vacancies.module.scss";
 import InputComponent from "../../../input/InputComponent";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
+import CloseIcon from "../../../../assets/images/login/CloseButton.png";
 import PaperClip from "../../../../assets/images/vacancies/paperclip.svg";
 import ModalComponent from "../../../ui/modal-component/ModalComponent";
 import SuccessIcon from "../../../../assets/images/vacancies/SuccessIcon.svg";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import VacanciesServices from "../../../../pages/vacancies-sevice/vacanciesService/VacanciesService";
+import { IVacanci } from "../../../../pages/vacancies-sevice/type/Type";
 
-export default function VacancyApplyComponent() {
+const VacancyApplyComponent: React.FC = () => {
+  const { id } = useParams<{ id?: string }>();
   const [applyComplate, setApplyComplate] = useState(false);
-  const [formValues, setFormValues] = useState({
+  const [loading, setLoading] = useState(false);
+  const [formValues, setFormValues] = useState<IVacanci>({
     name: "",
     surname: "",
     email: "",
-    phoneIndex: "",
-    phoneNumber: "",
+    phone_prefix: "+1",
+    phone: "",
+    cv: "", 
   });
+
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]; 
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64String = reader.result as string;
+        setFormValues((prevValues) => ({
+          ...prevValues,
+          cv: base64String,
+        }));
+      };
+      reader.readAsDataURL(file); 
+    }
+  };
+
+  const handleAddToWishlist = async (event: React.MouseEvent) => {
+    setLoading(true);
+    try {
+      const response = await VacanciesServices.PostVacancies(formValues, id);
+      console.log(response, "result fis list");
+      setApplyComplate(true);
+    } catch (error) {
+      console.error("Post işlemi sırasında hata:", error);
+      setApplyComplate(false);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
-
-    if (e.target instanceof HTMLSelectElement) {
-      setFormValues((prevValues) => ({
-        ...prevValues,
-        [name]: value,
-      }));
-    } else {
-      setFormValues((prevValues) => ({
-        ...prevValues,
-        [name]: value,
-      }));
-    }
+    setFormValues((prevValues) => ({
+      ...prevValues,
+      [name]: value,
+    }));
+    console.log(name, value);
   };
+
+  console.log(formValues, "form values");
 
   return (
     <ModalComponent title={applyComplate ? "" : "Məlumatları əlavə et"}>
@@ -71,10 +102,9 @@ export default function VacancyApplyComponent() {
             id="phone"
             name="phone"
             placeholder="00 000 00 00"
-            value={formValues.phoneNumber}
+            value={formValues.phone}
             onChange={handleInputChange}
-            countryCodes={["+994", "+90", "+1", "+44"]}
-            selectedCode={formValues.phoneIndex}
+            selectedCode={formValues.phone_prefix}
             onCodeChange={handleInputChange}
           />
 
@@ -82,23 +112,28 @@ export default function VacancyApplyComponent() {
             <span>CV</span>
 
             <label>
-              <input id="file-upload" type="file" />
+              <input
+                id="file-upload"
+                type="file"
+                onChange={handleFileChange}
+              />
               CV əlavə et
-              <img src={PaperClip} alt=""/>
+              <img src={PaperClip} />
             </label>
           </div>
 
           <button
             className={styles.apply_btn}
             style={{ alignSelf: "normal" }}
-            onClick={() => setApplyComplate(true)}
+            onClick={handleAddToWishlist}
+            disabled={loading}
           >
             Təsdiqlə
           </button>
         </div>
       ) : (
         <div className={styles.apply_complate_container}>
-          <img src={SuccessIcon} alt=""/>
+          <img src={SuccessIcon} />
 
           <div className={styles.text_container}>
             <h2>Müracətiniz uğurla tamamlandı.</h2>
@@ -117,4 +152,6 @@ export default function VacancyApplyComponent() {
       )}
     </ModalComponent>
   );
-}
+};
+
+export default VacancyApplyComponent;

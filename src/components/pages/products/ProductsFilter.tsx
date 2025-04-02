@@ -7,7 +7,7 @@ import FilterSection from "./FilterSection";
 export default function ProductsFilter() {
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
-  // const [tags, setTags] = useState(["Göy", "Göy", "Göy", "Göy"]);
+  const [tags, setTags] = useState(["Göy", "Göy", "Göy", "Göy"]);
 
   const [openSections, setOpenSections] = useState({
     category: true,

@@ -13,7 +13,13 @@ import samsungLogo from "../../assets/images/pages/home/services-section/samsung
 import tefalLogo from "../../assets/images/footer/icons/TefalLogo.svg";
 import rowentaLogo from "../../assets/images/footer/icons/RowentaLogo.svg";
 import moulinexLogo from "../../assets/images/footer/icons/MoulinexLogo.svg";
-
+import { useEffect, useState } from "react";
+import HomeServices from "../../pages/home/homeService/HomeService";
+interface Partner {
+  id: number;
+  name: string;
+  logo: string;
+}
 const services_slider: any = [
   {
     id: 0,
@@ -42,6 +48,20 @@ const services_slider: any = [
 ];
 
 const Footer = () => {
+  const [allPartners, setAllPartners] = useState<Partner[]>([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await HomeServices.AllPartners();
+        setAllPartners(res.partners);
+      } catch (error) {
+        console.log(error, " data error");
+      }
+    };
+
+    fetchData();
+  }, []);
   return (
     <footer id={styles.footer}>
       <div className={styles.partners_section}>
@@ -60,21 +80,21 @@ const Footer = () => {
             </div>
             <div className={styles.partners}>
               <div className={styles.spare_partners}>
-                {services_slider.map(
+                {allPartners.map(
                   (partner: any, index: number) =>
                     index % 2 === 0 && (
                       <div key={index} className={styles.partner_card}>
-                        <img src={partner.image} alt={`partner-${index}`} />
+                        <img src={partner.logo} alt={`partner-${index}`} />
                       </div>
                     )
                 )}
               </div>
               <div className={styles.spare_partners}>
-                {services_slider.map(
+                {allPartners.map(
                   (partner: any, index: number) =>
                     index % 2 !== 0 && (
                       <div key={index} className={styles.partner_card}>
-                        <img src={partner.image} alt={`partner-${index}`} />
+                        <img src={partner.logo} alt={`partner-${index}`} />
                       </div>
                     )
                 )}

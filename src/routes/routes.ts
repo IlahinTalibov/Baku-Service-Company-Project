@@ -4,9 +4,10 @@ import MainRoot from "../components/roots/main-root/MainRoot";
 import About from "../pages/about/About";
 import Contact from "../pages/contact/Contact";
 import Terms from "../pages/terms/Terms";
+import Products from "../pages/products/Products";
 import ProductDetail from "../components/product-detail/ProductDetail";
 import LoginScreen from "../pages/login/LoginScreen";
-import BasketPage from "../components/basket/BusketPage";
+import BasketPage from "../components/basket/BasketPage";
 import OrderHistory from "../components/pages/order-history/OrderHistory";
 import ElectronicApplication from "../components/pages/electronic-application/ElectronicApplication";
 import AccountInfoComponent from "../components/pages/account-info/AccountInfoComponent";
@@ -26,6 +27,9 @@ import Services from "../pages/services/Services";
 import ItemRepair from "../pages/services/ItemRepair";
 import ProductsPage from "../components/pages/products/ProductsPage";
 import Favorites from "../pages/favorites/Favorites";
+import BlogDetail from "../pages/blogDetail/BlogDetail";
+import HomeProductCard from "../components/product-card-home/HomeProductCard";
+import Campaign from "../pages/campaigns/Campagin";
 
 const ROUTES: RouteObject[] = [
   {
@@ -53,7 +57,7 @@ const ROUTES: RouteObject[] = [
         element: ProductsPage(),
       },
       {
-        path: "/productDetail",
+        path: "/productDetail/:productId",
         element: ProductDetail(),
       },
       {
@@ -76,8 +80,9 @@ const ROUTES: RouteObject[] = [
         path: "/career",
         element: Career(),
       },
+
       {
-        path: "/career/detail",
+        path: "/career/detail/:id",
         element: VacancyDetail(),
       },
       {
@@ -85,12 +90,20 @@ const ROUTES: RouteObject[] = [
         element: ServiceOrders(),
       },
       {
-        path: "/campaigns",
+        path: "/campaigns/:id",
         element: Campaigns(),
+      },
+      {
+        path: "/campaigns",
+        element: Campaign(),
       },
       {
         path: "/blog",
         element: Blog(),
+      },
+      {
+        path: "/blogDetail/:id",
+        element: BlogDetail(),
       },
       {
         path: "/videoTutorials",
@@ -109,7 +122,7 @@ const ROUTES: RouteObject[] = [
         element: Services(),
       },
       {
-        path: "/itemRepair",
+        path: "/itemRepair/:id",
         element: ItemRepair(),
       },
       {
@@ -123,7 +136,7 @@ const ROUTES: RouteObject[] = [
     element: LoginScreen(),
   },
   {
-    path: "/career/apply",
+    path: "/career/apply/:id",
     element: VacancyApply(),
   },
   {

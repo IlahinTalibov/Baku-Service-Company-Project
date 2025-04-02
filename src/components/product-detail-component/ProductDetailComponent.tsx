@@ -1,76 +1,214 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import style from "../product-detail/productDetail.module.scss";
 import arrow_right from "../../assets/images/product-detail/ArrowRight.svg";
 import star_icon from "../../assets/images/product-detail/starIcon.svg";
 import start_icon_fill from "../../assets/images/product-detail/starIconFill.svg";
 import heart_icon from "../../assets/images/product-detail/heartIcon.svg";
+import HeartIcon from "../../assets/images/product-section/icon/heart.svg";
+import HeartIconLight from "../../assets/images/product-section/icon/heartLight.svg";
+import ReactLoading from "react-loading";
 import share_icon from "../../assets/images/product-detail/shareIcon.svg";
 import basketIcon from "../../assets/images/header/icons/basket.svg";
 
-import ProductImage from "../../assets/images/product-detail/productImg.png";
-import ProductSmallImage from "../../assets/images/product-detail/productSmallImg.png";
+import { useParams } from "react-router-dom";
+import {
+  IColor,
+  IProduct,
+  IProductDetail,
+  IProductImg,
+  IProductInfo,
+} from "./type/Type";
+import LoadingComponent from "../LodingComponent/LoadingComponent";
+import HomeServices from "../../pages/home/homeService/HomeService";
 import InfoAccordion from "./InfoAccordion";
 import Comments from "./Comments";
-
-const images = [
-  ProductImage,
-  ProductSmallImage,
-  ProductSmallImage,
-  ProductSmallImage,
-];
+import ErrorPage from "../errorPage/ErrorPage";
+import BasketServices from "../basket/basketService/BasketService";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "../../redux/store";
+import { fetchBasketData } from "../../redux/Slices/BasketSlice";
+import { fetchFavorites } from "../../redux/Slices/FavoriteSlice";
 
 export default function ProductDetailComponent() {
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const { productId } = useParams();
+  const [productImg, setProductImg] = useState<IProductImg[]>([]);
+  const [product, setProduct] = useState<IProductDetail>({
+    brand_id: 0,
+    category_id: 0,
+    color_id: 0,
+    country_id: 0,
+    cover_image: "",
+    created_at: "",
+    created_by: 0,
+    description: "",
+    dimension: "",
+    discount_price: 0,
+    id: 0,
+    images: 1,
+    model_code: "",
+    most_sels: 1,
+    name: "",
+    price: 2,
+    product_group: "",
+    slug: "",
+    tracking_number: "",
+    updated_at: "",
+    updated_by: 2,
+    warehouse_id: 1,
+    weight: "",
+  });
+  const [productDetail, setProductDetail] = useState<IProductInfo[]>([
+    {
+      key: "",
+      info: "",
+    },
+  ]);
+
+  const [productColor, setProductColor] = useState<IColor[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<any | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [loadingWishlist, setLoadingWishlist] = useState(false);
+  const [loadingBasketAdd, setLoadingBasketAdd] = useState(false);
+  const [wishlistStatusState, setWishlistStatusState] =
+    useState<boolean>(false);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  const dispatch = useDispatch<AppDispatch>();
+
+  const handleAddBasket = async (id: number, event: React.MouseEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setLoadingBasketAdd(true);
+    try {
+      const response = await BasketServices.AddBasket({
+        product_id: id,
+        quantity: 1,
+      });
+      dispatch(fetchBasketData());
+      console.log(response, "Basket add");
+    } catch (error) {
+      console.log("Basket add zamanı xəta baş verdi:", error);
+    } finally {
+      setLoadingBasketAdd(false);
+    }
+  };
+
+  const handleAddToWishlist = async (id: number, event: React.MouseEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setLoadingWishlist(true);
+    try {
+      const response = await HomeServices.addProductToWishlist({
+        product_id: id,
+      });
+      console.log(response);
+      if (response.status) {
+        setWishlistStatusState(response.add_type);
+        dispatch(fetchFavorites());
+      } else {
+        setWishlistStatusState(response.add_type);
+      }
+    } catch (error) {
+      console.log("Wishlist zamanı xəta baş verdi:", error);
+    } finally {
+      setLoadingWishlist(false);
+    }
+  };
+
+  const fetchProductData = async (product_id: string | undefined) => {
+    try {
+      const res = await HomeServices.ShowProduct({ id: product_id });
+      setProductColor(res.colors);
+      setProductImg(res.product.images);
+      setProduct(res.product);
+      setWishlistStatusState(res.product.wishlist_status);
+      setProductDetail(res.product_details);
+    } catch (error: any) {
+      setError(error.response);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchProductData(productId);
+  }, [productId]);
 
   const handleThumbnailClick = (index: number) => {
     setCurrentIndex(index);
   };
 
   const handleNext = () => {
-    setCurrentIndex((prevIndex: number) => (prevIndex + 1) % images.length);
+    if (productImg) {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % productImg.length);
+    }
   };
 
   const handlePrev = () => {
-    setCurrentIndex((prevIndex: number) =>
-      prevIndex === 0 ? images.length - 1 : prevIndex - 1
-    );
+    if (productImg) {
+      setCurrentIndex((prevIndex) =>
+        prevIndex === 0 ? productImg.length - 1 : prevIndex - 1
+      );
+    }
   };
+
+  const translateValue = -currentIndex * 20;
 
   const toggleModal = () => {
     setIsModalOpen(!isModalOpen);
   };
 
+  if (loading) {
+    return <LoadingComponent bgColor={"#fff"} />;
+  }
+  // if (error?.data?.success) {
+  //   return (
+  //     <ErrorPage errorCode={error?.status} errorMessage={error?.data?.message} />
+  //   );
+  // }
+
   return (
     <div className={style.product_detail}>
       <div className={style.image_section}>
         <div className={style.main_image}>
-          <img src={images[currentIndex]} alt="Product" />
-
+          <img
+            src={productImg[currentIndex]?.path || product.cover_image}
+            alt="Product"
+          />
           <button className={style.heart_btn}>
-            <img src={heart_icon} className={style.heart_icon} alt="heart" />
+            <img src={heart_icon} className={style.heart_icon} />
           </button>
         </div>
 
         <div className={style.thumbnail_images}>
           <button onClick={handlePrev} className={style.prev_button}>
-            <img src={arrow_right} alt="arrow" />
+            <img src={arrow_right} />
           </button>
-          <div className={style.thumbnails}>
-            {images.map((img, index) => (
-              <img
-                key={index}
-                src={img}
-                alt={`Thumbnail ${index + 1}`}
-                className={`${style.thumbnail_image} ${
-                  currentIndex === index ? style.active_img : ""
-                }`}
-                onClick={() => handleThumbnailClick(index)}
-              />
-            ))}
+          <div className={style.thumbnailsContainer}>
+            <div
+              className={style.thumbnails}
+              style={{ transform: `translateX(${translateValue}px)` }}
+            >
+              {productImg &&
+                productImg.map((image, index) => (
+                  <img
+                    key={index}
+                    src={image.path}
+                    alt={`Thumbnail ${index + 1}`}
+                    className={`${style.thumbnail_image} ${
+                      currentIndex === index ? style.active_img : ""
+                    }`}
+                    onClick={() => handleThumbnailClick(index)}
+                  />
+                ))}
+            </div>
           </div>
+
           <button className={style.next_button} onClick={handleNext}>
-            <img src={arrow_right} alt="order" />
+            <img src={arrow_right} />
           </button>
         </div>
       </div>
@@ -79,19 +217,16 @@ export default function ProductDetailComponent() {
         <div className={style.new_badge}>
           <span className={style.new_badge_text}>Yeni</span>
         </div>
-        <h1>Buxarlı bişiricilər üçün təmizlik və qulluq dəsti</h1>
-        <p className={style.product_code}>Məhsul kodu: 209138</p>
-        <p className={style.description}>
-          Bizim mehriban müştəri dəstəyi komandamız istenilən problemde kömək
-          etməyə hazırdır! Kiçik və böyük məişət əşyalarıyla bağlı texniki
-          dəstəyə ehtiyacınız varsa, bizə məlumat verməyiniz kifayətdir.
-        </p>
+        <h1>{product.name}</h1>
+        <p className={style.product_code}>{product.model_code}</p>
+        <p className={style.description}>{product.description}</p>
+
         <div className={style.rating}>
-          <img src={start_icon_fill} alt="start"/>
-          <img src={start_icon_fill} alt="start"/>
-          <img src={start_icon_fill} alt="start"/>
-          <img src={start_icon_fill} alt="start"/>
-          <img src={star_icon} alt="start"/>
+          <img src={start_icon_fill} />
+          <img src={start_icon_fill} />
+          <img src={start_icon_fill} />
+          <img src={start_icon_fill} />
+          <img src={star_icon} />
           <button className={style.comment_btn} onClick={toggleModal}>
             <span>10 Rəy</span>
           </button>
@@ -100,32 +235,21 @@ export default function ProductDetailComponent() {
         <div className={style.colorOptions}>
           <h1>Rəng</h1>
           <div className={style.colors}>
-            <div className={style.color_container}>
-              <p>Qara</p>
-              <button style={{ backgroundColor: "black" }}></button>
-            </div>
-            <div className={style.color_container}>
-              <p>Ağ</p>
-              <button className={style.white_btn}></button>
-            </div>
-            <div className={style.color_container}>
-              <p>Qırmızı</p>
-              <button style={{ backgroundColor: "red" }}></button>
-            </div>
-            <div className={style.color_container}>
-              <p>Boz</p>
-              <button style={{ backgroundColor: "gray" }}></button>
-            </div>
-            <div className={style.color_container}>
-              <p>Göy</p>
-              <button style={{ backgroundColor: "blue" }}></button>
-            </div>
+            {productColor.map((item) => (
+              <div key={item.color_id} className={style.color_container}>
+                <p>{item.name}</p>
+                <button
+                  onClick={() => fetchProductData(String(item.product_id))}
+                  style={{ backgroundColor: item.color_code }}
+                ></button>
+              </div>
+            ))}
           </div>
         </div>
 
         <div className={style.price}>
-          <span className={style.old_price}>20.48 azn</span>
-          <span className={style.new_price}>6.48 azn</span>
+          <span className={style.old_price}>{product.price}</span>
+          <span className={style.new_price}>{product.discount_price}</span>
         </div>
 
         <div className={style.actions}>
@@ -133,28 +257,62 @@ export default function ProductDetailComponent() {
             <button className={style.order_button}>
               <span>Sifariş et</span>
             </button>
-            <button className={style.add_to_cart_button}>
-              <span>Səbətə əlavə et</span>
-            </button>
+            {loadingBasketAdd ? (
+              <div
+                style={{
+                  width: 200,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  paddingBottom: 24.5,
+                }}
+              >
+                <ReactLoading
+                  type={"spin"}
+                  color={"#3983f0"}
+                  height={"10%"}
+                  width={"10%"}
+                />
+              </div>
+            ) : (
+              <button
+                onClick={(e) => handleAddBasket(Number(productId), e)}
+                className={style.add_to_cart_button}
+              >
+                <span>Səbətə əlavə et</span>
+              </button>
+            )}
           </div>
-
           <div className={style.actions_div}>
-            <button className={style.heart_btn}>
-              <img src={heart_icon} className={style.heart_icon} alt="heart" />
-              <img
-                src={basketIcon}
-                className={style.basket_icon}
-                alt="basket"
-              />
+            <button
+              className={style.heart_btn}
+              style={{ background: wishlistStatusState ? "#000" : "#f6f5f3" }}
+              onClick={(e) => handleAddToWishlist(Number(productId), e)}
+            >
+              {loadingWishlist ? (
+                <div className={style.loadingHeartIcon}>
+                  <ReactLoading
+                    type={"spin"}
+                    color={"#fff"}
+                    height={"50%"}
+                    width={"50%"}
+                  />
+                </div>
+              ) : wishlistStatusState ? (
+                <img src={HeartIconLight} alt="Heart Icon" />
+              ) : (
+                <img src={HeartIcon} alt="Heart Icon" />
+              )}
+              {/* <img src={basketIcon} className={style.basket_icon} /> */}
             </button>
 
             <button className={style.share_btn}>
-              <img src={share_icon} alt="share" />
+              <img src={share_icon} />
             </button>
           </div>
         </div>
 
-        <InfoAccordion />
+        <InfoAccordion data={productDetail} />
 
         <Comments isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
       </div>

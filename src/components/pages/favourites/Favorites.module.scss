@@ -1,7 +1,27 @@
-.favorites_title {
-  font-size: 32px;
-  color: #191b32;
-  font-weight: 600;
+
+.favorites_title_Cont{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .clear_all_btn {
+    background-color: red;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: darkred;
+    }
+  }
+  .favorites_title {
+    font-size: 32px;
+    color: #191b32;
+    font-weight: 600;
+  }
 }
 
 .favorites_items_container {
@@ -60,6 +80,8 @@
       }
     }
 
+   
+
     .swiper_image {
       width: 248px;
       height: 200px;
@@ -100,3 +122,4 @@
     }
   }
 }
+

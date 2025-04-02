@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import styles from "./Vacancies.module.scss";
 
@@ -13,7 +13,6 @@ const images = [
 
 export default function VacanciesSlide() {
   const [activeIndexes, setActiveIndexes] = useState<number[]>([]);
-  console.log(activeIndexes);
 
   const handleSlideChange = (swiper: any) => {
     const centerIndex = swiper.activeIndex;
@@ -40,7 +39,7 @@ export default function VacanciesSlide() {
         }}
       >
         {images.map((image: any, idx: number) => {
-          // const isActive = activeIndexes.includes(idx);
+          const isActive = activeIndexes.includes(idx);
           return (
             <SwiperSlide
               // className={isActive ? styles.active_slide : styles.slide}

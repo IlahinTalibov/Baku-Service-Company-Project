@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./HeroSection.module.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
@@ -6,65 +6,48 @@ import "swiper/css";
 import "swiper/css/navigation";
 import { Link } from "react-router-dom";
 import HomeHeroCard from "../../../../assets/images/pages/home/hero-section/homeheroCard.jpeg";
+import HomeServices from "../../../../pages/home/homeService/HomeService";
+import LoadingComponent from "../../../LodingComponent/LoadingComponent";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "../../../../redux/store";
+import { fetchBasketData } from "../../../../redux/Slices/BasketSlice";
+import { fetchFavorites } from "../../../../redux/Slices/FavoriteSlice";
 
 const HeroSection: React.FC = () => {
-  const cardData = [
-    {
-      id: 1,
-      date: "21.11.2024",
-      discount: "-70%",
-      title: "Kampaniyadan yararlanın",
-      text: "20-30 Noyabr fürsətləri",
-      image: HomeHeroCard,
-    },
-    {
-      id: 2,
-      date: "21.11.2024",
-      discount: "-70%",
-      title: "Kampaniyadan yararlanın",
-      text: "20-30 Noyabr fürsətləri",
-      image: HomeHeroCard,
-    },
-    {
-      id: 3,
-      date: "21.11.2024",
-      discount: "-70%",
-      title: "Kampaniyadan yararlanın",
-      text: "20-30 Noyabr fürsətləri",
-      image: HomeHeroCard,
-    },
-    {
-      id: 4,
-      date: "21.11.2024",
-      discount: "-70%",
-      title: "Kampaniyadan yararlanın",
-      text: "20-30 Noyabr fürsətləri",
-      image: HomeHeroCard,
-    },
-    {
-      id: 5,
-      date: "21.11.2024",
-      discount: "-70%",
-      title: "Kampaniyadan yararlanın",
-      text: "20-30 Noyabr fürsətləri",
-      image: HomeHeroCard,
-    },
-    {
-      id: 6,
-      date: "21.11.2024",
-      discount: "-70%",
-      title: "Kampaniyadan yararlanın",
-      text: "20-30 Noyabr fürsətləri",
-      image: HomeHeroCard,
-    },
-  ];
+  const [cardData, setCardData] = useState<any[]>([]);
+  const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch<AppDispatch>();
 
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const res = await HomeServices.CampaignData();
+        dispatch(fetchBasketData());
+        dispatch(fetchFavorites());
+        if (res.status && Array.isArray(res.data)) {
+          setCardData(res.data);
+        }
+      } catch (error) {
+        console.log(error, " data error");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+  if (loading) {
+    return <LoadingComponent bgColor={"#fff"} />;
+  }
   return (
     <section id={styles.hero_section}>
       <div className="container">
         <Swiper
           className={styles.heroSwiper}
           rewind={true}
+          loop={cardData.length > 3}
+          loopAdditionalSlides={cardData.length > 3 ? 3 : 0}
           navigation={true}
           modules={[Navigation]}
           slidesPerView={"auto"}
@@ -88,25 +71,32 @@ const HeroSection: React.FC = () => {
             },
           }}
         >
-          {cardData.map((card, index) => (
-            <SwiperSlide className={styles.heroSwiperSlide} key={index}>
-              <Link to="/campaigns">
-                <div className={styles.card}>
-                  <div className={styles.cardDate}>{card.date}</div>
-                  <div className={styles.img}>
-                    <img src={card.image} alt="hero" />
+          {cardData.length > 0 ? (
+            cardData.map((card, index) => (
+              <SwiperSlide className={styles.heroSwiperSlide} key={index}>
+                <Link to={`/campaigns/${card.id}`}>
+                  <div className={styles.card}>
+                    <div className={styles.cardDate}>{card.start_date}</div>
+                    <div className={styles.img}>
+                      <img src={card.cover_image || HomeHeroCard} alt="hero" />
+                    </div>
+                    {card.discount > 0 ? (
+                      <div className={styles.cardDiscount}>
+                        <p className={styles.discount}>{card.discount}</p>
+                      </div>
+                    ) : null}
+
+                    <div className={styles.cardBottom}>
+                      <p className={styles.cardBottomTitle}>{card.name}</p>
+                      <p className={styles.cardBottomText}>{card.text}</p>
+                    </div>
                   </div>
-                  <div className={styles.cardDiscount}>
-                    <p className={styles.discount}>{card.discount}</p>
-                  </div>
-                  <div className={styles.cardBottom}>
-                    <p className={styles.cardBottomTitle}>{card.title}</p>
-                    <p className={styles.cardBottomText}>{card.text}</p>
-                  </div>
-                </div>
-              </Link>
-            </SwiperSlide>
-          ))}
+                </Link>
+              </SwiperSlide>
+            ))
+          ) : (
+            <div className={styles.loading}>Yüklənir...</div>
+          )}
         </Swiper>
       </div>
     </section>

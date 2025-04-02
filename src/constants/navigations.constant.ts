@@ -187,4 +187,55 @@ export const navigation: NavigationItem[] = [
   },
   { name: "Haqqımızda", path: "about" },
   { name: "Əlaqə", path: "contact" },
+  {
+    name: "Digər",
+    path: "others",
+    dropdown: [
+      {
+        categoryName: "Blog",
+        path: "/blog",
+        items: [
+          { path: "/blog", name: "Son Yazılar" },
+          { path: "/blog", name: "Populyar Yazılar" },
+        ],
+      },
+      {
+        categoryName: "Video təlimlər",
+        path: "/videos",
+        items: [
+          { path: "/videos", name: "Texnologiya" },
+          { path: "/videos", name: "Ən son videolar" },
+        ],
+      },
+      {
+        categoryName: "Güzəştli servis xidməti",
+        path: "/services/discounts",
+        items: [
+          { path: "/services/discounts", name: "Endirimlər" },
+          { path: "/services/discounts", name: "Xidmətlər üçün güzəştlər" },
+        ],
+      },
+      {
+        categoryName: "Zəmanət şərtləri",
+        path: "/warranty",
+        items: [
+          { path: "/warranty", name: "Zəmanət şərtləri" },
+          { path: "/warranty", name: "Zəmanət müddəti" },
+        ],
+      },
+      {
+        categoryName: "Vakansiyalar",
+        path: "/careers",
+        items: [{ path: "/careers", name: "Açıq vakansiyalar" }],
+      },
+      {
+        categoryName: "Ünvanlarımız",
+        path: "/locations",
+        items: [
+          { path: "/locations", name: "Fiziki ünvanlar" },
+          { path: "/locations", name: "Xidmət göstərilən ərazilər" },
+        ],
+      },
+    ],
+  },
 ];

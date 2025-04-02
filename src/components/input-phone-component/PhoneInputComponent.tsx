@@ -1,5 +1,7 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./PhoneInputComponent.module.scss";
+import { HomeProvider } from "../../pages/home/homeProvider/HomeProvider";
+import HomeServices from "../../pages/home/homeService/HomeService";
 
 interface PhoneInputProps {
   label: string;
@@ -8,7 +10,6 @@ interface PhoneInputProps {
   placeholder: string;
   value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  countryCodes: string[];
   selectedCode: string;
   onCodeChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
 }
@@ -20,11 +21,31 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
   placeholder,
   value,
   onChange,
-  countryCodes,
   selectedCode,
   onCodeChange,
 
 }) => {
+
+  const [phonePrefixes, setPhonePrefixes] = useState<string[]>([]);
+
+
+   useEffect(() => {
+      const fetchData = async () => {
+        try {
+          const res = await HomeServices.PhonePrefixData();
+          console.log(res, "PhonePrefixData");
+  
+          if (res.status && Array.isArray(res.data)) {
+            setPhonePrefixes(res.data);  
+          }
+        } catch (error) {
+          console.log(error, " data error");
+        }
+      };
+  
+      fetchData();
+    }, []);
+
   return (
     <div className={styles.phoneInput}>
       <label className={styles.labelInput} htmlFor={id}>
@@ -36,7 +57,7 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
           value={selectedCode}
           onChange={onCodeChange}
         >
-          {countryCodes.map((code) => (
+          {phonePrefixes.map((code) => (
             <option key={code} value={code}>
               {code}
             </option>

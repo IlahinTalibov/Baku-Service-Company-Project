@@ -35,7 +35,15 @@
       gap: 16px;
       overflow-y: scroll;
       padding-right: 8px;
-
+.clearItems{
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap:10px;
+  .clearText{
+color:red;
+  }
+}
       &::-webkit-scrollbar {
         width: 5px;
       }
@@ -73,6 +81,8 @@
         .cart_item_details {
           display: flex;
           flex-direction: column;
+          width: 100%;
+          justify-content: space-between;
           gap: 8px;
 
           .cart_name_price {

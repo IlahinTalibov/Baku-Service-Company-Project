@@ -1,15 +1,18 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import styles from "./SelectedServicesSection.module.scss";
 import selected_services_slider from "../../../../constants/selectedServicesSlider";
 import arrow_right from "../../../../assets/images/pages/home/selected-services-section/ArrowRight.svg";
 import Button from "../../../shared/Button/MainButton";
 import { Link, useNavigate } from "react-router-dom";
+import HomeServices from "../../../../pages/home/homeService/HomeService";
+import icon from "../../../../assets/images/pages/home/selected-services-section/stack.svg";
 
 const SelectedServicesSection = () => {
   const [activeCenterIndex, setActiveCenterIndex] = useState<number>(0);
-  const swiperRef = useRef<any>(null);
+  const [servicesData, setServicesData] = useState<any[]>([]);
 
+  const swiperRef = useRef<any>(null);
   const navigate = useNavigate();
 
   const handleNavigateToServices = () => {
@@ -29,12 +32,25 @@ const SelectedServicesSection = () => {
       swiperRef.current.swiper.slideNext();
     }
   };
+
   const backToPrevSlide = () => {
     if (swiperRef.current) {
       swiperRef.current.swiper.slidePrev();
     }
   };
-  const backgrounds = ["#E5ECFA", "#FFEFEB", "#EDEBE7", "#DBEBFE"];
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await HomeServices.selectedServices();
+        setServicesData(res.data);
+      } catch (error) {
+        console.log(error, " data error");
+      }
+    };
+    fetchData();
+  }, []);
+
   return (
     <section id={styles.selected_services_section}>
       <div className="container">
@@ -55,18 +71,14 @@ const SelectedServicesSection = () => {
             zamanda aparılır. Təmir zamanı tam orjinal ehtiyat hissələrindən
             istifadə olunur və görülən işlərə 6 aydan 12 ayadək zəmanət verilir.
           </p>
+
+          {/* Slider */}
           <div className={styles.selected_services_slider}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            ></div>
             <div className={styles.slider}>
               <Swiper
                 ref={swiperRef}
-                loop
+                loop={servicesData.length > 3} 
+                loopAdditionalSlides={servicesData.length > 3 ? 3 : 0} 
                 watchSlidesProgress={true}
                 slidesPerView={3}
                 spaceBetween={24}
@@ -91,8 +103,10 @@ const SelectedServicesSection = () => {
                   },
                 }}
               >
-                {selected_services_slider.map((slide: any, idx: number) => {
+                {servicesData.map((slide: any, idx: number) => {
                   const isActive = idx === activeCenterIndex;
+                  const truncatedText = slide.description.slice(0, 300);
+
                   return (
                     <SwiperSlide
                       className={`${styles.slide} ${
@@ -102,13 +116,18 @@ const SelectedServicesSection = () => {
                     >
                       <div
                         className={styles.slide_card}
-                        style={{ background: slide.bgColor }}
+                        style={{ background: slide.bg_color_code }}
                       >
                         <div className={styles.card_head}>
-                          <h3 className={styles.card_title}>{slide.title}</h3>
-                          <img src={slide.icon} alt="icon" />
+                          <h3 className={styles.card_title}>{slide.name}</h3>
+                          <img src={icon} alt="icon" />
                         </div>
-                        <p className={styles.card_text}>{slide.content}</p>
+                        <p className={styles.card_text}>
+                          {truncatedText}
+                          {slide.description.length > 300 && (
+                            <span className={styles.more_btn}> ...</span>
+                          )}
+                        </p>
                         <div className={styles.slide_change}>
                           <div
                             onClick={handleNavigateToServices}
@@ -123,36 +142,6 @@ const SelectedServicesSection = () => {
                 })}
               </Swiper>
             </div>
-          </div>
-
-          <div className={styles.services_container}>
-            {selected_services_slider?.map((slide: any, index: number) => (
-              <div
-                style={{ background: backgrounds[index % 4] }}
-                className={styles.service_item}
-              >
-                <div className={styles.card_head}>
-                  <h3 className={styles.card_title}>{slide.title}</h3>
-
-                  <div className={styles.card_icon_container}>
-                    <img
-                      src={slide.icon}
-                      alt="icon"
-                      className={styles.card_icon}
-                    />
-                  </div>
-                </div>
-
-                <p className={styles.content_text}>{slide.content}</p>
-
-                <div
-                  onClick={handleNavigateToServices}
-                  className={styles.change_btn}
-                >
-                  <img src={arrow_right} alt="" />
-                </div>
-              </div>
-            ))}
           </div>
 
           <div className={styles.apply_button}>
