@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "../shared/Button/MainButton";
 import styles from "./HomeProductCard.module.scss";
 import HeartIcon from "../../assets/images/product-section/icon/heart.svg";
@@ -25,6 +25,7 @@ interface HomeProductCardProps {
   productId: string;
   discount_percentage?: number;
   wishlistStatus?: boolean;
+  isNew?: number;
 }
 
 const HomeProductCard: React.FC<HomeProductCardProps> = ({
@@ -40,17 +41,22 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
   discountPosition,
   productId,
   wishlistStatus = false,
+  isNew,
 }) => {
   const [loading, setLoading] = useState(false);
   const [wishlistStatusState, setWishlistStatusState] =
     useState<boolean>(wishlistStatus);
   const [loadingBasketAdd, setLoadingBasketAdd] = useState(false);
-
+  useEffect(() => {
+    setWishlistStatusState(wishlistStatus);
+  }, [wishlistStatus]);
+  
   const dispatch = useDispatch<AppDispatch>();
   const handleAddToWishlist = async (id: number, event: React.MouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
     setLoading(true);
+    console.log();
 
     try {
       const response = await HomeServices.addProductToWishlist({
@@ -103,7 +109,7 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
           <div
             className={styles.homeProductCardImgIcon}
             style={{
-              background: wishlistStatusState ? "#000" : "#f6f5f3",
+              background: wishlistStatusState ? "#de3d31" : "#fff",
             }}
             onClick={(e) => handleAddToWishlist(Number(productId), e)}
           >
@@ -125,7 +131,7 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
         </div>
       </Link>
       <div className={styles.cardContent}>
-        <p className={styles.newAndOldText}>Yeni</p>
+        {isNew === 1 && <p className={styles.newAndOldText}>Yeni</p>}
         <h2 className={styles.productTitle}>{title}</h2>
         <div className={styles.priceContainer}>
           {discount_percentage && discount_percentage > 0 ? (
@@ -140,8 +146,8 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
         {loadingBasketAdd ? (
           <div
             style={{
-              width: '100%',
-              height:'100%',
+              width: "100%",
+              height: "100%",
               display: "flex",
               justifyContent: "center",
             }}

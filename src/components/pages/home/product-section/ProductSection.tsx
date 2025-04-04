@@ -3,19 +3,10 @@ import styles from "./ProductSection.module.scss";
 import HomeHeroCardImage from "../../../../assets/images/pages/home/hero-section/homeheroCard.jpeg";
 import { useEffect, useState } from "react";
 import HomeServices from "../../../../pages/home/homeService/HomeService";
-import { useNavigate } from "react-router-dom";
-import BasketServices from "../../../basket/basketService/BasketService";
-import { fetchBasketData } from "../../../../redux/Slices/BasketSlice";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "../../../../redux/store";
-
 const ProductSection = () => {
   const [bestSelData, setBestSel] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const navigate = useNavigate();
-  const [loadingBasketAdd, setLoadingBasketAdd] = useState(false);
-  const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -37,28 +28,6 @@ const ProductSection = () => {
     fetchData();
   }, []);
 
-  const handleAddBasket = async (id: number, event: React.MouseEvent): Promise<void> => {
-    event.preventDefault();
-    event.stopPropagation();
-    setLoadingBasketAdd(true);
-    try {
-      const response = await BasketServices.AddBasket({
-        product_id: id,
-        quantity: 1,
-      });
-      dispatch(fetchBasketData());
-      console.log(response, "Basket add");
-    } catch (error) {
-      console.log("Basket add zamanı xəta baş verdi:", error);
-    } finally {
-      setLoadingBasketAdd(false);
-    }
-  };
-
-  const handleButtonClick = (productId: number) => {
-    navigate(`/product-details/${productId}`);
-  };
-
   return (
     <section className={styles.productSection}>
       <div className="container">
@@ -73,9 +42,9 @@ const ProductSection = () => {
           ) : error ? (
             <p>{error}</p>
           ) : bestSelData.length > 0 ? (
-            bestSelData.map((product) => (
+            bestSelData.map((product, index) => (
               <HomeProductCard
-                key={product.id}
+                key={index}
                 productId={product.id}
                 image={product.cover_image || HomeHeroCardImage}
                 title={product.name}
@@ -83,8 +52,9 @@ const ProductSection = () => {
                 discount_price={product.discount_price}
                 price={product.price}
                 discount={product.discount_price}
-                buttonText={"Elave et"}
+                buttonText={"Səbətə əlavə et"}
                 wishlistStatus={product.wishlist_status}
+                isNew={product.is_new}
               />
             ))
           ) : (

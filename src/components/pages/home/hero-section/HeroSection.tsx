@@ -36,7 +36,7 @@ const HeroSection: React.FC = () => {
     };
 
     fetchData();
-  }, []);
+  }, [dispatch]);
   if (loading) {
     return <LoadingComponent bgColor={"#fff"} />;
   }

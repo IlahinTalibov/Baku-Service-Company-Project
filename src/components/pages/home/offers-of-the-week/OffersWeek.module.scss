@@ -33,7 +33,6 @@
             width: 40px;
           }
         }
-
         .prev_btn {
           img {
             transform: rotate(180deg);
@@ -45,6 +44,7 @@
       .heroSwiper {
         overflow: unset;
         .heroSwiperSlide {
+          border-radius: 24px;
           .cardDate {
             position: absolute;
             top: 16px;
@@ -58,14 +58,20 @@
             display: flex;
             align-items: "center";
             justify-content: "center";
-            padding: 8px 16px;
+            padding: 4px 12px;
+            background: #fefefe;
+            border: 1px solid #e1e1e1d2;
           }
           .img {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            object-fit: contain;
+            border: 1px solid #0000001a;
+            border-radius: 24px;
             img {
-              width: 100%;
-              height: 236px;
+              height: 290px;
               border-radius: 24px;
-              object-fit: contain;
             }
           }
           .cardDiscount {
@@ -90,12 +96,13 @@
             position: absolute;
             bottom: 16px;
             left: 16px;
-            background: #fff;
             border-radius: 16px;
-            padding: 8px 16px;
             display: flex;
             column-gap: 8px;
             align-items: center;
+            padding: 4px 12px;
+            background: #fefefe;
+            border: 1px solid #e1e1e1d2;
             .cardBottomTitle {
               color: #00000099;
               font-weight: 500;
@@ -208,7 +215,7 @@
           .heroSwiperSlide {
             .img {
               img {
-                height: 120px;
+                height: 160px;
                 border-radius: 16px;
               }
             }
@@ -218,7 +225,7 @@
               font-size: 12px;
               line-height: 16px;
               font-weight: 400;
-              padding: 4px 8px;
+              padding: 2px 6px;
               border-radius: 8px;
             }
             .cardDiscount {
@@ -235,7 +242,7 @@
             .cardBottom {
               left: 12px;
               bottom: 12px;
-              padding: 4px 12px;
+              padding: 4px 6px;
               .cardBottomText {
                 line-height: 16px;
                 font-size: 14px;

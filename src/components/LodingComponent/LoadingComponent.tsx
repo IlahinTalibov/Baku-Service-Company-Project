@@ -1,4 +1,4 @@
-import React, { useState, CSSProperties } from "react";
+import React, { CSSProperties } from "react";
 import ReactLoading from "react-loading";
 
 interface LoadingType {

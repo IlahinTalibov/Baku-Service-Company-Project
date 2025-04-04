@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import styles from "./SelectedServicesSection.module.scss";
-import selected_services_slider from "../../../../constants/selectedServicesSlider";
 import arrow_right from "../../../../assets/images/pages/home/selected-services-section/ArrowRight.svg";
 import Button from "../../../shared/Button/MainButton";
 import { Link, useNavigate } from "react-router-dom";
@@ -9,7 +8,6 @@ import HomeServices from "../../../../pages/home/homeService/HomeService";
 import icon from "../../../../assets/images/pages/home/selected-services-section/stack.svg";
 
 const SelectedServicesSection = () => {
-  const [activeCenterIndex, setActiveCenterIndex] = useState<number>(0);
   const [servicesData, setServicesData] = useState<any[]>([]);
 
   const swiperRef = useRef<any>(null);
@@ -17,14 +15,6 @@ const SelectedServicesSection = () => {
 
   const handleNavigateToServices = () => {
     navigate("/services");
-  };
-
-  const handleSlideChange = (swiper: any) => {
-    const totalSlides = swiper.slides.length;
-    const centerIndex =
-      (swiper.realIndex + Math.floor(swiper.params.slidesPerView / 2)) %
-      totalSlides;
-    setActiveCenterIndex(centerIndex);
   };
 
   const goToNextSlide = () => {
@@ -50,7 +40,6 @@ const SelectedServicesSection = () => {
     };
     fetchData();
   }, []);
-
   return (
     <section id={styles.selected_services_section}>
       <div className="container">
@@ -71,20 +60,14 @@ const SelectedServicesSection = () => {
             zamanda aparılır. Təmir zamanı tam orjinal ehtiyat hissələrindən
             istifadə olunur və görülən işlərə 6 aydan 12 ayadək zəmanət verilir.
           </p>
-
-          {/* Slider */}
           <div className={styles.selected_services_slider}>
             <div className={styles.slider}>
               <Swiper
                 ref={swiperRef}
-                loop={servicesData.length > 3} 
-                loopAdditionalSlides={servicesData.length > 3 ? 3 : 0} 
-                watchSlidesProgress={true}
+                loop
                 slidesPerView={3}
                 spaceBetween={24}
                 className={styles.mySwiper}
-                onSlideChange={handleSlideChange}
-                onSwiper={handleSlideChange}
                 breakpoints={{
                   0: {
                     slidesPerView: 1,
@@ -104,16 +87,9 @@ const SelectedServicesSection = () => {
                 }}
               >
                 {servicesData.map((slide: any, idx: number) => {
-                  const isActive = idx === activeCenterIndex;
                   const truncatedText = slide.description.slice(0, 300);
-
                   return (
-                    <SwiperSlide
-                      className={`${styles.slide} ${
-                        isActive ? styles.active_slide : ""
-                      }`}
-                      key={idx}
-                    >
+                    <SwiperSlide className={`${styles.slide} `} key={idx}>
                       <div
                         className={styles.slide_card}
                         style={{ background: slide.bg_color_code }}
@@ -144,6 +120,33 @@ const SelectedServicesSection = () => {
             </div>
           </div>
 
+          <div className={styles.services_container}>
+            {servicesData.map((slide: any, idx: number) => {
+              return (
+                <div
+                  key={idx}
+                  className={styles.service_item}
+                  style={{ background: slide.bg_color_code }}
+                >
+                  <div className={styles.card_head}>
+                    <h3 className={styles.card_title}>{slide.name}</h3>
+                    <div className={styles.card_icon_container}>
+                      <img className={styles.card_icon} src={icon} alt="icon" />
+                    </div>
+                  </div>
+                  <p className={styles.content_text}>{slide.description}</p>
+                  <div className={styles.slide_change}>
+                    <div
+                      onClick={handleNavigateToServices}
+                      className={styles.change_btn}
+                    >
+                      <img src={arrow_right} alt="" />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
           <div className={styles.apply_button}>
             <Link to={"applyService"}>
               <Button className={styles.apply_btn} text="Müraciət et" />
