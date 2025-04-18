@@ -92,38 +92,38 @@ const OffersWeek = ({
                           className={`${styles.heroSwiperSlide}`}
                           key={offer.id}
                         >
-                          <Link to={`/productDetail/${offer.product.id}`}>
+                          <Link to={`/productDetail/${offer.id}`}>
                             <div className={styles.offers_card}>
                               <div className={styles.cardDate}>
-                                {offer.product.date}
+                                {offer.date}
                               </div>
                               <div className={styles.img}>
                                 <img
-                                  src={offer.product.cover_image}
-                                  alt={offer.product.name}
+                                  src={offer.cover_image}
+                                  alt={offer.name}
                                 />
                               </div>
-                              {offer.product.discount_percentage > 0 && (
+                              {offer.discount_percentage > 0 && (
                                 <div className={styles.cardDiscount}>
                                   <p className={styles.discount}>
-                                    {offer.product.discount_percentage}%
+                                    {offer.discount_percentage}%
                                   </p>
                                 </div>
                               )}
                               <div className={styles.cardBottom}>
-                                {offer.product.discount_price > 0 ? (
+                                {offer.discount_price > 0 ? (
                                   <>
                                     <p className={styles.cardBottomTitle}>
-                                      {offer.product.price} AZN
+                                      {offer.price} AZN
                                     </p>
 
                                     <p className={styles.cardBottomText}>
-                                      {offer.product.discount_price} azn
+                                      {offer.discount_price} azn
                                     </p>
                                   </>
                                 ) : (
                                   <p className={styles.cardBottomText}>
-                                    {offer.product.price} AZN
+                                    {offer.price} AZN
                                   </p>
                                 )}
                               </div>

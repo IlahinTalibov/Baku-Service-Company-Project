@@ -28,7 +28,6 @@ export interface IProductInfo {
   key: string;
   info: string;
 }
-[];
 
 export interface IProduct {
   id: number;

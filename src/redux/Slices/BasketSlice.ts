@@ -20,6 +20,8 @@ interface BasketItem {
   product: IProductDetail;
   product_id: number;
   quantity: number;
+  discount_price: number;
+  price: number;
 }
 
 interface BasketState {
@@ -98,11 +100,7 @@ const basketSlice = createSlice({
         // Ümumi məbləği yenilə
         state.totalPrice = action.payload.reduce(
           (total: number, item: BasketItem) => {
-            return (
-              total +
-              (item.product.discount_price || item.product.price) *
-                item.quantity
-            );
+            return total + (item.discount_price || item.price) * item.quantity;
           },
           0
         );
