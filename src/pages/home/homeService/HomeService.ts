@@ -66,4 +66,5 @@ export default class HomeServices {
     const res = await HomeProvider.clearFavorites();
     return res.data;
   }
+  
 }
