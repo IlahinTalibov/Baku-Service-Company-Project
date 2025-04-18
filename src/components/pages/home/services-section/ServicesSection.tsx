@@ -26,6 +26,7 @@ const ServicesSection = () => {
       centerIndex + 1,
       centerIndex + 2,
       centerIndex + 3,
+      centerIndex + 4,
     ].filter((idx) => idx < allPartners.length);
     setActiveIndexes(newActiveIndexes);
   };
@@ -35,6 +36,7 @@ const ServicesSection = () => {
       try {
         const res = await HomeServices.AllPartners();
         setAllPartners(res.partners);
+        setActiveIndexes([1, 2, 3, 4]);
       } catch (error) {
         console.log(error, " data error");
       }
@@ -54,10 +56,7 @@ const ServicesSection = () => {
         <div className={styles.services_slider}>
           <div className="container">
             <Swiper
-              watchSlidesProgress={true}
               slidesPerView={6}
-              loop={allPartners.length > 3} 
-              loopAdditionalSlides={allPartners.length > 3 ? 3 : 0} 
               className={styles.mySwiper}
               onSlideChange={handleSlideChange}
               onSwiper={handleSlideChange}
@@ -80,15 +79,6 @@ const ServicesSection = () => {
                   </SwiperSlide>
                 );
               })}
-
-              {allPartners.map((partner: Partner) => (
-                <SwiperSlide
-                  key={`partner-${partner.id}`}
-                  className={styles.slide}
-                >
-                  <img src={partner.logo} alt={partner.name} />
-                </SwiperSlide>
-              ))}
             </Swiper>
           </div>
         </div>

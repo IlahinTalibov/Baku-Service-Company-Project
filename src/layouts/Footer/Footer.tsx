@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import styles from "./Footer.module.scss";
 import Button from "../../components/shared/Button/MainButton";
 import footer_links from "../../constants/footerLinks";
@@ -7,48 +7,17 @@ import faceb from "../../assets/images/footer/icons/facebook.svg";
 import insta from "../../assets/images/footer/icons/insta.svg";
 import wp from "../../assets/images/footer/icons/whatsapp.svg";
 import phone_footer from "../../assets/images/footer/icons/phone_footer.svg";
-import boschLogo from "../../assets/images/footer/icons/BoschLogo.svg";
-import lgLogo from "../../assets/images/footer/icons/lgLogo.svg";
-import samsungLogo from "../../assets/images/pages/home/services-section/samsung.png";
-import tefalLogo from "../../assets/images/footer/icons/TefalLogo.svg";
-import rowentaLogo from "../../assets/images/footer/icons/RowentaLogo.svg";
-import moulinexLogo from "../../assets/images/footer/icons/MoulinexLogo.svg";
 import { useEffect, useState } from "react";
 import HomeServices from "../../pages/home/homeService/HomeService";
+
 interface Partner {
   id: number;
   name: string;
   logo: string;
 }
-const services_slider: any = [
-  {
-    id: 0,
-    image: boschLogo,
-  },
-  {
-    id: 1,
-    image: lgLogo,
-  },
-  {
-    id: 2,
-    image: samsungLogo,
-  },
-  {
-    id: 3,
-    image: tefalLogo,
-  },
-  {
-    id: 4,
-    image: rowentaLogo,
-  },
-  {
-    id: 5,
-    image: moulinexLogo,
-  },
-];
-
 const Footer = () => {
   const [allPartners, setAllPartners] = useState<Partner[]>([]);
+  const location = useLocation();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -64,45 +33,47 @@ const Footer = () => {
   }, []);
   return (
     <footer id={styles.footer}>
-      <div className={styles.partners_section}>
-        <div className="container">
-          <div className={styles.our_partners}>
-            <div className={styles.content}>
-              <h1 className={styles.partners_title}>
-                Dəyərli partniyorlarımız
-              </h1>
-              <p className={styles.partners_subtitle}>
-                Cras quis risus tincidunt Nullam Sed adipiscing ex vel turpis
-                dui. libero, placerat volutpat eu tincidunt Cras tincidunt
-                ultrices quam nisl. vel faucibus elit sapien tincidunt quis id
-                non tortor. diam fringilla
-              </p>
-            </div>
-            <div className={styles.partners}>
-              <div className={styles.spare_partners}>
-                {allPartners.map(
-                  (partner: any, index: number) =>
-                    index % 2 === 0 && (
-                      <div key={index} className={styles.partner_card}>
-                        <img src={partner.logo} alt={`partner-${index}`} />
-                      </div>
-                    )
-                )}
+      {location.pathname === "/" && (
+        <div className={styles.partners_section}>
+          <div className="container">
+            <div className={styles.our_partners}>
+              <div className={styles.content}>
+                <h1 className={styles.partners_title}>
+                  Dəyərli partniyorlarımız
+                </h1>
+                <p className={styles.partners_subtitle}>
+                  Cras quis risus tincidunt Nullam Sed adipiscing ex vel turpis
+                  dui. libero, placerat volutpat eu tincidunt Cras tincidunt
+                  ultrices quam nisl. vel faucibus elit sapien tincidunt quis id
+                  non tortor. diam fringilla
+                </p>
               </div>
-              <div className={styles.spare_partners}>
-                {allPartners.map(
-                  (partner: any, index: number) =>
-                    index % 2 !== 0 && (
-                      <div key={index} className={styles.partner_card}>
-                        <img src={partner.logo} alt={`partner-${index}`} />
-                      </div>
-                    )
-                )}
+              <div className={styles.partners}>
+                <div className={styles.spare_partners}>
+                  {allPartners.map(
+                    (partner: any, index: number) =>
+                      index % 2 === 0 && (
+                        <div key={index} className={styles.partner_card}>
+                          <img src={partner.logo} alt={`partner-${index}`} />
+                        </div>
+                      )
+                  )}
+                </div>
+                <div className={styles.spare_partners}>
+                  {allPartners.map(
+                    (partner: any, index: number) =>
+                      index % 2 !== 0 && (
+                        <div key={index} className={styles.partner_card}>
+                          <img src={partner.logo} alt={`partner-${index}`} />
+                        </div>
+                      )
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
       <div className={styles.footer_top}>
         <div className="container">
           <div className={styles.footer_top_content}>

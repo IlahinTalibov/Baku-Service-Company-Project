@@ -88,7 +88,11 @@ const HeroSection: React.FC = () => {
 
                     <div className={styles.cardBottom}>
                       <p className={styles.cardBottomTitle}>{card.name}</p>
-                      <p className={styles.cardBottomText}>{card.text}</p>
+                      {card.description && (
+                        <p className={styles.cardBottomText}>
+                          {card.description}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </Link>

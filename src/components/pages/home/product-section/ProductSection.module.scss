@@ -25,6 +25,15 @@
     flex-wrap: wrap;
     gap: 15px;
   }
+  .more_btn {
+    display: flex;
+    justify-content: center;
+    margin-top: 36px;
+    button {
+      border-radius: 16px;
+      width: 200px;
+    }
+  }
   @media (max-width: 993px) {
     padding-top: 60px;
     .titleContent {

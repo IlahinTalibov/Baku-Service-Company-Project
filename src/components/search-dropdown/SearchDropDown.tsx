@@ -24,7 +24,6 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
   return (
     <div
       className={styles.dropdownContainer}
-      style={{ height: "60vh" }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >

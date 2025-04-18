@@ -53,15 +53,18 @@
         background: #ffffffcc;
         color: #000000de;
         border-radius: 24px;
-        padding: 20px 24px;
+        padding: 16px 28px;
         width: 500px;
+        width: fit-content;
+        display: flex;
+        flex-direction: column;
+        row-gap: 8px;
         .cardBottomTitle {
           color: #000000de;
           font-weight: 600;
           font-size: 32px;
           list-style: 48px;
           letter-spacing: 0.25;
-          margin-bottom: 8px;
         }
         .cardBottomText {
           color: #000000de;

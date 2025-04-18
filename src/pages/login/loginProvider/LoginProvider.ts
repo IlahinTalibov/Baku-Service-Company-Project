@@ -7,6 +7,6 @@ export class LoginProvider {
     return await $axios.post($api("post_login", payload));
   }
   static async postLogout() {
-    return await $axios.get($api("post_logout"));
+    return await $axios.post($api("post_logout"));
   }
 }
