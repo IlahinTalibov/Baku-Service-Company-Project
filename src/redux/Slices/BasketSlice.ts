@@ -48,7 +48,7 @@ const basketSlice = createSlice({
   reducers: {
     incrementQuantity(state, action) {
       const item = state.basketItems.find(
-        (item) => item.product_id === action.payload
+        (item) => item.id === action.payload
       );
       if (item) {
         item.quantity += 1;
@@ -61,7 +61,7 @@ const basketSlice = createSlice({
     },
     decrementQuantity(state, action) {
       const item = state.basketItems.find(
-        (item) => item.product_id === action.payload
+        (item) => item.id === action.payload
       );
       if (item && item.quantity > 1) {
         item.quantity -= 1;

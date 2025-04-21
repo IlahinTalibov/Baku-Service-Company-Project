@@ -53,7 +53,7 @@ const ForgetPassword = () => {
 
   const GoToRecoveryPassword = async () => {
     setLoading(true);
-    const { email } = formValues; // Get email from form values
+    const { email } = formValues;
     if (!email) {
       alert("Zəhmət olmasa, e-poçt adresinizi daxil edin!");
       setLoading(false);

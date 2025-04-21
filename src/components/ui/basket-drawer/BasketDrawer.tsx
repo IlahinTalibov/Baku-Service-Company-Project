@@ -40,7 +40,7 @@ export default function BasketDrawer({
       // Sepeti güncelle
       dispatch(fetchBasketData());
     } catch (err: any) {
-      console.log(err, "err");
+      // console.log(err, "err");
     } finally {
       setLoading(false);
     }
@@ -53,7 +53,7 @@ export default function BasketDrawer({
       await BasketServices.ClearBasket();
       dispatch(fetchBasketData()); // Sepeti güncelle
     } catch (err: any) {
-      console.log(err, "err");
+      // console.log(err, "err");
     } finally {
       setLoading(false);
     }
@@ -110,34 +110,34 @@ export default function BasketDrawer({
           ) : (
             basketItems.map((item) => {
               console.log("second", item)
-              if (!item.product) {
-                console.log("Product sahəsi mövcud deyil:", item);
-                return null; // Eğer product veya gerekli alanlar eksikse, render etmiyoruz
-              }
+              // if (!item.product) {
+              //   console.log("Product sahəsi mövcud deyil:", item);
+              //   return null; // Eğer product veya gerekli alanlar eksikse, render etmiyoruz
+              // }
 
               return (
                 <div key={item.id} className={styles.cart_item}>
                   <img
                     src={item.cover_image}
-                    alt={item.product.name}
+                    alt={item.name}
                     className={styles.cart_item_image}
                   />
                   <div className={styles.cart_item_details}>
                     <div className={styles.cart_name_price}>
                       <p className={styles.title}>{item.name}</p>
                       <div>
-                        {item.product.discount_price ? (
+                        {item.discount_price ? (
                           <>
                             <p className={styles.prev_price}>
-                              <span>{item.product.price}</span> azn
+                              <span>{item.price}</span> azn
                             </p>
                             <p className={styles.current_price}>
-                              {item.product.discount_price} azn
+                              {item.discount_price} azn
                             </p>
                           </>
                         ) : (
                           <p className={styles.current_price}>
-                            {item.product.price} azn
+                            {item.price} azn
                           </p>
                         )}
                       </div>
@@ -148,7 +148,7 @@ export default function BasketDrawer({
                         <button>
                           <img src={heartIcon} alt="Add to Wishlist" />
                         </button>
-                        <button onClick={() => DeletItem(item.product_id)}>
+                        <button onClick={() => DeletItem(item.id)}>
                           <img src={trushIcon} alt="Remove from Cart" />
                         </button>
                       </div>

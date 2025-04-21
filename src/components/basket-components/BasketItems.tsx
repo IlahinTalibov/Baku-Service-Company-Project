@@ -38,6 +38,7 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
     try {
       await BasketServices.DeleteBasket(id);
       dispatch(fetchBasketData());
+      console.log("deleted item")
     } catch (err: any) {
       console.log(err, "err");
     } finally {
@@ -89,11 +90,9 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
   return (
     <div className={style.container_basket}>
       {items.map((item) => {
-        console.log("first",items)
+        // console.log("first",items)
         // item.product eksikse, hatayı önleyelim
-        if (item.product) {
-          return null; // Eğer item.product yoksa, render etmiyoruz
-        }
+      
 
         return (
           <div key={item.id} className={style.basket_items}>
@@ -123,7 +122,7 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
                   <button
                     disabled={loading}
                     onClick={() =>
-                      handleDecrement(item.product_id, item.quantity - 1)
+                      handleDecrement(item.id, item.quantity - 1)
                     }
                   >
                     -
@@ -132,7 +131,7 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
                   <button
                     disabled={loading}
                     onClick={() =>
-                      handleIncrement(item.product_id, item.quantity + 1)
+                      handleIncrement(item.id, item.quantity + 1)
                     }
                   >
                     +
@@ -141,7 +140,7 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
 
                 <button
                   className={style.trash_btn}
-                  onClick={() => DeletItem(item.product_id)}
+                  onClick={() => DeletItem(item.id)}
                 >
                   <img src={trashIcon} alt="trash" />
                 </button>
