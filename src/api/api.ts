@@ -30,7 +30,8 @@ $api = (service: string, params?: { [key: string]: any }): string => {
     show_campaign: "show-campaign/{id}",
     post_register: "/register",
     post_otp: "/verify-otp",
-    get_forget_password: "/forget-password"
+    get_forget_password: "/forget-password",
+    edit_profile_info:"/edit-user-profile"
   };
   if (typeof services[service] === "string") {
     services[service] = { path: String(services[service]) };

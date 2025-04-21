@@ -87,7 +87,7 @@ const Register = () => {
       });
 
       alert("Qeydiyyat uğurla tamamlandı!");
-      OtpVerification()
+      RegisterNavigation()
     } catch (error: any) {
       console.error("Qeydiyyat zamanı xəta:", error);
       alert("Qeydiyyat zamanı xəta baş verdi.");
@@ -162,7 +162,7 @@ const Register = () => {
               name="number"
               placeholder="00 000 00 00"
               value={formValues.number}
-              onChange={handleNumberInputChange}
+              onChange={handleInputChange}
               selectedCode={formValues.number_prefix}
               onCodeChange={handleInputChange}
             />

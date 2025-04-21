@@ -4,14 +4,29 @@ import InputComponent from "../../input/InputComponent";
 import PhoneInputComponent from "../../input-phone-component/PhoneInputComponent";
 import ProfileServices from "./profileService/ProfileService";
 
+// ProfileData interface-inin burada təyin edilməsi
+interface ProfileData {
+  name: string;
+  surname: string;
+  email: string;
+  number: string;
+  address: string;
+  fin: string;
+  // current_password: string;
+  new_password: string;
+  confirm_password: string;
+  number_prefix: string;
+  password: string;  // `password` əlavə etdik
+}
+
 export default function AccountInfoForm() {
-  const [profileData, setProfileData] = useState<any>({});
+  const [profileData, setProfileData] = useState<ProfileData | null>(null);  // type added
   const [profileDataLoading, setProfileDataLoading] = useState<boolean>(true);
   const [formValues, setFormValues] = useState({
     name: "",
     surname: "",
     email: "",
-    phoneIndex: "",
+    number_prefix: "",
     phoneNumber: "",
     fin: "",
     currentPassword: "",
@@ -27,9 +42,9 @@ export default function AccountInfoForm() {
   const fetchProfileData = async () => {
     try {
       const response = await ProfileServices.ProfileData();
-      setProfileData(response.name);
+      setProfileData(response);  // Now response is typed as ProfileData
       console.log(response)
-
+      // Set form values from the response data
       setFormValues((prevValues) => ({
         ...prevValues,
         name: response.name || prevValues.name,
@@ -37,12 +52,12 @@ export default function AccountInfoForm() {
         email: response.email || prevValues.email,
         phoneNumber: response.number || prevValues.phoneNumber,
         fin: response.fin || prevValues.fin,
-        phoneIndex: `+${response.number_prefix.toString()}` || prevValues.phoneIndex,
+        number_prefix: `+${response.number_prefix || ""}` || prevValues.number_prefix,
         address: response.address || prevValues.address,
       }));
     } catch (error) {
       console.error("Məlumat alınmadı", error);
-      setProfileData({});
+      setProfileData(null);  // if error occurs, reset profile data
     } finally {
       setProfileDataLoading(false);
     }
@@ -61,28 +76,40 @@ export default function AccountInfoForm() {
 
   const handleSubmit = async () => {
     const { currentPassword, newPassword, confirmPassword } = formValues;
-    console.log(formValues)
-    // Yeni şifre ile şifre onayının eşleştiğinden emin olalım
+
     if (newPassword !== confirmPassword) {
       alert("Yeni şifrə və şifrə təsdiqi eyni olmalıdır.");
       return;
     }
 
+    const profileData: ProfileData = {
+      name: formValues.name,
+      surname: formValues.surname,
+      email: formValues.email,
+      number: formValues.phoneNumber,
+      address: formValues.address,
+      fin: formValues.fin,
+      // current_password: formValues.currentPassword,
+      new_password: formValues.newPassword,
+      confirm_password: formValues.confirmPassword,
+      // phone_prefix: formValues.number_prefix,
+      number_prefix: formValues.number_prefix,
+      password: formValues.currentPassword, 
+    };
+
     try {
-      const response = await ProfileServices.ChangePassword({
-        new_password: newPassword,
-        confirm_new_password: confirmPassword,
-        email: formValues.email, 
-      });
+      console.log("profileData",profileData)
+      const response = await ProfileServices.UpdateProfile(profileData);
+      console.log(response)
 
       if (response.success) {
-        alert("Şifrə dəyişdirildi!");
+        alert(response.message);
       } else {
-        alert("Şifrəni dəyişdirmək mümkün olmadı.");
+        alert("Şəxsi məlumatları dəyişdirmək mümkün olmadı: " + response.message);
       }
     } catch (error) {
-      console.error("Şifrəni dəyişdirməkdə səhv baş verdi:", error);
-      alert("Bir hata oluştu, lütfen tekrar deneyin.");
+      console.error("Xəta baş verdi:", error);
+      alert("Şəxsi məlumatlarınızı dəyişdirməkdə səhv baş verdi.");
     }
   };
 
@@ -123,18 +150,18 @@ export default function AccountInfoForm() {
             <PhoneInputComponent
               label="Nömrə"
               id="phone"
-              name="phone"
+              name="phoneNumber"
               placeholder="00 000 00 00"
               value={formValues.phoneNumber}
               onChange={handleInputChange}
-              selectedCode={formValues.phoneIndex}
+              selectedCode={formValues.number_prefix}
               onCodeChange={handleInputChange}
             />
 
             <InputComponent
               label="Şəxsiyyət vəsiqəsinin fin kodu"
               type="text"
-              name="finNumber"
+              name="fin"
               placeholder="34HPLK"
               value={formValues.fin}
               onChange={handleInputChange}
