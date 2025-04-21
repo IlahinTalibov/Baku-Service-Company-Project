@@ -23,16 +23,21 @@ export default function BasketDrawer({
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch<AppDispatch>();
   const [totalPrice, setTotalPrice] = useState(0);
+  const { basketItems, status } = useSelector(
+    (state: RootState) => state.basket
+  );
+
   const handleNavigateToBasket = () => {
     navigate("/basket");
     setIsOpen(false);
   };
 
+  // Sepetten öğe silme işlemi
   const DeletItem = async (id: number) => {
     setLoading(true);
     try {
-      const res = await BasketServices.DeleteBasket(id);
-      console.log(res, "delet 1 res");
+      await BasketServices.DeleteBasket(id);
+      // Sepeti güncelle
       dispatch(fetchBasketData());
     } catch (err: any) {
       console.log(err, "err");
@@ -41,24 +46,25 @@ export default function BasketDrawer({
     }
   };
 
+  // Sepeti temizleme işlemi
   const ClearItem = async () => {
     setLoading(true);
     try {
-      const res = await BasketServices.ClearBasket();
-      console.log(res, "delet res");
-      dispatch(fetchBasketData());
+      await BasketServices.ClearBasket();
+      dispatch(fetchBasketData()); // Sepeti güncelle
     } catch (err: any) {
       console.log(err, "err");
     } finally {
       setLoading(false);
     }
   };
+
+  // Sepet toplamını almak
   useEffect(() => {
     const TotalItem = async () => {
       setLoading(true);
       try {
         const res = await BasketServices.TotalBasket();
-        console.log(res, "total res");
         setTotalPrice(res.data.total);
       } catch (err: any) {
         console.log(err, "err");
@@ -67,12 +73,9 @@ export default function BasketDrawer({
       }
     };
     TotalItem();
-  }, []);
+  }, [basketItems]); // Sepet güncellenirse toplamı güncelle
 
-  const { basketItems, status } = useSelector(
-    (state: RootState) => state.basket
-  );
-
+  // Sepet verilerini yükleme
   useEffect(() => {
     if (status === "idle") {
       dispatch(fetchBasketData());
@@ -105,52 +108,55 @@ export default function BasketDrawer({
               />
             </div>
           ) : (
-            basketItems.map((item) => (
-              <div key={item.id} className={styles.cart_item}>
-                <img
-                  src={item.product.cover_image}
-                  alt={item.product.name}
-                  className={styles.cart_item_image}
-                />
+            basketItems.map((item) => {
+              console.log("second", item)
+              if (!item.product) {
+                console.log("Product sahəsi mövcud deyil:", item);
+                return null; // Eğer product veya gerekli alanlar eksikse, render etmiyoruz
+              }
 
-                <div className={styles.cart_item_details}>
-                  <div className={styles.cart_name_price}>
-                    <p className={styles.title}>{item.product.name}</p>
-
-                    <div>
-                      {item.product.discount_price ? (
-                        <>
-                          <p className={styles.prev_price}>
-                            <span>{item.product.price}</span> azn
-                          </p>
+              return (
+                <div key={item.id} className={styles.cart_item}>
+                  <img
+                    src={item.cover_image}
+                    alt={item.product.name}
+                    className={styles.cart_item_image}
+                  />
+                  <div className={styles.cart_item_details}>
+                    <div className={styles.cart_name_price}>
+                      <p className={styles.title}>{item.name}</p>
+                      <div>
+                        {item.product.discount_price ? (
+                          <>
+                            <p className={styles.prev_price}>
+                              <span>{item.product.price}</span> azn
+                            </p>
+                            <p className={styles.current_price}>
+                              {item.product.discount_price} azn
+                            </p>
+                          </>
+                        ) : (
                           <p className={styles.current_price}>
-                            {item.product.discount_price} azn
+                            {item.product.price} azn
                           </p>
-                        </>
-                      ) : (
-                        <p className={styles.current_price}>
-                          {item.product.price} azn
-                        </p>
-                      )}
+                        )}
+                      </div>
                     </div>
-                  </div>
-
-                  <div className={styles.amount_buttons}>
-                    <p>{item.quantity} ədəd</p>
-
-                    <div className={styles.buttons_container}>
-                      <button>
-                        <img src={heartIcon} alt="Add to Wishlist" />
-                      </button>
-
-                      <button onClick={() => DeletItem(item.product_id)}>
-                        <img src={trushIcon} alt="Remove from Cart" />
-                      </button>
+                    <div className={styles.amount_buttons}>
+                      <p>{item.quantity} ədəd</p>
+                      <div className={styles.buttons_container}>
+                        <button>
+                          <img src={heartIcon} alt="Add to Wishlist" />
+                        </button>
+                        <button onClick={() => DeletItem(item.product_id)}>
+                          <img src={trushIcon} alt="Remove from Cart" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
 
@@ -159,7 +165,6 @@ export default function BasketDrawer({
             <span>Endirim: </span>
             <p>10 AZN</p>
           </div>
-
           <div>
             <span>Cəmi:</span>
             <p>{totalPrice} AZN</p>

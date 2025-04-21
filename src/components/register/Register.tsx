@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { setIsLogin, setIsRegister } from "../../redux/Slices/userSlice";
+import { setIsLogin, setIsRegister, setIsOtpVerified } from "../../redux/Slices/userSlice";
 import { registerUser } from "../../api/authApi";
 import styles from "./register.module.scss";
 import InputComponent from "../input/InputComponent";
@@ -21,8 +21,8 @@ const Register = () => {
   const [formValues, setFormValues] = useState({
     name: "",
     email: "",
-    number_prefix: "",  // ölkə kodu
-    number: "",         // telefon nömrəsi
+    number_prefix: "",
+    number: "",
     password: "",
     confirmPassword: ""
   });
@@ -43,7 +43,7 @@ const Register = () => {
       [name]: parseInt(value),
     }));
   };
-  
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,6 +87,7 @@ const Register = () => {
       });
 
       alert("Qeydiyyat uğurla tamamlandı!");
+      OtpVerification()
     } catch (error: any) {
       console.error("Qeydiyyat zamanı xəta:", error);
       alert("Qeydiyyat zamanı xəta baş verdi.");
@@ -102,6 +103,12 @@ const Register = () => {
     dispach(setIsRegister(false));
     dispach(setIsLogin(true));
   };
+
+  
+    const OtpVerification = () => {
+      dispach(setIsOtpVerified(true));
+      dispach(setIsRegister(false));
+    };
 
   return (
     <>

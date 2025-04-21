@@ -30,11 +30,11 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
       try {
         const res = await HomeServices.PhonePrefixData();
         if (res.status && Array.isArray(res.prefix)) {
-          console.log(res)
+          // console.log(res)
           setPhonePrefixes(res.prefix.map((item: any) => item.phone_code));
         }
       } catch (error) {
-        console.error("Telefon prefiks məlumatlarını alarkən xəta baş verdi:", error);
+        // console.error("Telefon prefiks məlumatlarını alarkən xəta baş verdi:", error);
       }
     };
 
@@ -65,7 +65,7 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
           name={name}
           placeholder={placeholder}
           className={styles.liveSupportFormInput}
-          value={value}  // telefon nömrəsi burada string olacaq
+          value={value}  
           onChange={onChange} 
         />
       </div>
