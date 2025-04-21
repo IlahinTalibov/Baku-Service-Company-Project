@@ -5,7 +5,8 @@ import { RootState } from "../../redux/store";
 import ForgetPassword from "../forget-password/ForgetPassword";
 import { setIsRecoveryPassword } from "../../redux/Slices/userSlice";
 import PasswordRecovery from "../password-recovery/PasswordRecovery";
-
+import { setIsOtpVerified } from "../../redux/Slices/userSlice";
+import OtpVerify from "../otp-verify/OtpVerify";
 const LoginComponents = () => {
   const isRegister = useSelector((state: RootState) => state.user.isRegister);
   const isLogin = useSelector((state: RootState) => state.user.isLogin);
@@ -15,12 +16,16 @@ const LoginComponents = () => {
   const isRecoveryPassword = useSelector(
     (state: RootState) => state.user.isRecoveryPassword
   );
+  const isOtpVerified = useSelector(
+    (state: RootState) => state.user.isOtpVerified
+  );
   return (
     <>
       {isLogin && <Login />}
       {isRegister && <Register />}
       {isForgetPassword && <ForgetPassword />}
       {isRecoveryPassword && <PasswordRecovery />}
+      {isOtpVerified && <OtpVerify/>}
     </>
   );
 };

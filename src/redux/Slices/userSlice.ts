@@ -2,18 +2,21 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 interface UserState {
   isUser: boolean;
-  isLogin:boolean;
-  isRegister:boolean;
-  isForgetPassword:boolean;
-  isRecoveryPassword:boolean;
+  isLogin: boolean;
+  isRegister: boolean;
+  isForgetPassword: boolean;
+  isRecoveryPassword: boolean;
+  isOtpVerified: boolean;
 }
 
 const initialState: UserState = {
-  isLogin:true,
-  isUser: false, 
-  isRegister:false,
-  isForgetPassword:false,
-  isRecoveryPassword:false,
+  isLogin: true,
+  isUser: false,
+  isRegister: false,
+  isForgetPassword: false,
+  isRecoveryPassword: false,
+  isOtpVerified: false,
+
 };
 
 const userSlice = createSlice({
@@ -35,8 +38,12 @@ const userSlice = createSlice({
     setIsRecoveryPassword(state, action: PayloadAction<boolean>) {
       state.isRecoveryPassword = action.payload;
     },
+    setIsOtpVerified(state, action: PayloadAction<boolean>) {
+      state.isOtpVerified = action.payload;
+    },
+
   },
 });
 
-export const { setIsUser ,setIsRegister,setIsLogin,setIsForgetPassword,setIsRecoveryPassword} = userSlice.actions;
+export const { setIsUser, setIsRegister, setIsLogin, setIsForgetPassword, setIsRecoveryPassword, setIsOtpVerified } = userSlice.actions;
 export default userSlice.reducer;

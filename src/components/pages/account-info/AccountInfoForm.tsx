@@ -28,6 +28,7 @@ export default function AccountInfoForm() {
     try {
       const response = await ProfileServices.ProfileData();
       setProfileData(response.name);
+      console.log(response)
 
       setFormValues((prevValues) => ({
         ...prevValues,
@@ -36,6 +37,7 @@ export default function AccountInfoForm() {
         email: response.email || prevValues.email,
         phoneNumber: response.number || prevValues.phoneNumber,
         fin: response.fin || prevValues.fin,
+        phoneIndex: `+${response.number_prefix.toString()}` || prevValues.phoneIndex,
         address: response.address || prevValues.address,
       }));
     } catch (error) {
@@ -57,8 +59,31 @@ export default function AccountInfoForm() {
     }));
   };
 
-  const handleSubmit = () => {
-    console.log(formValues, ">>> Form submitted!");
+  const handleSubmit = async () => {
+    const { currentPassword, newPassword, confirmPassword } = formValues;
+    console.log(formValues)
+    // Yeni şifre ile şifre onayının eşleştiğinden emin olalım
+    if (newPassword !== confirmPassword) {
+      alert("Yeni şifrə və şifrə təsdiqi eyni olmalıdır.");
+      return;
+    }
+
+    try {
+      const response = await ProfileServices.ChangePassword({
+        new_password: newPassword,
+        confirm_new_password: confirmPassword,
+        email: formValues.email, 
+      });
+
+      if (response.success) {
+        alert("Şifrə dəyişdirildi!");
+      } else {
+        alert("Şifrəni dəyişdirmək mümkün olmadı.");
+      }
+    } catch (error) {
+      console.error("Şifrəni dəyişdirməkdə səhv baş verdi:", error);
+      alert("Bir hata oluştu, lütfen tekrar deneyin.");
+    }
   };
 
   return (

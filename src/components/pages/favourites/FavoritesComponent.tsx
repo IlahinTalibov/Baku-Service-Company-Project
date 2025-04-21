@@ -27,16 +27,27 @@ const FavoritesComponent = () => {
     fetchFavorites();
   }, []);
 
-  const handleRemoveFromFavorites = async (productId: number) => {
-    try {
-      await HomeServices.removeFromWishlist(productId);
-      setFavorites((prevFavorites) =>
+ const handleRemoveFromFavorites = async (productId: number) => {
+  console.log("Silinəcək məhsul ID-si:", productId);
+  try {
+    const response = await HomeServices.removeFromWishlist(productId);
+    
+    if (response.status === 200) {
+      // State-i yeniləyirik
+      setFavorites(prevFavorites => 
+        // prevFavorites.filter(item => item.id !== productId)
         prevFavorites.filter((item: any) => item.id !== productId)
       );
-    } catch (error) {
-      console.error("Error:", error);
+      console.log("Məhsul uğurla silindi!");
+    } else {
+      console.error("Silinmə zamanı xəta baş verdi:", response);
     }
-  };
+  } catch (error) {
+    console.error("Xəta baş verdi:", error);
+    // İstifadəçiyə xəta barədə məlumat verə bilərsiniz
+  }
+};
+
 
   const handleClearFavorites = async () => {
     try {

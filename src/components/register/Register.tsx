@@ -1,45 +1,96 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { setIsLogin, setIsRegister, setIsOtpVerified } from "../../redux/Slices/userSlice";
+import { registerUser } from "../../api/authApi";
 import styles from "./register.module.scss";
-import { Link } from "react-router-dom";
+import InputComponent from "../input/InputComponent";
+import PhoneInputComponent from "../input-phone-component/PhoneInputComponent";
+import Button from "../shared/Button/MainButton";
 import BackIcon from "../../assets/images/login/backIcon.png";
 import CloseIcon from "../../assets/images/login/CloseButton.png";
 import Logo from "../../assets/images/header/icons/LogoDropDownpng.png";
 import CheckBox from "../../assets/images/login/checkBox.png";
-import Button from "../shared/Button/MainButton";
-import { setIsLogin, setIsRegister } from "../../redux/Slices/userSlice";
-import { useDispatch } from "react-redux";
-import InputComponent from "../input/InputComponent";
-import PhoneInputComponent from "../input-phone-component/PhoneInputComponent";
+import { Link } from "react-router-dom";
 
 const Register = () => {
   const dispach = useDispatch();
   const [isCheck, setIsCheck] = useState(false);
   const [isShowPassword, setIsShowPassword] = useState(false);
   const [isShowRepeatPassword, setIsShowRepeatPassword] = useState(false);
+
   const [formValues, setFormValues] = useState({
     name: "",
     email: "",
-    countryCode: "",
-    phone: "",
+    number_prefix: "",
+    number: "",
     password: "",
-    repeatPassword: "",
+    confirmPassword: ""
   });
 
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
+    console.log(name, value)
+    setFormValues((prevValues) => ({
+      ...prevValues,
+      [name]: value,
+    }));
+  };
+  const handleNumberInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    console.log(name, value)
+    setFormValues((prevValues) => ({
+      ...prevValues,
+      [name]: parseInt(value),
+    }));
+  };
 
-    if (e.target instanceof HTMLSelectElement) {
-      setFormValues((prevValues) => ({
-        ...prevValues,
-        countryCode: value,
-      }));
-    } else {
-      setFormValues((prevValues) => ({
-        ...prevValues,
-        [name]: value,
-      }));
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (formValues.password !== formValues.confirmPassword) {
+      alert("Şifrələr uyğun deyil!");
+      return;
+    }
+
+    if (!isCheck) {
+      alert("İstifadəçi şərtləri ilə razı olmalısınız!");
+      return;
+    }
+
+    try {
+      // const countryCode = parseInt(formValues.number_prefix.replace(/\D/g, '')); // Ölkə kodunu tək rəqəm olaraq göndəririk
+
+      // Burada countryCode ve phone ayrı ayrı göndərilir.
+      const userData = {
+        name: formValues.name.trim(),
+        email: formValues.email.trim(),
+        number: formValues.number,
+        // countryCode:countryCode,
+        number_prefix: parseInt(formValues.number_prefix.concat("+", "")),
+        password: formValues.password,
+        confirm_password: formValues.confirmPassword,
+      };
+
+      console.log("Sending data:", userData);
+
+      const result = await registerUser(userData);
+      console.log("Qeydiyyat uğurludur:", result);
+
+      setFormValues({
+        name: "",
+        email: "",
+        number_prefix: "",
+        number: "",
+        password: "",
+        confirmPassword: "",
+      });
+
+      alert("Qeydiyyat uğurla tamamlandı!");
+      OtpVerification()
+    } catch (error: any) {
+      console.error("Qeydiyyat zamanı xəta:", error);
+      alert("Qeydiyyat zamanı xəta baş verdi.");
     }
   };
 
@@ -53,6 +104,12 @@ const Register = () => {
     dispach(setIsLogin(true));
   };
 
+  
+    const OtpVerification = () => {
+      dispach(setIsOtpVerified(true));
+      dispach(setIsRegister(false));
+    };
+
   return (
     <>
       <div className={styles.headerRegister}>
@@ -65,12 +122,7 @@ const Register = () => {
         </Link>
       </div>
       <div className={styles.welcomeRegister}>
-        <div
-          className={`${styles.welcomeRegisterContent} ${styles.welcomeRegisterHeader}`}
-        >
-          <div className={styles.backLogin}>
-            <img src={BackIcon} alt="BackIcon" onClick={RegisterNavigation} />
-          </div>
+        <div className={`${styles.welcomeRegisterContent} ${styles.welcomeRegisterHeader}`}>
           <h3 className={styles.welcomeRegisterTitle}>Xoş gəlmisiniz!</h3>
           <img className={styles.logoIcon} src={Logo} alt="Logo" />
           <p className={styles.registerNowText}>
@@ -81,26 +133,12 @@ const Register = () => {
           </p>
         </div>
         <div className={styles.welcomeRegisterContent}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <h3
-              className={styles.welcomeRegisterTitle}
-              style={{ marginBottom: 32 }}
-            >
-              Qeydiyyatdan keçin
-            </h3>
-          </div>
+          <h3 className={styles.welcomeRegisterTitle} style={{ marginBottom: 32 }}>
+            Qeydiyyatdan keçin
+          </h3>
 
-          <form action="" className={styles.form}>
-            <div
-              className={styles.formFlexRow}
-              style={{ display: "flex", gap: 10 }}
-            >
+          <form className={styles.form} onSubmit={handleSubmit}>
+            <div className={styles.formFlexRow} style={{ display: "flex", gap: 10 }}>
               <InputComponent
                 label="Ad, Soyad"
                 type="text"
@@ -121,17 +159,14 @@ const Register = () => {
             <PhoneInputComponent
               label="Nömrə"
               id="phone"
-              name="phone"
+              name="number"
               placeholder="00 000 00 00"
-              value={formValues.phone}
-              onChange={handleInputChange}
-              selectedCode={formValues.countryCode}
+              value={formValues.number}
+              onChange={handleNumberInputChange}
+              selectedCode={formValues.number_prefix}
               onCodeChange={handleInputChange}
             />
-            <div
-              className={styles.formFlexRow}
-              style={{ display: "flex", gap: 10 }}
-            >
+            <div className={styles.formFlexRow} style={{ display: "flex", gap: 10 }}>
               <InputComponent
                 label="Şifrə"
                 type="password"
@@ -146,34 +181,26 @@ const Register = () => {
               <InputComponent
                 label="Təkrar şifrə"
                 type="password"
-                name="repeatPassword"
+                name="confirmPassword"
                 placeholder="Təkrar şifrə"
                 isPassword={true}
                 isShowPassword={isShowRepeatPassword}
-                toggleShowPassword={() =>
-                  setIsShowRepeatPassword(!isShowRepeatPassword)
-                }
-                value={formValues.repeatPassword}
+                toggleShowPassword={() => setIsShowRepeatPassword(!isShowRepeatPassword)}
+                value={formValues.confirmPassword}
                 onChange={handleInputChange}
               />
             </div>
             <div className={styles.checkBoxContainer}>
               <div className={styles.checkBox}>
-                <span
-                  className={styles.checkBoxImg}
-                  onClick={() => setIsCheck(!isCheck)}
-                >
+                <span className={styles.checkBoxImg} onClick={() => setIsCheck(!isCheck)}>
                   {isCheck && <img src={CheckBox} alt="CheckBox" />}
                 </span>
-                <p className={styles.forgetPasswordBtn}>İstifadəçi şərtləri </p>
+                <p className={styles.forgetPasswordBtn}>İstifadəçi şərtləri</p>
               </div>
               <p className={styles.checkBoxText}>ilə razıyam</p>
             </div>
             <div className={styles.send_button}>
-              <Button
-                className={styles.send_btn}
-                text="Qeydiyyatdan keç"
-              ></Button>
+              <Button type="submit" className={styles.send_btn} text="Qeydiyyatdan keç" />
             </div>
           </form>
 

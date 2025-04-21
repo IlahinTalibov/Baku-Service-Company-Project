@@ -9,17 +9,23 @@ import { Link } from "react-router-dom";
 import PhoneInputComponent from "../input-phone-component/PhoneInputComponent";
 import InputComponent from "../input/InputComponent";
 import Button from "../shared/Button/MainButton";
+import { sendForgetPassword } from "../../api/authApi";
+import PasswordRecovery from "../password-recovery/PasswordRecovery";  // PasswordRecovery import
+
 const ForgetPassword = () => {
-  const dispach = useDispatch();
+  const dispatch = useDispatch();
   const [formValues, setFormValues] = useState({
     email: "",
     countryCode: "",
     phone: "",
   });
+  const [loading, setLoading] = useState(false);
+  const [showRecovery, setShowRecovery] = useState(false);
+  const [responseEmailData, setResponseEmailData] = useState<string>(
+    ''
+  );  // Initialize with empty string
 
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
 
     if (e.target instanceof HTMLSelectElement) {
@@ -34,21 +40,50 @@ const ForgetPassword = () => {
       }));
     }
   };
+
   const LoginClose = () => {
-    dispach(setIsForgetPassword(false));
-    dispach(setIsLogin(true));
+    dispatch(setIsForgetPassword(false));
+    dispatch(setIsLogin(true));
   };
 
   const ForgetPasswordNavigation = () => {
-    dispach(setIsForgetPassword(false));
-    dispach(setIsLogin(true));
-  };
-  const GoToRecoveryPassword = () => {
-    dispach(setIsForgetPassword(false));
-    dispach(setIsRecoveryPassword(true));
+    dispatch(setIsForgetPassword(false));
+    dispatch(setIsLogin(true));
   };
 
- 
+  const GoToRecoveryPassword = async () => {
+    setLoading(true);
+    const { email } = formValues; // Get email from form values
+    if (!email) {
+      alert("Zəhmət olmasa, e-poçt adresinizi daxil edin!");
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const response = await sendForgetPassword(email);
+      console.log("OTP göndərildi:", response);
+
+      // Assuming the response contains the email under `response.email`:
+      const emailFromResponse = response.email;
+
+      // Set the email in the state
+      setResponseEmailData(emailFromResponse);
+
+      // Also set the responseData if needed for later use
+      console.log("emailFromResponse",emailFromResponse)
+      dispatch(setIsForgetPassword(false));
+      dispatch(setIsRecoveryPassword(true));
+
+      setShowRecovery(true);
+
+    } catch (error) {
+      console.error("OTP göndərərkən xəta:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className={styles.forgetPassword}>
       <div className={styles.forgetPasswordHeader}>
@@ -89,9 +124,19 @@ const ForgetPassword = () => {
           onChange={handleInputChange}
         />
         <div className={styles.send_button}>
-          <Button onClick={GoToRecoveryPassword} className={styles.send_btn} text="Davam et"></Button>
+          <Button
+            onClick={GoToRecoveryPassword}
+            className={styles.send_btn}
+            text={loading ? "Yüklenir..." : "Davam et"}
+            disabled={loading}
+          />
         </div>
       </div>
+
+      {/* Ensure responseEmailData contains the email */}
+      {showRecovery && (
+        <PasswordRecovery email={responseEmailData} />
+      )}
     </div>
   );
 };

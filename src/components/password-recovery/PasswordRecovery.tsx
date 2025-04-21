@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from "react";
 import styles from "./passwordRecovery.module.scss";
-import {
-  setIsForgetPassword,
-  setIsLogin,
-  setIsRecoveryPassword,
-} from "../../redux/Slices/userSlice";
+import { setIsForgetPassword, setIsLogin, setIsRecoveryPassword } from "../../redux/Slices/userSlice";
 import BackIcon from "../../assets/images/login/backIcon.png";
 import Logo from "../../assets/images/login/LogoLogin.png";
 import CloseIcon from "../../assets/images/login/CloseButton.png";
@@ -12,13 +8,18 @@ import { useDispatch } from "react-redux";
 import { OtpInput } from "reactjs-otp-input";
 import { Link } from "react-router-dom";
 import Button from "../shared/Button/MainButton";
+import { verifyOtp } from "../../api/authApi";
 
-const PasswordRecovery: React.FC = () => {
+interface propsTypes {
+email?: string
+}
+const PasswordRecovery: React.FC<propsTypes> = ({email}) => {
   const dispatch = useDispatch();
-  const [otp, setOtp] = useState<string>("");
+  const [otp, setOtp] = useState<number>(0); 
   const [timer, setTimer] = useState<number>(56);
-
-  const handleChange = (otp: string) => setOtp(otp);
+  const [loading, setLoading] = useState(false);
+console.log("email",email)
+  const handleChange = (otp: string) => setOtp(Number(otp)); 
 
   const LoginClose = () => {
     dispatch(setIsForgetPassword(false));
@@ -30,6 +31,30 @@ const PasswordRecovery: React.FC = () => {
     dispatch(setIsRecoveryPassword(false));
     dispatch(setIsForgetPassword(true));
   };
+
+  const handleVerifyOtp = async () => {
+    setLoading(true);
+    if (!email || email.trim() === "") {
+      alert("Zəhmət olmasa, email daxil edin!");
+      setLoading(false);
+      return; 
+    }
+
+    try {
+      console.log("gonderilen" , email)
+      const response = await verifyOtp(email, otp);
+      console.log("OTP təsdiq olundu:", response);
+
+      dispatch(setIsRecoveryPassword(false));
+      dispatch(setIsForgetPassword(false));
+      dispatch(setIsLogin(true)); 
+
+    } catch (error) {
+      console.error("OTP təsdiq edilərkən xəta:", error);
+    } finally {
+      setLoading(false);
+    }
+};
 
   useEffect(() => {
     if (timer > 0) {
@@ -68,7 +93,7 @@ const PasswordRecovery: React.FC = () => {
           <OtpInput
             containerStyle={styles.otpInputContainerStyle}
             inputStyle={styles.otpInputStyle}
-            value={otp}
+            value={otp.toString()} // OTP dəyərini stringə çevirdik
             onChange={handleChange}
             numInputs={6}
             separator={<span style={{ width: 5 }}></span>}
@@ -83,7 +108,12 @@ const PasswordRecovery: React.FC = () => {
         </div>
 
         <div className={styles.send_button}>
-          <Button className={styles.send_btn} text="Təsdiqlə" />
+          <Button
+            className={styles.send_btn}
+            text={loading ? "Yüklenir..." : "Təsdiqlə"}
+            onClick={handleVerifyOtp}
+            disabled={loading}
+          />
         </div>
       </div>
     </div>

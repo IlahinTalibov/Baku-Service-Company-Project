@@ -22,6 +22,8 @@ interface BasketItem {
   quantity: number;
   discount_price: number;
   price: number;
+  cover_image:string;
+  name:string
 }
 
 interface BasketState {

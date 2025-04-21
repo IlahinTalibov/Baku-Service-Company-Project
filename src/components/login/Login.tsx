@@ -67,6 +67,7 @@ const Login = () => {
       const res = await LoginService.login(formValues);
 
       if (res.status) {
+        console.log("token",res.token)
         localStorage.setItem("BscToken", res.token);
         dispatch(setIsUser(true));
         navigate("/");

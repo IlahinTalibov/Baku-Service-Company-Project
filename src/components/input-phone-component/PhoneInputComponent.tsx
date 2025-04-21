@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import styles from "./PhoneInputComponent.module.scss";
-import { HomeProvider } from "../../pages/home/homeProvider/HomeProvider";
 import HomeServices from "../../pages/home/homeService/HomeService";
 
 interface PhoneInputProps {
@@ -8,7 +7,7 @@ interface PhoneInputProps {
   id: string;
   name: string;
   placeholder: string;
-  value: string;
+  value: string; 
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   selectedCode: string;
   onCodeChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
@@ -23,28 +22,24 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
   onChange,
   selectedCode,
   onCodeChange,
-
 }) => {
-
   const [phonePrefixes, setPhonePrefixes] = useState<string[]>([]);
 
-
-   useEffect(() => {
-      const fetchData = async () => {
-        try {
-          const res = await HomeServices.PhonePrefixData();
-          console.log(res, "PhonePrefixData");
-  
-          if (res.status && Array.isArray(res.data)) {
-            setPhonePrefixes(res.data);  
-          }
-        } catch (error) {
-          console.log(error, " data error");
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await HomeServices.PhonePrefixData();
+        if (res.status && Array.isArray(res.prefix)) {
+          // console.log(res)
+          setPhonePrefixes(res.prefix.map((item: any) => item.phone_code));
         }
-      };
-  
-      fetchData();
-    }, []);
+      } catch (error) {
+        // console.error("Telefon prefiks məlumatlarını alarkən xəta baş verdi:", error);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   return (
     <div className={styles.phoneInput}>
@@ -56,6 +51,7 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
           className={styles.phoneCodeSelect}
           value={selectedCode}
           onChange={onCodeChange}
+          name="number_prefix"
         >
           {phonePrefixes.map((code) => (
             <option key={code} value={code}>
@@ -69,8 +65,8 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
           name={name}
           placeholder={placeholder}
           className={styles.liveSupportFormInput}
-          value={value}
-          onChange={onChange}
+          value={value}  
+          onChange={onChange} 
         />
       </div>
     </div>
