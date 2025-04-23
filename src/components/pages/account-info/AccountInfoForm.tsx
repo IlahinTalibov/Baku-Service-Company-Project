@@ -3,6 +3,8 @@ import style from "./accountInfoComponent.module.scss";
 import InputComponent from "../../input/InputComponent";
 import PhoneInputComponent from "../../input-phone-component/PhoneInputComponent";
 import ProfileServices from "./profileService/ProfileService";
+import { Modal } from "antd"; // Ant Design Modal'ı import et
+import { AxiosError } from "axios";
 
 // ProfileData interface-inin burada təyin edilməsi
 interface ProfileData {
@@ -78,7 +80,7 @@ export default function AccountInfoForm() {
     const { currentPassword, newPassword, confirmPassword } = formValues;
 
     if (newPassword !== confirmPassword) {
-      alert("Yeni şifrə və şifrə təsdiqi eyni olmalıdır.");
+      showErrorModal("Yeni şifrə və şifrə təsdiqi eyni olmalıdır.");
       return;
     }
 
@@ -94,24 +96,50 @@ export default function AccountInfoForm() {
       confirm_password: formValues.confirmPassword,
       // phone_prefix: formValues.number_prefix,
       number_prefix: formValues.number_prefix,
-      password: formValues.currentPassword, 
+      password: formValues.currentPassword,
     };
 
     try {
-      console.log("profileData",profileData)
+      console.log("profileData", profileData)
       const response = await ProfileServices.UpdateProfile(profileData);
       console.log(response)
 
       if (response.success) {
-        alert(response.message);
+        // alert(response.message);
+        showSuccessModal(response.message)
       } else {
-        alert("Şəxsi məlumatları dəyişdirmək mümkün olmadı: " + response.message);
+        console.log(response.message)
+        showErrorModal(response.message);
+
+        // alert("Şəxsi məlumatları dəyişdirmək mümkün olmadı: " + response.message);
       }
     } catch (error) {
-      console.error("Xəta baş verdi:", error);
-      alert("Şəxsi məlumatlarınızı dəyişdirməkdə səhv baş verdi.");
+      if (error instanceof AxiosError) {
+        showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
+      } else {
+        // Eğer err başka bir türse, genel hata mesajı ver
+        showErrorModal("Bir hata oluştu.");
+      }
     }
   };
+
+  const showErrorModal = (message: string) => {
+    Modal.error({
+      title: "Xəta",
+      content: message,
+      onOk() { },
+    });
+
+  };
+  const showSuccessModal = (message: string) => {
+    Modal.success({
+      title: "Uğurlu",
+      content: message,
+      onOk() { },
+    });
+
+  };
+
 
   return (
     <div className={style.account_info_container}>

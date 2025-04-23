@@ -10,6 +10,7 @@ import {
   setIsRegister,
   setIsLogin,
   setIsForgetPassword,
+  setIsMessage,
 } from "../../redux/Slices/userSlice";
 import InputComponent from "../input/InputComponent";
 import PhoneInputComponent from "../input-phone-component/PhoneInputComponent";
@@ -17,11 +18,15 @@ import BackIcon from "../../assets/images/login/backIcon.png";
 import LoginService from "../../pages/login/loginService/LoginService";
 import LoadingComponent from "../LodingComponent/LoadingComponent";
 import { setIsUser } from "../../redux/Slices/userSlice";
+import ModalComponent from "../ui/modal-component/ModalComponent";
+import { Modal } from "antd"; // Ant Design Modal'ı import et
+import { AxiosError } from "axios";
 
 const Login = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isCheck, setIsCheck] = useState(false);
+  const [message, setMessage] = useState("")
   const [isShowPassword, setIsShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [formValues, setFormValues] = useState({
@@ -39,6 +44,10 @@ const Login = () => {
   };
   const ForgetPassword = () => {
     dispatch(setIsForgetPassword(true));
+    dispatch(setIsLogin(false));
+  };
+  const MessageNavigation = () => {
+    dispatch(setIsMessage(true));
     dispatch(setIsLogin(false));
   };
 
@@ -67,18 +76,35 @@ const Login = () => {
       const res = await LoginService.login(formValues);
 
       if (res.status) {
-        console.log("token",res.token)
+        console.log("token", res);
         localStorage.setItem("BscToken", res.token);
         dispatch(setIsUser(true));
         navigate("/");
       } else {
         console.log("Login failed, status not true");
+        showErrorModal(res.message);
       }
     } catch (err) {
-      console.error("Login error:", err); 
+      console.error("Login error:", err);
+
+      // Türü AxiosError olarak belirtmek
+      if (err instanceof AxiosError) {
+        showErrorModal(err?.response?.data?.message || "Bir hata oluştu.");
+      } else {
+        // Eğer err başka bir türse, genel hata mesajı ver
+        showErrorModal("Bir hata oluştu.");
+      }
     } finally {
       setLoading(false);
     }
+  };
+
+  const showErrorModal = (message: string) => {
+    Modal.error({
+      title: "Hata",
+      content: message,
+      onOk() { },
+    });
   };
 
   return (
@@ -184,6 +210,9 @@ const Login = () => {
           Qeydiyyatdan keçin
         </a>
       </p>
+
+      {/* {message && <ModalComponent title={""} subTitle=""  >salma</ModalComponent>}  */}
+
     </div>
   );
 };

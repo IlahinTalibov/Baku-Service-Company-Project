@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import styles from "./forgetPassword.module.scss";
-import { setIsForgetPassword, setIsLogin, setIsRecoveryPassword } from "../../redux/Slices/userSlice";
+import { setForgetPaswordEmail, setIsForgetPassword, setIsLogin, setIsRecoveryPassword } from "../../redux/Slices/userSlice";
 import BackIcon from "../../assets/images/login/backIcon.png";
 import Logo from "../../assets/images/login/LogoLogin.png";
 import CloseIcon from "../../assets/images/login/CloseButton.png";
@@ -11,7 +11,8 @@ import InputComponent from "../input/InputComponent";
 import Button from "../shared/Button/MainButton";
 import { sendForgetPassword } from "../../api/authApi";
 import PasswordRecovery from "../password-recovery/PasswordRecovery";  // PasswordRecovery import
-
+import { Modal } from "antd"; // Ant Design Modal'ı import et
+import { AxiosError } from "axios";
 const ForgetPassword = () => {
   const dispatch = useDispatch();
   const [formValues, setFormValues] = useState({
@@ -55,7 +56,8 @@ const ForgetPassword = () => {
     setLoading(true);
     const { email } = formValues;
     if (!email) {
-      alert("Zəhmət olmasa, e-poçt adresinizi daxil edin!");
+      // alert("");
+      showErrorModal("Zəhmət olmasa, e-poçt adresinizi daxil edin!")
       setLoading(false);
       return;
     }
@@ -64,14 +66,12 @@ const ForgetPassword = () => {
       const response = await sendForgetPassword(email);
       console.log("OTP göndərildi:", response);
 
-      // Assuming the response contains the email under `response.email`:
       const emailFromResponse = response.email;
 
-      // Set the email in the state
-      setResponseEmailData(emailFromResponse);
+      dispatch(setForgetPaswordEmail(emailFromResponse))
 
-      // Also set the responseData if needed for later use
-      console.log("emailFromResponse",emailFromResponse)
+      console.log("emailFromResponse", emailFromResponse)
+
       dispatch(setIsForgetPassword(false));
       dispatch(setIsRecoveryPassword(true));
 
@@ -82,6 +82,14 @@ const ForgetPassword = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const showErrorModal = (message: string) => {
+    Modal.error({
+      title: "Hata",
+      content: message,
+      onOk() { },
+    });
   };
 
   return (

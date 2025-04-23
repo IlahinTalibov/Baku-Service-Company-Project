@@ -12,6 +12,9 @@ import { AppDispatch } from "../../redux/store";
 import { useDispatch } from "react-redux";
 import { fetchBasketData } from "../../redux/Slices/BasketSlice";
 import BasketServices from "../basket/basketService/BasketService";
+import { Modal } from "antd"; // Ant Design Modal'ı import et
+import { AxiosError } from "axios";
+
 interface HomeProductCardProps {
   image: string;
   title: string;
@@ -50,7 +53,7 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
   useEffect(() => {
     setWishlistStatusState(wishlistStatus);
   }, [wishlistStatus]);
-  
+
   const dispatch = useDispatch<AppDispatch>();
   const handleAddToWishlist = async (id: number, event: React.MouseEvent) => {
     event.preventDefault();
@@ -65,11 +68,17 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       if (response.status) {
         setWishlistStatusState(response.add_type);
         dispatch(fetchFavorites());
+        showSuccessModal(response.message)
       } else {
         setWishlistStatusState(response.add_type);
       }
     } catch (error) {
       console.log("Wishlist zamanı xəta baş verdi:", error);
+      if (error instanceof AxiosError) {
+        showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
+      } else {
+        showErrorModal("Bir hata oluştu.");
+      }
     } finally {
       setLoading(false);
     }
@@ -84,11 +93,33 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       });
       dispatch(fetchBasketData());
       console.log(response, "Basket add");
+      showSuccessModal(response.message)
     } catch (error) {
       console.log("Basket add zamanı xəta baş verdi:", error);
+      if (error instanceof AxiosError) {
+        showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
+      } else {
+        showErrorModal("Bir hata oluştu.");
+      }
     } finally {
       setLoadingBasketAdd(false);
     }
+  };
+  const showSuccessModal = (message: string) => {
+    Modal.success({
+      title: "Uğurlu",
+      content: message,
+      onOk() { },
+    });
+
+  };
+  const showErrorModal = (message: string) => {
+    Modal.error({
+      title: "Xəta",
+      content: message,
+      onOk() { },
+    });
+
   };
 
   return (

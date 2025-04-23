@@ -3,11 +3,13 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: 16px;
+
   .backLogin {
     display: flex;
     align-items: center;
     gap: 12px;
     padding-left: 36px;
+
     .backLoginText {
       font-size: 16px;
       font-weight: 500;
@@ -15,6 +17,7 @@
       letter-spacing: 0.15px;
     }
   }
+
   .closeButton {
     display: flex;
     justify-content: flex-end;
@@ -34,18 +37,22 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+
     .backLogin {
       display: none;
     }
+
     .welcomeRegisterTitle {
       font-size: 24px;
       font-weight: 500;
       line-height: 32px;
       color: #000000;
     }
+
     .logoIcon {
       width: 240px;
     }
+
     .registerNowText {
       font-size: 16px;
       font-weight: 500;
@@ -53,6 +60,7 @@
       letter-spacing: 0.15px;
       display: flex;
       gap: 12px;
+
       .registerNowLink {
         font-size: 16px;
         font-weight: 500;
@@ -61,11 +69,13 @@
         color: #3983f4;
       }
     }
+
     .form {
       width: 100%;
       display: flex;
       flex-direction: column;
       gap: 24px;
+
       .send_button {
         .send_btn {
           background: #3983f4;
@@ -77,14 +87,17 @@
           justify-content: center;
         }
       }
+
       .checkBoxContainer {
         display: flex;
         width: 100%;
         gap: 4px;
+
         .checkBox {
           display: flex;
           gap: 10px;
           margin-bottom: 23px;
+
           .checkBoxImg {
             width: 24px;
             height: 24px;
@@ -96,6 +109,7 @@
             border: 2px solid #3983f4;
             cursor: pointer;
           }
+
           .checkBoxText {
             font-size: 16px;
             font-weight: 500;
@@ -103,6 +117,7 @@
             letter-spacing: 0.15px;
           }
         }
+
         .forgetPasswordBtn {
           font-size: 16px;
           font-weight: 500;
@@ -120,6 +135,7 @@
       line-height: 24px;
       letter-spacing: 0.15px;
       gap: 12px;
+
       .registerNowLink {
         font-size: 16px;
         font-weight: 500;
@@ -132,6 +148,7 @@
 }
 
 @media (max-width: 993px) {
+
   .closeButton,
   .backLogin {
     display: none !important;
@@ -144,6 +161,7 @@
 
     .welcomeRegisterContent {
       position: relative;
+
       .backLogin {
         position: absolute;
         display: block !important;
@@ -187,6 +205,7 @@
 
       .form {
         .checkBoxContainer {
+
           .forgetPasswordBtn,
           .checkBoxText {
             font-size: 15px;
@@ -200,4 +219,10 @@
       }
     }
   }
+}
+
+.errorMessage {
+  color: red;
+  font-size: 12px;
+  // margin-top: 5px;
 }

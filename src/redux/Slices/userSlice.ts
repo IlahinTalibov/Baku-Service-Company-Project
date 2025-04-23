@@ -7,6 +7,9 @@ interface UserState {
   isForgetPassword: boolean;
   isRecoveryPassword: boolean;
   isOtpVerified: boolean;
+  isModalMessage: boolean,
+  ForgetPasswordEmail: string
+
 }
 
 const initialState: UserState = {
@@ -16,6 +19,9 @@ const initialState: UserState = {
   isForgetPassword: false,
   isRecoveryPassword: false,
   isOtpVerified: false,
+  isModalMessage: false,
+  ForgetPasswordEmail: "",
+
 
 };
 
@@ -41,9 +47,15 @@ const userSlice = createSlice({
     setIsOtpVerified(state, action: PayloadAction<boolean>) {
       state.isOtpVerified = action.payload;
     },
+    setIsMessage(state, action: PayloadAction<boolean>) {
+      state.isModalMessage = action.payload;
+    },
+    setForgetPaswordEmail(state, action: PayloadAction<string>) {
+      state.ForgetPasswordEmail = action.payload;
+    },
 
   },
 });
 
-export const { setIsUser, setIsRegister, setIsLogin, setIsForgetPassword, setIsRecoveryPassword, setIsOtpVerified } = userSlice.actions;
+export const { setIsUser, setIsRegister, setIsLogin, setIsForgetPassword, setIsRecoveryPassword, setIsOtpVerified, setIsMessage, setForgetPaswordEmail } = userSlice.actions;
 export default userSlice.reducer;

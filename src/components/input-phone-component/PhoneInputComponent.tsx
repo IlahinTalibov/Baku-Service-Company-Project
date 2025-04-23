@@ -7,7 +7,9 @@ interface PhoneInputProps {
   id: string;
   name: string;
   placeholder: string;
-  value: string; 
+  value: string;
+  error?: string;
+
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   selectedCode: string;
   onCodeChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
@@ -22,6 +24,9 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
   onChange,
   selectedCode,
   onCodeChange,
+  error,
+
+
 }) => {
   const [phonePrefixes, setPhonePrefixes] = useState<string[]>([]);
 
@@ -59,16 +64,18 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
             </option>
           ))}
         </select>
+        {/* { prefixError} */}
         <input
           type="tel"
           id={id}
           name={name}
           placeholder={placeholder}
           className={styles.liveSupportFormInput}
-          value={value}  
-          onChange={onChange} 
+          value={value}
+          onChange={onChange}
         />
       </div>
+      {error && <p className={styles.errorMessage}>{error}</p>}
     </div>
   );
 };
