@@ -1,9 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import style from "../basket/basketPage.module.scss";
-import image from "../../assets/images/product-detail/productImg.png";
 import trashIcon from "../../assets/images/basket/TrashSimple.svg";
 import BasketServices from "../basket/basketService/BasketService";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import ReactLoading from "react-loading";
 import {
   decrementQuantity,
@@ -12,17 +11,23 @@ import {
   removeItem,
 } from "../../redux/Slices/BasketSlice";
 import { AppDispatch } from "../../redux/store";
+import { RootState } from "../../redux/store";
 
 type BasketItemsProps = {
   items: any[]; // items array type
 };
 
 const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { basketItems, status } = useSelector((state: RootState) => state.basket);
   const [loading, setLoading] = useState(false);
 
-  const dispatch = useDispatch<AppDispatch>();
+  useEffect(() => {
+    if (basketItems.length === 0) {
+      dispatch(fetchBasketData()); // Sepet verisi boşsa, API'den çek
+    }
+  }, [dispatch, basketItems.length]);
 
-  // Artırma işlemi
   const handleIncrement = async (id: number, quantity: number) => {
     try {
       await BasketServices.UpdateBasket({ product_id: id, quantity: quantity });
@@ -34,19 +39,17 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
 
   // Silme işlemi
   const DeletItem = async (id: number) => {
-    setLoading(true);
+    setLoading(true); // Loading işlemi başlasın
     try {
-      await BasketServices.DeleteBasket(id);
-      dispatch(fetchBasketData());
-      console.log("deleted item")
+      await BasketServices.DeleteBasket(id); // Sepeti sil
+      dispatch(fetchBasketData()); // Sepet verisini tekrar al
     } catch (err: any) {
       console.log(err, "err");
     } finally {
-      setLoading(false);
+      setLoading(false); // Loading işlemi bitti
     }
   };
 
-  // Azaltma işlemi
   const handleDecrement = async (id: number, quantity: number) => {
     try {
       if (quantity > 1) {
@@ -63,18 +66,15 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
     }
   };
 
-  // Silme işlemi
-  const handleRemove = (id: number) => {
-    dispatch(removeItem(id));
-  };
-
-  if (loading) {
+  // Eğer genel sepet verisi yükleniyorsa (loading)
+  if (status === "loading" || loading) {
     return (
       <div
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          height: "50vh", // Sayfa boyutuna göre
         }}
       >
         <ReactLoading
@@ -89,11 +89,7 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
 
   return (
     <div className={style.container_basket}>
-      {items.map((item) => {
-        // console.log("first",items)
-        // item.product eksikse, hatayı önleyelim
-      
-
+      {basketItems.map((item) => {
         return (
           <div key={item.id} className={style.basket_items}>
             <div className={style.basket_item}>
@@ -141,6 +137,7 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
                 <button
                   className={style.trash_btn}
                   onClick={() => DeletItem(item.id)}
+                  disabled={loading} // Silme işlemi yapılırken butonları devre dışı bırak
                 >
                   <img src={trashIcon} alt="trash" />
                 </button>

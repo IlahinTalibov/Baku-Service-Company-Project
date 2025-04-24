@@ -12,7 +12,7 @@ interface InputComponentProps {
   isPassword?: boolean;
   isShowPassword?: boolean;
   toggleShowPassword?: () => void;
-  error?: string
+  error?: string;
 }
 
 const InputComponent: React.FC<InputComponentProps> = ({
@@ -25,7 +25,8 @@ const InputComponent: React.FC<InputComponentProps> = ({
   isPassword = false,
   isShowPassword = false,
   toggleShowPassword,
-  error
+  error,
+ 
 
 }) => {
   return (
@@ -45,7 +46,12 @@ const InputComponent: React.FC<InputComponentProps> = ({
           </div>
         )}
       </div>
-      {error && <p className={styles.errorMessage}>{error}</p>}
+      {error ? <p className={`${styles.errorMessage} ${error ? styles.visible : styles.hidden}`}>{error}</p>
+      
+    
+    : <p style={{visibility: 'hidden'}}>em</p>
+    
+    }
     </div>
   );
 };

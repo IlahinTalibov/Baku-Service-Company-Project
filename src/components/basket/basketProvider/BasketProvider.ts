@@ -26,4 +26,7 @@ export class BasketProvider {
   static async getTotalBasket() {
     return await $axios.get($api("total_basket"));
   }
+  static async getFilials() {
+    return await $axios.get($api("get_filials"));
+  }
 }

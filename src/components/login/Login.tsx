@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import styles from "./login.module.scss";
 import { Link, useNavigate } from "react-router-dom";
 import CloseIcon from "../../assets/images/login/CloseButton.png";
@@ -13,23 +13,26 @@ import {
   setIsMessage,
 } from "../../redux/Slices/userSlice";
 import InputComponent from "../input/InputComponent";
-import PhoneInputComponent from "../input-phone-component/PhoneInputComponent";
 import BackIcon from "../../assets/images/login/backIcon.png";
 import LoginService from "../../pages/login/loginService/LoginService";
 import LoadingComponent from "../LodingComponent/LoadingComponent";
 import { setIsUser } from "../../redux/Slices/userSlice";
-import ModalComponent from "../ui/modal-component/ModalComponent";
-import { Modal } from "antd"; // Ant Design Modal'ı import et
+import { Modal } from "antd";
 import { AxiosError } from "axios";
 
 const Login = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isCheck, setIsCheck] = useState(false);
-  const [message, setMessage] = useState("")
+  const [message, setMessage] = useState("");
   const [isShowPassword, setIsShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [formValues, setFormValues] = useState({
+    email: "",
+    password: "",
+  });
+
+  const [errorMessages, setErrorMessages] = useState({
     email: "",
     password: "",
   });
@@ -70,29 +73,52 @@ const Login = () => {
   };
 
   const login = async () => {
+    // Clear previous errors
+    setErrorMessages({
+      email: "",
+      password: "",
+    });
+
     setLoading(true);
     try {
-      console.log(formValues);
       const res = await LoginService.login(formValues);
 
       if (res.status) {
-        console.log("token", res);
         localStorage.setItem("BscToken", res.token);
         dispatch(setIsUser(true));
         navigate("/");
-      } else {
-        console.log("Login failed, status not true");
-        showErrorModal(res.message);
       }
     } catch (err) {
-      console.error("Login error:", err);
-
-      // Türü AxiosError olarak belirtmek
       if (err instanceof AxiosError) {
-        showErrorModal(err?.response?.data?.message || "Bir hata oluştu.");
+        const errorData = err.response?.data;
+
+        // Handle field-specific errors from backend
+        if (errorData?.errors) {
+          setErrorMessages({
+            email: errorData.errors.email ? errorData.errors.email[0] : "",
+            password: errorData.errors.password ? errorData.errors.password[0] : "",
+          });
+        }
+        // Handle single error message format (as shown in your image)
+        else if (errorData?.message) {
+          if (errorData.message.includes("sifre")) {
+            setErrorMessages(prev => ({
+              ...prev,
+              password: errorData.message
+            }));
+          } else if (errorData.message.includes("email")) {
+            setErrorMessages(prev => ({
+              ...prev,
+              email: errorData.message
+            }));
+          } else {
+            showErrorModal(errorData.message);
+          }
+        } else {
+          showErrorModal("Xəta baş verdi");
+        }
       } else {
-        // Eğer err başka bir türse, genel hata mesajı ver
-        showErrorModal("Bir hata oluştu.");
+        showErrorModal("Xəta baş verdi");
       }
     } finally {
       setLoading(false);
@@ -103,7 +129,7 @@ const Login = () => {
     Modal.error({
       title: "Hata",
       content: message,
-      onOk() { },
+      onOk() {},
     });
   };
 
@@ -150,16 +176,6 @@ const Login = () => {
             </Link>
           </div>
           <form action="" className={styles.form}>
-            {/* <PhoneInputComponent
-              label="Nömrə"
-              id="phone"
-              name="phone"
-              placeholder="00 000 00 00"
-              value={formValues.phone}
-              onChange={handleInputChange}
-              selectedCode={formValues.countryCode}
-              onCodeChange={handleInputChange}
-            /> */}
             <InputComponent
               label="Email"
               type="text"
@@ -167,7 +183,9 @@ const Login = () => {
               placeholder="Email"
               value={formValues.email}
               onChange={handleInputChange}
+              error={errorMessages.email}
             />
+
             <InputComponent
               label="Şifrə"
               type="password"
@@ -178,6 +196,7 @@ const Login = () => {
               toggleShowPassword={() => setIsShowPassword(!isShowPassword)}
               value={formValues.password}
               onChange={handleInputChange}
+              error={errorMessages.password}
             />
             <div className={styles.checkBoxContainer}>
               <div className={styles.checkBox}>
@@ -210,9 +229,6 @@ const Login = () => {
           Qeydiyyatdan keçin
         </a>
       </p>
-
-      {/* {message && <ModalComponent title={""} subTitle=""  >salma</ModalComponent>}  */}
-
     </div>
   );
 };

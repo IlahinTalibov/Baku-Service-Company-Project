@@ -177,7 +177,7 @@ const Register = () => {
                 placeholder="Ad"
                 value={formValues.name}
                 onChange={handleInputChange}
-               error={errorMessages.name}
+                error={errorMessages.name}
               />
 
               <InputComponent

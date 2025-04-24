@@ -1,0 +1,22 @@
+
+import $axios from "../../../../api/accessories";
+import { $api } from "../../../../api/api";
+
+export class ServicesProvider {
+    static async getSelectedServices() {
+        const language = "en";
+
+        const headers = {
+            "Accept-Language": language,
+        };
+
+        try {
+            const response = await $axios.get($api("selected_services"), { headers });
+            console.log("Response received:", response);
+            return response;
+        } catch (error) {
+            console.error("API request error:", error);
+            throw error;
+        }
+    }
+}

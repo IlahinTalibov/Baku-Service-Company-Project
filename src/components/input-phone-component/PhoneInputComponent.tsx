@@ -46,6 +46,7 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
     fetchData();
   }, []);
 
+
   return (
     <div className={styles.phoneInput}>
       <label className={styles.labelInput} htmlFor={id}>
@@ -75,8 +76,12 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
           onChange={onChange}
         />
       </div>
-      {error && <p className={styles.errorMessage}>{error}</p>}
-    </div>
+      {error ? <p className={`${styles.errorMessage} ${error ? styles.visible : styles.hidden}`}>{error}</p>
+
+
+        : <p style={{ visibility: 'hidden' }}>em</p>
+
+      }    </div>
   );
 };
 

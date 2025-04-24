@@ -68,7 +68,7 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       if (response.status) {
         setWishlistStatusState(response.add_type);
         dispatch(fetchFavorites());
-        showSuccessModal(response.message)
+        // showSuccessModal(response.message)
       } else {
         setWishlistStatusState(response.add_type);
       }
@@ -93,7 +93,7 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       });
       dispatch(fetchBasketData());
       console.log(response, "Basket add");
-      showSuccessModal(response.message)
+      
     } catch (error) {
       console.log("Basket add zamanı xəta baş verdi:", error);
       if (error instanceof AxiosError) {

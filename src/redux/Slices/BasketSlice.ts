@@ -1,8 +1,8 @@
-// basketSlice.ts
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import BasketServices from "../../components/basket/basketService/BasketService";
 import { IProductDetail } from "../../components/product-detail-component/type/Type";
 
+// Sepet verisini almak için kullanılan async thunk
 export const fetchBasketData = createAsyncThunk(
   "basket/fetchBasketData",
   async (_, { rejectWithValue }) => {
@@ -22,8 +22,8 @@ interface BasketItem {
   quantity: number;
   discount_price: number;
   price: number;
-  cover_image:string;
-  name:string
+  cover_image: string;
+  name: string;
 }
 
 interface BasketState {
@@ -46,43 +46,64 @@ const basketSlice = createSlice({
   name: "basket",
   initialState,
   reducers: {
-    incrementQuantity(state, action) {
-      const item = state.basketItems.find(
-        (item) => item.id === action.payload
+    // Sepete yeni bir ürün eklemek için kullanılır
+    addItem(state, action) {
+      const newItem = action.payload; // Gelen ürün
+      const existingItem = state.basketItems.find(item => item.id === newItem.id);
+
+      if (existingItem) {
+        // Eğer ürün zaten sepette varsa, sadece miktarı artır
+        existingItem.quantity += newItem.quantity;
+      } else {
+        // Eğer ürün sepetin içinde yoksa, yeni ürünü sepete ekle
+        state.basketItems.push(newItem);
+      }
+
+      // Sepet toplamlarını güncelle
+      state.totalQuantity = state.basketItems.reduce(
+        (total, item) => total + item.quantity,
+        0
       );
+
+      state.totalPrice = state.basketItems.reduce(
+        (total, item) => total + (item.discount_price || item.price) * item.quantity,
+        0
+      );
+    },
+
+    incrementQuantity(state, action) {
+      const item = state.basketItems.find((item) => item.id === action.payload);
       if (item) {
         item.quantity += 1;
       }
-      // Ümumi miqdarı yenilə
       state.totalQuantity = state.basketItems.reduce(
         (total, item) => total + item.quantity,
         0
       );
     },
+
     decrementQuantity(state, action) {
-      const item = state.basketItems.find(
-        (item) => item.id === action.payload
-      );
+      const item = state.basketItems.find((item) => item.id === action.payload);
       if (item && item.quantity > 1) {
         item.quantity -= 1;
       }
-      // Ümumi miqdarı yenilə
       state.totalQuantity = state.basketItems.reduce(
         (total, item) => total + item.quantity,
         0
       );
     },
+
     removeItem(state, action) {
       state.basketItems = state.basketItems.filter(
         (item) => item.product_id !== action.payload
       );
-      // Ümumi miqdarı yenilə
       state.totalQuantity = state.basketItems.reduce(
         (total, item) => total + item.quantity,
         0
       );
     },
   },
+  
   extraReducers: (builder) => {
     builder
       .addCase(fetchBasketData.pending, (state) => {
@@ -93,13 +114,11 @@ const basketSlice = createSlice({
         state.status = "succeeded";
         state.basketItems = action.payload;
 
-        // Ümumi miqdarı yenilə
         state.totalQuantity = action.payload.reduce(
           (total: number, item: BasketItem) => total + item.quantity,
           0
         );
 
-        // Ümumi məbləği yenilə
         state.totalPrice = action.payload.reduce(
           (total: number, item: BasketItem) => {
             return total + (item.discount_price || item.price) * item.quantity;
@@ -114,6 +133,5 @@ const basketSlice = createSlice({
   },
 });
 
-export const { incrementQuantity, decrementQuantity, removeItem } =
-  basketSlice.actions;
+export const { addItem, incrementQuantity, decrementQuantity, removeItem } = basketSlice.actions;
 export default basketSlice.reducer;
