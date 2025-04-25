@@ -1,155 +1,153 @@
 import { RouteObject } from "react-router-dom";
-import Home from "../pages/home/Home";
 import MainRoot from "../components/roots/main-root/MainRoot";
+import Home from "../pages/home/Home";
 import About from "../pages/about/About";
 import Contact from "../pages/contact/Contact";
 import Terms from "../pages/terms/Terms";
-import Products from "../pages/products/Products";
+import ProductsPage from "../components/pages/products/ProductsPage";
 import ProductDetail from "../components/product-detail/ProductDetail";
-import LoginScreen from "../pages/login/LoginScreen";
 import BasketPage from "../components/basket/BasketPage";
 import OrderHistory from "../components/pages/order-history/OrderHistory";
 import ElectronicApplication from "../components/pages/electronic-application/ElectronicApplication";
 import AccountInfoComponent from "../components/pages/account-info/AccountInfoComponent";
-import VacancyDetail from "../components/pages/vacancies/vacancyDetail/VacancyDetail";
-import VacancyApply from "../pages/vacancyAplly/VacancyApply";
 import Career from "../pages/career/Career";
+import VacancyDetail from "../components/pages/vacancies/vacancyDetail/VacancyDetail";
 import ServiceOrders from "../pages/serviceOrders/ServiceOrders";
 import Campaigns from "../pages/campaigns/Campaigns";
+import Campaign from "../pages/campaigns/Campagin";
 import Blog from "../pages/blog/Blog";
+import BlogDetail from "../pages/blogDetail/BlogDetail";
 import VideoTutorials from "../pages/videoTutorials/VideoTutorials";
 import ServiceSolutions from "../pages/serviceSolutions/ServiceSolutions";
 import WarrantyTerms from "../pages/warrantyTerms/WarrantyTerms";
+import Services from "../pages/services/Services";
+import ItemRepair from "../pages/services/ItemRepair";
+import Favorites from "../pages/favorites/Favorites";
+import LoginScreen from "../pages/login/LoginScreen";
+import VacancyApply from "../pages/vacancyAplly/VacancyApply";
 import CancelOrder from "../pages/cancelOrder/CancelOrder";
 import Exit from "../pages/exit/Exit";
 import CompleteOrder from "../pages/completeOrder/CompleteOrder";
-import Services from "../pages/services/Services";
-import ItemRepair from "../pages/services/ItemRepair";
-import ProductsPage from "../components/pages/products/ProductsPage";
-import Favorites from "../pages/favorites/Favorites";
-import BlogDetail from "../pages/blogDetail/BlogDetail";
-import HomeProductCard from "../components/product-card-home/HomeProductCard";
-import Campaign from "../pages/campaigns/Campagin";
 
 const ROUTES: RouteObject[] = [
   {
     path: "/",
-    element: MainRoot(),
+    element: <MainRoot />,
     children: [
       {
         path: "",
-        element: Home(),
+        element: <Home />,
       },
       {
         path: "/about",
-        element: About(),
+        element: <About />,
       },
       {
         path: "/contact",
-        element: Contact(),
+        element: <Contact />,
       },
       {
         path: "/terms",
-        element: Terms(),
+        element: <Terms />,
       },
       {
         path: "/products",
-        element: ProductsPage(),
+        element: <ProductsPage />,
       },
       {
         path: "/productDetail/:productId",
-        element: ProductDetail(),
+        element: <ProductDetail />,
       },
       {
         path: "/basket",
-        element: BasketPage(),
+        element: <BasketPage />,
       },
       {
         path: "/orders",
-        element: OrderHistory(),
+        element: <OrderHistory />,
       },
       {
         path: "/applyService",
-        element: ElectronicApplication(),
+        element: <ElectronicApplication />,
       },
       {
         path: "/accountInfo",
-        element: AccountInfoComponent(),
+        element: <AccountInfoComponent />,
       },
       {
         path: "/career",
-        element: Career(),
+        element: <Career />,
       },
 
       {
         path: "/career/detail/:id",
-        element: VacancyDetail(),
+        element: <VacancyDetail />,
       },
       {
         path: "/serviceOrders",
-        element: ServiceOrders(),
+        element: <ServiceOrders />,
       },
       {
         path: "/campaigns/:id",
-        element: Campaigns(),
+        element: <Campaigns />,
       },
       {
         path: "/campaigns",
-        element: Campaign(),
+        element: <Campaign />,
       },
       {
         path: "/blog",
-        element: Blog(),
+        element: <Blog />,
       },
       {
         path: "/blogDetail/:id",
-        element: BlogDetail(),
+        element: <BlogDetail />,
       },
       {
         path: "/videoTutorials",
-        element: VideoTutorials(),
+        element: <VideoTutorials />,
       },
       {
         path: "/serviceSolutions",
-        element: ServiceSolutions(),
+        element: <ServiceSolutions />,
       },
       {
         path: "/warrantyTerms",
-        element: WarrantyTerms(),
+        element: <WarrantyTerms />,
       },
       {
         path: "/services",
-        element: Services(),
+        element: <Services />,
       },
       {
         path: "/itemRepair/:id",
-        element: ItemRepair(),
+        element: <ItemRepair />,
       },
       {
         path: "/favourites",
-        element: Favorites(),
+        element: <Favorites />,
       },
     ],
   },
   {
     path: "/login",
-    element: LoginScreen(),
+    element: <LoginScreen />,
   },
   {
     path: "/career/apply/:id",
-    element: VacancyApply(),
+    element: <VacancyApply />,
   },
   {
     path: "/cancelOrder",
-    element: CancelOrder(),
+    element: <CancelOrder />,
   },
   {
     path: "/exit",
-    element: Exit(),
+    element: <Exit />,
   },
   {
     path: "/completeOrder",
-    element: CompleteOrder(),
+    element: <CompleteOrder />,
   },
 ];
 

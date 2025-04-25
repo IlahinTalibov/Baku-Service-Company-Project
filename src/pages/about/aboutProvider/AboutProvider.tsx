@@ -3,6 +3,6 @@ import { $api } from "../../../api/api";
 
 export class AboutProvider {
     static async getAbout() {
-        return await $axios.post($api("get_about"));
+        return await $axios.get($api("get_about"));
     }
 }
