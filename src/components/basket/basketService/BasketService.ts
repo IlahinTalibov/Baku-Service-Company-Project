@@ -25,4 +25,8 @@ export default class BasketServices {
     const res = await BasketProvider.getTotalBasket();
     return res.data;
   }
+  static async AllFilials(){
+    const res=await BasketProvider.getFilials()
+    return res
+  }
 }

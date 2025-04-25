@@ -1,11 +1,23 @@
+import React, { useEffect } from "react";
 import FactsCounterSection from "../../components/facts-counter-section/FactsCounterSection";
 import AboutImages from "../../components/pages/about/AboutImages";
 import ProfessionalService from "../../components/pages/about/ProfessionalService";
 import ContactSection from "../../components/shared/Contact/ContactSection";
 import about_texts from "../../constants/aboutText";
 import styles from "./About.module.scss";
+import AboutServices from "./AboutServices/AboutServices";
 
 const About = () => {
+  const fetchData = async () => {
+    try {
+      const response = await AboutServices.allAbout(); 
+      console.log("about", response.data); // response.data istifadə edin
+    } catch (error) {
+      console.error("Error fetching data", error);
+    }
+  };
+
+
   return (
     <div id={styles.about_page}>
       <section className={styles.our_mission}>
@@ -33,4 +45,4 @@ const About = () => {
   );
 };
 
-export default About;
+export default About; // Default eksport əlavə edildi

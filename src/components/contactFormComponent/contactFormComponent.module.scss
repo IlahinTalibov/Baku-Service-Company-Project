@@ -66,3 +66,21 @@
     }
   }
 }
+
+.errorMessage {
+  visibility: hidden;
+  transition: visibility 0.3s ease-in-out;
+}
+
+.visible {
+  visibility: visible;
+  color: red;
+  font-size: 11px;
+  // line-height: 18px;
+ 
+
+}
+
+.hidden {
+  visibility: hidden;
+}

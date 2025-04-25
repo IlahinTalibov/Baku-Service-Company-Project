@@ -11,12 +11,22 @@ import CloseIcon from "../../assets/images/login/CloseButton.png";
 import Logo from "../../assets/images/header/icons/LogoDropDownpng.png";
 import CheckBox from "../../assets/images/login/checkBox.png";
 import { Link } from "react-router-dom";
+import { error } from "console";
 
 const Register = () => {
   const dispach = useDispatch();
   const [isCheck, setIsCheck] = useState(false);
   const [isShowPassword, setIsShowPassword] = useState(false);
   const [isShowRepeatPassword, setIsShowRepeatPassword] = useState(false);
+  const [errorMessages, setErrorMessages] = useState({
+    name: "",
+    email: "",
+    number: "",
+    password: "",
+    confirmPassword: "",
+    number_prefix: ""
+  });
+
 
   const [formValues, setFormValues] = useState({
     name: "",
@@ -48,8 +58,20 @@ const Register = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    setErrorMessages({
+      name: "",
+      email: "",
+      number: "",
+      password: "",
+      confirmPassword: "",
+      number_prefix: ""
+    });
+
     if (formValues.password !== formValues.confirmPassword) {
-      alert("Şifrələr uyğun deyil!");
+      setErrorMessages(prev => ({
+        ...prev,
+        confirmPassword: "Şifrələr uyğun deyil!"
+      }));
       return;
     }
 
@@ -59,23 +81,16 @@ const Register = () => {
     }
 
     try {
-      // const countryCode = parseInt(formValues.number_prefix.replace(/\D/g, '')); // Ölkə kodunu tək rəqəm olaraq göndəririk
-
-      // Burada countryCode ve phone ayrı ayrı göndərilir.
       const userData = {
         name: formValues.name.trim(),
         email: formValues.email.trim(),
         number: formValues.number,
-        // countryCode:countryCode,
-        number_prefix: parseInt(formValues.number_prefix.concat("+", "")),
+        number_prefix: parseInt(formValues.number_prefix),
         password: formValues.password,
         confirm_password: formValues.confirmPassword,
       };
 
-      console.log("Sending data:", userData);
-
       const result = await registerUser(userData);
-      console.log("Qeydiyyat uğurludur:", result);
 
       setFormValues({
         name: "",
@@ -86,13 +101,29 @@ const Register = () => {
         confirmPassword: "",
       });
 
-      alert("Qeydiyyat uğurla tamamlandı!");
-      OtpVerification()
+      RegisterNavigation();
+
     } catch (error: any) {
       console.error("Qeydiyyat zamanı xəta:", error);
-      alert("Qeydiyyat zamanı xəta baş verdi.");
+
+      if (error.response && error.response.status === 422) {
+        const backendErrors = error.response.data.errors;
+        setErrorMessages({
+          name: backendErrors.name ? backendErrors.name[0] : "",
+          email: backendErrors.email ? backendErrors.email[0] : "",
+          number: backendErrors.number ? backendErrors.number[0] : "",
+          password: backendErrors.password ? backendErrors.password[0] : "",
+          confirmPassword: backendErrors.confirm_password ? backendErrors.confirm_password[0] : "",
+          number_prefix: backendErrors.number_prefix ? backendErrors.number_prefix[0] : ""
+        });
+      } else {
+        console.log("Xəta məlumatı:", error);
+        alert("Qeydiyyat zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.");
+      }
     }
   };
+
+
 
   const LoginClose = () => {
     dispach(setIsRegister(false));
@@ -104,11 +135,11 @@ const Register = () => {
     dispach(setIsLogin(true));
   };
 
-  
-    const OtpVerification = () => {
-      dispach(setIsOtpVerified(true));
-      dispach(setIsRegister(false));
-    };
+
+  const OtpVerification = () => {
+    dispach(setIsOtpVerified(true));
+    dispach(setIsRegister(false));
+  };
 
   return (
     <>
@@ -146,7 +177,9 @@ const Register = () => {
                 placeholder="Ad"
                 value={formValues.name}
                 onChange={handleInputChange}
+                error={errorMessages.name}
               />
+
               <InputComponent
                 label="E-poçt"
                 type="email"
@@ -154,6 +187,7 @@ const Register = () => {
                 placeholder="example@gmail.com"
                 value={formValues.email}
                 onChange={handleInputChange}
+                error={errorMessages.email}
               />
             </div>
             <PhoneInputComponent
@@ -162,9 +196,10 @@ const Register = () => {
               name="number"
               placeholder="00 000 00 00"
               value={formValues.number}
-              onChange={handleNumberInputChange}
+              onChange={handleInputChange}
               selectedCode={formValues.number_prefix}
               onCodeChange={handleInputChange}
+              error={errorMessages.number_prefix && errorMessages.number}
             />
             <div className={styles.formFlexRow} style={{ display: "flex", gap: 10 }}>
               <InputComponent
@@ -177,6 +212,7 @@ const Register = () => {
                 toggleShowPassword={() => setIsShowPassword(!isShowPassword)}
                 value={formValues.password}
                 onChange={handleInputChange}
+                error={errorMessages.password}
               />
               <InputComponent
                 label="Təkrar şifrə"
@@ -188,6 +224,7 @@ const Register = () => {
                 toggleShowPassword={() => setIsShowRepeatPassword(!isShowRepeatPassword)}
                 value={formValues.confirmPassword}
                 onChange={handleInputChange}
+                error={errorMessages.confirmPassword}
               />
             </div>
             <div className={styles.checkBoxContainer}>

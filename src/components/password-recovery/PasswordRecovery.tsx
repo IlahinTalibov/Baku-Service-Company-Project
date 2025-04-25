@@ -4,22 +4,25 @@ import { setIsForgetPassword, setIsLogin, setIsRecoveryPassword } from "../../re
 import BackIcon from "../../assets/images/login/backIcon.png";
 import Logo from "../../assets/images/login/LogoLogin.png";
 import CloseIcon from "../../assets/images/login/CloseButton.png";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { OtpInput } from "reactjs-otp-input";
 import { Link } from "react-router-dom";
 import Button from "../shared/Button/MainButton";
 import { verifyOtp } from "../../api/authApi";
 
 interface propsTypes {
-email?: string
+  email?: string
 }
-const PasswordRecovery: React.FC<propsTypes> = ({email}) => {
+const PasswordRecovery: React.FC<propsTypes> = () => {
   const dispatch = useDispatch();
-  const [otp, setOtp] = useState<number>(0); 
+  const [otp, setOtp] = useState<number>(0);
   const [timer, setTimer] = useState<number>(56);
   const [loading, setLoading] = useState(false);
-console.log("email",email)
-  const handleChange = (otp: string) => setOtp(Number(otp)); 
+  const email = useSelector((state: any) => state.user.ForgetPasswordEmail);
+
+  console.log("email", email)
+
+  const handleChange = (otp: string) => setOtp(Number(otp));
 
   const LoginClose = () => {
     dispatch(setIsForgetPassword(false));
@@ -37,24 +40,24 @@ console.log("email",email)
     if (!email || email.trim() === "") {
       alert("Zəhmət olmasa, email daxil edin!");
       setLoading(false);
-      return; 
+      return;
     }
 
     try {
-      console.log("gonderilen" , email)
+      console.log("gonderilen", email)
       const response = await verifyOtp(email, otp);
       console.log("OTP təsdiq olundu:", response);
 
       dispatch(setIsRecoveryPassword(false));
       dispatch(setIsForgetPassword(false));
-      dispatch(setIsLogin(true)); 
+      dispatch(setIsLogin(true));
 
     } catch (error) {
       console.error("OTP təsdiq edilərkən xəta:", error);
     } finally {
       setLoading(false);
     }
-};
+  };
 
   useEffect(() => {
     if (timer > 0) {

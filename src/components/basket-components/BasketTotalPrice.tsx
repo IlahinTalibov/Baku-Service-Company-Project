@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import style from "../basket/basketPage.module.scss";
 import { Link } from "react-router-dom";
 import CheckBox from "../../assets/images/login/checkBox.png";
@@ -6,50 +6,63 @@ import CheckBox from "../../assets/images/login/checkBox.png";
 interface BasketTotalPriceProps {
   isAggreementTrue: boolean;
   toggleAggreement: () => void;
+  basketItems: any[]; // basketItems prop olarak alınıyor
 }
 
 export default function BasketTotalPrice({
   toggleAggreement,
   isAggreementTrue,
-}: BasketTotalPriceProps) {
+  basketItems,
+}: BasketTotalPriceProps) 
+
+{
+  // const [updatedItems, setUpdatedItems] = useState(basketItems);
+  // useEffect(() => {
+  //   setUpdatedItems(basketItems);
+  // }, [basketItems]);
   return (
     <div className={style.basket_common_cont}>
       <h1>Ümumi</h1>
 
       <div className={style.price_content}>
         <hr />
-        <div className={style.item_total_price}>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-            }}
-          >
-            <p className={style.product_title}>
-              Buxarlı bişiricilər üçün təmizlik və qulluq dəsti
-            </p>
-            <div style={{ textAlign: "end", width: "100%" }}>
-              <p className={style.discount_text_total}>20.48 azn</p>
-              <p className={style.product_price}> 6.48 azn</p>
-            </div>
-          </div>
+        {basketItems.map((Item, index) => {
+          return (
+            <div className={style.item_total_price} key={index}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                }}
+              >
+                <p className={style.product_title}>
+                  {Item.name}
+                </p>
+                <div style={{ textAlign: "end", width: "100%" }}>
+                  <p className={style.discount_text_total}>
+                    {Item.discount_price ? `${Item.discount_price} azn` : ''}
+                  </p>
+                  <p className={style.product_price}>{Item.price} azn</p>
+                </div>
+              </div>
 
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              textAlign: "end",
-            }}
-          >
-            <p className={style.product_title}>Çatdırlma</p>
-            <span className={style.product_price}>5.00 azn</span>
-          </div>
-        </div>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  textAlign: "end",
+                }}
+              >
+                <p className={style.product_title}>Çatdırlma</p>
+                <span className={style.product_price}>5.00 azn</span>
+              </div>
+            </div>
+          );
+        })}
 
         <div className={style.discounts_container}>
           <div className={style.discount_blue_cont}>
             <p>Endirim</p>
-
             <p>-14.00 azn</p>
           </div>
           <div
@@ -57,13 +70,11 @@ export default function BasketTotalPrice({
             style={{ backgroundColor: "#C0DCFD" }}
           >
             <p>Endirim kodu</p>
-
             <p>-14.00 azn</p>
           </div>
 
           <div className={style.total_price}>
             <p>Cəmi</p>
-
             <span>6.48 azn</span>
           </div>
         </div>

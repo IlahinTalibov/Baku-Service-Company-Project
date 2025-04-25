@@ -10,4 +10,4 @@ export default class LoginService{
         const res = await LoginProvider.postLogout();
         return res.data;
       }
-}
+} 

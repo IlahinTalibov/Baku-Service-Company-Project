@@ -25,7 +25,7 @@ import HeaderDropdownProducts from "../../components/header/header-dropdown/Head
 import HeaderDropDownMobile from "../../components/header/header-dropdown-mobile/HeaderDropDownMobile";
 import { Flex } from "antd";
 import { fetchFavorites, selectFavorites } from "../../redux/Slices/FavoriteSlice";
-
+import HeaderProductCategories from "./headerServices/HeaderServices";
 const lang = [
   {
     id: 1,
@@ -78,12 +78,14 @@ const Header: React.FC = () => {
   const [isBasketOpen, setIsBasketOpen] = useState(false);
   const [navlinks, setNavlinks] = useState<boolean>(false);
   const [showMore, setShowMore] = useState(false);
+  const [categories, setCategories] = useState<any[]>([]);  // `any[]` tipi, çünki gələn data-nın strukturu məlum deyil
+
   const navbarRef = useRef<HTMLDivElement>(null);
   const otherLinksRef = useRef<HTMLUListElement>(null);
   const totalQuantity = useSelector(
     (state: RootState) => state.basket.totalQuantity
   );
-  const favorites = useSelector((state: RootState) => state.favorites.favorites); 
+  const favorites = useSelector((state: RootState) => state.favorites.favorites);
   const handleLanguageSelect = (lang: {
     id: number;
     lang: string;
@@ -92,6 +94,22 @@ const Header: React.FC = () => {
     setSelectedLanguage(lang);
     setIsDropdownOpen(false);
   };
+
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const data = await HeaderProductCategories.AllHeaderProductCategories();
+        console.log("HeaderProductCategories data:", data.data.data);
+        setCategories(data.data.data);
+
+      } catch (error) {
+        console.error("Məlumat alınmadı:", error);
+      }
+    };
+
+    fetchData();
+  }, []);
 
 
 
@@ -254,11 +272,10 @@ const Header: React.FC = () => {
             </div>
             <div
               ref={navbarRef}
-              className={`${
-                mobileNavbar
-                  ? `${styles.navbar} ${styles.open} `
-                  : styles.navbar
-              }`}
+              className={`${mobileNavbar
+                ? `${styles.navbar} ${styles.open} `
+                : styles.navbar
+                }`}
             >
               <ul className={styles.navlink_lists}>
                 {mobileNavbar ? (
@@ -353,8 +370,7 @@ const Header: React.FC = () => {
                             <NavLink
                               onClick={() => setShowMore(false)}
                               className={({ isActive }) =>
-                                `${styles.link} ${
-                                  isActive ? styles.active : ""
+                                `${styles.link} ${isActive ? styles.active : ""
                                 }`
                               }
                               to={nav.path}
@@ -452,7 +468,7 @@ const Header: React.FC = () => {
                   <img src={search_icon} alt="search" />
                 </div>
                 <div className={styles.icon_box}>
-                <div
+                  <div
                     style={{
                       position: "absolute",
                       top: 0,
@@ -469,7 +485,7 @@ const Header: React.FC = () => {
                     <p
                       style={{
                         color: "#fff",
-                        fontSize:12,
+                        fontSize: 12,
                       }}
                     >
                       {favorites.length}
@@ -500,7 +516,7 @@ const Header: React.FC = () => {
                     <p
                       style={{
                         color: "#fff",
-                        fontSize:12,
+                        fontSize: 12,
                       }}
                     >
                       {totalQuantity}
