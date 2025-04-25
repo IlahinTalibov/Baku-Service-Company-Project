@@ -65,7 +65,7 @@ export default function BasketDrawer({
       setLoading(true);
       try {
         const res = await BasketServices.TotalBasket();
-        setTotalPrice(res.data.total);
+        setTotalPrice(res.data);
       } catch (err: any) {
         console.log(err, "err");
       } finally {

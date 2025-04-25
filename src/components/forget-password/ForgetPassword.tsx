@@ -112,7 +112,7 @@ const ForgetPassword = () => {
         <p className={styles.forgetPasswordText}>
           Qeydiyyatdan keçdiyiniz e-poçt adresini zəhmət olmas qeyd edin
         </p>
-        <PhoneInputComponent
+        {/* <PhoneInputComponent
           label="Nömrə"
           id="phone"
           name="phone"
@@ -122,7 +122,7 @@ const ForgetPassword = () => {
           selectedCode={formValues.countryCode}
           onCodeChange={handleInputChange}
         />
-        <p className={styles.andOr}>Və ya</p>
+        <p className={styles.andOr}>Və ya</p> */}
         <InputComponent
           label="E-poçt"
           type="email"

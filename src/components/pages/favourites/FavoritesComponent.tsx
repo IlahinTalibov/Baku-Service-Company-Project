@@ -34,7 +34,7 @@ const FavoritesComponent = () => {
       const response = await HomeServices.removeFromWishlist(productId);
 
       if (response.status === true) {
-        setFavorites(prevFavorites =>
+        setFavorites((prevFavorites) =>
           prevFavorites.filter((item: any) => item.id !== productId)
         );
         // console.log("Məhsul uğurla silindi!");
@@ -47,9 +47,6 @@ const FavoritesComponent = () => {
       setLoading(false); // Silmə bitdikdən sonra loadingi dayandır
     }
   };
-
-
-
 
   const handleClearFavorites = async () => {
     try {
@@ -94,16 +91,32 @@ const FavoritesComponent = () => {
 
   return (
     <div className="container">
-      <div className={styles.favorites_title_Cont}>
-        <h1 className={styles.favorites_title}>Sevimlilərim</h1>
+      {favorites.length > 0 && (
+        <div className={styles.favorites_title_Cont}>
+          <h1 className={styles.favorites_title}>Sevimlilərim</h1>
+          <button
+            className={styles.clear_all_btn}
+            onClick={handleClearFavorites}
+          >
+            Hamısını Sil
+          </button>
+        </div>
+      )}
 
-        <button className={styles.clear_all_btn} onClick={handleClearFavorites}>
-          Hamısını Sil
-        </button>
-      </div>
       <div className={styles.favorites_items_container}>
         {loading ? (
-          <p>Yükleniyor...</p>
+          <p>Yüklənir...</p>
+        ) : favorites.length === 0 ? (
+          <p
+            style={{
+              textAlign: "center",
+              fontSize: 24,
+              fontWeight: "500",
+              marginTop: "80px",
+            }}
+          >
+            Sevimli məhsul yoxdur
+          </p>
         ) : (
           <ProductsItemList
             columns={4}

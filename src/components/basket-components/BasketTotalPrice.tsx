@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import style from "../basket/basketPage.module.scss";
 import { Link } from "react-router-dom";
 import CheckBox from "../../assets/images/login/checkBox.png";
+import BasketServices from "../basket/basketService/BasketService";
 
 interface BasketTotalPriceProps {
   isAggreementTrue: boolean;
@@ -13,13 +14,23 @@ export default function BasketTotalPrice({
   toggleAggreement,
   isAggreementTrue,
   basketItems,
-}: BasketTotalPriceProps) 
-
-{
+}: BasketTotalPriceProps) {
   // const [updatedItems, setUpdatedItems] = useState(basketItems);
   // useEffect(() => {
   //   setUpdatedItems(basketItems);
   // }, [basketItems]);
+  const [totalPrice, setTotalPrice] = useState(0);
+  useEffect(() => {
+    const TotalItem = async () => {
+      try {
+        const res = await BasketServices.TotalBasket();
+        setTotalPrice(res.data);
+      } catch (err: any) {
+        console.log(err, "err");
+      }
+    };
+    TotalItem();
+  }, [basketItems]);
   return (
     <div className={style.basket_common_cont}>
       <h1>Ümumi</h1>
@@ -35,12 +46,10 @@ export default function BasketTotalPrice({
                   justifyContent: "space-between",
                 }}
               >
-                <p className={style.product_title}>
-                  {Item.name}
-                </p>
+                <p className={style.product_title}>{Item.name}</p>
                 <div style={{ textAlign: "end", width: "100%" }}>
                   <p className={style.discount_text_total}>
-                    {Item.discount_price ? `${Item.discount_price} azn` : ''}
+                    {Item.discount_price ? `${Item.discount_price} azn` : ""}
                   </p>
                   <p className={style.product_price}>{Item.price} azn</p>
                 </div>
@@ -75,7 +84,7 @@ export default function BasketTotalPrice({
 
           <div className={style.total_price}>
             <p>Cəmi</p>
-            <span>6.48 azn</span>
+            <span>{totalPrice} azn</span>
           </div>
         </div>
 
