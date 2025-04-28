@@ -4,17 +4,21 @@
   border-radius: 24px;
   z-index: 1000;
   display: flex;
+  min-height: 30vh;
   top: 120%;
   width: 100%;
   left: 0;
   background: #f5f5f5;
   overflow: hidden;
   padding-bottom: 0;
+
   .dropDownContent {
     width: 100%;
+
     .searchInputContent {
       width: 100%;
       position: relative;
+
       .searchInput {
         width: 100%;
         height: 60px;
@@ -22,12 +26,14 @@
         border: none;
         outline: none;
         padding: 24px 16px;
+
         &::placeholder {
           font-weight: 500;
           font-size: 16px;
           line-height: 32px;
         }
       }
+
       .xicons {
         width: 24px;
         height: 24px;
@@ -36,21 +42,25 @@
         right: 13px;
       }
     }
+
     .endSearch {
       width: 100%;
       margin-top: 12px;
 
       .endSearchTitleContend {
+        // border: 3px solid red;
         width: 100%;
         display: flex;
         justify-content: space-between;
         margin-bottom: 12px;
+
         .endSearchTitle {
           line-height: 32px;
           size: 24px;
           font-weight: 500;
           color: #00000060;
         }
+
         .searchEndAllDelete {
           line-height: 24px;
           letter-spacing: 0.15;
@@ -59,23 +69,73 @@
           color: #000000;
         }
       }
+
       .endSearchContendTexts {
         display: flex;
-        flex-direction: column; 
-        gap: 12px; 
+        flex-direction: column;
+        gap: 12px;
         overflow-y: auto;
         max-height: 400px;
+
         // scrollbar-width: none;
         .endSearchContendText {
           border: 1px solid #c7c7c7;
           border-radius: 12px;
           padding: 8px 12px;
-          display: block; 
-          width: fit-content; 
-          max-width: 100%; 
-          word-wrap: break-word; 
+          display: block;
+          width: fit-content;
+          max-width: 100%;
+          word-wrap: break-word;
+          // border: 3px solid red;
+          display: flex;
+          width: 100%;
+          // justify-content: center;
+          align-items: center;
+          gap: 20px;
         }
       }
     }
+  }
+}
+
+.searchCover {
+  display: flex;
+  gap: 20px;
+  justify-content: space-around !important;
+  // border: 3px solid green;
+  width: 100%;
+
+  img {
+    width: 80px;
+    height: 80px;
+    background-color: white;
+    border-radius: 10px;
+  }
+}
+
+.searchTextContent {
+  display: flex;
+  flex-direction: column !important;
+  justify-content: space-around;
+}
+
+.searchTitle {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.searchPrice {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.searchDescription {
+  display: flex;
+  flex-direction: column !important;
+  justify-content: space-around;
+
+  p {
+    font-size: 20px;
+    font-weight: 300;
   }
 }

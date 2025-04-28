@@ -18,11 +18,13 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
   const [otp, setOtp] = useState<number>();
   const [timer, setTimer] = useState<number>(56);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string>("");
   const email = useSelector((state: any) => state.user.ForgetPasswordEmail);
 
-  console.log("email", email)
-
-  const handleChange = (otp: string) => setOtp(Number(otp));
+  const handleChange = (otp: string) => {
+    setOtp(Number(otp));
+    setError(""); // Clear error when user types
+  };
 
   const LoginClose = () => {
     dispatch(setIsForgetPassword(false));
@@ -37,14 +39,21 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
 
   const handleVerifyOtp = async () => {
     setLoading(true);
+    setError(""); 
+
     if (!email || email.trim() === "") {
-      alert("Zəhmət olmasa, email daxil edin!");
+      setError("Zəhmət olmasa, email daxil edin!");
+      setLoading(false);
+      return;
+    }
+
+    if (!otp) {
+      setError("Zəhmət olmasa, OTP kodunu daxil edin!");
       setLoading(false);
       return;
     }
 
     try {
-      console.log("gonderilen", email)
       const response = await verifyOtp(email, otp!);
       console.log("OTP təsdiq olundu:", response);
 
@@ -52,8 +61,10 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
       dispatch(setIsForgetPassword(false));
       dispatch(setIsLogin(true));
 
-    } catch (error) {
+    } catch (error: any) {
       console.error("OTP təsdiq edilərkən xəta:", error);
+      // Assuming the error response has a message property
+      setError(error.response?.data?.message || "Xəta baş verdi, zəhmət olmasa yenidən cəhd edin");
     } finally {
       setLoading(false);
     }
@@ -70,6 +81,7 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
 
   const handleResendPassword = () => {
     setTimer(56);
+    setError(""); // Clear error when resending
   };
 
   return (
@@ -96,11 +108,14 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
           <OtpInput
             containerStyle={styles.otpInputContainerStyle}
             inputStyle={styles.otpInputStyle}
-            value={otp?.toString() || ""} // OTP dəyərini stringə çevirdik
+            value={otp?.toString() || ""}
             onChange={handleChange}
             numInputs={6}
             separator={<span style={{ width: 5 }}></span>}
           />
+
+          {/* Error message display */}
+          {error && <p className={styles.errorMessage}>{error}</p>}
 
           <span className={styles.resendPasswordSecond}>
             {`00:${timer < 10 ? `0${timer}` : timer}`}
