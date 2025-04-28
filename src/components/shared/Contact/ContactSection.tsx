@@ -1,7 +1,10 @@
 import Button from "../Button/MainButton";
 import styles from "./ContactSection.module.scss";
 import contact_bg from "../../../assets/images/contact-section/contact_section_background.png";
+import { useNavigate } from "react-router-dom";
 const ContactSection = () => {
+  const navigate = useNavigate();
+
   return (
     <section id={styles.contact_section}>
       <div className={styles.background_image}>
@@ -24,6 +27,7 @@ const ContactSection = () => {
               </div>
               <div className={styles.contact_button}>
                 <Button
+                  onClick={() => navigate("/contact")}
                   className={styles.contact_btn}
                   text="Bizimlə əlaqə"
                 ></Button>

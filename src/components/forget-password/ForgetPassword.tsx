@@ -102,7 +102,7 @@ const ForgetPassword = () => {
             onClick={ForgetPasswordNavigation}
           />
         </div>
-        <img src={Logo} alt="Logo" />
+        <img src={Logo} alt="Logo" className={styles.logo} />
         <Link to={"/"} onClick={LoginClose} className={styles.closeButton}>
           <img src={CloseIcon} alt="CloseIcon" />
         </Link>

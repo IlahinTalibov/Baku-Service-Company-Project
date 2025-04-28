@@ -2,7 +2,7 @@
   width: 100%;
   display: flex;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 
   .backLogin {
     display: flex;
@@ -74,7 +74,7 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
       // max-height: 436px !important;
 
       .send_button {
@@ -149,10 +149,21 @@
 }
 
 @media (max-width: 993px) {
-
-  .closeButton,
-  .backLogin {
-    display: none !important;
+  .headerRegister {
+    .closeButton {
+      img {
+        width: 25px;
+      }
+    }
+    .backLogin {
+      padding-left: 0;
+      img {
+        width: 16px;
+      }
+      .backLoginText {
+        font-size: 14px;
+      }
+    }
   }
 
   .welcomeRegister {
@@ -172,9 +183,10 @@
     }
 
     .welcomeRegisterTitle {
-      font-size: 16px !important;
+      font-size: 20px !important;
       font-weight: 600;
       margin-bottom: 12px !important;
+      text-align: center;
     }
 
     .welcomeRegisterHeader {
@@ -201,12 +213,11 @@
     .welcomeRegisterContent {
       .formFlexRow {
         flex-direction: column;
-        gap: 24px !important;
+        gap: 8px !important;
       }
 
       .form {
         .checkBoxContainer {
-
           .forgetPasswordBtn,
           .checkBoxText {
             font-size: 15px;
@@ -220,22 +231,4 @@
       }
     }
   }
-}
-
-
-.errorMessage {
-  visibility: hidden;
-  transition: visibility 0.3s ease-in-out;
-}
-
-.visible {
-  visibility: visible;
-  color: red;
-  font-size: 12px;
-
-
-}
-
-.hidden {
-  visibility: hidden;
 }

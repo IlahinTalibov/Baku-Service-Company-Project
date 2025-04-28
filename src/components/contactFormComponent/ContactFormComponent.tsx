@@ -45,7 +45,11 @@ function ContactFormComponent() {
     number_prefix: "",
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -121,17 +125,21 @@ function ContactFormComponent() {
         const backendErrors = error.response.data.errors;
         setErrorMessages({
           name: backendErrors.full_name ? backendErrors.full_name[0] : "",
-          surname: backendErrors.surname ? backendErrors.surname[0] : "",  // surname eklenmeli
+          surname: backendErrors.surname ? backendErrors.surname[0] : "", // surname eklenmeli
           email: backendErrors.email ? backendErrors.email[0] : "",
           number: backendErrors.number ? backendErrors.number[0] : "",
           message: backendErrors.text ? backendErrors.text[0] : "",
-          number_prefix: backendErrors.number_prefix ? backendErrors.number_prefix[0] : "",
+          number_prefix: backendErrors.number_prefix
+            ? backendErrors.number_prefix[0]
+            : "",
         });
       }
     }
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
     setFormData((prevValues) => ({
       ...prevValues,
@@ -142,15 +150,16 @@ function ContactFormComponent() {
     Modal.success({
       title: "Uğurlu",
       content: message,
-      onOk() { },
+      onOk() {},
     });
-
   };
 
   return (
     <div className={styles.contact_form}>
       <form className={styles.form} onSubmit={handleSubmit}>
-        <div className={`${styles.input_control} ${styles.name_surname_container}`}>
+        <div
+          className={`${styles.input_control} ${styles.name_surname_container}`}
+        >
           <InputComponent
             label="Ad"
             type="text"
@@ -207,12 +216,18 @@ function ContactFormComponent() {
               onChange={handleChange}
             />
           </div>
-          {error ? <p className={`${styles.errorMessage} ${error ? styles.visible : styles.hidden}`}>{error}</p>
-      
-    
-      : <p style={{visibility: 'hidden'}}>em</p>
-      
-      }        </div>
+          {error ? (
+            <p
+              className={`${styles.errorMessage} ${
+                error ? styles.visible : styles.hidden
+              }`}
+            >
+              {error}
+            </p>
+          ) : (
+            <p style={{ visibility: "hidden" }}>em</p>
+          )}{" "}
+        </div>
 
         <div className={styles.send_button}>
           <Button

@@ -1,102 +1,103 @@
 .addresses_section {
-    padding-top: 80px;
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 32px;
+  padding-top: 80px;
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
 
+    .address_text {
+      font-size: 32px;
+      color: #000000de;
+    }
+
+    .search_box {
+      background-color: #f5f5f5;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      input {
+        background-color: transparent;
+        padding: 16px 12px 16px 20px;
+        border: none;
+        outline: none;
+        width: 350px;
+      }
+    }
+  }
+  .addresses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px 23.5px;
+    .address_card {
+      width: 31.5%;
+      .card_head {
+        display: flex;
+        align-items: center;
+        column-gap: 8px;
+        margin-bottom: 12px;
+        .icon_box {
+          width: 40px;
+          height: 40px;
+          background: #1c1c1c;
+          border-radius: 100px;
+          padding: 8px;
+        }
+        .branch {
+          p {
+            font-weight: 500;
+            color: #00000099;
+            font-size: 15px;
+            line-height: 20px;
+            &:first-child {
+              font-size: 20px;
+              color: #000000de;
+            }
+          }
+        }
+      }
+      .other_infos {
+        p {
+          font-weight: 500;
+          color: #000000de;
+        }
+      }
+
+      .show_map {
+        width: 80%;
+        border: 1px solid #3983f4;
+        padding: 12px 24px;
+        border-radius: 16px;
+        color: #3983f4;
+        margin-top: 12px;
+      }
+    }
+  }
+}
+
+@media (max-width: 993px) {
+  .addresses_section {
+    .row {
+      flex-direction: column;
+      align-items: start;
       .address_text {
-        font-size: 32px;
-        color: #000000de;
+        font-size: 16px;
+        font-weight: 600;
       }
 
       .search_box {
-        background-color: #f5f5f5;
-        border-radius: 16px;
-        overflow: hidden;
-        display: flex;
-        // align-items: center;
+        width: 100%;
         input {
-          background-color: transparent;
-          padding: 16px 12px 16px 12px;
-          border: none;
-          outline: none;
-          width: 350px;
-        }
-      }
-    }
-    .addresses {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 60px 23.5px;
-      .address_card {
-        width: 31.5%;
-        .card_head {
-          display: flex;
-          column-gap: 8px;
-          margin-bottom: 12px;
-          .icon_box {
-            width: 40px;
-            height: 40px;
-            background: #1c1c1c;
-            border-radius: 100px;
-            padding: 8px;
-          }
-          .branch {
-            p {
-              font-weight: 500;
-              color: #00000099;
-              &:first-child {
-                font-size: 20px;
-                color: #000000de;
-              }
-            }
-          }
-        }
-        .other_infos {
-          p {
-            font-weight: 500;
-            color: #000000de;
-          }
-        }
-
-        .show_map {
           width: 100%;
-          border: 1px solid #3983f4;
-          padding: 12px 24px;
-          border-radius: 16px;
-          color: #3983f4;
-          margin-top: 12px;
         }
       }
     }
-  }
 
-
-  @media (max-width: 993px) {
-    .addresses_section {
-        .row {
-          flex-direction: column;
-          align-items: start;
-          .address_text {
-            font-size: 16px;
-            font-weight: 600;
-          }
-  
-          .search_box {
-            width: 100%;
-            input {
-              width: 100%;
-            }
-          }
-        }
-  
-        .addresses {
-          padding-bottom: 30px;
-          .address_card {
-            width: 100%;
-          }
-        }
+    .addresses {
+      padding-bottom: 30px;
+      .address_card {
+        width: 100%;
       }
+    }
   }
+}

@@ -96,20 +96,22 @@ const Login = () => {
         if (errorData?.errors) {
           setErrorMessages({
             email: errorData.errors.email ? errorData.errors.email[0] : "",
-            password: errorData.errors.password ? errorData.errors.password[0] : "",
+            password: errorData.errors.password
+              ? errorData.errors.password[0]
+              : "",
           });
         }
         // Handle single error message format (as shown in your image)
         else if (errorData?.message) {
           if (errorData.message.includes("sifre")) {
-            setErrorMessages(prev => ({
+            setErrorMessages((prev) => ({
               ...prev,
-              password: errorData.message
+              password: errorData.message,
             }));
           } else if (errorData.message.includes("email")) {
-            setErrorMessages(prev => ({
+            setErrorMessages((prev) => ({
               ...prev,
-              email: errorData.message
+              email: errorData.message,
             }));
           } else {
             showErrorModal(errorData.message);
@@ -138,39 +140,20 @@ const Login = () => {
       {loading ? <LoadingComponent /> : null}
       <div className={styles.welcomeLoginContentContainer}>
         <div className={styles.welcomeLoginContent}>
-          <div className={styles.welcomeHeader}>
-            <div className={styles.backLogin}>
-              <Link to={"/"} onClick={LoginClose}>
-                <img src={BackIcon} alt="BackIcon" onClick={LoginClose} />
-              </Link>
-            </div>
-
-            <div className={styles.titleImg}>
-              <h3 className={styles.welcomeLoginTitle}>Xoş gəlmisiniz!</h3>
-              <img className={styles.logoIcon} src={Logo} alt="Logo" />
-            </div>
+          <h3 className={styles.welcomeLoginTitle}>Xoş gəlmisiniz!</h3>
+          <div className={styles.titleImg}>
+            <img className={styles.logoIcon} src={Logo} alt="Logo" />
           </div>
           <p className={styles.registerNowText}>
             Hesabınız yoxdur?
-            <a className={styles.registerNowLink} onClick={LoginNavigation}>
+            <p className={styles.registerNowLink} onClick={LoginNavigation}>
               Qeydiyyatdan keçin
-            </a>
+            </p>
           </p>
         </div>
         <div className={styles.welcomeLoginContent}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <h3
-              className={styles.welcomeLoginTitle}
-              style={{ marginBottom: 32 }}
-            >
-              Daxil ol
-            </h3>
+          <div className={styles.welcomeHeader}>
+            <h3 className={styles.welcomeLoginTitle}>Daxil ol</h3>
             <Link to={"/"} onClick={LoginClose} className={styles.closeButton}>
               <img src={CloseIcon} alt="CloseIcon" />
             </Link>
@@ -199,15 +182,20 @@ const Login = () => {
               error={errorMessages.password}
             />
             <div className={styles.checkBoxContainer}>
-              {/* <div className={styles.checkBox}>
+              <div className={styles.checkBox}>
                 <span
                   className={styles.checkBoxImg}
                   onClick={() => setIsCheck(!isCheck)}
                 >
                   {isCheck && <img src={CheckBox} alt="CheckBox" />}
                 </span>
-                <p className={styles.checkBoxText}>Şifrəni yadda saxla</p>
-              </div> */}
+                <p
+                  className={styles.checkBoxText}
+                  onClick={() => setIsCheck(!isCheck)}
+                >
+                  Şifrəni yadda saxla
+                </p>
+              </div>
               <p onClick={ForgetPassword} className={styles.forgetPasswordBtn}>
                 Şifrəni unutdunmu?
               </p>
@@ -225,9 +213,9 @@ const Login = () => {
 
       <p className={styles.registerNowTextBottom}>
         Hesabınız yoxdur?
-        <a className={styles.registerNowLink} onClick={LoginNavigation}>
+        <p className={styles.registerNowLink} onClick={LoginNavigation}>
           Qeydiyyatdan keçin
-        </a>
+        </p>
       </p>
     </div>
   );

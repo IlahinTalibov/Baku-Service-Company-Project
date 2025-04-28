@@ -15,7 +15,7 @@ interface propsTypes {
 }
 const PasswordRecovery: React.FC<propsTypes> = () => {
   const dispatch = useDispatch();
-  const [otp, setOtp] = useState<number>(0);
+  const [otp, setOtp] = useState<number>();
   const [timer, setTimer] = useState<number>(56);
   const [loading, setLoading] = useState(false);
   const email = useSelector((state: any) => state.user.ForgetPasswordEmail);
@@ -45,7 +45,7 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
 
     try {
       console.log("gonderilen", email)
-      const response = await verifyOtp(email, otp);
+      const response = await verifyOtp(email, otp!);
       console.log("OTP təsdiq olundu:", response);
 
       dispatch(setIsRecoveryPassword(false));
@@ -82,7 +82,7 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
             onClick={ForgetPasswordNavigation}
           />
         </div>
-        <img src={Logo} alt="Logo" />
+        <img src={Logo} alt="Logo" className={styles.logo} />
         <Link to={"/"} onClick={LoginClose} className={styles.closeButton}>
           <img src={CloseIcon} alt="CloseIcon" />
         </Link>
@@ -96,7 +96,7 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
           <OtpInput
             containerStyle={styles.otpInputContainerStyle}
             inputStyle={styles.otpInputStyle}
-            value={otp.toString()} // OTP dəyərini stringə çevirdik
+            value={otp?.toString() || ""} // OTP dəyərini stringə çevirdik
             onChange={handleChange}
             numInputs={6}
             separator={<span style={{ width: 5 }}></span>}

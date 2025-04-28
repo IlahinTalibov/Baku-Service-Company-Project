@@ -1,14 +1,20 @@
 .welcomeLogin {
   display: flex;
   gap: 100px;
-  margin-bottom: 36px;
-  margin-right: 42px;
-  margin-left: 42px;
-  .closeButton {
+  padding: 60px 40px;
+  position: relative;
+
+  .welcomeHeader {
     display: flex;
-    justify-content: flex-end;
-    align-items: flex-end;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+  .closeButton {
     cursor: pointer;
+    position: absolute;
+    right: 24px;
+    top: 24px;
   }
   .welcomeLoginContentContainer {
     display: flex;
@@ -38,6 +44,7 @@
         display: flex;
         gap: 12px;
         .registerNowLink {
+          cursor: pointer;
           font-size: 16px;
           font-weight: 500;
           line-height: 24px;
@@ -49,7 +56,7 @@
         width: 100%;
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        gap: 12px;
         .input_container {
           width: 100%;
           .inputText {
@@ -131,6 +138,7 @@
               cursor: pointer;
             }
             .checkBoxText {
+              cursor: pointer;
               font-size: 16px;
               font-weight: 500;
               line-height: 24px;
@@ -159,18 +167,27 @@
     margin-inline: 0px;
     justify-content: space-between;
     height: 100%;
+    padding: 24px 16px;
 
     .closeButton {
-      display: none;
+      top: -60px;
+      right: -10px;
+      img {
+        width: 25px;
+      }
     }
 
     .welcomeLoginContentContainer {
       flex-direction: column;
+      align-items: center;
       gap: 0;
       .welcomeLoginContent {
+        .logoIcon {
+          display: none;
+        }
         .welcomeLoginTitle {
           text-align: center;
-          font-size: 16px;
+          font-size: 20px;
           line-height: 24px;
           letter-spacing: 0.15px;
           font-weight: 600;
@@ -216,12 +233,13 @@
         .form {
           .checkBoxContainer {
             .checkBox {
+              align-items: center;
               .checkBoxText {
-                font-size: 14px;
+                font-size: 16px;
               }
             }
             .forgetPasswordBtn {
-              font-size: 14px;
+              font-size: 16px;
             }
           }
         }
@@ -236,12 +254,44 @@
       display: flex;
       gap: 12px;
       margin: 0 auto;
+      margin-top: 20px;
       .registerNowLink {
         font-size: 16px;
         font-weight: 500;
         line-height: 24px;
         letter-spacing: 0.15px;
         color: #3983f4;
+      }
+    }
+  }
+  @media (max-width: 576px) {
+    .welcomeLoginContentContainer {
+      .welcomeLoginContent {
+        .form {
+          .checkBoxContainer {
+            .checkBox {
+              gap: 4px;
+              .checkBoxImg {
+                width: 18px;
+                height: 18px;
+              }
+              .checkBoxText {
+                font-size: 12px;
+              }
+            }
+            .forgetPasswordBtn {
+              font-size: 12px;
+            }
+          }
+        }
+      }
+    }
+
+    .registerNowTextBottom {
+      font-size: 14px;
+      margin-top: 10px;
+      .registerNowLink {
+        font-size: 14px;
       }
     }
   }
