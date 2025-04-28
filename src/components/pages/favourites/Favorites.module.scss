@@ -109,13 +109,14 @@
         position: absolute;
         right: 10px;
         top: 20px;
-        background-color: #f6f5f3;
+        background-color: white !important;
         border-radius: 100px;
         width: 40px;
         height: 40px;
         display: flex;
         align-items: center;
         justify-content: center;
+        // margin-bottom: 40px !important;
         img {
           width: 24px;
           height: 24px;

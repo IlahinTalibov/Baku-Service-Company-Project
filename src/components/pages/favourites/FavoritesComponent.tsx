@@ -16,7 +16,7 @@ const FavoritesComponent = () => {
         const response = await HomeServices.getFavorites();
 
         if (response.status) {
-          console.log("favorites",response.data)
+          console.log("favorites", response.data)
           setFavorites(response.data);
         }
       } catch (error) {
@@ -64,7 +64,10 @@ const FavoritesComponent = () => {
       <div className={styles.swiper_item_service}>
         <div className={styles.swiper_image}>
           <img src={item.cover_image || HomeHeroCard} alt={item.title} />
-          <div className={styles.percent}>-{item.discount_percentage}%</div>
+          {item.discount_percentage && (
+            <div className={styles.percent}>-{item.discount_percentage}%</div>
+          )}
+
           <div
             className={styles.close_btn}
             onClick={() => handleRemoveFromFavorites(item.id)}
@@ -78,13 +81,16 @@ const FavoritesComponent = () => {
         <p className={styles.item_title}>{item.name}</p>
 
         <div className={styles.price_container}>
-          <span>{item.price} azn</span>
-          <p className={styles.current_price}>{item.discount_price} azn</p>
+          <span>{item.discount_price && (
+            <span>{item.discount_price} AZN</span>
+          )}
+          </span>
+          <p className={styles.current_price}>{item.price} azn</p>
         </div>
 
         <button className={styles.order_btn}>
           <img src={basketIcon} alt="Basket Icon" />
-          Sifariş et
+          Səbətə əlavə et
         </button>
       </div>
     );
