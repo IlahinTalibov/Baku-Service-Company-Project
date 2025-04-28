@@ -47,6 +47,7 @@ export default function CampaignsComponent() {
       setLoading(true);
       try {
         const res = await HomeServices.ShowCamaing(camapingId);
+        console.log("companigs",res.data)
         setShowCamaing(res.data);
       } catch (err) {
         console.log(err, "err");
@@ -154,7 +155,7 @@ export default function CampaignsComponent() {
             slidesPerView={4}
           />
         ) : (
-          <p>Son baxdığınız məhsullar mövcud deyil.</p>
+          <p></p>
         )}
       </div>
     </section>

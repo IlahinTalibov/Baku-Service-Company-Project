@@ -115,10 +115,10 @@ export default function AccountInfoForm() {
       }
     } catch (error) {
       if (error instanceof AxiosError) {
-        showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
+        showErrorModal(error?.response?.data?.message || "Xəta baş verdi");
       } else {
         // Eğer err başka bir türse, genel hata mesajı ver
-        showErrorModal("Bir hata oluştu.");
+        showErrorModal("Xəta baş verdi");
       }
     }
   };
@@ -190,9 +190,10 @@ export default function AccountInfoForm() {
               label="Şəxsiyyət vəsiqəsinin fin kodu"
               type="text"
               name="fin"
-              placeholder="34HPLK"
+              placeholder="Fin kod"
               value={formValues.fin}
               onChange={handleInputChange}
+              // maxLength={7}
             />
           </div>
 

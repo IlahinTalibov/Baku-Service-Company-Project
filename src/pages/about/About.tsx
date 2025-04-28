@@ -8,22 +8,21 @@ import styles from "./About.module.scss";
 import AboutServices from "./AboutServices/AboutServices";
 
 const About = () => {
-  const [about, setAbout] = useState([]);
+  const [about, setAbout] = useState<{ description?: string , content?:string }>({}); 
 
   const fetchData = async () => {
     try {
       const response = await AboutServices.allAbout();
-      setAbout(response.data);
+      // console.log("API Response:", response.data.data.description);
+      setAbout(response.data.data); 
     } catch (error) {
-      console.error("Error fetching data", error);
+      // console.error("Error fetching data", error);
+      setAbout({}); 
     }
   };
-
   useEffect(() => {
     fetchData();
   }, []);
-
-  console.log(about);
 
   return (
     <div id={styles.about_page}>
@@ -33,18 +32,17 @@ const About = () => {
           <div className={styles.our_mission_box}>
             <p className={styles.text_title}>Tarix</p>
             <div className={styles.our_mission_text}>
-              {about_texts.map((text: any, i: number) => {
-                return <p key={i}>{text.text}</p>;
-              })}
+              {/* {Array.isArray(about) && about.map((text, i) => (
+                <p key={i}>{text.title}</p>
+              ))} */}
+              <p>{about.content}</p>
+
             </div>
           </div>
-
           <FactsCounterSection />
-
           <ProfessionalService />
         </div>
       </section>
-
       <div style={{ marginBottom: 100 }}>
         <ContactSection />
       </div>

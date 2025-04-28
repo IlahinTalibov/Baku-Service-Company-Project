@@ -20,11 +20,16 @@ export default function BasketTotalPrice({
   //   setUpdatedItems(basketItems);
   // }, [basketItems]);
   const [totalPrice, setTotalPrice] = useState(0);
+  const [totalDiscount, setTotalDiscount] = useState(0);
+  const [discountedPrice, setDiscountedPrice] = useState(0);
   useEffect(() => {
     const TotalItem = async () => {
       try {
         const res = await BasketServices.TotalBasket();
-        setTotalPrice(res.data);
+        console.log("res", res)
+        setTotalPrice(res.total_price);
+        setTotalDiscount(res.total_discount_price); // The discount value
+        setDiscountedPrice(res.discounted_price);
       } catch (err: any) {
         console.log(err, "err");
       }
@@ -37,7 +42,7 @@ export default function BasketTotalPrice({
 
       <div className={style.price_content}>
         <hr />
-        {basketItems.map((Item, index) => {
+        {/* {basketItems.map((Item, index) => {
           return (
             <div className={style.item_total_price} key={index}>
               <div
@@ -67,25 +72,38 @@ export default function BasketTotalPrice({
               </div>
             </div>
           );
-        })}
+        })} */}
+
+
+
 
         <div className={style.discounts_container}>
-          <div className={style.discount_blue_cont}>
-            <p>Endirim</p>
-            <p>-14.00 azn</p>
-          </div>
-          <div
-            className={style.discount_blue_cont}
-            style={{ backgroundColor: "#C0DCFD" }}
-          >
-            <p>Endirim kodu</p>
-            <p>-14.00 azn</p>
-          </div>
+        {totalDiscount > 0 && (
+          < >
+            <div className={style.discount_blue_cont}>
+              <p>Endirim</p>
+              <p>-{totalDiscount} azn</p> {/* Display the total discount */}
+            </div>
 
+            {/* Render Discount Code Section if applicable */}
+            <div
+              className={style.discount_blue_cont}
+              style={{ backgroundColor: "#C0DCFD" }}
+            >
+              <p>Endirim kodu</p>
+              <p>-{discountedPrice} azn</p> {/* Display discount code */}
+            </div>
+          </>
+        )}
           <div className={style.total_price}>
-            <p>Cəmi</p>
+            <p>Əvvəlki</p>
             <span>{totalPrice} azn</span>
           </div>
+          <div className={style.total_price}>
+            <p>Cəmi</p>
+            <span>{discountedPrice} azn</span>
+          </div>
+
         </div>
 
         <div className={style.agreement_complete_btn}>

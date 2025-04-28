@@ -6,10 +6,11 @@ import SuccessIcon from "../../../assets/images/SuccessIcon.svg";
 import { Link } from "react-router-dom";
 
 const paymentType = [
-  { typeName: "Apple pay" },
-  { typeName: "Google pay" },
-  { typeName: "Kart ilə" },
-  { typeName: "Köçürmə" },
+  // { typeName: "Apple pay" },
+  // { typeName: "Google pay" },
+  // { typeName: "Kart ilə" },
+  // { typeName: "Köçürmə" },
+  { typeName: "Nagd Odenis" },
 ];
 
 export default function CompleteOrderComponent() {

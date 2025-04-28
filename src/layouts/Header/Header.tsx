@@ -212,7 +212,7 @@ const Header: React.FC = () => {
               <img src={call_icon} alt="call" />
               <p className={styles.end_text}>*991</p>
             </div>
-            <div className={styles.header_top_content}>
+            {/* <div className={styles.header_top_content}>
               <div className={styles.header_end}>
                 <div
                   className={styles.language_button}
@@ -249,7 +249,7 @@ const Header: React.FC = () => {
                   </ul>
                 )}
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

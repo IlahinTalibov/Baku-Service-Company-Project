@@ -6,7 +6,7 @@
     align-items: center;
     margin-bottom: 32px;
     gap: 10px;
-
+    
     .title {
       font-weight: 550;
       font-size: 32px;
@@ -15,7 +15,7 @@
       color: #000000de;
     }
   }
-
+  
   .control_buttons {
     background-color: #f5f5f5;
     padding: 8px 16px;
@@ -23,7 +23,7 @@
     display: flex;
     gap: 16px;
     align-items: center;
-
+    
     button {
       background-color: #fff;
       width: 48px;
@@ -34,7 +34,7 @@
       justify-content: center;
     }
   }
-
+  
   .slider {
     .apply_button {
       display: flex;
@@ -49,8 +49,9 @@
     }
     .mySwiper {
       width: 100%;
-
+      
       .slide {
+        // border: 3px solid red;
         margin: 32px 0;
         transition: all 0.5s;
         border-radius: 20px;
@@ -62,6 +63,8 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        // border: 3px solid red;
+        // min-width: 170px;
       }
     }
   }

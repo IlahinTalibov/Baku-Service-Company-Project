@@ -16,6 +16,7 @@ const FavoritesComponent = () => {
         const response = await HomeServices.getFavorites();
 
         if (response.status) {
+          console.log("favorites",response.data)
           setFavorites(response.data);
         }
       } catch (error) {
@@ -74,7 +75,7 @@ const FavoritesComponent = () => {
 
         <p className={styles.item_text}>Yeni</p>
 
-        <p className={styles.item_title}>{item.title}</p>
+        <p className={styles.item_title}>{item.name}</p>
 
         <div className={styles.price_container}>
           <span>{item.price} azn</span>

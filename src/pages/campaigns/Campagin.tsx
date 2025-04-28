@@ -7,7 +7,7 @@ export default function Campaign() {
   return (
     <div>
       <CampaignComp />
-      <div style={{ marginBottom: 100 }}>
+      <div style={{ marginBottom: 0 }}>
         <ContactSection />
       </div>
     </div>

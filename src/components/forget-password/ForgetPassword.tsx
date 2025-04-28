@@ -127,7 +127,7 @@ const ForgetPassword = () => {
           label="E-poçt"
           type="email"
           name="email"
-          placeholder="example@gmail.com"
+          placeholder="E-poçt"
           value={formValues.email}
           onChange={handleInputChange}
         />

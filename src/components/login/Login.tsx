@@ -91,7 +91,7 @@ const Login = () => {
     } catch (err) {
       if (err instanceof AxiosError) {
         const errorData = err.response?.data;
-
+        // alert(err.response?.data)
         // Handle field-specific errors from backend
         if (errorData?.errors) {
           setErrorMessages({
@@ -199,7 +199,7 @@ const Login = () => {
               error={errorMessages.password}
             />
             <div className={styles.checkBoxContainer}>
-              <div className={styles.checkBox}>
+              {/* <div className={styles.checkBox}>
                 <span
                   className={styles.checkBoxImg}
                   onClick={() => setIsCheck(!isCheck)}
@@ -207,7 +207,7 @@ const Login = () => {
                   {isCheck && <img src={CheckBox} alt="CheckBox" />}
                 </span>
                 <p className={styles.checkBoxText}>Şifrəni yadda saxla</p>
-              </div>
+              </div> */}
               <p onClick={ForgetPassword} className={styles.forgetPasswordBtn}>
                 Şifrəni unutdunmu?
               </p>

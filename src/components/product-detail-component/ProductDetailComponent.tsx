@@ -126,6 +126,7 @@ export default function ProductDetailComponent() {
       setProduct(res.product);
       setWishlistStatusState(res.product.wishlist_status);
       setProductDetail(res.product_details);
+      console.log("detail", res.product)
     } catch (error: any) {
       setError(error.response);
     } finally {
@@ -184,33 +185,38 @@ export default function ProductDetailComponent() {
         </div>
 
         <div className={style.thumbnail_images}>
-          <button onClick={handlePrev} className={style.prev_button}>
-            <img src={arrow_right} />
-          </button>
-          <div className={style.thumbnailsContainer}>
-            <div
-              className={style.thumbnails}
-              style={{ transform: `translateX(${translateValue}px)` }}
-            >
-              {productImg &&
-                productImg.map((image, index) => (
-                  <img
-                    key={index}
-                    src={image.path}
-                    alt={`Thumbnail ${index + 1}`}
-                    className={`${style.thumbnail_image} ${
-                      currentIndex === index ? style.active_img : ""
-                    }`}
-                    onClick={() => handleThumbnailClick(index)}
-                  />
-                ))}
-            </div>
-          </div>
+          {/* Eğer productImg dizisi varsa ve içinde resim varsa, göster */}
+          {productImg && productImg.length > 0 && (
+            <>
+              <button onClick={handlePrev} className={style.prev_button}>
+                <img src={arrow_right} />
+              </button>
+              <div className={style.thumbnailsContainer}>
+                <div
+                  className={style.thumbnails}
+                  style={{ transform: `translateX(${translateValue}px)` }}
+                >
+                  
+                  {productImg.map((image, index) => (
+                    <img
+                      key={index}
+                      src={image.path}
+                      alt={`Thumbnail ${index + 1}`}
+                      className={`${style.thumbnail_image} ${currentIndex === index ? style.active_img : ""
+                        }`}
+                      onClick={() => handleThumbnailClick(index)}
+                    />
+                  ))}
+                </div>
+              </div>
 
-          <button className={style.next_button} onClick={handleNext}>
-            <img src={arrow_right} />
-          </button>
+              <button className={style.next_button} onClick={handleNext}>
+                <img src={arrow_right} />
+              </button>
+            </>
+          )}
         </div>
+
       </div>
 
       <div className={style.details_section}>
@@ -221,7 +227,7 @@ export default function ProductDetailComponent() {
         <p className={style.product_code}>{product.model_code}</p>
         <p className={style.description}>{product.description}</p>
 
-        <div className={style.rating}>
+        {/* <div className={style.rating}>
           <img src={start_icon_fill} />
           <img src={start_icon_fill} />
           <img src={start_icon_fill} />
@@ -230,7 +236,7 @@ export default function ProductDetailComponent() {
           <button className={style.comment_btn} onClick={toggleModal}>
             <span>10 Rəy</span>
           </button>
-        </div>
+        </div> */}
 
         <div className={style.colorOptions}>
           <h1>Rəng</h1>
@@ -286,7 +292,7 @@ export default function ProductDetailComponent() {
           <div className={style.actions_div}>
             <button
               className={style.heart_btn}
-              style={{ background: wishlistStatusState ? "#000" : "#f6f5f3" }}
+              style={{ background: wishlistStatusState ? "#DE3D31 " : "#f6f5f3" }}
               onClick={(e) => handleAddToWishlist(Number(productId), e)}
             >
               {loadingWishlist ? (

@@ -6,7 +6,7 @@ import basketIcon from "../../../assets/images/product-section/icon/basket.svg";
 import OffersWeek from "../home/offers-of-the-week/OffersWeek";
 import CampaignsServices from "../../../pages/campaigns/campaignsSevice/CampaignsService";
 import HomeServices from "../../../pages/home/homeService/HomeService";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
 
 export default function CampaignComp() {
@@ -59,6 +59,7 @@ export default function CampaignComp() {
 
   const renderItem = (item: any) => {
     return (
+     <Link  to={`/productDetail/${item.id}`}>
       <button className={styles.swiper_item_service}>
         <div className={styles.swiper_image}>
           <img src={item.cover_image} alt={item.name} />
@@ -91,6 +92,8 @@ export default function CampaignComp() {
           Səbətə əlavə et
         </button>
       </button>
+     </Link>
+
     );
   };
   if (loading) {
@@ -99,7 +102,7 @@ export default function CampaignComp() {
   return (
     <section>
       {/* <div className="container"> */}
-        {/* <HomeCard
+      {/* <HomeCard
           customStyles={{
             homeCard: {
               padding: 24,
@@ -154,7 +157,7 @@ export default function CampaignComp() {
             slidesPerView={4}
           />
         ) : (
-          <p>Son baxdığınız məhsullar mövcud deyil.</p>
+          ""
         )}
       </div>
     </section>

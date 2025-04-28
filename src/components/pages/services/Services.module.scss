@@ -2,6 +2,13 @@
   background-color: #f5f5f5;
   padding: 12px 16px;
   border-radius: 28px;
+  height: 400px;
+  /* burada ehtiyacına uyğun rəqəm yaz */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+
 
   .item_text {
     color: #f44336;
@@ -20,6 +27,7 @@
     align-items: center;
     gap: 8px;
     margin-top: 12px;
+
     .current_price {
       color: #000000de;
       font-weight: 600;
@@ -94,5 +102,27 @@
     padding: 12px 24px;
     display: flex;
     align-self: baseline;
+  }
+}
+
+.swiper_image {
+  width: 100%;
+  height: 200px;
+  /* Bu yüksekliği ayarlayabilirsiniz */
+  object-fit: contain;
+  /* Bu satır ile resmin tamamı görünecek */
+  // border: 5px solid green;
+  // background-color: white;
+
+  img {
+    width: 100% !important;
+    /* Resmi kapsayıcıya tam sığdır */
+    height: 100% !important;
+    /* Resmi kapsayıcıya tam sığdır */
+    border-radius: 16px;
+    object-fit: contain !important;
+    // background-color: white;
+    // max-height: 200px;
+    /* Resmin tamamı görünsün */
   }
 }

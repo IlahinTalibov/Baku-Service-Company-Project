@@ -11,7 +11,7 @@ import CloseIcon from "../../assets/images/login/CloseButton.png";
 import Logo from "../../assets/images/header/icons/LogoDropDownpng.png";
 import CheckBox from "../../assets/images/login/checkBox.png";
 import { Link } from "react-router-dom";
-import { error } from "console";
+// import { error } from "console";
 
 const Register = () => {
   const dispach = useDispatch();
@@ -24,7 +24,8 @@ const Register = () => {
     number: "",
     password: "",
     confirmPassword: "",
-    number_prefix: ""
+    number_prefix: "",
+    terms: ""
   });
 
 
@@ -39,11 +40,18 @@ const Register = () => {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    console.log(name, value)
     setFormValues((prevValues) => ({
       ...prevValues,
       [name]: value,
     }));
+
+    // Error mesajını təmizlə
+    if (errorMessages[name as keyof typeof errorMessages]) {
+      setErrorMessages(prev => ({
+        ...prev,
+        [name]: ""
+      }));
+    }
   };
   const handleNumberInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -64,7 +72,8 @@ const Register = () => {
       number: "",
       password: "",
       confirmPassword: "",
-      number_prefix: ""
+      number_prefix: "",
+      terms: ""
     });
 
     if (formValues.password !== formValues.confirmPassword) {
@@ -76,7 +85,10 @@ const Register = () => {
     }
 
     if (!isCheck) {
-      alert("İstifadəçi şərtləri ilə razı olmalısınız!");
+      setErrorMessages(prev => ({
+        ...prev,
+        terms: "İstifadəçi şərtləri ilə razı olmalısınız!"  // Şərt qəbul edilmədikdə mesajı burada əlavə edirik
+      }));
       return;
     }
 
@@ -114,7 +126,8 @@ const Register = () => {
           number: backendErrors.number ? backendErrors.number[0] : "",
           password: backendErrors.password ? backendErrors.password[0] : "",
           confirmPassword: backendErrors.confirm_password ? backendErrors.confirm_password[0] : "",
-          number_prefix: backendErrors.number_prefix ? backendErrors.number_prefix[0] : ""
+          number_prefix: backendErrors.number_prefix ? backendErrors.number_prefix[0] : "",
+          terms: ""
         });
       } else {
         console.log("Xəta məlumatı:", error);
@@ -177,19 +190,20 @@ const Register = () => {
                 placeholder="Ad"
                 value={formValues.name}
                 onChange={handleInputChange}
-                error={errorMessages.name}
+                error={errorMessages.name.charAt(0).toUpperCase() + errorMessages.name.slice(1)}
               />
 
               <InputComponent
                 label="E-poçt"
                 type="email"
                 name="email"
-                placeholder="example@gmail.com"
+                placeholder="poçt"
                 value={formValues.email}
                 onChange={handleInputChange}
-                error={errorMessages.email}
+                error={errorMessages.email.charAt(0).toUpperCase() + errorMessages.email.slice(1)}
               />
             </div>
+
             <PhoneInputComponent
               label="Nömrə"
               id="phone"
@@ -199,8 +213,12 @@ const Register = () => {
               onChange={handleInputChange}
               selectedCode={formValues.number_prefix}
               onCodeChange={handleInputChange}
-              error={errorMessages.number_prefix && errorMessages.number}
+              error={errorMessages.number_prefix && errorMessages.number.charAt(0).toUpperCase() + errorMessages.number.slice(1)}
             />
+
+
+
+
             <div className={styles.formFlexRow} style={{ display: "flex", gap: 10 }}>
               <InputComponent
                 label="Şifrə"
@@ -212,7 +230,7 @@ const Register = () => {
                 toggleShowPassword={() => setIsShowPassword(!isShowPassword)}
                 value={formValues.password}
                 onChange={handleInputChange}
-                error={errorMessages.password}
+                error={errorMessages.password.charAt(0).toUpperCase() + errorMessages.password.slice(1)}
               />
               <InputComponent
                 label="Təkrar şifrə"
@@ -224,18 +242,40 @@ const Register = () => {
                 toggleShowPassword={() => setIsShowRepeatPassword(!isShowRepeatPassword)}
                 value={formValues.confirmPassword}
                 onChange={handleInputChange}
-                error={errorMessages.confirmPassword}
+                error={errorMessages.confirmPassword.charAt(0).toUpperCase() + errorMessages.confirmPassword.slice(1)}
               />
-            </div>
-            <div className={styles.checkBoxContainer}>
-              <div className={styles.checkBox}>
-                <span className={styles.checkBoxImg} onClick={() => setIsCheck(!isCheck)}>
-                  {isCheck && <img src={CheckBox} alt="CheckBox" />}
-                </span>
-                <p className={styles.forgetPasswordBtn}>İstifadəçi şərtləri</p>
+                </div>
+              <InputComponent
+                label="Fin"
+                type="text"
+                name="fin"
+                placeholder="Fin"
+                value={formValues.email}
+                onChange={handleInputChange}
+              // error={errorMessages.email.charAt(0).toUpperCase() + errorMessages.email.slice(1)}
+              />
+            <div className={styles.checkBoxContainerall} >
+              <div className={styles.checkBoxContainer}>
+                <div className={styles.checkBox}>
+                  <span className={styles.checkBoxImg} onClick={() => setIsCheck(!isCheck)}>
+                    {isCheck && <img src={CheckBox} alt="CheckBox" />}
+                  </span>
+                  <p className={styles.forgetPasswordBtn}>İstifadəçi şərtləri</p>
+                </div>
+                <p className={styles.checkBoxText}>ilə razıyam</p>
               </div>
-              <p className={styles.checkBoxText}>ilə razıyam</p>
+              {errorMessages.terms ? <p className={`${styles.errorMessage} ${errorMessages.terms ? styles.visible : styles.hidden}`}>{errorMessages.terms.charAt(0).toUpperCase() + errorMessages.terms.slice(1)}</p>
+
+
+                : <p style={{ visibility: 'hidden' }}>em</p>
+
+              }
             </div>
+
+
+
+
+
             <div className={styles.send_button}>
               <Button type="submit" className={styles.send_btn} text="Qeydiyyatdan keç" />
             </div>

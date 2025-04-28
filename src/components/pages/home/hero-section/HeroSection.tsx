@@ -26,6 +26,7 @@ const HeroSection: React.FC = () => {
         dispatch(fetchBasketData());
         dispatch(fetchFavorites());
         if (res.status && Array.isArray(res.data)) {
+          console.log(res.data)
           setCardData(res.data);
         }
       } catch (error) {

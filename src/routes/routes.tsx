@@ -32,7 +32,7 @@ import CompleteOrder from "../pages/completeOrder/CompleteOrder";
 const ROUTES: RouteObject[] = [
   {
     path: "/",
-    element: <MainRoot />,
+    element: <MainRoot/>,
     children: [
       {
         path: "",

@@ -97,7 +97,7 @@
         .checkBox {
           display: flex;
           gap: 10px;
-          margin-bottom: 23px;
+          margin-bottom: 8px;
 
           .checkBoxImg {
             width: 24px;
@@ -222,8 +222,20 @@
   }
 }
 
-.errorMessageForUsers {
+
+.errorMessage {
+  visibility: hidden;
+  transition: visibility 0.3s ease-in-out;
+}
+
+.visible {
+  visibility: visible;
   color: red;
-  font-size: 14px;
-  line-height: 1;
+  font-size: 12px;
+
+
+}
+
+.hidden {
+  visibility: hidden;
 }

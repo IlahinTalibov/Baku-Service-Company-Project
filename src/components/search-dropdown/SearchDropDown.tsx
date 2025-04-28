@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./searchDropDown.module.scss";
 import Xicon from "../../assets/images/header/icons/X.svg";
+import HeaderProductCategories from "../../layouts/Header/headerServices/HeaderServices";
 interface HeaderDropdownProps {
   onMouseEnter: () => void;
   onMouseLeave: () => void;
@@ -20,6 +21,19 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
   const handleMouseLeave = () => {
     setHoveredItem(null);
   };
+
+  const fetchData = async () => {
+      try {
+        const response = await HeaderProductCategories.getSearchProduct("protector");
+        console.log("API Response:", response);
+        return response
+      } catch (error) {
+        
+      }
+    };
+    useEffect(() => {
+      fetchData();
+    }, []);
 
   return (
     <div

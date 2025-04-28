@@ -109,7 +109,7 @@ const Footer = () => {
             </div>
             <div className={styles.footer_navlinks}>
               <div className={styles.category}>
-                <h2 className={styles.category_title}>Vakansiyalar</h2>
+                <h2 className={styles.category_title}>kansiyalar</h2>
                 <ul className={styles.navlinks_lists}>
                   {footer_links
                     .find((section) => section.category === "Məlumatlar")

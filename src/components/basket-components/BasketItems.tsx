@@ -89,7 +89,7 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
 
   return (
     <div className={style.container_basket}>
-      {basketItems.map((item) => {
+      {basketItems.map((item:any) => {
         return (
           <div key={item.id} className={style.basket_items}>
             <div className={style.basket_item}>
@@ -103,8 +103,8 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
                   <div className={style.basket_item_price}>
                     {item.discount_price ? (
                       <>
-                        <span>{item.product.price} azn</span>
-                        <p>{item.product.discount_price} azn</p>
+                        <span>{item.price} azn</span>
+                        <p>{item.discount_price} azn</p>
                       </>
                     ) : (
                       <p>{item.price} azn</p>
@@ -137,7 +137,7 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
                 <button
                   className={style.trash_btn}
                   onClick={() => DeletItem(item.id)}
-                  disabled={loading} // Silme işlemi yapılırken butonları devre dışı bırak
+                  disabled={loading} 
                 >
                   <img src={trashIcon} alt="trash" />
                 </button>

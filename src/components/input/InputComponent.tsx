@@ -13,6 +13,7 @@ interface InputComponentProps {
   isShowPassword?: boolean;
   toggleShowPassword?: () => void;
   error?: string;
+  // maxLength:number
 }
 
 const InputComponent: React.FC<InputComponentProps> = ({
@@ -20,6 +21,7 @@ const InputComponent: React.FC<InputComponentProps> = ({
   type,
   name,
   placeholder,
+  // maxLength,
   value,
   onChange,
   isPassword = false,
@@ -39,6 +41,7 @@ const InputComponent: React.FC<InputComponentProps> = ({
           placeholder={placeholder}
           value={value}
           onChange={onChange}
+          // maxLength={maxLength}
         />
         {isPassword && toggleShowPassword && (
           <div onClick={toggleShowPassword} className={styles.passwordIcon}>

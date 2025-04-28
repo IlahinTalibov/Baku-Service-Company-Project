@@ -36,7 +36,7 @@ const DeliveryDetails = () => {
     <div>
       <p className={style.delivery_title}>Təslimat ünvanı</p>
 
-      <div  className={style.delivery_form}>
+      <div className={style.delivery_form}>
         <div className={style.form_header}>
           <div
             className={style.delivery_branch_address}
@@ -163,14 +163,14 @@ const DeliveryDetails = () => {
               />
             </div>
 
-            <InputComponent
-              label="Ünvan"
-              type="text"
-              name="address"
-              placeholder="Bakı şəhəri"
-              value={formData.address}
-              onChange={handleInputChange}
-            />
+              <InputComponent
+                label="Ünvan"
+                type="text"
+                name="address"
+                placeholder="Bakı şəhəri"
+                value={formData.address}
+                onChange={handleInputChange}
+              />
 
             <div className={style.phone_number_submit}>
               <PhoneInputComponent
