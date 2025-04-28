@@ -11,10 +11,9 @@ import CloseIcon from "../../assets/images/login/CloseButton.png";
 import Logo from "../../assets/images/header/icons/LogoDropDownpng.png";
 import CheckBox from "../../assets/images/login/checkBox.png";
 import { Link } from "react-router-dom";
-// import { error } from "console";
 
 const Register = () => {
-  const dispach = useDispatch();
+  const dispatch = useDispatch();
   const [isCheck, setIsCheck] = useState(false);
   const [isShowPassword, setIsShowPassword] = useState(false);
   const [isShowRepeatPassword, setIsShowRepeatPassword] = useState(false);
@@ -25,9 +24,9 @@ const Register = () => {
     password: "",
     confirmPassword: "",
     number_prefix: "",
-    terms: ""
+    terms: "",
+    fin: ""
   });
-
 
   const [formValues, setFormValues] = useState({
     name: "",
@@ -35,8 +34,83 @@ const Register = () => {
     number_prefix: "",
     number: "",
     password: "",
-    confirmPassword: ""
+    confirmPassword: "",
+    fin: ""
   });
+
+  const validateForm = () => {
+    const newErrors = {
+      name: "",
+      email: "",
+      number: "",
+      password: "",
+      confirmPassword: "",
+      number_prefix: "",
+      terms: "",
+      fin: ""
+    };
+
+    let isValid = true;
+
+    // Ad validasiyası
+    if (!formValues.name.trim()) {
+      newErrors.name = "Ad və soyad daxil edilməlidir";
+      isValid = false;
+    }
+
+    // Fin validasiyası
+    if (!formValues.fin.trim()) {
+      newErrors.fin = "Fin kodunu daxil edin";
+      isValid = false;
+    }
+
+    // Email validasiyası
+    if (!formValues.email.trim()) {
+      newErrors.email = "E-poçt ünvanı daxil edilməlidir";
+      isValid = false;
+    } else if (!/^\S+@\S+\.\S+$/.test(formValues.email)) {
+      newErrors.email = "Düzgün e-poçt ünvanı daxil edin";
+      isValid = false;
+    }
+
+    // Nömrə validasiyası
+    if (!formValues.number_prefix) {
+      newErrors.number_prefix = "Nömrə prefiksi seçilməlidir";
+      isValid = false;
+    }
+
+    if (!formValues.number) {
+      newErrors.number = "Nömrə daxil edilməlidir";
+      isValid = false;
+    }
+
+    // Şifrə validasiyası
+    if (!formValues.password) {
+      newErrors.password = "Şifrə daxil edilməlidir";
+      isValid = false;
+    } else if (formValues.password.length < 6) {
+      newErrors.password = "Şifrə ən azı 6 simvol olmalıdır";
+      isValid = false;
+    }
+
+    // Təkrar şifrə validasiyası
+    if (!formValues.confirmPassword) {
+      newErrors.confirmPassword = "Şifrəni təsdiq edin";
+      isValid = false;
+    } else if (formValues.password !== formValues.confirmPassword) {
+      newErrors.confirmPassword = "Şifrələr uyğun deyil";
+      isValid = false;
+    }
+
+    // İstifadəçi şərtləri validasiyası
+    if (!isCheck) {
+      newErrors.terms = "İstifadəçi şərtləri ilə razı olmalısınız";
+      isValid = false;
+    }
+
+    setErrorMessages(newErrors);
+    return isValid;
+  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -53,42 +127,12 @@ const Register = () => {
       }));
     }
   };
-  const handleNumberInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    console.log(name, value)
-    setFormValues((prevValues) => ({
-      ...prevValues,
-      [name]: parseInt(value),
-    }));
-  };
-
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    setErrorMessages({
-      name: "",
-      email: "",
-      number: "",
-      password: "",
-      confirmPassword: "",
-      number_prefix: "",
-      terms: ""
-    });
-
-    if (formValues.password !== formValues.confirmPassword) {
-      setErrorMessages(prev => ({
-        ...prev,
-        confirmPassword: "Şifrələr uyğun deyil!"
-      }));
-      return;
-    }
-
-    if (!isCheck) {
-      setErrorMessages(prev => ({
-        ...prev,
-        terms: "İstifadəçi şərtləri ilə razı olmalısınız!"  // Şərt qəbul edilmədikdə mesajı burada əlavə edirik
-      }));
+    // Form validasiyasını yerinə yetir
+    if (!validateForm()) {
       return;
     }
 
@@ -100,6 +144,7 @@ const Register = () => {
         number_prefix: parseInt(formValues.number_prefix),
         password: formValues.password,
         confirm_password: formValues.confirmPassword,
+        fin: formValues.fin
       };
 
       const result = await registerUser(userData);
@@ -111,6 +156,7 @@ const Register = () => {
         number: "",
         password: "",
         confirmPassword: "",
+        fin: ""
       });
 
       RegisterNavigation();
@@ -127,7 +173,8 @@ const Register = () => {
           password: backendErrors.password ? backendErrors.password[0] : "",
           confirmPassword: backendErrors.confirm_password ? backendErrors.confirm_password[0] : "",
           number_prefix: backendErrors.number_prefix ? backendErrors.number_prefix[0] : "",
-          terms: ""
+          terms: errorMessages.terms, // Öncəki terms xətasını saxla
+          fin: backendErrors.fin ? backendErrors.fin[0] : "",
         });
       } else {
         console.log("Xəta məlumatı:", error);
@@ -136,22 +183,19 @@ const Register = () => {
     }
   };
 
-
-
   const LoginClose = () => {
-    dispach(setIsRegister(false));
-    dispach(setIsLogin(true));
+    dispatch(setIsRegister(false));
+    dispatch(setIsLogin(true));
   };
 
   const RegisterNavigation = () => {
-    dispach(setIsRegister(false));
-    dispach(setIsLogin(true));
+    dispatch(setIsRegister(false));
+    dispatch(setIsLogin(true));
   };
 
-
   const OtpVerification = () => {
-    dispach(setIsOtpVerified(true));
-    dispach(setIsRegister(false));
+    dispatch(setIsOtpVerified(true));
+    dispatch(setIsRegister(false));
   };
 
   return (
@@ -190,19 +234,29 @@ const Register = () => {
                 placeholder="Ad"
                 value={formValues.name}
                 onChange={handleInputChange}
-                error={errorMessages.name.charAt(0).toUpperCase() + errorMessages.name.slice(1)}
+                error={errorMessages.name}
               />
 
               <InputComponent
-                label="E-poçt"
-                type="email"
-                name="email"
-                placeholder="poçt"
-                value={formValues.email}
+                label="Fin"
+                type="text"
+                name="fin"
+                placeholder="Fin"
+                value={formValues.fin}
                 onChange={handleInputChange}
-                error={errorMessages.email.charAt(0).toUpperCase() + errorMessages.email.slice(1)}
+                error={errorMessages.fin}
               />
             </div>
+
+            <InputComponent
+              label="E-poçt"
+              type="email"
+              name="email"
+              placeholder="poçt"
+              value={formValues.email}
+              onChange={handleInputChange}
+              error={errorMessages.email}
+            />
 
             <PhoneInputComponent
               label="Nömrə"
@@ -213,11 +267,8 @@ const Register = () => {
               onChange={handleInputChange}
               selectedCode={formValues.number_prefix}
               onCodeChange={handleInputChange}
-              error={errorMessages.number_prefix && errorMessages.number.charAt(0).toUpperCase() + errorMessages.number.slice(1)}
+              error={errorMessages.number_prefix || errorMessages.number}
             />
-
-
-
 
             <div className={styles.formFlexRow} style={{ display: "flex", gap: 10 }}>
               <InputComponent
@@ -230,7 +281,7 @@ const Register = () => {
                 toggleShowPassword={() => setIsShowPassword(!isShowPassword)}
                 value={formValues.password}
                 onChange={handleInputChange}
-                error={errorMessages.password.charAt(0).toUpperCase() + errorMessages.password.slice(1)}
+                error={errorMessages.password}
               />
               <InputComponent
                 label="Təkrar şifrə"
@@ -242,19 +293,11 @@ const Register = () => {
                 toggleShowPassword={() => setIsShowRepeatPassword(!isShowRepeatPassword)}
                 value={formValues.confirmPassword}
                 onChange={handleInputChange}
-                error={errorMessages.confirmPassword.charAt(0).toUpperCase() + errorMessages.confirmPassword.slice(1)}
+                error={errorMessages.confirmPassword}
               />
-                </div>
-              <InputComponent
-                label="Fin"
-                type="text"
-                name="fin"
-                placeholder="Fin"
-                value={formValues.email}
-                onChange={handleInputChange}
-              // error={errorMessages.email.charAt(0).toUpperCase() + errorMessages.email.slice(1)}
-              />
-            <div className={styles.checkBoxContainerall} >
+            </div>
+
+            <div className={styles.checkBoxContainerall}>
               <div className={styles.checkBoxContainer}>
                 <div className={styles.checkBox}>
                   <span className={styles.checkBoxImg} onClick={() => setIsCheck(!isCheck)}>
@@ -264,17 +307,12 @@ const Register = () => {
                 </div>
                 <p className={styles.checkBoxText}>ilə razıyam</p>
               </div>
-              {errorMessages.terms ? <p className={`${styles.errorMessage} ${errorMessages.terms ? styles.visible : styles.hidden}`}>{errorMessages.terms.charAt(0).toUpperCase() + errorMessages.terms.slice(1)}</p>
-
-
-                : <p style={{ visibility: 'hidden' }}>em</p>
-
-              }
+              {errorMessages.terms && (
+                <p className={styles.errorMessage}>
+                  {errorMessages.terms}
+                </p>
+              )}
             </div>
-
-
-
-
 
             <div className={styles.send_button}>
               <Button type="submit" className={styles.send_btn} text="Qeydiyyatdan keç" />

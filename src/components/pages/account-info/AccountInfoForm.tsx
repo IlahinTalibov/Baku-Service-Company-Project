@@ -149,7 +149,7 @@ export default function AccountInfoForm() {
         <div className={style.form_content}>
           <div className={style.form_column}>
             <InputComponent
-              label="Ad"
+              label="Ad və Soyadiniz"
               type="text"
               name="name"
               placeholder="example"
@@ -157,14 +157,14 @@ export default function AccountInfoForm() {
               onChange={handleInputChange}
             />
 
-            <InputComponent
+            {/* <InputComponent
               label="Soyad"
               type="text"
               name="surname"
               placeholder="example"
               value={formValues.surname}
               onChange={handleInputChange}
-            />
+            /> */}
 
             <InputComponent
               label="E-poçt"

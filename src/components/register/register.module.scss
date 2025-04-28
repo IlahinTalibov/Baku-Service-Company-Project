@@ -155,11 +155,14 @@
         width: 25px;
       }
     }
+
     .backLogin {
       padding-left: 0;
+
       img {
         width: 16px;
       }
+
       .backLoginText {
         font-size: 14px;
       }
@@ -218,6 +221,7 @@
 
       .form {
         .checkBoxContainer {
+
           .forgetPasswordBtn,
           .checkBoxText {
             font-size: 15px;
@@ -231,4 +235,11 @@
       }
     }
   }
+}
+
+.errorMessage {
+  color: rgb(255, 0, 0);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
 }
