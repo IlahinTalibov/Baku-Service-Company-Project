@@ -106,6 +106,7 @@ const FavoritesComponent = () => {
             onClick={handleClearFavorites}
           >
             Hamısını Sil
+            
           </button>
         </div>
       )}
