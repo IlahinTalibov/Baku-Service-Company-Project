@@ -1,14 +1,12 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { RootState } from '../store'; 
-import HomeServices from '../../pages/home/homeService/HomeService';
-
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { RootState } from "../store";
+import HomeServices from "../../pages/home/homeService/HomeService";
 
 interface FavoriteState {
-  favorites: any[]; 
-  loading: boolean; 
-  error: string | null; 
+  favorites: any[];
+  loading: boolean;
+  error: string | null;
 }
-
 
 const initialState: FavoriteState = {
   favorites: [],
@@ -16,38 +14,34 @@ const initialState: FavoriteState = {
   error: null,
 };
 
-
 export const fetchFavorites = createAsyncThunk(
-  'favorites/fetchFavorites',
+  "favorites/fetchFavorites",
   async () => {
-    const response = await HomeServices.getFavorites(); 
-    return response.data; 
+    const response = await HomeServices.getFavorites();
+    return response.data;
   }
 );
 
 const favoriteSlice = createSlice({
-  name: 'favorites',
+  name: "favorites",
   initialState,
-  reducers: {
-
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(fetchFavorites.pending, (state) => {
-        state.loading = true; 
-        state.error = null; 
+        state.loading = true;
+        state.error = null;
       })
       .addCase(fetchFavorites.fulfilled, (state, action) => {
         state.loading = false;
-        state.favorites = action.payload; 
+        state.favorites = action.payload;
       })
       .addCase(fetchFavorites.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || 'error favorite'; 
+        state.error = action.error.message || "error favorite";
       });
   },
 });
-
 
 export const selectFavorites = (state: RootState) => state.favorites.favorites;
 

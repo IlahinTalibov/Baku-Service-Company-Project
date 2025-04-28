@@ -21,10 +21,9 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
   const [error, setError] = useState<string>("");
   const email = useSelector((state: any) => state.user.ForgetPasswordEmail);
 
-  const handleChange = (otp: string) => {
-    setOtp(Number(otp));
-    setError(""); // Clear error when user types
-  };
+  console.log("email", email)
+
+  const handleChange = (otp: string) => setOtp(Number(otp));
 
   const LoginClose = () => {
     dispatch(setIsForgetPassword(false));

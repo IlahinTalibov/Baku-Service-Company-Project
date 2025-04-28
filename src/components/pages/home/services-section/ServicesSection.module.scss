@@ -51,6 +51,24 @@
           line-height: 24px;
         }
       }
+      .services_slider {
+        padding: 24px 0;
+        .mySwiper {
+          width: 100%;
+          .slide {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+          }
+          .active_slide {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+          }
+        }
+      }
     }
   }
 }

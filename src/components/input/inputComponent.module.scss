@@ -74,6 +74,12 @@
 .errorMessage {
   visibility: hidden;
   transition: visibility 0.3s ease-in-out;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  margin: 0;
+  padding: 0;
+  margin-left: 4px;
 }
 
 .visible {
@@ -88,4 +94,10 @@
 }
 .hidden {
   visibility: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  margin: 0;
+  padding: 0;
+  margin-left: 4px;
 }
