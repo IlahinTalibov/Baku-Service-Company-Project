@@ -28,8 +28,6 @@ const InputComponent: React.FC<InputComponentProps> = ({
   isShowPassword = false,
   toggleShowPassword,
   error,
- 
-
 }) => {
   return (
     <div className={styles.input_container}>
@@ -49,12 +47,17 @@ const InputComponent: React.FC<InputComponentProps> = ({
           </div>
         )}
       </div>
-      {error ? <p className={`${styles.errorMessage} ${error ? styles.visible : styles.hidden}`}>{error}</p>
-      
-    
-    : <p style={{visibility: 'hidden'}}>em</p>
-    
-    }
+      {error ? (
+        <p
+          className={`${styles.errorMessage} ${
+            error ? styles.visible : styles.hidden
+          }`}
+        >
+          {error}
+        </p>
+      ) : (
+        <p className={styles.hidden}>empty</p>
+      )}
     </div>
   );
 };
