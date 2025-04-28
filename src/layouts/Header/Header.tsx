@@ -8,8 +8,8 @@ import menu_icon from "../../assets/images/header/icons/menu.svg";
 import close_icon from "../../assets/images/header/icons/close.svg";
 import logo from "../../assets/images/site-logo/logo.svg";
 import mobile_logo from "../../assets/images/site-logo/mobile_logo.svg";
-import FlagTr from "../../assets/images/header/icons/flag_tr.png";
-import FlagAz from "../../assets/images/header/icons/flag_az.svg";
+// import FlagTr from "../../assets/images/header/icons/flag_tr.png";
+// import FlagAz from "../../assets/images/header/icons/flag_az.svg";
 import PersonIcon from "../../assets/images/header/icons/ion_person.svg";
 import { navigation } from "../../constants/navigations.constant";
 import { Link, NavLink } from "react-router-dom";
@@ -23,52 +23,59 @@ import { useLocation } from "react-router-dom";
 import { setIsUser } from "../../redux/Slices/userSlice";
 import HeaderDropdownProducts from "../../components/header/header-dropdown/HeaderDropdownProducts";
 import HeaderDropDownMobile from "../../components/header/header-dropdown-mobile/HeaderDropDownMobile";
-import { Flex } from "antd";
-import { fetchFavorites, selectFavorites } from "../../redux/Slices/FavoriteSlice";
 import HeaderProductCategories from "./headerServices/HeaderServices";
-const lang = [
-  {
-    id: 1,
-    lang: "AZ",
-    img: FlagAz,
-  },
-  {
-    id: 2,
-    lang: "TR",
-    img: FlagTr,
-  },
-];
+import { getTranslations } from "../../redux/Slices/dictionarySlice";
+import { useAppDispatch } from "../../hooks/hook";
 
-interface Category {
-  categoryName: string;
-  categoryItems?: SubCategory[];
-}
+// const lang = [
+//   {
+//     id: 1,
+//     lang: "AZ",
+//     img: FlagAz,
+//   },
+//   {
+//     id: 2,
+//     lang: "TR",
+//     img: FlagTr,
+//   },
+// ];
 
-interface SubCategory {
+interface ApiCategory {
   id: number;
-  itemsTitle: string;
-  items: Item[];
+  name: string;
+  parent_id: number | null;
+  children?: ApiSubCategory[];
 }
 
-interface Item {
-  path: string;
+interface ApiSubCategory {
+  id: number;
   name: string;
+  parent_id: number;
+  children?: ApiItem[];
+}
+
+interface ApiItem {
+  id: number;
+  name: string;
+  parent_id: number;
 }
 
 const Header: React.FC = () => {
   const location = useLocation();
   const dispatch = useDispatch();
 
-  const [activeCategory, setActiveCategory] = useState<Category[] | null>(null);
+  const [activeCategory, setActiveCategory] = useState<ApiCategory[] | null>(
+    null
+  );
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
-  const [activeItems, setActiveItems] = useState<SubCategory[] | null>(null);
+  const [activeItems, setActiveItems] = useState<ApiSubCategory[] | null>(null);
   const [isUserInfoDropdown, setIsUserInfoDropdown] = useState(false);
-  const [isLangOpen, setLangOpen] = useState(false);
-  const [selectedLanguage, setSelectedLanguage] = useState({
-    id: 1,
-    lang: "Az",
-    img: FlagAz,
-  });
+  // const [isLangOpen, setLangOpen] = useState(false);
+  // const [selectedLanguage, setSelectedLanguage] = useState({
+  //   id: 1,
+  //   lang: "Az",
+  //   img: FlagAz,
+  // });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isSearchDropdown, setIsSearchDropdown] = useState(false);
   const [path, setPath] = useState<string>("");
@@ -78,31 +85,39 @@ const Header: React.FC = () => {
   const [isBasketOpen, setIsBasketOpen] = useState(false);
   const [navlinks, setNavlinks] = useState<boolean>(false);
   const [showMore, setShowMore] = useState(false);
-  const [categories, setCategories] = useState<any[]>([]);  // `any[]` tipi, çünki gələn data-nın strukturu məlum deyil
-
+  const [categories, setCategories] = useState<ApiCategory[]>([]);
+  const userInfoDropdownRef = useRef<HTMLDivElement>(null);
+  const searchDropdownRef = useRef<HTMLDivElement>(null);
   const navbarRef = useRef<HTMLDivElement>(null);
   const otherLinksRef = useRef<HTMLUListElement>(null);
   const totalQuantity = useSelector(
     (state: RootState) => state.basket.totalQuantity
   );
-  const favorites = useSelector((state: RootState) => state.favorites.favorites);
-  const handleLanguageSelect = (lang: {
-    id: number;
-    lang: string;
-    img: string;
-  }) => {
-    setSelectedLanguage(lang);
-    setIsDropdownOpen(false);
-  };
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
+  const favorites = useSelector(
+    (state: RootState) => state.favorites.favorites
+  );
+  // const handleLanguageSelect = (lang: {
+  //   id: number;
+  //   lang: string;
+  //   img: string;
+  // }) => {
+  //   setSelectedLanguage(lang);
+  //   setIsDropdownOpen(false);
+  // };
+  const dispatch_ = useAppDispatch();
 
+  useEffect(() => {
+    dispatch_(getTranslations());
+  }, [dispatch_]);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const data = await HeaderProductCategories.AllHeaderProductCategories();
-        console.log("HeaderProductCategories data:", data.data.data);
         setCategories(data.data.data);
-
       } catch (error) {
         console.error("Məlumat alınmadı:", error);
       }
@@ -111,7 +126,48 @@ const Header: React.FC = () => {
     fetchData();
   }, []);
 
+  interface ApiCategory {
+    id: number;
+    name: string;
+    parent_id: number | null;
+    children?: ApiSubCategory[];
+  }
 
+  interface ApiSubCategory {
+    id: number;
+    name: string;
+    parent_id: number;
+    children?: ApiItem[];
+  }
+
+  interface ApiItem {
+    id: number;
+    name: string;
+    parent_id: number;
+  }
+
+  useEffect(() => {
+    const handleClickOutside = (event: any) => {
+      if (
+        userInfoDropdownRef.current &&
+        !userInfoDropdownRef.current.contains(event.target)
+      ) {
+        setIsUserInfoDropdown(false);
+      }
+      if (
+        searchDropdownRef.current &&
+        !searchDropdownRef.current.contains(event.target)
+      ) {
+        setIsSearchDropdown(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   useEffect(() => {
     const getToken = () => {
@@ -125,19 +181,40 @@ const Header: React.FC = () => {
     getToken();
   }, []);
 
-  const toggleDropdown = () => {
-    setLangOpen((prevState) => !prevState);
-  };
-  const handleDropdownClick = (dropdown: Category[] | null) => {
-    if (isDropdownOpen && activeCategory === dropdown) {
+  // const toggleDropdown = () => {
+  //   setLangOpen((prevState) => !prevState);
+  // };
+
+  const handleDropdownClick = (
+    e: React.MouseEvent<HTMLAnchorElement, MouseEvent>
+  ): void => {
+    e.preventDefault();
+    if (isDropdownOpen && activeCategory === categories) {
       setActiveCategory(null);
       setIsDropdownOpen(false);
     } else {
-      setActiveCategory(dropdown);
+      // Transform API data to match expected structure
+      const transformedCategories: ApiCategory[] = categories.map(
+        (category) => ({
+          ...category,
+          children: category.children?.map((subCategory) => ({
+            ...subCategory,
+            children: subCategory.children?.map((item) => ({
+              id: item.id,
+              name: item.name,
+              parent_id: item.parent_id,
+            })),
+          })),
+        })
+      );
+
+      setActiveCategory(transformedCategories);
       setIsDropdownOpen(true);
+      setPath("products");
     }
   };
-  const handleMobileDropdownClick = (dropdown: Category[] | null) => {
+
+  const handleMobileDropdownClick = (dropdown: ApiCategory[] | null) => {
     setActiveCategory(dropdown);
     setIsMobileDropdownOpen(true);
   };
@@ -159,7 +236,7 @@ const Header: React.FC = () => {
     if (mobileNavbar) {
       const firstCategory = navigation.find((nav) => nav.dropdown);
       if (firstCategory) {
-        setActiveCategory(firstCategory.dropdown!);
+        // setActiveCategory(firstCategory.dropdown!);
         setPath("products");
       }
       setIsMobileDropdownOpen(true);
@@ -202,7 +279,6 @@ const Header: React.FC = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
-
   return (
     <header id={styles.header}>
       <div className={styles.header_top}>
@@ -272,152 +348,87 @@ const Header: React.FC = () => {
             </div>
             <div
               ref={navbarRef}
-              className={`${mobileNavbar
-                ? `${styles.navbar} ${styles.open} `
-                : styles.navbar
-                }`}
+              className={`${
+                mobileNavbar
+                  ? `${styles.navbar} ${styles.open} `
+                  : styles.navbar
+              }`}
             >
               <ul className={styles.navlink_lists}>
-                {mobileNavbar ? (
-                  <div className={styles.test}>
-                    {navigation.slice(0, 2).map((nav, i) => (
-                      <li
-                        key={i}
-                        className={styles.nav_list}
-                        onClick={() => {
-                          if (
-                            nav.path === "products" ||
-                            nav.path === "services"
-                          ) {
-                            handleMobileDropdownClick(nav.dropdown || null);
-                            setPath(nav.path);
-                          } else {
-                            setMobileNavbar(false);
-                          }
-                        }}
-                      >
-                        <NavLink
-                          className={({ isActive }) =>
-                            `${styles.link} ${isActive ? styles.active : ""}`
-                          }
-                          to={nav.path}
-                          onClick={(e) => {
-                            if (
-                              nav.path === "services" ||
-                              nav.path === "products"
-                            ) {
-                              e.preventDefault();
-                            }
-                          }}
-                        >
-                          {nav.name}
-                        </NavLink>
-                      </li>
-                    ))}
-                    <li className={styles.nav_list}>
-                      <span className={styles.link}>Digər</span>
-                    </li>
-                  </div>
-                ) : navlinks ? (
-                  <>
-                    {navigation.slice(0, 3).map((nav, i) => (
-                      <li
-                        key={i}
-                        className={styles.nav_list}
-                        onClick={() => {
-                          if (
-                            nav.path === "products" ||
-                            nav.path === "services"
-                          ) {
-                            handleDropdownClick(nav.dropdown || null);
-                            setPath(nav.path);
-                          } else {
-                            setActiveCategory(null);
-                          }
-                        }}
-                      >
-                        <NavLink
-                          className={({ isActive }) =>
-                            `${styles.link} ${isActive ? styles.active : ""}`
-                          }
-                          to={nav.path}
-                          onClick={(e) => {
-                            if (
-                              nav.path === "services" ||
-                              nav.path === "products"
-                            ) {
-                              e.preventDefault();
-                            }
-                          }}
-                        >
-                          {nav.name}
-                        </NavLink>
-                      </li>
-                    ))}
-                    <li
-                      className={styles.nav_list}
-                      onClick={() => setShowMore(true)}
+                <li className={styles.nav_list}>
+                  <NavLink
+                    className={({ isActive }) =>
+                      `${styles.link} ${
+                        isActive || location.pathname.startsWith("/products") 
+                          ? styles.active
+                          : ""
+                      }`
+                    }
+                    to="/products"
+                    onClick={(e) => handleDropdownClick(e)}
+                  >
+                    {translations?.products}
+                  </NavLink>
+                </li>
+                {!isMobileDropdownOpen && (
+                  <li className={styles.nav_list}>
+                    <NavLink
+                      className={({ isActive }) =>
+                        `${styles.link} ${isActive ? styles.active : ""}`
+                      }
+                      to={"/campaigns"}
                     >
-                      <span className={styles.link}>Digər</span>
-                    </li>
-                    {showMore && (
-                      <ul
-                        ref={otherLinksRef}
-                        className={styles.dropdown_navlinks}
-                      >
-                        {navigation.slice(3).map((nav, i) => (
-                          <li key={i} className={styles.nav_list}>
-                            <NavLink
-                              onClick={() => setShowMore(false)}
-                              className={({ isActive }) =>
-                                `${styles.link} ${isActive ? styles.active : ""
-                                }`
-                              }
-                              to={nav.path}
-                            >
-                              {nav.name}
-                            </NavLink>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </>
-                ) : (
-                  navigation.map((nav, i) => (
-                    <li
-                      key={i}
-                      className={styles.nav_list}
-                      onClick={() => {
-                        if (
-                          nav.path === "products" ||
-                          nav.path === "services"
-                        ) {
-                          handleDropdownClick(nav.dropdown || null);
-                          setPath(nav.path);
-                        } else {
-                          setActiveCategory(null);
-                        }
-                      }}
-                    >
-                      <NavLink
-                        className={({ isActive }) =>
-                          `${styles.link} ${isActive ? styles.active : ""}`
-                        }
-                        to={nav.path}
-                        onClick={(e) => {
-                          if (
-                            nav.path === "services" ||
-                            nav.path === "products"
-                          ) {
-                            e.preventDefault();
-                          }
-                        }}
-                      >
-                        {nav.name}
-                      </NavLink>
-                    </li>
-                  ))
+                      {translations?.campaigns}
+                    </NavLink>
+                  </li>
                 )}
+
+                <li className={styles.nav_list}>
+                  <NavLink
+                    className={({ isActive }) =>
+                      `${styles.link} ${
+                        isActive || location.pathname.startsWith("/services")
+                          ? styles.active
+                          : ""
+                      }`
+                    }
+                    to="/services"
+                  >
+                    {translations?.services}
+                  </NavLink>
+                </li>
+                {!isMobileDropdownOpen && (
+                  <li className={styles.nav_list}>
+                    <NavLink
+                      className={({ isActive }) =>
+                        `${styles.link} ${isActive ? styles.active : ""}`
+                      }
+                      to={"/about"}
+                    >
+                      {translations?.about_us}
+                    </NavLink>
+                  </li>
+                )}
+                {!isMobileDropdownOpen && (
+                  <li className={styles.nav_list}>
+                    <NavLink
+                      className={({ isActive }) =>
+                        `${styles.link} ${isActive ? styles.active : ""}`
+                      }
+                      to={"/contact"}
+                    >
+                      {translations?.contact}
+                    </NavLink>
+                  </li>
+                )}
+                {isMobileDropdownOpen && (
+                  <li className={styles.nav_list}>
+                    <p className={styles.link} >
+                      {translations?.others}
+                    </p>
+                  </li>
+                )}
+
                 <div
                   className={styles.x_icon}
                   onClick={() => setMobileNavbar(false)}
@@ -429,7 +440,7 @@ const Header: React.FC = () => {
                 <HeaderDropDownMobile
                   path={path}
                   onClick={() => setHoveredCategory(hoveredCategory)}
-                  activeCategory={activeCategory || []}
+                  activeCategory={categories} 
                   isMobileDropdownOpen={isMobileDropdownOpen}
                   setMobileNavbar={setMobileNavbar}
                 />
@@ -448,16 +459,20 @@ const Header: React.FC = () => {
               />
             )}
             {isUserInfoDropdown && (
-              <UserInfoDropdown
-                onMouseEnter={() => setHoveredCategory(hoveredCategory)}
-                onMouseLeave={handleMouseLeave}
-              />
+              <div ref={userInfoDropdownRef}>
+                <UserInfoDropdown
+                  onMouseEnter={() => setHoveredCategory(hoveredCategory)}
+                  onMouseLeave={handleMouseLeave}
+                />
+              </div>
             )}
             {isSearchDropdown && (
-              <SearchDropDown
-                onMouseEnter={() => setHoveredCategory(hoveredCategory)}
-                onMouseLeave={handleMouseLeave}
-              />
+              <div ref={searchDropdownRef}>
+                <SearchDropDown
+                  onMouseEnter={() => setHoveredCategory(hoveredCategory)}
+                  onMouseLeave={handleMouseLeave}
+                />
+              </div>
             )}
             <div className={styles.header_bottom_end}>
               <div className={styles.functional_icons}>

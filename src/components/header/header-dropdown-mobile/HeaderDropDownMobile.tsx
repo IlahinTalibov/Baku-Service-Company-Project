@@ -3,31 +3,36 @@ import styles from "./HeaderDropDownMobile.module.scss";
 import { NavLink } from "react-router-dom";
 import arrow from "../../../assets/images/header/icons/arrow.svg";
 import back from "../../../assets/images/header/icons/back.svg";
-import Xicon from "../../../assets/images/header/icons/X.svg";
-import Searchicon from "../../../assets/images/header/icons/searchlight.svg";
+// import Xicon from "../../../assets/images/header/icons/X.svg";
+// import Searchicon from "../../../assets/images/header/icons/searchlight.svg";
 
 interface HeaderDropdownProps {
-  activeCategory: Category[];
+  activeCategory: ApiCategory[];
   onClick: () => void;
   path: string;
   isMobileDropdownOpen: boolean;
   setMobileNavbar: (value: boolean) => void;
 }
 
-interface Category {
-  categoryName: string;
-  categoryItems?: SubCategory[];
-}
 
-interface SubCategory {
+interface ApiCategory {
   id: number;
-  itemsTitle: string;
-  items: Item[];
+  name: string;
+  parent_id: number | null;
+  children?: ApiSubCategory[];
 }
 
-interface Item {
-  path: string;
+interface ApiSubCategory {
+  id: number;
   name: string;
+  parent_id: number;
+  children?: ApiItem[];
+}
+
+interface ApiItem {
+  id: number;
+  name: string;
+  parent_id: number;
 }
 
 const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
@@ -38,11 +43,11 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
   setMobileNavbar,
 }) => {
   const [currentStep, setCurrentStep] = useState<number>(1);
-  const [selectedCategory, setSelectedCategory] = useState<Category | null>(
+  const [selectedCategory, setSelectedCategory] = useState<ApiCategory | null>(
     null
   );
   const [selectedSubCategory, setSelectedSubCategory] =
-    useState<SubCategory | null>(null);
+    useState<ApiSubCategory | null>(null);
 
   useEffect(() => {
     if (isMobileDropdownOpen && activeCategory.length > 0) {
@@ -58,14 +63,13 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
   return (
     <div
       className={styles.mobile_dropdown}
-      style={{ height: "75vh" }}
       onClick={onClick}
     >
-      <div className={styles.searchInputContent}>
+      {/* <div className={styles.searchInputContent}>
         <img className={styles.search_icon} src={Searchicon} alt="search" />
         <input placeholder="Axtar" className={styles.searchInput} />
         <img className={styles.xicons} src={Xicon} alt="X" />
-      </div>
+      </div> */}
       <div className={styles.dropdown_content}>
         {currentStep === 1 && (
           <ul className={styles.category_items}>
@@ -78,7 +82,7 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
                   setCurrentStep(2);
                 }}
               >
-                <div>{category.categoryName}</div>
+                <div>{category.name}</div>
                 <div>
                   <img src={arrow} alt="arrow" />
                 </div>
@@ -95,14 +99,14 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
                 onClick={() => setCurrentStep(1)} // Birinci mərhələyə qayıtmaq
               >
                 <img src={back} alt="back" />{" "}
-                <p>{selectedCategory.categoryName}</p>
+                <p>{selectedCategory.name}</p>
               </li>
             ) : (
               <li className={styles.services}>
                 <p>Xidmətlər</p>
               </li>
             )}
-            {selectedCategory.categoryItems?.map((subCategory, index) => (
+            {selectedCategory.children?.map((subCategory, index) => (
               <li
                 key={index}
                 className={styles.dropdown_category}
@@ -111,7 +115,7 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
                   setCurrentStep(3);
                 }}
               >
-                <div>{subCategory.itemsTitle}</div>
+                <div>{subCategory.name}</div>
                 <div>
                   <img src={arrow} alt="arrow" />
                 </div>
@@ -127,12 +131,12 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
               onClick={() => setCurrentStep(2)} // İkinci mərhələyə qayıtmaq
             >
               <img src={back} alt="back" />
-              <p>{selectedSubCategory.itemsTitle}</p>
+              <p>{selectedSubCategory.name}</p>
             </li>
-            {selectedSubCategory.items.map((item, index) => (
+            {selectedSubCategory?.children?.map((item, index) => (
               <li key={index}>
                 <NavLink
-                  to={item.path}
+                  to={''}
                   className={styles.dropdown_category}
                   onClick={() => setMobileNavbar(false)}
                 >
