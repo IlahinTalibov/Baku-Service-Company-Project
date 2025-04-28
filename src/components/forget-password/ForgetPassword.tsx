@@ -11,8 +11,8 @@ import InputComponent from "../input/InputComponent";
 import Button from "../shared/Button/MainButton";
 import { sendForgetPassword } from "../../api/authApi";
 import PasswordRecovery from "../password-recovery/PasswordRecovery";  // PasswordRecovery import
-import { Modal } from "antd"; // Ant Design Modal'ı import et
 import { AxiosError } from "axios";
+
 const ForgetPassword = () => {
   const dispatch = useDispatch();
   const [formValues, setFormValues] = useState({
@@ -22,9 +22,8 @@ const ForgetPassword = () => {
   });
   const [loading, setLoading] = useState(false);
   const [showRecovery, setShowRecovery] = useState(false);
-  const [responseEmailData, setResponseEmailData] = useState<string>(
-    ''
-  );  // Initialize with empty string
+  const [responseEmailData, setResponseEmailData] = useState<string>('');
+  const [errorMessages, setErrorMessages] = useState<string>(''); // New state for error message
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -56,8 +55,7 @@ const ForgetPassword = () => {
     setLoading(true);
     const { email } = formValues;
     if (!email) {
-      // alert("");
-      showErrorModal("Zəhmət olmasa, e-poçt adresinizi daxil edin!")
+      setErrorMessages("Zəhmət olmasa, e-poçt adresinizi daxil edin!"); // Display error message
       setLoading(false);
       return;
     }
@@ -67,29 +65,22 @@ const ForgetPassword = () => {
       console.log("OTP göndərildi:", response);
 
       const emailFromResponse = response.email;
+      dispatch(setForgetPaswordEmail(emailFromResponse));
 
-      dispatch(setForgetPaswordEmail(emailFromResponse))
-
-      console.log("emailFromResponse", emailFromResponse)
+      console.log("emailFromResponse", emailFromResponse);
 
       dispatch(setIsForgetPassword(false));
       dispatch(setIsRecoveryPassword(true));
 
+      setResponseEmailData(emailFromResponse);
       setShowRecovery(true);
 
     } catch (error) {
       console.error("OTP göndərərkən xəta:", error);
+      setErrorMessages("Şifrə bərpa edilərkən xəta baş verdi. Zəhmət olmasa yenidən cəhd edin."); // Error message for OTP failure
     } finally {
       setLoading(false);
     }
-  };
-
-  const showErrorModal = (message: string) => {
-    Modal.error({
-      title: "Hata",
-      content: message,
-      onOk() { },
-    });
   };
 
   return (
@@ -112,17 +103,6 @@ const ForgetPassword = () => {
         <p className={styles.forgetPasswordText}>
           Qeydiyyatdan keçdiyiniz e-poçt adresini zəhmət olmas qeyd edin
         </p>
-        {/* <PhoneInputComponent
-          label="Nömrə"
-          id="phone"
-          name="phone"
-          placeholder="00 000 00 00"
-          value={formValues.phone}
-          onChange={handleInputChange}
-          selectedCode={formValues.countryCode}
-          onCodeChange={handleInputChange}
-        />
-        <p className={styles.andOr}>Və ya</p> */}
         <InputComponent
           label="E-poçt"
           type="email"
@@ -131,20 +111,27 @@ const ForgetPassword = () => {
           value={formValues.email}
           onChange={handleInputChange}
         />
-        <div className={styles.send_button}>
-          <Button
-            onClick={GoToRecoveryPassword}
-            className={styles.send_btn}
-            text={loading ? "Yüklenir..." : "Davam et"}
-            disabled={loading}
-          />
-        </div>
+
+
+        {/* Display error messages below the input fields */}
+        {errorMessages && (
+          <p className={styles.errorMessage}>{errorMessages}</p>
+        )}
+
       </div>
 
       {/* Ensure responseEmailData contains the email */}
       {showRecovery && (
         <PasswordRecovery email={responseEmailData} />
       )}
+      <div className={styles.send_button}>
+        <Button
+          onClick={GoToRecoveryPassword}
+          className={styles.send_btn}
+          text={loading ? "Yüklenir..." : "Davam et"}
+          disabled={loading}
+        />
+      </div>
     </div>
   );
 };
