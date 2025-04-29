@@ -1,226 +1,101 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import style from "../products/products.module.scss";
 import ProductsFilter from "./ProductsFilter";
-import ProductsItemList from "./ProductsItemList";
 import selectedList from "../../../assets/images/pages/products/listselected.svg";
 import unselectedList from "../../../assets/images/pages/products/listunselected.svg";
 import selectedTwoItem from "../../../assets/images/pages/products/twoitemselected.svg";
 import unselectedTwoItem from "../../../assets/images/pages/products/twoitemunselected.svg";
 import HomeProductCard from "../../product-card-home/HomeProductCard";
-import HomeHeroCardImage from "../../../assets/images/pages/home/hero-section/homeheroCard.jpeg";
+import HeaderProductCategories from "../../../layouts/Header/headerServices/HeaderServices";
+import { useParams } from "react-router-dom";
+import LoadingComponent from "../../LodingComponent/LoadingComponent";
+import ProductsItemListForFilter from "./ProductsItemListForFilter";
 
 const tabs = ["Popular", "Endirimli", "Ucuzdan bahaya", "Bahadan ucuza"];
 
-const productData = [
-  {
-    id: 1,
-    image: HomeHeroCardImage,
-    title: "Apple Airpods pro 2 new generation",
-    price: "6.48 azn",
-    oldPrice: "16.48 azn",
-    discount: "-50%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 2,
-    image: HomeHeroCardImage,
-    title: "Samsung Galaxy Buds Pro",
-    price: "8.99 azn",
-    oldPrice: "18.99 azn",
-    discount: "-53%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 3,
-    image: HomeHeroCardImage,
-    title: "Sony WH-1000XM4",
-    price: "12.48 azn",
-    oldPrice: "22.48 azn",
-    discount: "-45%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 4,
-    image: HomeHeroCardImage,
-    title: "Bose QuietComfort 35 II",
-    price: "10.99 azn",
-    oldPrice: "20.99 azn",
-    discount: "-47%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 5,
-    image: HomeHeroCardImage,
-    title: "JBL Flip 5 Bluetooth Speaker",
-    price: "5.48 azn",
-    oldPrice: "15.48 azn",
-    discount: "-60%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 6,
-    image: HomeHeroCardImage,
-    title: "Beats by Dre Studio3 Wireless",
-    price: "15.99 azn",
-    oldPrice: "25.99 azn",
-    discount: "-38%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 7,
-    image: HomeHeroCardImage,
-    title: "Anker Soundcore Liberty Air 2",
-    price: "7.99 azn",
-    oldPrice: "17.99 azn",
-    discount: "-55%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 8,
-    image: HomeHeroCardImage,
-    title: "Marshall Major IV Wireless",
-    price: "13.99 azn",
-    oldPrice: "23.99 azn",
-    discount: "-42%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 9,
-    image: HomeHeroCardImage,
-    title: "Xiaomi Redmi Buds 3 Pro",
-    price: "6.99 azn",
-    oldPrice: "16.99 azn",
-    discount: "-59%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 10,
-    image: HomeHeroCardImage,
-    title: "Sennheiser Momentum 3 Wireless",
-    price: "17.99 azn",
-    oldPrice: "27.99 azn",
-    discount: "-36%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 11,
-    image: HomeHeroCardImage,
-    title: "Logitech G Pro X Wireless",
-    price: "14.99 azn",
-    oldPrice: "24.99 azn",
-    discount: "-40%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 12,
-    image: HomeHeroCardImage,
-    title: "HyperX Cloud Alpha Wireless",
-    price: "11.99 azn",
-    oldPrice: "21.99 azn",
-    discount: "-45%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 13,
-    image: HomeHeroCardImage,
-    title: "Sony WF-1000XM4",
-    price: "9.99 azn",
-    oldPrice: "19.99 azn",
-    discount: "-50%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 14,
-    image: HomeHeroCardImage,
-    title: "Jabra Elite 85t",
-    price: "10.49 azn",
-    oldPrice: "20.49 azn",
-    discount: "-48%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 15,
-    image: HomeHeroCardImage,
-    title: "Shure AONIC 50",
-    price: "18.49 azn",
-    oldPrice: "28.49 azn",
-    discount: "-35%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 16,
-    image: HomeHeroCardImage,
-    title: "AKG N60NC Wireless",
-    price: "12.99 azn",
-    oldPrice: "22.99 azn",
-    discount: "-43%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 17,
-    image: HomeHeroCardImage,
-    title: "SoundPEATS TrueAir2",
-    price: "4.99 azn",
-    oldPrice: "14.99 azn",
-    discount: "-67%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 18,
-    image: HomeHeroCardImage,
-    title: "Edifier TWS NB2 Pro",
-    price: "7.49 azn",
-    oldPrice: "17.49 azn",
-    discount: "-57%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 19,
-    image: HomeHeroCardImage,
-    title: "Bang & Olufsen Beoplay HX",
-    price: "19.99 azn",
-    oldPrice: "29.99 azn",
-    discount: "-33%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 20,
-    image: HomeHeroCardImage,
-    title: "Corsair Virtuoso RGB Wireless",
-    price: "16.49 azn",
-    oldPrice: "26.49 azn",
-    discount: "-38%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 21,
-    image: HomeHeroCardImage,
-    title: "SteelSeries Arctis Pro Wireless",
-    price: "20.99 azn",
-    oldPrice: "30.99 azn",
-    discount: "-32%",
-    buttonText: "Səbətə əlavə et",
-  },
-];
-
 export default function ProductsComponent() {
   const [activeTab, setActiveTab] = useState("Popular");
-  const [tags, setTags] = useState(["Göy", "Göy", "Göy", "Göy"]);
   const [columns, setColumns] = useState<number>(3);
+  const [productData, setProductData] = useState([]);
+  const [colors, setColors] = useState([]);
+  const [brands, setBrands] = useState([]);
+  const [specs, setSpecs] = useState([]);
+  const [subCategoris, setSubCategoris] = useState([]);
+  const [categoryName, setCategoryName] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [pagination, setPagination] = useState({
+    currentPage: 1,
+    totalPages: 1,
+    perPage: 20,
+    totalItems: 0,
+    prev_page_url: "",
+    next_page_url: "",
+    links: [] as [],
+  });
 
   const handleTabClick = (tab: string) => {
     setActiveTab(tab);
+    setPagination((prev) => ({ ...prev, currentPage: 1 })); 
   };
 
-  const removeTag = (indexToRemove: number) => {
-    setTags(tags.filter((_, index) => index !== indexToRemove));
+
+  const { id } = useParams();
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const res = await HeaderProductCategories.getFilterItems(Number(id));
+        const result = res?.data?.data;
+        setCategoryName(result?.category_name);
+        setSubCategoris(result?.subcategories);
+        setColors(result?.colors);
+        setBrands(result?.brands);
+        setSpecs(result?.resultSpecs);
+      } catch (error) {
+        console.log("Error loading filter items", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [id]);
+
+  useEffect(() => {
+    try {
+      const payload = {
+        category_id: id,
+        page: pagination.currentPage,
+      };
+      HeaderProductCategories.getFilterData(payload).then((res) => {
+        const result = res?.data?.data;
+        setProductData(result?.data);
+        console.log(result);
+
+        setPagination({
+          currentPage: result?.current_page,
+          totalPages: result?.last_page,
+          perPage: result?.per_page,
+          totalItems: result?.total,
+          next_page_url: result?.next_page_url,
+          prev_page_url: result?.prev_page_url,
+          links: result?.links,
+        });
+      });
+    } catch (error) {
+      console.error("Error fetching products:", error);
+    }
+  }, [id, pagination.currentPage]);
+
+  const handlePageChange = (page: number) => {
+    setPagination((prev) => ({ ...prev, currentPage: page }));
   };
 
   const renderCard = (item: any) => (
     <HomeProductCard
-    productId={item.id}
-      image={item.image}
-      title={item.title}
+      productId={item.id}
+      image={item.cover_image}
+      title={item.name}
       price={item.price}
       discount_price={item.discount_price}
       discount={item.discount}
@@ -231,10 +106,13 @@ export default function ProductsComponent() {
     />
   );
 
+  if (loading) {
+    return <LoadingComponent bgColor="#fff" />;
+  }
   return (
     <div>
       <div className={style.products_page_header}>
-        <p className={style.title}>TV, audio-video, foto</p>
+        <p className={style.title}>{categoryName}</p>
 
         <div className={style.tabs_icons}>
           <div className={style.tab_buttons}>
@@ -253,33 +131,43 @@ export default function ProductsComponent() {
 
           <div className={style.header_icons}>
             <button onClick={() => setColumns(2)}>
-              <img src={columns == 2 ? selectedTwoItem : unselectedTwoItem} />
+              <img
+                src={columns == 2 ? selectedTwoItem : unselectedTwoItem}
+                alt=""
+              />
             </button>
             <button onClick={() => setColumns(3)}>
-              <img src={columns == 3 ? selectedList : unselectedList} />
+              <img src={columns == 3 ? selectedList : unselectedList} alt="" />
             </button>
           </div>
         </div>
       </div>
 
-      <div className={style.tags_container}>
-        {tags.map((tag, index) => (
+      {/* <div className={style.tags_container}>
+        {colors.map((color: any, index) => (
           <div className={style.tag} key={index}>
-            <span>{tag}</span>
+            <span>{color.color_name}</span>
             <button className="close-button" onClick={() => removeTag(index)}>
               ✕
             </button>
           </div>
         ))}
-      </div>
+      </div> */}
 
       <div className={style.filter_products}>
-        <ProductsFilter />
+        <ProductsFilter
+          colors={colors}
+          brands={brands}
+          subcategories={subCategoris}
+          specs={specs}
+        />
 
-        <ProductsItemList
+        <ProductsItemListForFilter
           data={productData}
           renderCard={renderCard}
           columns={columns}
+          pagination={pagination}
+          onPageChange={handlePageChange}
         />
       </div>
     </div>

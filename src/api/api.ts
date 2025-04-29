@@ -40,7 +40,8 @@ $api = (service: string, params?: { [key: string]: any }): string => {
     translations: '/translation',
     post_changepasword: "/changePassword",
     post_repair: "/apply-service",
-
+    filter_items_id: '/get-filter-items/{id}',
+    filter_data: '/filter-data',
   };
   if (typeof services[service] === "string") {
     services[service] = { path: String(services[service]) };

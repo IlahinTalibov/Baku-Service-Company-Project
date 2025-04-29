@@ -110,6 +110,8 @@
           top: 16px;
           font-size: 12px;
           line-height: 16px;
+          padding: 4px 8px;
+
         }
         .cardDiscount {
           top: 16px;
@@ -123,19 +125,24 @@
           }
         }
         .cardBottom {
-          width: 200px;
-          padding: 8px 16px;
+          width: fit-content;
+          padding: 4px 8px;
           left: 16px;
           bottom: 16px;
           border-radius: 12px;
+          gap: 0;
           .cardBottomTitle {
             font-size: 14px;
-            line-height: 24px;
+            line-height: 20px;
             margin: 0;
           }
           .cardBottomText {
+            width: 200px;
             font-size: 12px;
             line-height: 16px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
           }
         }
       }

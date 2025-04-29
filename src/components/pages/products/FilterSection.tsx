@@ -14,9 +14,10 @@ export default function FilterSection({
   openSections,
   category,
   isMultipleSelect = true,
+  fieldName,
 }: {
   title: string;
-  items: string[];
+  items: { [key: string]: any }[];
   selectedItems: string[];
   handleSelect: (item: string) => void;
   toggleSection: (
@@ -25,6 +26,7 @@ export default function FilterSection({
   openSections: { [key: string]: boolean };
   category: "category" | "color" | "price" | "brand" | "condition" | "size";
   isMultipleSelect?: boolean;
+  fieldName: string;
 }) {
   return (
     <div>
@@ -49,15 +51,16 @@ export default function FilterSection({
           </div>
 
           <div className={style.items_container}>
-            {items.map((item) => (
+            {items.map((item: any, index: number) => (
               <button
-                key={item}
+                key={index}
                 className={style.item}
                 onClick={() => handleSelect(item)}
               >
                 <div className={style.check_box}>
                   {!isMultipleSelect && (
                     <div
+                    className={style.check_box_div}
                       style={{
                         backgroundColor: selectedItems.includes(item)
                           ? "#191B32"
@@ -67,10 +70,14 @@ export default function FilterSection({
                   )}
 
                   {selectedItems.includes(item) && isMultipleSelect && (
-                    <img src={CheckedIcon} style={{ width: 24, height: 24 }} />
+                    <img
+                      src={CheckedIcon}
+                      style={{ width: 24, height: 24 }}
+                      alt=""
+                    />
                   )}
                 </div>
-                {item}
+                <p className={style.text}>{item[fieldName]}</p>
               </button>
             ))}
           </div>

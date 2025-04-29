@@ -51,7 +51,7 @@ const ROUTES: RouteObject[] = [
         element: <Terms />,
       },
       {
-        path: "/products",
+        path: "/products/:id",
         element: <ProductsPage />,
       },
       {

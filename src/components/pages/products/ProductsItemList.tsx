@@ -4,81 +4,6 @@ import HomeHeroCardImage from "../../../assets/images/pages/home/hero-section/ho
 import arrow_right from "../../../assets/images/order-history/arrowRight.svg";
 import style from "./products.module.scss";
 
-const productData = [
-  {
-    id: 1,
-    image: HomeHeroCardImage,
-    title: "Apple Airpods pro 2 new generation",
-    price: "6.48 azn",
-    oldPrice: "16.48 azn",
-    discount: "-50%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 2,
-    image: HomeHeroCardImage,
-    title: "Samsung Galaxy Buds Pro",
-    price: "8.99 azn",
-    oldPrice: "18.99 azn",
-    discount: "-53%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 3,
-    image: HomeHeroCardImage,
-    title: "Sony WH-1000XM4",
-    price: "12.48 azn",
-    oldPrice: "22.48 azn",
-    discount: "-45%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 4,
-    image: HomeHeroCardImage,
-    title: "Bose QuietComfort 35 II",
-    price: "10.99 azn",
-    oldPrice: "20.99 azn",
-    discount: "-47%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 5,
-    image: HomeHeroCardImage,
-    title: "JBL Flip 5 Bluetooth Speaker",
-    price: "5.48 azn",
-    oldPrice: "15.48 azn",
-    discount: "-60%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 6,
-    image: HomeHeroCardImage,
-    title: "Beats by Dre Studio3 Wireless",
-    price: "15.99 azn",
-    oldPrice: "25.99 azn",
-    discount: "-38%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 7,
-    image: HomeHeroCardImage,
-    title: "Beats by Dre Studio3 Wireless",
-    price: "15.99 azn",
-    oldPrice: "25.99 azn",
-    discount: "-38%",
-    buttonText: "Səbətə əlavə et",
-  },
-  {
-    id: 8,
-    image: HomeHeroCardImage,
-    title: "Beats by Dre Studio3 Wireless",
-    price: "15.99 azn",
-    oldPrice: "25.99 azn",
-    discount: "-38%",
-    buttonText: "Səbətə əlavə et",
-  },
-];
-
 export default function ProductsItemList({
   columns,
   data,
@@ -135,11 +60,11 @@ export default function ProductsItemList({
           display: "flex",
           flexWrap: "wrap",
           gap: "20px",
-          justifyContent: "center",
         }}
       >
         {data?.map((product: any) => (
           <div
+            key={product.id}
             style={{
               flex: `0 0 ${columnWidth}`,
               boxSizing: "border-box",
@@ -150,7 +75,7 @@ export default function ProductsItemList({
         ))}
       </div>
 
-      {/* <div className={style.pagination_controls}>
+      <div className={style.pagination_controls}>
         <button
           onClick={() => changePage(currentPage - 1)}
           disabled={currentPage === 1}
@@ -178,9 +103,9 @@ export default function ProductsItemList({
           className={`${style.pagination_btn}`}
           style={{ backgroundColor: "#F6F5F3" }}
         >
-          <img src={arrow_right} />
+          <img src={arrow_right} alt="" />
         </button>
-      </div> */}
+      </div>
 
       {/* <div className={style.more_btn_container}>
         <button className={style.more_btn}>Daha çox</button>

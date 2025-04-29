@@ -6,8 +6,6 @@ import HomeServices from "../../../pages/home/homeService/HomeService";
 
 export default function ItemRepairComponent() {
   const { id } = useParams<{ id: string }>(); 
-  console.log(id,'id');
-
   const [serviceDetailsData, setserviceDetailsData] = useState<any>(null);
 
    useEffect(() => {

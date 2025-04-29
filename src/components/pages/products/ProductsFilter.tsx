@@ -4,10 +4,22 @@ import PlusIcon from "../../../assets/images/product-detail/Plus.svg";
 import style from "./products.module.scss";
 import FilterSection from "./FilterSection";
 
-export default function ProductsFilter() {
+interface FilterSectionProps {
+  colors: any;
+  brands: any;
+  subcategories: any;
+  specs: any;
+}
+
+export default function ProductsFilter({
+  colors,
+  brands,
+  subcategories,
+  specs,
+}: FilterSectionProps) {
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
-  const [tags, setTags] = useState(["Göy", "Göy", "Göy", "Göy"]);
 
   const [openSections, setOpenSections] = useState({
     category: true,
@@ -17,9 +29,6 @@ export default function ProductsFilter() {
     condition: true,
     size: false,
   });
-
-  const brands = ["Samsung", "LG", "Sony", "Panasonic"];
-  const sizes = ["12 inch", "24 inch", "32 inch", "40 inch"];
 
   const handleSelect = (category: string, item: string) => {
     if (category === "brand") {
@@ -44,15 +53,16 @@ export default function ProductsFilter() {
 
   return (
     <div className={style.filter_container}>
-      <div>
-        <p className={style.title}> Alt kataqoriya</p>
-        <div className={style.subtitle}>
-          <p>Televizor</p>
-          <p>Musiqi mərkəzi</p>
-          <p>Ev kinoteatrları və saundbarlar</p>
-          <p>Ev kinoteatrları və saundbarlar</p>
+      {subcategories.length > 0 && (
+        <div>
+          <p className={style.title}> Alt kataqoriya</p>
+          <div className={style.subtitle}>
+            {subcategories.map((item: any) => {
+              return <p key={item.id}>{item.name}</p>;
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       <div>
         <div
@@ -83,27 +93,47 @@ export default function ProductsFilter() {
           </div>
         )}
       </div>
-
-      <FilterSection
-        title="Brand"
-        items={brands}
-        selectedItems={selectedBrands}
-        handleSelect={(item) => handleSelect("brand", item)}
-        toggleSection={toggleSection}
-        openSections={openSections}
-        category="brand"
-        isMultipleSelect={false}
-      />
-
-      <FilterSection
-        title="Size"
-        items={sizes}
-        selectedItems={selectedSizes}
-        handleSelect={(item) => handleSelect("size", item)}
-        toggleSection={toggleSection}
-        openSections={openSections}
-        category="size"
-      />
+      {colors.length > 0 && (
+        <FilterSection
+          title="Rəng"
+          items={colors}
+          selectedItems={selectedColors}
+          handleSelect={(item) => handleSelect("color", item)}
+          toggleSection={toggleSection}
+          openSections={openSections}
+          category="color"
+          isMultipleSelect={false}
+          fieldName="color_name"
+        />
+      )}
+      {brands.length > 0 && (
+        <FilterSection
+          title="Brand"
+          items={brands}
+          selectedItems={selectedBrands}
+          handleSelect={(item) => handleSelect("brand", item)}
+          toggleSection={toggleSection}
+          openSections={openSections}
+          category="brand"
+          isMultipleSelect={false}
+          fieldName="brand_name"
+        />
+      )}
+      {specs.map((item: any) => {
+        return (
+          <FilterSection
+            key={item.spec_id}
+            title={item.spec_name}
+            items={item.texts}
+            selectedItems={selectedSizes}
+            handleSelect={(item) => handleSelect("size", item)}
+            toggleSection={toggleSection}
+            openSections={openSections}
+            category={item.spec_name}
+            fieldName="option_text"
+          />
+        );
+      })}
     </div>
   );
 }

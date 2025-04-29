@@ -103,7 +103,7 @@ const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
                 <ul key={subCategory.id} className={styles.itemList}>
                   <li className={styles.itemsTitle}>
                     <NavLink
-                      to={`/products/${subCategory.parent_id}/${subCategory.id}`}
+                      to={`/products/${subCategory.id}`}
                       className={styles.link}
                     >
                       {subCategory.name}
@@ -112,7 +112,7 @@ const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
                   {subCategory.children?.map((item) => (
                     <li key={item.id} className={styles.categoryItem}>
                       <NavLink
-                        to={`/products/${subCategory.parent_id}/${subCategory.id}/${item.id}`}
+                        to={`/products/${item.id}`}
                         className={styles.link}
                       >
                         {item.name}
