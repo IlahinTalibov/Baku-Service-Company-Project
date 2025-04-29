@@ -1,10 +1,20 @@
 import { ServicesProvider } from "../ServicrsProvider/ServicesProvider";
 
 
-export default class SelectedServices{
-    static async SelectedServices(){
-      const res=await ServicesProvider.getSelectedServices();
-      return res
-      // console.log("res.data" , res.data)
+export default class SelectedServices {
+  static async SelectedServices() {
+    const res = await ServicesProvider.getSelectedServices();
+    return res
+    // console.log("res.data" , res.data)
+  }
+  static async PostRepair(postData: any) {
+    try {
+      const response = await ServicesProvider.PostRepair(postData);
+      console.log("feedback", response);
+      return response;
+    } catch (error) {
+      throw error;
     }
+  }
+
 }

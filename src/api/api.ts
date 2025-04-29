@@ -34,10 +34,13 @@ $api = (service: string, params?: { [key: string]: any }): string => {
     edit_profile_info: "/edit-user-profile",
     get_header_categories: "/header-product-categories",
     post_contact: "/feedback",
-    get_filials:"/branches",
-    get_about:"/about",
-    get_search_product:"/search",
-    translations: '/translation'
+    get_filials: "/branches",
+    get_about: "/about",
+    get_search_product: "/search",
+    translations: '/translation',
+    post_changepasword: "/changePassword",
+    post_repair: "/apply-service",
+
   };
   if (typeof services[service] === "string") {
     services[service] = { path: String(services[service]) };

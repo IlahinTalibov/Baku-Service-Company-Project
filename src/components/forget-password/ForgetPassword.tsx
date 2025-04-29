@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./forgetPassword.module.scss";
 import {
+  setChangePassword,
   setForgetPaswordEmail,
   setIsForgetPassword,
   setIsLogin,
@@ -53,7 +54,7 @@ const ForgetPassword = () => {
 
   const ForgetPasswordNavigation = () => {
     dispatch(setIsForgetPassword(false));
-    dispatch(setIsLogin(true));
+    dispatch(setChangePassword(true));
   };
 
   const GoToRecoveryPassword = async () => {

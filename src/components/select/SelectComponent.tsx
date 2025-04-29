@@ -3,7 +3,7 @@ import styles from "./selectComponent.module.scss";
 import { Select } from "antd";
 
 interface SelectOption {
-  value: string;
+  value: string | number;
   label: string;
 }
 

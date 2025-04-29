@@ -7,15 +7,17 @@ import AccessoryOrderForm from "./forms/AccessoryOrderForm";
 export default function ElectronicApplicationForm() {
   const [activeTab, setActiveTab] = useState("repair");
   const [formValues, setFormValues] = useState({
-    nameSurname: "",
+    full_name: "",
     email: "",
-    deviceType: 1,
-    deviceModel: "",
-    deviceProblem: "",
-    serviceType: 1,
+    subcategory_id: 1,
+    model: "",
+    // deviceProblem: "",
+    service_type: 1,
     note: "",
-    phoneIndex: "",
-    phoneNumber: "",
+    number_prefix: "",
+    number: "",
+    address: "",
+    problem: ""
   });
 
   const handleInputChange = (
@@ -51,15 +53,17 @@ export default function ElectronicApplicationForm() {
 
   useEffect(() => {
     setFormValues({
-      nameSurname: "",
+      full_name: "",
       email: "",
-      deviceType: 1,
-      deviceModel: "",
-      deviceProblem: "",
-      serviceType: 1,
+      subcategory_id: 1,
+      model: "",
+      // deviceProblem: "",
+      service_type:1 ,
       note: "",
-      phoneIndex: "",
-      phoneNumber: "",
+      number_prefix: "",
+      number: "",
+      address: "",
+      problem: ""
     });
   }, [activeTab]);
 
@@ -74,25 +78,22 @@ export default function ElectronicApplicationForm() {
       {/* Tab Buttons */}
       <div className={style.tabs}>
         <button
-          className={`${style.tab_button} ${
-            activeTab === "repair" ? style.active : ""
-          }`}
+          className={`${style.tab_button} ${activeTab === "repair" ? style.active : ""
+            }`}
           onClick={() => setActiveTab("repair")}
         >
           Təmir və quraşdırma
         </button>
         <button
-          className={`${style.tab_button} ${
-            activeTab === "accessory" ? style.active : ""
-          }`}
+          className={`${style.tab_button} ${activeTab === "accessory" ? style.active : ""
+            }`}
           onClick={() => setActiveTab("accessory")}
         >
           Aksesuara sifarişi və alış
         </button>
         <button
-          className={`${style.tab_button} ${
-            activeTab === "complaint" ? style.active : ""
-          }`}
+          className={`${style.tab_button} ${activeTab === "complaint" ? style.active : ""
+            }`}
           onClick={() => setActiveTab("complaint")}
         >
           Təklif və şikayət

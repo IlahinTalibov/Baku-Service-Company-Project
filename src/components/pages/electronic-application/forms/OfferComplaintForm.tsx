@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import InputComponent from "../../../input/InputComponent";
 import SelectComponent from "../../../select/SelectComponent";
 import style from "../ElectronicApplication.module.scss";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
+import ContactServices from "../../../../pages/contact/ContactServices/ContactServices";
+// import { ContactServices } from "../../../services/ContactServices"; // Import the service
 
 const options = [
   { value: "1", label: "Texnikanın quraşdırılması" },
@@ -13,23 +15,18 @@ interface OfferComplaintFormProps {
   handleInputChange: (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => void;
-  handleSelectChange: ({
-    name,
-    value,
-  }: {
-    name: string;
-    value: string | number;
-  }) => void;
+  handleSelectChange: (args: { name: string; value: string | number }) => void;
   formValues: {
-    nameSurname: string;
+    full_name: string;
     email: string;
-    deviceType: number;
-    deviceModel: string;
-    deviceProblem: string;
-    serviceType: number;
+    subcategory_id: number;
+    model: string;
+    problem: string;
+    service_type: number;
     note: string;
-    phoneIndex: string;
-    phoneNumber: string;
+    number_prefix: string;
+    number: string;
+    address: string
   };
 }
 
@@ -38,6 +35,30 @@ export default function OfferComplaintForm({
   handleInputChange,
   handleSelectChange,
 }: OfferComplaintFormProps) {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string>("");
+
+  const handleSubmit = async () => {
+    setLoading(true);
+    try {
+      const response = await ContactServices.PostContact({
+        full_name: formValues.full_name,
+        number_prefix: formValues.number_prefix,
+        number: formValues.number,
+        email: formValues.email,
+        text: formValues.note,
+      });
+      console.log("Response:", response);
+      // Success message or action
+      setLoading(false);
+      // Optionally, show a success modal or feedback to the user
+    } catch (error) {
+      console.error("Error:", error);
+      setError("Bir xəta baş verdi, zəhmət olmasa yenidən cəhd edin.");
+      setLoading(false);
+    }
+  };
+
   return (
     <div className={style.form_content}>
       <div className={style.display_flex}>
@@ -47,7 +68,7 @@ export default function OfferComplaintForm({
             type="text"
             name="nameSurname"
             placeholder="example"
-            value={formValues.nameSurname}
+            value={formValues.full_name}
             onChange={handleInputChange}
           />
         </div>
@@ -56,11 +77,11 @@ export default function OfferComplaintForm({
           <PhoneInputComponent
             label="Nömrə"
             id="phone"
-            name="phone"
+            name="number"
             placeholder="00 000 00 00"
-            value={formValues.phoneNumber}
+            value={formValues.number}
             onChange={handleInputChange}
-            selectedCode={formValues.phoneIndex}
+            selectedCode={formValues.number_prefix}
             onCodeChange={handleInputChange}
           />
         </div>
@@ -87,8 +108,16 @@ export default function OfferComplaintForm({
           onChange={handleInputChange}
         />
 
-        <button className={style.submit_button}>Göndər</button>
+        <button
+          className={style.submit_button}
+          onClick={handleSubmit}
+          disabled={loading} // Disable submit button while loading
+        >
+          {loading ? "Yüklənir..." : "Göndər"}
+        </button>
       </div>
+
+      {error && <p className={style.errorMessage}>{error}</p>} {/* Display error message */}
     </div>
   );
 }

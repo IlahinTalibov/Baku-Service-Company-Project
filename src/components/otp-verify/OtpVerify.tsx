@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import styles from "./OtpVerify.module.scss";
 import {
+  setChangePassword,
   setIsForgetPassword,
   setIsLogin,
   setIsOtpVerified,
@@ -25,7 +26,8 @@ const OtpVerify: React.FC = () => {
   const LoginClose = () => {
     dispatch(setIsForgetPassword(false));
     dispatch(setIsRecoveryPassword(false));
-    dispatch(setIsLogin(true));
+    dispatch(setIsLogin(false));
+    dispatch(setChangePassword(true))
   };
 
   const ForgetPasswordNavigation = () => {

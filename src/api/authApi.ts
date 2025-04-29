@@ -1,4 +1,5 @@
 import $axios from "./accessories";
+import { $api } from "./api";
 
 export const registerUser = async (userData: {
   name: string;
@@ -32,5 +33,19 @@ export const verifyOtp = async (email: string, otp: number) => {
     return response.data;
   } catch (error) {
     throw new Error("OTP təsdiq edilərkən xəta baş verdi");
+  }
+};
+export const ChangePassword = async (ChangeData: {
+  confirm_new_password: string;
+  email: string;
+  new_password: string;
+
+}) => {
+  try {
+    const response = await $axios.post($api("post_changepasword"), ChangeData);
+    return response.data;
+  } catch (error) {
+    console.error("Qeydiyyat zamanı xəta:", error);
+    throw error;
   }
 };

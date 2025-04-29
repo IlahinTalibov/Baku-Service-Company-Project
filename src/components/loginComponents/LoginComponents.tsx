@@ -8,6 +8,7 @@ import PasswordRecovery from "../password-recovery/PasswordRecovery";
 import { setIsOtpVerified } from "../../redux/Slices/userSlice";
 import OtpVerify from "../otp-verify/OtpVerify";
 import ModalMessage from "../modalMessage/ModalMessage";
+import ChangePasswordForm from "../change-password/ChangePassword";
 const LoginComponents = () => {
   const isRegister = useSelector((state: RootState) => state.user.isRegister);
   const isLogin = useSelector((state: RootState) => state.user.isLogin);
@@ -23,6 +24,9 @@ const LoginComponents = () => {
   const isModalMessage = useSelector(
     (state: RootState) => state.user.isModalMessage
   );
+  const isChangePassword = useSelector(
+    (state: RootState) => state.user.isChangePassword
+  );
   return (
     <>
       {isLogin && <Login />}
@@ -31,6 +35,7 @@ const LoginComponents = () => {
       {isRecoveryPassword && <PasswordRecovery />}
       {isOtpVerified && <OtpVerify/>}
       {isModalMessage && <ModalMessage/>}
+      {isChangePassword && <ChangePasswordForm/>}
     </>
   );
 };

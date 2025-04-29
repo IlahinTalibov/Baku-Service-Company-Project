@@ -123,8 +123,10 @@
     display: flex;
     align-items: flex-start;
     gap: 24px;
+    // border: 3px solid red;
   }
 }
+
 
 @media (max-width: 993px) {
   .display_flex {
