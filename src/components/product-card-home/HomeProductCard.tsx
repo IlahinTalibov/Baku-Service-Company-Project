@@ -75,7 +75,8 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
     } catch (error) {
       console.log("Wishlist zamanı xəta baş verdi:", error);
       if (error instanceof AxiosError) {
-        showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
+        // showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
+        showErrorModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
       } else {
         showErrorModal("Bir hata oluştu.");
       }
@@ -93,7 +94,7 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       });
       dispatch(fetchBasketData());
       console.log(response, "Basket add");
-      
+
     } catch (error) {
       console.log("Basket add zamanı xəta baş verdi:", error);
       if (error instanceof AxiosError) {
@@ -122,8 +123,37 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
 
   };
 
+  const showErrorModalForlogin = (message: string) => {
+    Modal.error({
+      title: "Xəta",
+      content: (
+        <div className={styles.ModalErrorLogout}>
+          <p>{message}</p>
+          <div>
+            <button
+              onClick={() => window.location.href = "/login"}
+              style={{ color: "blue", cursor: "pointer", border: "none", background: "none" }}
+            >
+              Daxil ol
+            </button>
+            {/* və ya
+            <button
+              onClick={() => window.location.href = "/register"}
+              style={{ color: "blue", cursor: "pointer", border: "none", background: "none" }}
+            >
+              Qeydiyyatdan keç
+            </button> */}
+          </div>
+        </div>
+      ),
+      onOk() { },
+    });
+  };
+
+
   return (
     <div className={styles.homeProductCard} style={customStyle}>
+
       <Link to={`/productDetail/${productId}`} key={productId}>
         <div className={styles.homeProductCardImgContainer}>
           <img
