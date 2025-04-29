@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import styles from "./passwordRecovery.module.scss";
-import { setIsForgetPassword, setIsLogin, setIsRecoveryPassword } from "../../redux/Slices/userSlice";
+import { setChangePassword, setIsForgetPassword, setIsLogin, setIsRecoveryPassword } from "../../redux/Slices/userSlice";
 import BackIcon from "../../assets/images/login/backIcon.png";
 import Logo from "../../assets/images/login/LogoLogin.png";
 import CloseIcon from "../../assets/images/login/CloseButton.png";
@@ -38,6 +38,7 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
 
   const handleVerifyOtp = async () => {
     setLoading(true);
+
     setError(""); 
 
     if (!email || email.trim() === "") {
@@ -58,7 +59,8 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
 
       dispatch(setIsRecoveryPassword(false));
       dispatch(setIsForgetPassword(false));
-      dispatch(setIsLogin(true));
+      dispatch(setIsLogin(false));
+      dispatch(setChangePassword(true))
 
     } catch (error: any) {
       console.error("OTP təsdiq edilərkən xəta:", error);

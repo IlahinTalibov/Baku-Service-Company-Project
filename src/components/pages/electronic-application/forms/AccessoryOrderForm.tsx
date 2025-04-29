@@ -21,15 +21,16 @@ interface AccessoryOrderFormProps {
     value: string | number;
   }) => void;
   formValues: {
-    nameSurname: string;
+    full_name: string;
     email: string;
-    deviceType: number;
-    deviceModel: string;
-    deviceProblem: string;
-    serviceType: number;
+    subcategory_id: number;
+    model: string;
+    problem: string;
+    service_type: number;
     note: string;
-    phoneIndex: string;
-    phoneNumber: string;
+    number_prefix: string;
+    number: string;
+    address: string
   };
 }
 
@@ -47,7 +48,7 @@ export default function AccessoryOrderForm({
             type="text"
             name="nameSurname"
             placeholder="example"
-            value={formValues.nameSurname}
+            value={formValues.full_name}
             onChange={handleInputChange}
           />
         </div>
@@ -58,9 +59,9 @@ export default function AccessoryOrderForm({
             id="phone"
             name="phone"
             placeholder="00 000 00 00"
-            value={formValues.phoneNumber}
+            value={formValues.number}
             onChange={handleInputChange}
-            selectedCode={formValues.phoneIndex}
+            selectedCode={formValues.number_prefix}
             onCodeChange={handleInputChange}
           />
         </div>
@@ -82,7 +83,7 @@ export default function AccessoryOrderForm({
           label="Cihazın növü"
           name="deviceType"
           options={options}
-          value={formValues.deviceType}
+          value={formValues.service_type}
           onChange={(value) =>
             handleSelectChange({ name: "deviceType", value })
           }
@@ -94,7 +95,7 @@ export default function AccessoryOrderForm({
           type="text"
           name="deviceModel"
           placeholder="example"
-          value={formValues.deviceModel}
+          value={formValues.model}
           onChange={handleInputChange}
         />
 

@@ -3,10 +3,16 @@ import InputComponent from "../../../input/InputComponent";
 import SelectComponent from "../../../select/SelectComponent";
 import style from "../ElectronicApplication.module.scss";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
+import SelectedServices from "../../services/ServicesServices/ServicesServis";
 
-const options = [
-  { value: "1", label: "Texnikanın quraşdırılması" },
-  { value: "2", label: "Texnikanın təmiri" },
+const productOptions = [
+  { value: 1, label: "Texnikanın quraşdırılması" },
+  { value: 2, label: "Texnikanın təmiri" },
+];
+
+const serviceTypeOptions = [
+  { value: 1, label: "Quraşdırma" },
+  { value: 2, label: "Təmir" },
 ];
 
 interface RepairFormProps {
@@ -21,15 +27,16 @@ interface RepairFormProps {
     value: string | number;
   }) => void;
   formValues: {
-    nameSurname: string;
+    full_name: string;
     email: string;
-    deviceType: number;
-    deviceModel: string;
-    deviceProblem: string;
-    serviceType: number;
+    subcategory_id: number;
+    model: string;
+    problem: string;
+    service_type: number;
     note: string;
-    phoneIndex: string;
-    phoneNumber: string;
+    number_prefix: string;
+    number: string;
+    address: string;
   };
 }
 
@@ -38,16 +45,33 @@ export default function RepairForm({
   handleSelectChange,
   formValues,
 }: RepairFormProps) {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const postData = {
+      ...formValues,
+      service_type: String(formValues.service_type), // ✅ düzəldildi
+    };
+
+    try {
+      await SelectedServices.PostRepair(postData); // ✅ yalnız bir argument
+      alert("Müraciətiniz göndərildi!");
+    } catch (error) {
+      console.error("Göndərmə zamanı xəta:", error);
+      alert("Xəta baş verdi!");
+    }
+  };
+
   return (
-    <div className={style.form_content}>
+    <form onSubmit={handleSubmit} className={style.form_content}>
       <div className={style.display_flex}>
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="Ad,soyad"
+            label="Ad, soyad"
             type="text"
-            name="nameSurname"
+            name="full_name"
             placeholder="example"
-            value={formValues.nameSurname}
+            value={formValues.full_name}
             onChange={handleInputChange}
           />
         </div>
@@ -56,11 +80,11 @@ export default function RepairForm({
           <PhoneInputComponent
             label="Nömrə"
             id="phone"
-            name="phone"
+            name="number"
             placeholder="00 000 00 00"
-            value={formValues.phoneNumber}
+            value={formValues.number}
             onChange={handleInputChange}
-            selectedCode={formValues.phoneIndex}
+            selectedCode={formValues.number_prefix}
             onCodeChange={handleInputChange}
           />
         </div>
@@ -80,30 +104,30 @@ export default function RepairForm({
       <div className={style.display_flex}>
         <SelectComponent
           label="Cihazın növü"
-          name="deviceType"
-          options={options}
-          value={formValues.deviceType}
+          name="subcategory_id"
+          options={productOptions}
+          value={formValues.subcategory_id}
           onChange={(value) =>
-            handleSelectChange({ name: "deviceType", value })
+            handleSelectChange({ name: "subcategory_id", value })
           }
           placeholder="Seçin"
         />
 
         <InputComponent
-          label="Cihazda modeli"
+          label="Cihazın modeli"
           type="text"
-          name="deviceModel"
+          name="model"
           placeholder="example"
-          value={formValues.deviceModel}
+          value={formValues.model}
           onChange={handleInputChange}
         />
 
         <InputComponent
-          label="Cihazda olan problem"
+          label="Problemi"
           type="text"
-          name="deviceProblem"
+          name="problem"
           placeholder="example"
-          value={formValues.deviceProblem}
+          value={formValues.problem}
           onChange={handleInputChange}
         />
       </div>
@@ -111,11 +135,11 @@ export default function RepairForm({
       <div className={style.display_flex} style={{ alignItems: "flex-end" }}>
         <SelectComponent
           label="Xidmət növü"
-          name="serviceType"
-          options={options}
-          value={formValues.serviceType}
+          name="service_type"
+          options={serviceTypeOptions}
+          value={formValues.service_type}
           onChange={(value) =>
-            handleSelectChange({ name: "serviceType", value })
+            handleSelectChange({ name: "service_type", value })
           }
           placeholder="Seçin"
         />
@@ -128,9 +152,19 @@ export default function RepairForm({
           value={formValues.note}
           onChange={handleInputChange}
         />
-
-        <button className={style.submit_button}>Göndər</button>
+        <InputComponent
+          label="Ünvan"
+          type="text"
+          name="address"
+          placeholder="address"
+          value={formValues.address}
+          onChange={handleInputChange}
+        />
       </div>
-    </div>
+
+      <button type="submit" className={style.submit_button}>
+        Göndər
+      </button>
+    </form>
   );
 }

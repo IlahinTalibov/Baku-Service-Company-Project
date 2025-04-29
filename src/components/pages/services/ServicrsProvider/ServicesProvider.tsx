@@ -19,4 +19,8 @@ export class ServicesProvider {
             throw error;
         }
     }
+    static async PostRepair(postData:any) {
+        return await $axios.post($api("post_repair"), postData)
+    }
+
 }
