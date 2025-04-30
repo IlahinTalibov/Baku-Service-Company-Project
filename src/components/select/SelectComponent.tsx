@@ -15,6 +15,7 @@ interface SelectComponentProps {
   defaultValue?: string | number;
   placeholder?: string;
   onChange: (value: string | number) => void;
+  error?: string
 }
 
 const SelectComponent: React.FC<SelectComponentProps> = ({
@@ -24,6 +25,7 @@ const SelectComponent: React.FC<SelectComponentProps> = ({
   value,
   defaultValue,
   placeholder = "Seçim yapınız...",
+  error,
   onChange,
 }) => {
   return (
@@ -37,6 +39,16 @@ const SelectComponent: React.FC<SelectComponentProps> = ({
           placeholder={placeholder}
         />
       </div>
+      {error ? (
+        <p
+          className={`${styles.errorMessage} ${error ? styles.visible : styles.hidden
+            }`}
+        >
+          {error}
+        </p>
+      ) : (
+        <p className={styles.hidden}></p>
+      )}
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";  
+import { Link, useParams } from "react-router-dom";  
 import styles from "./Services.module.scss";
 import heroImg from "../../../assets/images/pages/blog/bg.png";
 import HomeServices from "../../../pages/home/homeService/HomeService";
@@ -32,7 +32,7 @@ export default function ItemRepairComponent() {
           <span>{serviceDetailsData?.description}</span>
         </div>
 
-        <button>Müraciət et</button>
+       <Link to="/applyService"> <button>Müraciət et</button></Link>
       </div>
     </section>
   );

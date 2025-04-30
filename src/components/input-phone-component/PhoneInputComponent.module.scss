@@ -43,9 +43,13 @@
 
 .visible {
   visibility: visible;
-  color: red;
-  font-size: 11px;
-  // line-height: 18px;
+  color: rgb(255, 0, 0) !important;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  margin: 0;
+  padding: 0;
+  margin-left: 4px;
  
 
 }
