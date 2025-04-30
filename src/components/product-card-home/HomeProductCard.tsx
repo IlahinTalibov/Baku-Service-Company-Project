@@ -98,7 +98,9 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
     } catch (error) {
       console.log("Basket add zamanı xəta baş verdi:", error);
       if (error instanceof AxiosError) {
-        showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
+        // showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
+        showErrorModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
+
       } else {
         showErrorModal("Bir hata oluştu.");
       }

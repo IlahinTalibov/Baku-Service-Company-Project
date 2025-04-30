@@ -3,24 +3,31 @@ import style from "./ElectronicApplication.module.scss";
 import RepairForm from "./forms/RepairForm";
 import OfferComplaintForm from "./forms/OfferComplaintForm";
 import AccessoryOrderForm from "./forms/AccessoryOrderForm";
-
+import SelectedServices from "../services/ServicesServices/ServicesServis";
+interface Service {
+  // Define the properties of a service object here
+  id: number;
+  name: string;
+  // other properties
+}
 export default function ElectronicApplicationForm() {
   const [activeTab, setActiveTab] = useState("repair");
   const [formValues, setFormValues] = useState({
     full_name: "",
     email: "",
-    subcategory_id: 1,
+    subcategory_id: undefined,
     model: "",
     // deviceProblem: "",
-    service_type: 1,
+    service_type: null,
     note: "",
     number_prefix: "",
     number: "",
     address: "",
     problem: "",
-    category_id:1,
-    model_number:"",
-    image:""
+    category_id: 1,
+    model_number: "",
+    image: "",
+    text:""
   });
 
   const handleInputChange = (
@@ -46,7 +53,7 @@ export default function ElectronicApplicationForm() {
     value,
   }: {
     name: string;
-    value: string | number;
+    value: any;
   }) => {
     setFormValues((prevValues) => ({
       ...prevValues,
@@ -58,20 +65,23 @@ export default function ElectronicApplicationForm() {
     setFormValues({
       full_name: "",
       email: "",
-      subcategory_id: 1,
+      subcategory_id: undefined,
       model: "",
       // deviceProblem: "",
-      service_type:1 ,
+      service_type: null,
       note: "",
       number_prefix: "",
       number: "",
       address: "",
       problem: "",
-      category_id:1,
-      model_number:"",
-      image:""
+      category_id: 1,
+      model_number: "",
+      image: "",
+      text:""
     });
   }, [activeTab]);
+
+
 
   return (
     <div className={style.form_container}>
@@ -113,6 +123,7 @@ export default function ElectronicApplicationForm() {
             handleInputChange={handleInputChange}
             handleSelectChange={handleSelectChange}
             formValues={formValues}
+            // servicesOrder={servicesOrder}
           />
         )}
 

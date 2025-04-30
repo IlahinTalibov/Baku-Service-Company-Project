@@ -16,7 +16,7 @@ export default function CampaignsComponent() {
     name: string | undefined;
     text: string | undefined;
     discount: string | undefined;
-    date: string | undefined;
+    start_date: string | undefined;
     cover_image: string | undefined;
     description: string | undefined;
   }>();
@@ -136,7 +136,7 @@ export default function CampaignsComponent() {
             },
           }}
           id={1}
-          date={showCamaing?.date}
+          date={showCamaing?.start_date}
           discount={showCamaing?.discount}
           title={showCamaing?.text}
           text={"20-30 Noyabr fürsətləri"}

@@ -27,4 +27,9 @@ export default class SelectedServices {
     }
   }
 
+  static async ServicesOrder() {
+    const res = await ServicesProvider.getOrderCategory();
+    return res;
+  }
+
 }

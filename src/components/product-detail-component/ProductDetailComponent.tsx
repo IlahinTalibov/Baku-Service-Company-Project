@@ -28,6 +28,8 @@ import { useDispatch } from "react-redux";
 import { AppDispatch } from "../../redux/store";
 import { fetchBasketData } from "../../redux/Slices/BasketSlice";
 import { fetchFavorites } from "../../redux/Slices/FavoriteSlice";
+import { Modal } from "antd";
+import { AxiosError } from "axios";
 
 export default function ProductDetailComponent() {
   const { productId } = useParams();
@@ -56,6 +58,7 @@ export default function ProductDetailComponent() {
     updated_by: 2,
     warehouse_id: 1,
     weight: "",
+    is_new: 0
   });
   const [productDetail, setProductDetail] = useState<IProductInfo[]>([
     {
@@ -88,9 +91,16 @@ export default function ProductDetailComponent() {
         quantity: 1,
       });
       dispatch(fetchBasketData());
-      console.log(response, "Basket add");
+      // console.log(response, "Basket add");
     } catch (error) {
-      console.log("Basket add zamanı xəta baş verdi:", error);
+      if (error instanceof AxiosError) {
+        // showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
+        showErrorModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
+
+      } else {
+        // alert("Bir hata oluştu.");
+      }
+      // console.log("Basket add zamanı xəta baş verdi:", error);
     } finally {
       setLoadingBasketAdd(false);
     }
@@ -104,7 +114,7 @@ export default function ProductDetailComponent() {
       const response = await HomeServices.addProductToWishlist({
         product_id: id,
       });
-      console.log(response);
+      // console.log(response);
       if (response.status) {
         setWishlistStatusState(response.add_type);
         dispatch(fetchFavorites());
@@ -112,7 +122,13 @@ export default function ProductDetailComponent() {
         setWishlistStatusState(response.add_type);
       }
     } catch (error) {
-      console.log("Wishlist zamanı xəta baş verdi:", error);
+      if (error instanceof AxiosError) {
+        // showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
+        showErrorModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
+      } else {
+        // showErrorModal("Bir hata oluştu.");
+      }
+      // console.log("Wishlist zamanı xəta baş verdi:", error);
     } finally {
       setLoadingWishlist(false);
     }
@@ -122,12 +138,12 @@ export default function ProductDetailComponent() {
     try {
       const res = await HomeServices.ShowProduct({ id: product_id });
       setProductColor(res.colors);
-      console.log(res.colors)
+      // console.log(res.colors)
       setProductImg(res.product.images);
       setProduct(res.product);
       setWishlistStatusState(res.product.wishlist_status);
       setProductDetail(res.product_details);
-      console.log("detail", res.product)
+      // console.log("detail", res.product)
     } catch (error: any) {
       setError(error.response);
     } finally {
@@ -171,6 +187,33 @@ export default function ProductDetailComponent() {
   //     <ErrorPage errorCode={error?.status} errorMessage={error?.data?.message} />
   //   );
   // }
+
+  const showErrorModalForlogin = (message: string) => {
+    Modal.error({
+      title: "Xəta",
+      content: (
+        <div className={style.ModalErrorLogout}>
+          <p>{message}</p>
+          <div>
+            <button
+              onClick={() => window.location.href = "/login"}
+              style={{ color: "blue", cursor: "pointer", border: "none", background: "none" }}
+            >
+              Daxil ol
+            </button>
+            {/* və ya
+            <button
+              onClick={() => window.location.href = "/register"}
+              style={{ color: "blue", cursor: "pointer", border: "none", background: "none" }}
+            >
+              Qeydiyyatdan keç
+            </button> */}
+          </div>
+        </div>
+      ),
+      onOk() { },
+    });
+  };
 
   return (
     <div className={style.product_detail}>
@@ -222,7 +265,7 @@ export default function ProductDetailComponent() {
 
       <div className={style.details_section}>
         <div className={style.new_badge}>
-          <span className={style.new_badge_text}>Yeni</span>
+          {product.is_new === 1 && <p className={style.item_text}>Yeni</p>}
         </div>
         <h1>{product.name}</h1>
         <p className={style.product_code}>{product.model_code}</p>
@@ -262,10 +305,12 @@ export default function ProductDetailComponent() {
 
         <div className={style.price}>
           <span className={style.old_price}>
-            {product.discount_price ? product.discount_price : ""}
+            {product.discount_price ? `${product.price} AZN` : ""}
           </span>
 
-          <span className={style.new_price}>{product.price}AZN</span>
+          <span className={style.new_price}>
+            {product.discount_price ? `${product.discount_price} AZN` : `${product.price} AZN`}
+          </span>
         </div>
 
         <div className={style.actions}>
