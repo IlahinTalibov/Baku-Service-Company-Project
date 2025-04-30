@@ -22,5 +22,8 @@ export class ServicesProvider {
     static async PostRepair(postData:any) {
         return await $axios.post($api("post_repair"), postData)
     }
+    static async PostOrder(postData:any) {
+        return await $axios.post($api("post_order"), postData)
+    }
 
 }

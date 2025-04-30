@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import InputComponent from "../../../input/InputComponent";
 import SelectComponent from "../../../select/SelectComponent";
 import style from "../ElectronicApplication.module.scss";
@@ -40,25 +40,59 @@ interface RepairFormProps {
   };
 }
 
+interface FormErrors {
+  full_name?: string;
+  email?: string;
+  subcategory_id?: string;
+  model?: string;
+  problem?: string;
+  service_type?: string;
+  note?: string;
+  number_prefix?: string;
+  number?: string;
+  address?: string;
+  [key: string]: string | undefined;
+}
+
 export default function RepairForm({
   handleInputChange,
   handleSelectChange,
   formValues,
 }: RepairFormProps) {
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    setErrors({}); // Clear previous errors
 
     const postData = {
       ...formValues,
-      service_type: String(formValues.service_type), // ✅ düzəldildi
+      service_type: String(formValues.service_type),
     };
 
     try {
-      await SelectedServices.PostRepair(postData); // ✅ yalnız bir argument
+      await SelectedServices.PostRepair(postData);
       alert("Müraciətiniz göndərildi!");
-    } catch (error) {
+    } catch (error: any) {
       console.error("Göndərmə zamanı xəta:", error);
-      alert("Xəta baş verdi!");
+
+      if (error.response?.data?.errors) {
+        // Handle backend validation errors
+        const backendErrors = error.response.data.errors;
+        const newErrors: FormErrors = {};
+
+        Object.keys(backendErrors).forEach(key => {
+          newErrors[key] = backendErrors[key][0]; // Take the first error message
+        });
+
+        setErrors(newErrors);
+      } else {
+        alert("Xəta baş verdi!");
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -73,6 +107,7 @@ export default function RepairForm({
             placeholder="example"
             value={formValues.full_name}
             onChange={handleInputChange}
+            error={errors.full_name}
           />
         </div>
 
@@ -86,6 +121,7 @@ export default function RepairForm({
             onChange={handleInputChange}
             selectedCode={formValues.number_prefix}
             onCodeChange={handleInputChange}
+            error={errors.number}
           />
         </div>
 
@@ -97,6 +133,7 @@ export default function RepairForm({
             placeholder="example@gmail.com"
             value={formValues.email}
             onChange={handleInputChange}
+            error={errors.email}
           />
         </div>
       </div>
@@ -111,6 +148,7 @@ export default function RepairForm({
             handleSelectChange({ name: "subcategory_id", value })
           }
           placeholder="Seçin"
+          error={errors.subcategory_id}
         />
 
         <InputComponent
@@ -120,6 +158,7 @@ export default function RepairForm({
           placeholder="example"
           value={formValues.model}
           onChange={handleInputChange}
+          error={errors.model}
         />
 
         <InputComponent
@@ -129,6 +168,7 @@ export default function RepairForm({
           placeholder="example"
           value={formValues.problem}
           onChange={handleInputChange}
+          error={errors.problem}
         />
       </div>
 
@@ -142,6 +182,7 @@ export default function RepairForm({
             handleSelectChange({ name: "service_type", value })
           }
           placeholder="Seçin"
+          error={errors.service_type}
         />
 
         <InputComponent
@@ -151,7 +192,9 @@ export default function RepairForm({
           placeholder="example"
           value={formValues.note}
           onChange={handleInputChange}
+          error={errors.note}
         />
+
         <InputComponent
           label="Ünvan"
           type="text"
@@ -159,11 +202,16 @@ export default function RepairForm({
           placeholder="address"
           value={formValues.address}
           onChange={handleInputChange}
+          error={errors.address}
         />
       </div>
 
-      <button type="submit" className={style.submit_button}>
-        Göndər
+      <button
+        type="submit"
+        className={style.submit_button}
+        disabled={isSubmitting}
+      >
+        {isSubmitting ? "Göndərilir..." : "Göndər"}
       </button>
     </form>
   );

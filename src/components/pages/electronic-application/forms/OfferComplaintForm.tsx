@@ -4,7 +4,6 @@ import SelectComponent from "../../../select/SelectComponent";
 import style from "../ElectronicApplication.module.scss";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import ContactServices from "../../../../pages/contact/ContactServices/ContactServices";
-// import { ContactServices } from "../../../services/ContactServices"; // Import the service
 
 const options = [
   { value: "1", label: "Texnikanın quraşdırılması" },
@@ -26,8 +25,18 @@ interface OfferComplaintFormProps {
     note: string;
     number_prefix: string;
     number: string;
-    address: string
+    address: string;
   };
+}
+
+interface FormErrors {
+  full_name?: string;
+  email?: string;
+  note?: string;
+  number_prefix?: string;
+  number?: string;
+  general?: string;
+  [key: string]: string | undefined;
 }
 
 export default function OfferComplaintForm({
@@ -36,10 +45,13 @@ export default function OfferComplaintForm({
   handleSelectChange,
 }: OfferComplaintFormProps) {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string>("");
+  const [errors, setErrors] = useState<FormErrors>({});
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     setLoading(true);
+    setErrors({}); // Clear previous errors
+
     try {
       const response = await ContactServices.PostContact({
         full_name: formValues.full_name,
@@ -51,25 +63,42 @@ export default function OfferComplaintForm({
       console.log("Response:", response);
       // Success message or action
       setLoading(false);
-      // Optionally, show a success modal or feedback to the user
-    } catch (error) {
+      // Optionally clear form or show success message
+    } catch (error: any) {
       console.error("Error:", error);
-      setError("Bir xəta baş verdi, zəhmət olmasa yenidən cəhd edin.");
       setLoading(false);
+
+      if (error.response?.data?.errors) {
+        // Handle backend validation errors
+        const backendErrors = error.response.data.errors;
+        const newErrors: FormErrors = {};
+
+        Object.keys(backendErrors).forEach(key => {
+          newErrors[key] = backendErrors[key][0]; // Take the first error message
+        });
+
+        setErrors(newErrors);
+      } else {
+        // Handle other types of errors
+        setErrors({
+          general: "Bir xəta baş verdi, zəhmət olmasa yenidən cəhd edin."
+        });
+      }
     }
   };
 
   return (
-    <div className={style.form_content}>
+    <form onSubmit={handleSubmit} className={style.form_content}>
       <div className={style.display_flex}>
         <div style={{ flex: 1 }}>
           <InputComponent
             label="Ad,soyad"
             type="text"
-            name="nameSurname"
+            name="full_name"
             placeholder="example"
             value={formValues.full_name}
             onChange={handleInputChange}
+            error={errors.full_name}
           />
         </div>
 
@@ -82,7 +111,13 @@ export default function OfferComplaintForm({
             value={formValues.number}
             onChange={handleInputChange}
             selectedCode={formValues.number_prefix}
-            onCodeChange={handleInputChange}
+            onCodeChange={(e) => handleInputChange({
+              target: {
+                name: "number_prefix",
+                value: e.target.value,
+              },
+            } as React.ChangeEvent<HTMLInputElement>)}
+            error={errors.number || errors.number_prefix}
           />
         </div>
 
@@ -94,6 +129,7 @@ export default function OfferComplaintForm({
             placeholder="example@gmail.com"
             value={formValues.email}
             onChange={handleInputChange}
+            error={errors.email}
           />
         </div>
       </div>
@@ -106,18 +142,23 @@ export default function OfferComplaintForm({
           placeholder="example"
           value={formValues.note}
           onChange={handleInputChange}
+          error={errors.note}
         />
 
         <button
+          type="submit"
           className={style.submit_button}
-          onClick={handleSubmit}
-          disabled={loading} // Disable submit button while loading
+          disabled={loading}
         >
           {loading ? "Yüklənir..." : "Göndər"}
         </button>
       </div>
 
-      {error && <p className={style.errorMessage}>{error}</p>} {/* Display error message */}
-    </div>
+      {errors.general && (
+        <div className={style.error_message}>
+          {errors.general}
+        </div>
+      )}
+    </form>
   );
 }

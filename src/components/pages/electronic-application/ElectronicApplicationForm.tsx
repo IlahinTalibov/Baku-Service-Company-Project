@@ -17,7 +17,10 @@ export default function ElectronicApplicationForm() {
     number_prefix: "",
     number: "",
     address: "",
-    problem: ""
+    problem: "",
+    category_id:1,
+    model_number:"",
+    image:""
   });
 
   const handleInputChange = (
@@ -63,7 +66,10 @@ export default function ElectronicApplicationForm() {
       number_prefix: "",
       number: "",
       address: "",
-      problem: ""
+      problem: "",
+      category_id:1,
+      model_number:"",
+      image:""
     });
   }, [activeTab]);
 

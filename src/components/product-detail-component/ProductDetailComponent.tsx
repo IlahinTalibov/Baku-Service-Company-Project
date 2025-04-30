@@ -122,6 +122,7 @@ export default function ProductDetailComponent() {
     try {
       const res = await HomeServices.ShowProduct({ id: product_id });
       setProductColor(res.colors);
+      console.log(res.colors)
       setProductImg(res.product.images);
       setProduct(res.product);
       setWishlistStatusState(res.product.wishlist_status);
@@ -196,7 +197,7 @@ export default function ProductDetailComponent() {
                   className={style.thumbnails}
                   style={{ transform: `translateX(${translateValue}px)` }}
                 >
-                  
+
                   {productImg.map((image, index) => (
                     <img
                       key={index}
@@ -238,24 +239,33 @@ export default function ProductDetailComponent() {
           </button>
         </div> */}
 
-        <div className={style.colorOptions}>
-          <h1>Rəng</h1>
-          <div className={style.colors}>
-            {productColor.map((item) => (
-              <div key={item.color_id} className={style.color_container}>
-                <p>{item.name}</p>
-                <button
-                  onClick={() => fetchProductData(String(item.product_id))}
-                  style={{ backgroundColor: item.color_code }}
-                ></button>
-              </div>
-            ))}
+        {productColor && productColor.some(item => item.color_code && item.name) && (
+          <div className={style.colorOptions}>
+            <h1>Rəng</h1>
+            <div className={style.colors}>
+              {productColor.map((item) => (
+                item.color_code && item.name ? (
+                  <div key={item.color_id} className={style.color_container}>
+                    <p>{item.name}</p>
+                    <button
+                      onClick={() => fetchProductData(String(item.product_id))}
+                      style={{ backgroundColor: item.color_code }}
+                    ></button>
+                  </div>
+                ) : null
+              ))}
+            </div>
           </div>
-        </div>
+        )}
+
+
 
         <div className={style.price}>
-          <span className={style.old_price}>{product.price}</span>
-          <span className={style.new_price}>{product.discount_price}</span>
+          <span className={style.old_price}>
+            {product.discount_price ? product.discount_price : ""}
+          </span>
+
+          <span className={style.new_price}>{product.price}AZN</span>
         </div>
 
         <div className={style.actions}>

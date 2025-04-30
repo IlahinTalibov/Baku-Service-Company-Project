@@ -17,4 +17,14 @@ export default class SelectedServices {
     }
   }
 
+  static async PostOrder(postData: any) {
+    try {
+      const response = await ServicesProvider.PostOrder(postData);
+      // console.log("feedback", response);
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }
+
 }

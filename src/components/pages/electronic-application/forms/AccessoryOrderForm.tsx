@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import style from "../ElectronicApplication.module.scss";
 import InputComponent from "../../../input/InputComponent";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import SelectComponent from "../../../select/SelectComponent";
+import { ServicesProvider } from "../../services/ServicrsProvider/ServicesProvider";
 
 const options = [
   { value: "1", label: "Texnikanın quraşdırılması" },
@@ -13,25 +14,33 @@ interface AccessoryOrderFormProps {
   handleInputChange: (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => void;
-  handleSelectChange: ({
-    name,
-    value,
-  }: {
-    name: string;
-    value: string | number;
-  }) => void;
+  handleSelectChange: (params: { name: string; value: string | number }) => void;
   formValues: {
     full_name: string;
     email: string;
-    subcategory_id: number;
-    model: string;
-    problem: string;
-    service_type: number;
     note: string;
     number_prefix: string;
     number: string;
-    address: string
+    category_id: number;
+    model_number: string;
+    image: string;
+    service_type?: number;
+    address?: string;
   };
+}
+
+interface FormErrors {
+  full_name?: string;
+  email?: string;
+  note?: string;
+  number_prefix?: string;
+  number?: string;
+  category_id?: string;
+  model_number?: string;
+  image?: string;
+  service_type?: string;
+  address?: string;
+  [key: string]: string | undefined;
 }
 
 export default function AccessoryOrderForm({
@@ -39,17 +48,89 @@ export default function AccessoryOrderForm({
   handleSelectChange,
   formValues,
 }: AccessoryOrderFormProps) {
+  const [isLoading, setIsLoading] = useState(false);
+  const [errors, setErrors] = useState<FormErrors>({});
+
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const base64 = await convertToBase64(file);
+      handleInputChange({
+        target: {
+          name: "image",
+          value: base64 as string,
+        },
+      } as React.ChangeEvent<HTMLInputElement>);
+    }
+  };
+
+  const convertToBase64 = (file: File): Promise<string | ArrayBuffer | null> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = (error) => reject(error);
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setErrors({}); // Clear previous errors
+
+    const postData = {
+      full_name: formValues.full_name,
+      email: formValues.email,
+      model_number: formValues.model_number,
+      service_type: formValues.service_type,
+      note: formValues.note,
+      number_prefix: formValues.number_prefix,
+      number: formValues.number,
+      address: formValues.address,
+      category_id: formValues.category_id,
+      image: formValues.image,
+    };
+
+    try {
+      const response = await ServicesProvider.PostOrder(postData);
+      console.log("Order successful", response);
+      setIsLoading(false);
+      // Optionally clear form or show success message
+    } catch (error: any) {
+      console.error("Error submitting order", error);
+      setIsLoading(false);
+
+      if (error.response?.data?.errors) {
+        // Handle backend validation errors
+        const backendErrors = error.response.data.errors;
+        const newErrors: FormErrors = {};
+
+        Object.keys(backendErrors).forEach(key => {
+          newErrors[key] = backendErrors[key][0]; // Take the first error message
+        });
+
+        setErrors(newErrors);
+      } else {
+        // Handle other types of errors
+        setErrors({
+          general: "Göndərilmə zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin."
+        });
+      }
+    }
+  };
+
   return (
-    <div className={style.form_content}>
+    <form onSubmit={handleSubmit} className={style.form_content}>
       <div className={style.display_flex}>
         <div style={{ flex: 1 }}>
           <InputComponent
             label="Ad,soyad"
             type="text"
-            name="nameSurname"
+            name="full_name"
             placeholder="example"
             value={formValues.full_name}
             onChange={handleInputChange}
+            error={errors.full_name}
           />
         </div>
 
@@ -57,12 +138,18 @@ export default function AccessoryOrderForm({
           <PhoneInputComponent
             label="Nömrə"
             id="phone"
-            name="phone"
+            name="number"
             placeholder="00 000 00 00"
             value={formValues.number}
             onChange={handleInputChange}
             selectedCode={formValues.number_prefix}
-            onCodeChange={handleInputChange}
+            onCodeChange={(e) => handleInputChange({
+              target: {
+                name: "number_prefix",
+                value: e.target.value,
+              },
+            } as React.ChangeEvent<HTMLInputElement>)}
+            error={errors.number || errors.number_prefix}
           />
         </div>
 
@@ -74,53 +161,95 @@ export default function AccessoryOrderForm({
             placeholder="example@gmail.com"
             value={formValues.email}
             onChange={handleInputChange}
+            error={errors.email}
           />
         </div>
       </div>
 
       <div className={style.display_flex}>
         <SelectComponent
-          label="Cihazın növü"
-          name="deviceType"
+          label="Xidmət növü"
+          name="service_type"
           options={options}
           value={formValues.service_type}
           onChange={(value) =>
-            handleSelectChange({ name: "deviceType", value })
+            handleSelectChange({ name: "service_type", value })
           }
           placeholder="Seçin"
+          error={errors.service_type}
         />
 
         <InputComponent
-          label="Cihazda modeli"
+          label="Cihazın modeli"
           type="text"
-          name="deviceModel"
+          name="model_number"
           placeholder="example"
-          value={formValues.model}
+          value={formValues.model_number}
           onChange={handleInputChange}
+          error={errors.model_number}
         />
 
         <div className={style.custom_file_upload}>
           <span>Tələb olunan aksesuarın şəkli</span>
-
           <label>
-            <input id="file-upload" type="file" />
+            <input
+              id="file-upload"
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+            />
             Şəkil yükləyin
           </label>
+          {errors.image && (
+            <p className={style.error_message}>{errors.image}</p>
+          )}
+          {formValues.image && (
+            <div style={{ marginTop: '10px' }}>
+              <img
+                src={formValues.image}
+                alt="Preview"
+                style={{ maxWidth: '100px', maxHeight: '100px' }}
+              />
+            </div>
+          )}
         </div>
       </div>
 
       <div className={style.display_flex} style={{ alignItems: "flex-end" }}>
         <InputComponent
+          label="Ünvan"
+          type="text"
+          name="address"
+          placeholder="Ünvanı daxil edin"
+          value={formValues.address || ''}
+          onChange={handleInputChange}
+          error={errors.address}
+        />
+
+        <InputComponent
           label="Qeyd"
           type="text"
           name="note"
-          placeholder="example"
+          placeholder="Əlavə qeydlər"
           value={formValues.note}
           onChange={handleInputChange}
+          error={errors.note}
         />
 
-        <button className={style.submit_button}>Göndər</button>
+        <button
+          type="submit"
+          className={style.submit_button}
+          disabled={isLoading}
+        >
+          {isLoading ? "Yüklənir..." : "Göndər"}
+        </button>
       </div>
-    </div>
+
+      {errors.general && (
+        <div className={style.error_message}>
+          {errors.general}
+        </div>
+      )}
+    </form>
   );
 }
