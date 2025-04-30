@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import style from "./products.module.scss";
 import MinusIcon from "../../../assets/images/product-detail/Minus.svg";
 import PlusIcon from "../../../assets/images/product-detail/Plus.svg";
@@ -20,14 +20,17 @@ export default function FilterSection({
   items: { [key: string]: any }[];
   selectedItems: string[];
   handleSelect: (item: string) => void;
-  toggleSection: (
-    section: "category" | "color" | "price" | "brand" | "condition" | "size"
-  ) => void;
+  toggleSection: (section: string) => void;
   openSections: { [key: string]: boolean };
-  category: "category" | "color" | "price" | "brand" | "condition" | "size";
+  category: string;
   isMultipleSelect?: boolean;
   fieldName: string;
 }) {
+  const [searchTerm, setSearchTerm] = useState("");
+  const filteredItems = items.filter((item) =>
+    item[fieldName]?.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
     <div>
       <div
@@ -39,6 +42,7 @@ export default function FilterSection({
           <img
             style={{ objectFit: "contain", width: "100%", height: "100%" }}
             src={openSections[category] ? MinusIcon : PlusIcon}
+            alt=""
           />
         </button>
       </div>
@@ -46,12 +50,16 @@ export default function FilterSection({
       {openSections[category] && (
         <div className={style.filter_content}>
           <div className={style.search_input_container}>
-            <img src={SearchIcon} />
-            <input type="text" placeholder="Axtar" />
+            <img src={SearchIcon} alt=""/>
+            <input
+              type="text"
+              placeholder="Axtar"
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
           </div>
 
           <div className={style.items_container}>
-            {items.map((item: any, index: number) => (
+            {filteredItems.map((item: any, index: number) => (
               <button
                 key={index}
                 className={style.item}
@@ -60,7 +68,7 @@ export default function FilterSection({
                 <div className={style.check_box}>
                   {!isMultipleSelect && (
                     <div
-                    className={style.check_box_div}
+                      className={style.check_box_div}
                       style={{
                         backgroundColor: selectedItems.includes(item)
                           ? "#191B32"

@@ -3,12 +3,15 @@ import MinusIcon from "../../../assets/images/product-detail/Minus.svg";
 import PlusIcon from "../../../assets/images/product-detail/Plus.svg";
 import style from "./products.module.scss";
 import FilterSection from "./FilterSection";
+import { Slider } from "antd";
 
 interface FilterSectionProps {
-  colors: any;
-  brands: any;
-  subcategories: any;
-  specs: any;
+  colors: any[];
+  brands: any[];
+  subcategories: any[];
+  specs: any[];
+  updateFilters: (newFilters: any) => void;
+  currentFilters: any;
 }
 
 export default function ProductsFilter({
@@ -16,35 +19,73 @@ export default function ProductsFilter({
   brands,
   subcategories,
   specs,
+  updateFilters,
+  currentFilters,
 }: FilterSectionProps) {
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
-  const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
+  const [selectedSpecs, setSelectedSpecs] = useState<Record<string, string[]>>(
+    {}
+  );
 
-  const [openSections, setOpenSections] = useState({
-    category: true,
-    price: true,
-    brand: true,
-    color: true,
-    condition: true,
-    size: false,
-  });
+  // Dynamically create initial open sections based on available data
+  const createInitialOpenSections = () => {
+    const sections: Record<string, boolean> = {
+      subcategories: subcategories.length > 0,
+      price: true,
+      brand: brands.length > 0,
+      color: colors.length > 0,
+    };
 
-  const handleSelect = (category: string, item: string) => {
+    // Add specs sections (first two open by default)
+    specs.forEach((spec, index) => {
+      sections[spec.spec_name] = index < 2; // First two specs open
+    });
+
+    return sections;
+  };
+
+  const [openSections, setOpenSections] = useState(createInitialOpenSections);
+  const handleSelect = (category: string, item: any) => {
     if (category === "brand") {
-      if (selectedBrands.includes(item)) {
-        setSelectedBrands([]);
-      } else {
-        setSelectedBrands([item]);
-      }
-    } else if (category === "size") {
-      setSelectedSizes((prev) =>
-        prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]
-      );
+      const newBrands = selectedBrands.includes(item) ? [] : [item];
+      setSelectedBrands(newBrands);
+      updateFilters({ brand_id: newBrands[0]?.brand_id || null });
+    } else if (category === "color") {
+      const newColors = selectedColors.includes(item) ? [] : [item];
+      setSelectedColors(newColors);
+      updateFilters({ color_id: newColors[0]?.color_id });
+    } else {
+      // Handle specs selections
+      setSelectedSpecs((prev) => {
+        const currentValues = prev[category] || [];
+        const newValues = currentValues.includes(item)
+          ? currentValues.filter((i) => i !== item)
+          : [...currentValues, item];
+
+        // Update API filters for specifications
+        const specIndex = specs.findIndex((s) => s.spec_name === category);
+        if (specIndex >= 0) {
+          const newSpecs = [...currentFilters.specification];
+          newSpecs[specIndex] = {
+            option_id: newValues.map((v) => v.option_id),
+          };
+          updateFilters({ specification: newSpecs });
+        }
+
+        return { ...prev, [category]: newValues };
+      });
     }
   };
 
-  const toggleSection = (section: keyof typeof openSections) => {
+  const handlePriceChange = (min: string, max: string) => {
+    updateFilters({
+      min_price: min ? Number(min) : null,
+      max_price: max ? Number(max) : null,
+    });
+  };
+
+  const toggleSection = (section: string) => {
     setOpenSections((prev) => ({
       ...prev,
       [section]: !prev[section],
@@ -74,6 +115,7 @@ export default function ProductsFilter({
             <img
               style={{ objectFit: "contain", width: "100%", height: "100%" }}
               src={openSections.price ? MinusIcon : PlusIcon}
+              alt=""
             />
           </button>
         </div>
@@ -84,15 +126,37 @@ export default function ProductsFilter({
               type="text"
               placeholder="20.00 azn"
               className={style.price_input}
+              onChange={(e) =>
+                handlePriceChange(e.target.value, currentFilters.max_price)
+              }
+              value={currentFilters.min_price || ""}
             />
             <input
               type="text"
               placeholder="80.000 azn"
               className={style.price_input}
+              onChange={(e) =>
+                handlePriceChange(currentFilters.min_price, e.target.value)
+              }
+              value={currentFilters.max_price || ""}
             />
           </div>
         )}
+        <Slider
+          min={0}
+          max={20000}
+          defaultValue={10000}
+          styles={{
+            track: { backgroundColor: "#000" },
+            rail: { backgroundColor: "#e0e0e0" },
+            handle: { color: "#000" },
+          }}
+          onChange={(value) =>
+            handlePriceChange(currentFilters.min_price, value.toString())
+          }
+        />
       </div>
+
       {colors.length > 0 && (
         <FilterSection
           title="Rəng"
@@ -106,6 +170,7 @@ export default function ProductsFilter({
           fieldName="color_name"
         />
       )}
+
       {brands.length > 0 && (
         <FilterSection
           title="Brand"
@@ -119,21 +184,21 @@ export default function ProductsFilter({
           fieldName="brand_name"
         />
       )}
-      {specs.map((item: any) => {
-        return (
-          <FilterSection
-            key={item.spec_id}
-            title={item.spec_name}
-            items={item.texts}
-            selectedItems={selectedSizes}
-            handleSelect={(item) => handleSelect("size", item)}
-            toggleSection={toggleSection}
-            openSections={openSections}
-            category={item.spec_name}
-            fieldName="option_text"
-          />
-        );
-      })}
+
+      {specs.map((spec) => (
+        <FilterSection
+          key={spec.spec_id}
+          title={spec.spec_name}
+          items={spec.texts}
+          selectedItems={selectedSpecs[spec.spec_name] || []}
+          handleSelect={(item) => handleSelect(spec.spec_name, item)}
+          toggleSection={toggleSection}
+          openSections={openSections}
+          category={spec.spec_name}
+          isMultipleSelect={true}
+          fieldName="option_text"
+        />
+      ))}
     </div>
   );
 }

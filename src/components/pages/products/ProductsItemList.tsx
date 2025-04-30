@@ -74,7 +74,7 @@ export default function ProductsItemList({
           </div>
         ))}
       </div>
-
+{/* 
       <div className={style.pagination_controls}>
         <button
           onClick={() => changePage(currentPage - 1)}
@@ -105,7 +105,7 @@ export default function ProductsItemList({
         >
           <img src={arrow_right} alt="" />
         </button>
-      </div>
+      </div> */}
 
       {/* <div className={style.more_btn_container}>
         <button className={style.more_btn}>Daha çox</button>
