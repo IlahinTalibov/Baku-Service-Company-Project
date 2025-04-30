@@ -18,14 +18,15 @@ interface OfferComplaintFormProps {
   formValues: {
     full_name: string;
     email: string;
-    subcategory_id: number;
+    subcategory_id: undefined;
     model: string;
     problem: string;
-    service_type: number;
+    service_type: any;
     note: string;
     number_prefix: string;
     number: string;
     address: string;
+    text:string
   };
 }
 
@@ -36,6 +37,7 @@ interface FormErrors {
   number_prefix?: string;
   number?: string;
   general?: string;
+  text?: string;
   [key: string]: string | undefined;
 }
 
@@ -140,7 +142,7 @@ export default function OfferComplaintForm({
           type="text"
           name="note"
           placeholder="example"
-          value={formValues.note}
+          value={formValues.text}
           onChange={handleInputChange}
           error={errors.note}
         />

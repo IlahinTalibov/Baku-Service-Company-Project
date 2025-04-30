@@ -2,7 +2,7 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-
+margin-bottom: 12px;
   .select_text {
     margin-bottom: 4px;
     font-size: 14px;
@@ -10,4 +10,39 @@
     line-height: 20px;
     letter-spacing: 0.25px;
   }
+}
+
+
+
+.errorMessage {
+  visibility: hidden;
+  transition: visibility 0.3s ease-in-out;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  margin: 0;
+  padding: 0;
+  margin-left: 4px;
+}
+
+.visible {
+  visibility: visible;
+  color: rgb(255, 0, 0) !important;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  margin: 0;
+  padding: 0;
+  margin-left: 4px;
+  margin-top: 10px;
+}
+
+.hidden {
+  visibility: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  margin: 0;
+  padding: 0;
+  margin-left: 4px;
 }

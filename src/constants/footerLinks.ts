@@ -3,8 +3,8 @@ const footer_links = [
     category: "Məlumatlar",
     items: [
       {
-        name: "Xəbərlər",
-        path: "",
+        name: "Blog",
+        path: "/blogs",
       },
       {
         name: "Xəbərlər",

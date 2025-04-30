@@ -24,7 +24,7 @@ interface AccessoryOrderFormProps {
     category_id: number;
     model_number: string;
     image: string;
-    service_type?: number;
+    service_type?: any;
     address?: string;
   };
 }
@@ -38,7 +38,7 @@ interface FormErrors {
   category_id?: string;
   model_number?: string;
   image?: string;
-  service_type?: string;
+  service_type?: any;
   address?: string;
   [key: string]: string | undefined;
 }
@@ -167,7 +167,7 @@ export default function AccessoryOrderForm({
       </div>
 
       <div className={style.display_flex}>
-        <SelectComponent
+        {/* <SelectComponent
           label="Xidmət növü"
           name="service_type"
           options={options}
@@ -177,7 +177,7 @@ export default function AccessoryOrderForm({
           }
           placeholder="Seçin"
           error={errors.service_type}
-        />
+        /> */}
 
         <InputComponent
           label="Cihazın modeli"

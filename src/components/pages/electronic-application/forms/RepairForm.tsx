@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import InputComponent from "../../../input/InputComponent";
 import SelectComponent from "../../../select/SelectComponent";
 import style from "../ElectronicApplication.module.scss";
@@ -15,28 +15,25 @@ const serviceTypeOptions = [
   { value: 2, label: "Təmir" },
 ];
 
+
+
 interface RepairFormProps {
   handleInputChange: (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => void;
-  handleSelectChange: ({
-    name,
-    value,
-  }: {
-    name: string;
-    value: string | number;
-  }) => void;
+  handleSelectChange: (params: { name: string; value: string | number | undefined }) => void;
   formValues: {
     full_name: string;
     email: string;
-    subcategory_id: number;
+    subcategory_id: number | undefined;
     model: string;
     problem: string;
-    service_type: number;
+    service_type: any;
     note: string;
     number_prefix: string;
     number: string;
     address: string;
+    // servicesOrder: { id: number; name?: string }[];
   };
 }
 
@@ -46,7 +43,7 @@ interface FormErrors {
   subcategory_id?: string;
   model?: string;
   problem?: string;
-  service_type?: string;
+  service_type?: any;
   note?: string;
   number_prefix?: string;
   number?: string;
@@ -58,6 +55,7 @@ export default function RepairForm({
   handleInputChange,
   handleSelectChange,
   formValues,
+  // servicesOrder
 }: RepairFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -65,36 +63,50 @@ export default function RepairForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setErrors({}); // Clear previous errors
-
-    const postData = {
-      ...formValues,
-      service_type: String(formValues.service_type),
-    };
+    setErrors({});
 
     try {
-      await SelectedServices.PostRepair(postData);
+      await SelectedServices.PostRepair({
+        ...formValues,
+        service_type: String(formValues.service_type),
+      });
       alert("Müraciətiniz göndərildi!");
     } catch (error: any) {
-      console.error("Göndərmə zamanı xəta:", error);
-
       if (error.response?.data?.errors) {
-        // Handle backend validation errors
         const backendErrors = error.response.data.errors;
         const newErrors: FormErrors = {};
 
-        Object.keys(backendErrors).forEach(key => {
-          newErrors[key] = backendErrors[key][0]; // Take the first error message
+        Object.keys(backendErrors).forEach((key) => {
+          newErrors[key] = backendErrors[key][0];
         });
 
         setErrors(newErrors);
       } else {
-        alert("Xəta baş verdi!");
+        alert("Xəta baş verdi: " + error.message);
       }
     } finally {
       setIsSubmitting(false);
     }
   };
+
+
+  const [servicesOrder, setServicesOrder] = useState<{ id: number; name?: string }[]>([]);
+
+  const fetchData = async () => {
+    try {
+      const res = await SelectedServices.ServicesOrder();
+      // setServicesOrder(res);
+      // console.log(res.data)
+      setServicesOrder(res.data)
+
+    } catch (error) {
+      // console.log(error)
+    }
+  };
+  useEffect(() => {
+    fetchData();
+  }, []);
+
 
   return (
     <form onSubmit={handleSubmit} className={style.form_content}>
@@ -142,7 +154,10 @@ export default function RepairForm({
         <SelectComponent
           label="Cihazın növü"
           name="subcategory_id"
-          options={productOptions}
+          options={servicesOrder.map((service) => ({
+            value: service.id,
+            label: service.name || "Ad yoxdur", // əgər 'name' yoxdursa, "Ad yoxdur" göstər
+          }))}
           value={formValues.subcategory_id}
           onChange={(value) =>
             handleSelectChange({ name: "subcategory_id", value })
@@ -183,6 +198,7 @@ export default function RepairForm({
           }
           placeholder="Seçin"
           error={errors.service_type}
+
         />
 
         <InputComponent

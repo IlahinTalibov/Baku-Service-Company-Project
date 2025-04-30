@@ -17,6 +17,7 @@ export default function VideoTutorialsComponent() {
 
         if (response && Array.isArray(response.videos)) {
           setVideos(response.videos);
+          
         } else {
           setVideos([]);
         }

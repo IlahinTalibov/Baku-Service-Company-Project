@@ -22,6 +22,7 @@ export interface IProductDetail {
   updated_by: number;
   warehouse_id: number;
   weight: string;
+  is_new:number
 }
 
 export interface IProductInfo {

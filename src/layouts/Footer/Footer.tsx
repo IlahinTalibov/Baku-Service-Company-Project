@@ -9,6 +9,10 @@ import wp from "../../assets/images/footer/icons/whatsapp.svg";
 import phone_footer from "../../assets/images/footer/icons/phone_footer.svg";
 import { useEffect, useState } from "react";
 import HomeServices from "../../pages/home/homeService/HomeService";
+import { getTranslations } from "../../redux/Slices/dictionarySlice";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
+import { useAppDispatch } from "../../hooks/hook";
 
 interface Partner {
   id: number;
@@ -31,6 +35,83 @@ const Footer = () => {
 
     fetchData();
   }, []);
+
+
+
+  // ////////
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
+
+  const footer_links = [
+    {
+      category: "Məlumatlar",
+      items: [
+        {
+          name: translations.blog,
+          path: "blog",
+        },
+        {
+          name: translations.campaigns,
+          path: "campaigns",
+        },
+        {
+          name: translations.news,
+          path: "",
+        },
+        {
+          name: translations.warrantyTerms,
+          path: "warrantyTerms",
+        },
+      ],
+    },
+    {
+      category: "Gizlilik",
+      items: [
+        {
+          name: translations.services,
+          path: "services",
+        },
+        {
+          name: translations.videoTutorials,
+          path: "videoTutorials",
+        },
+        {
+          name: translations.career,
+          path: "career",
+        },
+      ],
+    },
+    {
+      category: "Haqqımızda",
+      items: [
+        {
+          name: translations.contact,
+          path: "",
+        },
+        // {
+        //   name: "Ünvanlar",
+        //   path: "",
+        // },
+        {
+          name: translations.about_us,
+          path: "about",
+        },
+        {
+          name: translations.products,
+          path: "products",
+        },
+      ],
+    },
+  ];
+
+  const dispatch_ = useAppDispatch();
+
+  useEffect(() => {
+    dispatch_(getTranslations());
+  }, [dispatch_]);
+
+
   return (
     <footer id={styles.footer}>
       {location.pathname === "/" && (
@@ -109,7 +190,7 @@ const Footer = () => {
             </div>
             <div className={styles.footer_navlinks}>
               <div className={styles.category}>
-                <h2 className={styles.category_title}>kansiyalar</h2>
+                <h2 className={styles.category_title}>{translations?.informations}</h2>
                 <ul className={styles.navlinks_lists}>
                   {footer_links
                     .find((section) => section.category === "Məlumatlar")
@@ -123,7 +204,9 @@ const Footer = () => {
                 </ul>
               </div>
               <div className={styles.category}>
-                <h2 className={styles.category_title}>Vakansiyalar</h2>
+                <h2 className={styles.category_title}>
+                  {translations.security}
+                </h2>
                 <ul className={styles.navlinks_lists}>
                   {footer_links
                     .find((section) => section.category === "Gizlilik")
@@ -137,7 +220,7 @@ const Footer = () => {
                 </ul>
               </div>
               <div className={styles.category}>
-                <h2 className={styles.category_title}>Vakansiyalar</h2>
+                <h2 className={styles.category_title}>{translations?.about_us}</h2>
                 <ul className={styles.navlinks_lists}>
                   {footer_links
                     .find((section) => section.category === "Haqqımızda")

@@ -47,7 +47,7 @@ const SelectComponent: React.FC<SelectComponentProps> = ({
           {error}
         </p>
       ) : (
-        <p className={styles.hidden}></p>
+        <p className={styles.hidden}>empty</p>
       )}
     </div>
   );
