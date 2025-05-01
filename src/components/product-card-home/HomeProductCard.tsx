@@ -138,16 +138,11 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
             >
               Daxil ol
             </button>
-            {/* və ya
-            <button
-              onClick={() => window.location.href = "/register"}
-              style={{ color: "blue", cursor: "pointer", border: "none", background: "none" }}
-            >
-              Qeydiyyatdan keç
-            </button> */}
+
           </div>
         </div>
       ),
+      okText: "Oxudum",
       onOk() { },
     });
   };

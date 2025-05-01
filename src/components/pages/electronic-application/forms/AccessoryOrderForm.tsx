@@ -127,7 +127,7 @@ export default function AccessoryOrderForm({
             label="Ad,soyad"
             type="text"
             name="full_name"
-            placeholder="example"
+            placeholder=""
             value={formValues.full_name}
             onChange={handleInputChange}
             error={errors.full_name}
@@ -139,7 +139,7 @@ export default function AccessoryOrderForm({
             label="Nömrə"
             id="phone"
             name="number"
-            placeholder="00 000 00 00"
+            placeholder=""
             value={formValues.number}
             onChange={handleInputChange}
             selectedCode={formValues.number_prefix}
@@ -158,7 +158,7 @@ export default function AccessoryOrderForm({
             label="E-poçt"
             type="email"
             name="email"
-            placeholder="example@gmail.com"
+            placeholder=""
             value={formValues.email}
             onChange={handleInputChange}
             error={errors.email}
@@ -183,7 +183,7 @@ export default function AccessoryOrderForm({
           label="Cihazın modeli"
           type="text"
           name="model_number"
-          placeholder="example"
+          placeholder=""
           value={formValues.model_number}
           onChange={handleInputChange}
           error={errors.model_number}
@@ -220,7 +220,7 @@ export default function AccessoryOrderForm({
           label="Ünvan"
           type="text"
           name="address"
-          placeholder="Ünvanı daxil edin"
+          placeholder=""
           value={formValues.address || ''}
           onChange={handleInputChange}
           error={errors.address}
@@ -230,7 +230,7 @@ export default function AccessoryOrderForm({
           label="Qeyd"
           type="text"
           name="note"
-          placeholder="Əlavə qeydlər"
+          placeholder=""
           value={formValues.note}
           onChange={handleInputChange}
           error={errors.note}

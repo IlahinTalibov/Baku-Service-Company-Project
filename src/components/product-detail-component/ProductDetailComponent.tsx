@@ -211,6 +211,7 @@ export default function ProductDetailComponent() {
           </div>
         </div>
       ),
+      okText: "Oxudum",
       onOk() { },
     });
   };
@@ -367,9 +368,9 @@ export default function ProductDetailComponent() {
               {/* <img src={basketIcon} className={style.basket_icon} /> */}
             </button>
 
-            <button className={style.share_btn}>
+            {/* <button className={style.share_btn}>
               <img src={share_icon} />
-            </button>
+            </button> */}
           </div>
         </div>
 
