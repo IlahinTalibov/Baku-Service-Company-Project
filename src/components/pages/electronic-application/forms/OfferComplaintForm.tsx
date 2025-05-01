@@ -86,6 +86,7 @@ export default function OfferComplaintForm({
     Modal.success({
       title: "Uğurlu",
       content: message,
+      okText:"oxudum",
       onOk() { },
     });
 

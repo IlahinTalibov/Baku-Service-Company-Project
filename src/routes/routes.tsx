@@ -28,7 +28,8 @@ import VacancyApply from "../pages/vacancyAplly/VacancyApply";
 import CancelOrder from "../pages/cancelOrder/CancelOrder";
 import Exit from "../pages/exit/Exit";
 import CompleteOrder from "../pages/completeOrder/CompleteOrder";
-import ErrorPage from "../components/errorPage/ErrorPage";
+import ErrorPage from "../pages/error/ErrorPageClient";
+import News from "../pages/news/News";
 
 const ROUTES: RouteObject[] = [
   {
@@ -127,6 +128,10 @@ const ROUTES: RouteObject[] = [
       {
         path: "/favourites",
         element: <Favorites />,
+      },
+      {
+        path: "/news",
+        element: <News/>
       },
     ],
   },
