@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import style from "../basket/basketPage.module.scss";
 import trashIcon from "../../assets/images/basket/TrashSimple.svg";
 import BasketServices from "../basket/basketService/BasketService";
@@ -14,74 +14,68 @@ import { AppDispatch } from "../../redux/store";
 import { RootState } from "../../redux/store";
 
 type BasketItemsProps = {
-  items: any[]; // items array type
+  items: any[];
 };
 
 const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
   const dispatch = useDispatch<AppDispatch>();
-  const { basketItems, status } = useSelector((state: RootState) => state.basket);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    if (basketItems.length === 0) {
-      dispatch(fetchBasketData()); // Sepet verisi boşsa, API'den çek
-    }
-  }, [dispatch, basketItems.length]);
+  const { status } = useSelector((state: RootState) => state.basket);
+  const [loadingStates, setLoadingStates] = useState<{[key: number]: boolean}>({});
 
   const handleIncrement = async (id: number, quantity: number) => {
+    setLoadingStates(prev => ({...prev, [id]: true}));
     try {
-      await BasketServices.UpdateBasket({ product_id: id, quantity: quantity });
+      await BasketServices.UpdateBasket({ product_id: id, quantity: quantity + 1 });
       dispatch(incrementQuantity(id));
+      await dispatch(fetchBasketData()); // Yenilə
     } catch (err) {
-      console.error(err);
+      console.error("Məhsul artırılarkən xəta:", err);
+    } finally {
+      setLoadingStates(prev => ({...prev, [id]: false}));
     }
   };
 
-  // Silme işlemi
   const DeletItem = async (id: number) => {
-    setLoading(true); // Loading işlemi başlasın
+    setLoadingStates(prev => ({...prev, [id]: true}));
     try {
-      await BasketServices.DeleteBasket(id); // Sepeti sil
-      dispatch(fetchBasketData()); // Sepet verisini tekrar al
+      await BasketServices.DeleteBasket(id);
+      dispatch(removeItem(id));
+      await dispatch(fetchBasketData()); // Yenilə
     } catch (err: any) {
-      console.log(err, "err");
+      console.error("Məhsul silinərkən xəta:", err);
     } finally {
-      setLoading(false); // Loading işlemi bitti
+      setLoadingStates(prev => ({...prev, [id]: false}));
     }
   };
 
   const handleDecrement = async (id: number, quantity: number) => {
+    setLoadingStates(prev => ({...prev, [id]: true}));
     try {
       if (quantity > 1) {
         await BasketServices.UpdateBasket({
           product_id: id,
-          quantity: quantity,
+          quantity: quantity - 1,
         });
         dispatch(decrementQuantity(id));
+        await dispatch(fetchBasketData()); // Yenilə
       } else {
-        dispatch(removeItem(id));
+        await DeletItem(id);
       }
     } catch (err) {
-      console.error(err);
+      console.error("Məhsul azaldılarkən xəta:", err);
+    } finally {
+      setLoadingStates(prev => ({...prev, [id]: false}));
     }
   };
 
-  // Eğer genel sepet verisi yükleniyorsa (loading)
-  if (status === "loading" || loading) {
+  if (status === "loading") {
     return (
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          height: "50vh", // Sayfa boyutuna göre
-        }}
-      >
+      <div className={style.loading_container}>
         <ReactLoading
           type={"spin"}
-          color={"#3983f0"}
-          height={"10%"}
-          width={"10%"}
+          color={"#4B3DE3"}
+          height={"50px"}
+          width={"50px"}
         />
       </div>
     );
@@ -89,13 +83,15 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
 
   return (
     <div className={style.container_basket}>
-      {basketItems.map((item:any) => {
+      {items.map((item: any) => {
+        const isLoading = loadingStates[item.id] || false;
+        
         return (
           <div key={item.id} className={style.basket_items}>
             <div className={style.basket_item}>
               <div className={style.img_name_cont}>
                 <div className={style.img_container}>
-                  <img src={item.cover_image} />
+                  <img src={item.cover_image} alt={item.name} />
                 </div>
 
                 <div className={style.title_price_cont}>
@@ -116,19 +112,15 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
               <div className={style.amount_trash}>
                 <div className={style.product_amount_container}>
                   <button
-                    disabled={loading}
-                    onClick={() =>
-                      handleDecrement(item.id, item.quantity - 1)
-                    }
+                    disabled={isLoading}
+                    onClick={() => handleDecrement(item.id, item.quantity)}
                   >
                     -
                   </button>
                   <span>{item.quantity}</span>
                   <button
-                    disabled={loading}
-                    onClick={() =>
-                      handleIncrement(item.id, item.quantity + 1)
-                    }
+                    disabled={isLoading}
+                    onClick={() => handleIncrement(item.id, item.quantity)}
                   >
                     +
                   </button>
@@ -137,9 +129,13 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
                 <button
                   className={style.trash_btn}
                   onClick={() => DeletItem(item.id)}
-                  disabled={loading} 
+                  disabled={isLoading}
                 >
-                  <img src={trashIcon} alt="trash" />
+                  {isLoading ? (
+                    <div className={style.mini_loader}></div>
+                  ) : (
+                    <img src={trashIcon} alt="sil" />
+                  )}
                 </button>
               </div>
             </div>

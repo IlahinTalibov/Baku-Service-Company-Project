@@ -4,11 +4,18 @@ import styles from "./Favorites.module.scss";
 import basketIcon from "../../../assets/images/product-section/icon/basket.svg";
 import HomeHeroCard from "../../../assets/images/pages/home/hero-section/homeheroCard.jpeg";
 import CloseIcon from "../../../assets/images/Close.svg";
+import ReactLoading from "react-loading";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "../../../redux/store";
 import HomeServices from "../../../pages/home/homeService/HomeService";
+import BasketServices from "../../basket/basketService/BasketService";
+import { fetchBasketData } from "../../../redux/Slices/BasketSlice";
 
 const FavoritesComponent = () => {
   const [loading, setLoading] = useState(false);
-  const [favorites, setFavorites] = useState([]);
+  const [favorites, setFavorites] = useState<any[]>([]);
+  const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({}); // Update loading state to track each product's loading state
+  const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
     const fetchFavorites = async () => {
@@ -16,11 +23,10 @@ const FavoritesComponent = () => {
         const response = await HomeServices.getFavorites();
 
         if (response.status) {
-          console.log("favorites", response.data)
           setFavorites(response.data);
         }
       } catch (error) {
-        console.error("Mehsul gelmedi", error);
+        console.error("Məhsul gəlmədi", error);
         setFavorites([]);
       }
     };
@@ -29,8 +35,7 @@ const FavoritesComponent = () => {
   }, []);
 
   const handleRemoveFromFavorites = async (productId: number) => {
-    // console.log("Silinəcək məhsul ID-si:", productId);
-    setLoading(true); // Silmə əməliyyatı başladıqda loadingi aktiv et
+    setLoading(true);
     try {
       const response = await HomeServices.removeFromWishlist(productId);
 
@@ -38,30 +43,50 @@ const FavoritesComponent = () => {
         setFavorites((prevFavorites) =>
           prevFavorites.filter((item: any) => item.id !== productId)
         );
-        // console.log("Məhsul uğurla silindi!");
       } else {
-        // console.error("Silinmə zamanı xəta baş verdi:", response);
+        console.error("Silinmə zamanı xəta baş verdi:", response);
       }
     } catch (error) {
-      // console.error("Xəta baş verdi:", error);
+      console.error("Xəta baş verdi:", error);
     } finally {
-      setLoading(false); // Silmə bitdikdən sonra loadingi dayandır
+      setLoading(false);
     }
   };
 
   const handleClearFavorites = async () => {
     try {
       const res = await HomeServices.clearWishlist();
-      console.log(res, "result");
       setFavorites([]);
     } catch (error) {
-      console.error("Tüm favoriler silinirken hata oluştu:", error);
+      console.error("Tüm favoriler silinirken xəta oluştu:", error);
+    }
+  };
+
+  const handleAddToBasket = async (id: number) => {
+    setLoadingBasketAdd((prevState: any) => ({
+      ...prevState,
+      [id]: true, // Start loading for this specific product
+    }));
+
+    try {
+      const response = await BasketServices.AddBasket({
+        product_id: id,
+        quantity: 1,
+      });
+      dispatch(fetchBasketData());
+    } catch (error) {
+      console.error("Səbətə əlavə zamanı xəta baş verdi:", error);
+    } finally {
+      setLoadingBasketAdd((prevState: any) => ({
+        ...prevState,
+        [id]: false, // End loading for this specific product
+      }));
     }
   };
 
   const renderItem = (item: any) => {
     return (
-      <div className={styles.swiper_item_service}>
+      <div className={styles.swiper_item_service} key={item.id}>
         <div className={styles.swiper_image}>
           <img src={item.cover_image || HomeHeroCard} alt={item.title} />
           {item.discount_percentage && (
@@ -81,16 +106,31 @@ const FavoritesComponent = () => {
         <p className={styles.item_title}>{item.name}</p>
 
         <div className={styles.price_container}>
-          <span>{item.discount_price && (
-            <span>{item.discount_price} AZN</span>
-          )}
+          <span>
+            {item.discount_price && (
+              <span>{item.discount_price} AZN</span>
+            )}
           </span>
           <p className={styles.current_price}>{item.price} azn</p>
         </div>
 
-        <button className={styles.order_btn}>
-          <img src={basketIcon} alt="Basket Icon" />
-          Səbətə əlavə et
+        <button
+          className={styles.order_btn}
+          onClick={() => handleAddToBasket(item.id)}
+        >
+          {loadingBasketAdd[item.id] ? (
+            <ReactLoading
+              type={"spin"}
+              color={"#3983f0"}
+              height={"20px"}
+              width={"20px"}
+            />
+          ) : (
+            <>
+              <img src={basketIcon} alt="Basket Icon" />
+              Səbətə əlavə et
+            </>
+          )}
         </button>
       </div>
     );
@@ -106,7 +146,6 @@ const FavoritesComponent = () => {
             onClick={handleClearFavorites}
           >
             Hamısını Sil
-            
           </button>
         </div>
       )}
