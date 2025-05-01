@@ -6,7 +6,7 @@ interface PhoneInputProps {
   label: string;
   id: string;
   name: string;
-  placeholder: string;
+  placeholder?: string;
   value: string;
   error?: string;
 
@@ -25,8 +25,6 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
   selectedCode,
   onCodeChange,
   error,
-
-
 }) => {
   const [phonePrefixes, setPhonePrefixes] = useState<string[]>([]);
 
@@ -35,17 +33,13 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
       try {
         const res = await HomeServices.PhonePrefixData();
         if (res.status && Array.isArray(res.prefix)) {
-          // console.log(res)
           setPhonePrefixes(res.prefix.map((item: any) => item.phone_code));
         }
-      } catch (error) {
-        // console.error("Telefon prefiks məlumatlarını alarkən xəta baş verdi:", error);
-      }
+      } catch (error) {}
     };
 
     fetchData();
   }, []);
-
 
   return (
     <div className={styles.phoneInput}>
@@ -76,12 +70,18 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
           onChange={onChange}
         />
       </div>
-      {error ? <p className={`${styles.errorMessage} ${error ? styles.visible : styles.hidden}`}>{error}</p>
-
-
-        : <p style={{ visibility: 'hidden' }}>em</p>
-
-      }    </div>
+      {error ? (
+        <p
+          className={`${styles.errorMessage} ${
+            error ? styles.visible : styles.hidden
+          }`}
+        >
+          {error}
+        </p>
+      ) : (
+        <p style={{ visibility: "hidden" }}>em</p>
+      )}{" "}
+    </div>
   );
 };
 

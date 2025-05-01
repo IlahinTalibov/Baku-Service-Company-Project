@@ -29,6 +29,7 @@ import CancelOrder from "../pages/cancelOrder/CancelOrder";
 import Exit from "../pages/exit/Exit";
 import CompleteOrder from "../pages/completeOrder/CompleteOrder";
 import ErrorPage from "../components/errorPage/ErrorPage";
+import OrderAccessoryHistory from "../components/pages/order-accessory-history/OrderAccessoryHistory";
 
 const ROUTES: RouteObject[] = [
   {
@@ -66,6 +67,10 @@ const ROUTES: RouteObject[] = [
       {
         path: "/orders",
         element: <OrderHistory />,
+      },
+      {
+        path: "/accessoryOrders",
+        element: <OrderAccessoryHistory />,
       },
       {
         path: "/applyService",

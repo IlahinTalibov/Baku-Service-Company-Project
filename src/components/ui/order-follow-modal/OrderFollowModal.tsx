@@ -6,7 +6,8 @@ import LockIcon from "../../../assets/images/order-history/Lock.svg";
 import Traking from "../../../assets/images/order-history/traking.svg";
 import TrakingRed from "../../../assets/images/order-history/trakingRed.svg";
 import TrakingGreen from "../../../assets/images/order-history/trakingGreen.svg";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import OrderServices from "../../../pages/order/orderServices/orderServices";
 
 interface Step {
   label: string;
@@ -23,12 +24,32 @@ const steps: Step[] = [
 ];
 
 interface OrderFollowModalProps {
+  statusDetail: { status: number; id: number; fin: string; order_code: string };
   setIsModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
+  orderType: "default" | "service" | "accessory";
 }
 
 export default function OrderFollowModal({
+  statusDetail,
   setIsModalVisible,
+  orderType,
 }: OrderFollowModalProps) {
+  // const navigate = useNavigate();
+  const hanleCancelOrder = async () => {
+    try {
+      if (orderType === "default") {
+        await OrderServices.cancelOrder(statusDetail.id);
+      } else if (orderType === "service") {
+        await OrderServices.cancelServiceOrder(statusDetail.id);
+      } else if (orderType === "accessory") {
+        await OrderServices.cancelAccessoryOrder(statusDetail.id);
+      }
+      setIsModalVisible(false);
+    } catch (error) {
+      console.error("Sifarişi ləğv etmək alınmadı", error);
+    }
+  };
+
   return (
     <div className={styles.overlay}>
       <div className={styles.container}>
@@ -47,7 +68,7 @@ export default function OrderFollowModal({
 
               <div>
                 <p>Sifarişin kodu</p>
-                <p>123498609h9</p>
+                <p>{statusDetail.order_code}</p>
               </div>
             </div>
 
@@ -56,16 +77,16 @@ export default function OrderFollowModal({
 
               <div>
                 <p>Fin kod</p>
-                <p>123498609h9</p>
+                <p>{statusDetail.fin}</p>
               </div>
             </div>
           </div>
-
-          <Link to={"/cancelOrder"} className={styles.cancel_order_btn}>
-            <img src={CloseIcon} width={24} />
-
-            <span>Sifarişi ləğv et</span>
-          </Link>
+          {statusDetail.status !== 5 && (
+            <div className={styles.cancel_order_btn} onClick={hanleCancelOrder}>
+              <img src={CloseIcon} width={24} alt="" />
+              <span>Sifarişi ləğv et</span>
+            </div>
+          )}
         </div>
 
         <div>

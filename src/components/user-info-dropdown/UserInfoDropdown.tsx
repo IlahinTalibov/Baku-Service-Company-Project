@@ -4,6 +4,8 @@ import { NavLink } from "react-router-dom";
 import LogoIcon from "../../assets/images/header/icons/LogoDropDownpng.png";
 import BoxIcon from "../../assets/images/header/icons/box.svg";
 import BagIcon from "../../assets/images/header/icons/bag-outline.svg";
+import Accİon from "../../assets/images/header/icons/order.svg";
+import AccİonLight from "../../assets/images/header/icons/order-light.svg";
 import PersonIcon from "../../assets/images/header/icons/person.svg";
 import BoxIconLight from "../../assets/images/header/icons/boxIconLight.svg";
 import BagIconLight from "../../assets/images/header/icons/BagIconLight.svg";
@@ -11,7 +13,6 @@ import PersonIconLight from "../../assets/images/header/icons/PersonIconLight.sv
 import LogoutIcon from "../../assets/images/header/icons/logout.svg";
 import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../../redux/store";
-import { setIsUser } from "../../redux/Slices/userSlice";
 import ProfileServices from "../pages/account-info/profileService/ProfileService";
 interface HeaderDropdownProps {
   onMouseEnter: () => void;
@@ -32,7 +33,7 @@ const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
   const handleMouseLeave = () => {
     setHoveredItem(null);
   };
- const [profileData, setProfileData] = useState<any>({});
+  const [profileData, setProfileData] = useState<any>({});
   const [profileDataLoading, setProfileDataLoading] = useState<boolean>(true);
   const [formValues, setFormValues] = useState({
     name: "",
@@ -47,32 +48,31 @@ const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
     address: "",
   });
 
-  
-   const fetchProfileData = async () => {
-      try {
-        const response = await ProfileServices.ProfileData();
-        setProfileData(response.name);
-        console.log("response",response)
-  
-        setFormValues((prevValues) => ({
-          ...prevValues,
-          name: response.name || prevValues.name,
-          surname: response.surname || prevValues.surname,
-          email: response.email || prevValues.email,
-          phoneNumber: response.number || prevValues.phoneNumber,
-          fin: response.fin || prevValues.fin,
-          address: response.address || prevValues.address,
-        }));
-      } catch (error) {
-        console.error("Məlumat alınmadı", error);
-        setProfileData({});
-      } finally {
-        setProfileDataLoading(false);
-      }
-    };
-    useEffect(() => {
-      fetchProfileData();
-    }, []);
+  const fetchProfileData = async () => {
+    try {
+      const response = await ProfileServices.ProfileData();
+      setProfileData(response.name);
+      console.log("response", response);
+
+      setFormValues((prevValues) => ({
+        ...prevValues,
+        name: response.name || prevValues.name,
+        surname: response.surname || prevValues.surname,
+        email: response.email || prevValues.email,
+        phoneNumber: response.number || prevValues.phoneNumber,
+        fin: response.fin || prevValues.fin,
+        address: response.address || prevValues.address,
+      }));
+    } catch (error) {
+      console.error("Məlumat alınmadı", error);
+      setProfileData({});
+    } finally {
+      setProfileDataLoading(false);
+    }
+  };
+  useEffect(() => {
+    fetchProfileData();
+  }, []);
   return (
     <div
       className={styles.dropdownContainer}
@@ -134,6 +134,19 @@ const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
                   alt="Xidmət sifarişlərim"
                 />{" "}
                 Xidmət sifarişlərim
+              </NavLink>
+            </li>
+            <li
+              className={styles.item}
+              onMouseEnter={() => handleMouseEnter("accessory")}
+              onMouseLeave={handleMouseLeave}
+            >
+              <NavLink to={"/accessoryOrders"} className={styles.link}>
+                <img
+                  src={hoveredItem === "accessory" ? AccİonLight : Accİon}
+                  alt="Aksesuar sifarişlərim"
+                />{" "}
+                Aksesuar sifarişlərim
               </NavLink>
             </li>
             <li className={styles.item}>

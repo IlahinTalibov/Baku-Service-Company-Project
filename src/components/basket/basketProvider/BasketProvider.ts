@@ -11,14 +11,14 @@ export class BasketProvider {
   }) {
     return await $axios.post($api("basket", payload));
   }
-  static async putBasket(payload: {
-    product_id: number;
-    quantity: number;
-  }) {
-    return await $axios.put($api("basket",payload));
+  static async createOrder(payload: any) {
+    return await $axios.post($api("create_order"), payload);
   }
-  static async deleteBasket(id:number) {
-    return await $axios.delete($api("remove_basket",{id}));
+  static async putBasket(payload: { product_id: number; quantity: number }) {
+    return await $axios.put($api("basket", payload));
+  }
+  static async deleteBasket(id: number) {
+    return await $axios.delete($api("remove_basket", { id }));
   }
   static async clearBasket() {
     return await $axios.delete($api("basket"));

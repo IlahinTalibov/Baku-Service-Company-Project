@@ -1,34 +1,40 @@
 import React, { useEffect, useState } from "react";
 import style from "../basket/basketPage.module.scss";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import CheckBox from "../../assets/images/login/checkBox.png";
 import BasketServices from "../basket/basketService/BasketService";
 
 interface BasketTotalPriceProps {
+  discountCode: string;
   isAggreementTrue: boolean;
   toggleAggreement: () => void;
-  basketItems: any[]; // basketItems prop olarak alınıyor
+  basketItems: any[];
+  deliveryOption: "branch" | "address" | null;
+  selectedBranch: any;
+  addressDetails: any;
+  setDeliveryOptionErrorMessage: (value: string) => void;
 }
 
 export default function BasketTotalPrice({
+  discountCode,
   toggleAggreement,
   isAggreementTrue,
   basketItems,
+  deliveryOption,
+  selectedBranch,
+  addressDetails,
+  setDeliveryOptionErrorMessage,
 }: BasketTotalPriceProps) {
-  // const [updatedItems, setUpdatedItems] = useState(basketItems);
-  // useEffect(() => {
-  //   setUpdatedItems(basketItems);
-  // }, [basketItems]);
   const [totalPrice, setTotalPrice] = useState(0);
   const [totalDiscount, setTotalDiscount] = useState(0);
   const [discountedPrice, setDiscountedPrice] = useState(0);
+  const [errorMessage, setErrorMessage] = useState("");
   useEffect(() => {
     const TotalItem = async () => {
       try {
         const res = await BasketServices.TotalBasket();
-        console.log("res", res)
         setTotalPrice(res.total_price);
-        setTotalDiscount(res.total_discount_price); // The discount value
+        setTotalDiscount(res.total_discount_price);
         setDiscountedPrice(res.discounted_price);
       } catch (err: any) {
         console.log(err, "err");
@@ -36,74 +42,81 @@ export default function BasketTotalPrice({
     };
     TotalItem();
   }, [basketItems]);
+  const navigate = useNavigate();
+
+  const handleCompleteOrder = () => {
+    if (!isAggreementTrue) {
+      setErrorMessage("Çatdırılma qaydaları və təlimatları qəbul edin.");
+      return;
+    }
+    if (!deliveryOption) {
+      setDeliveryOptionErrorMessage(
+        "Zəhmət olmasa çatdırılma üsulunu seçin (ünvan və ya filial)"
+      );
+      return;
+    }
+    const deliveryDetails = JSON.parse(
+      localStorage.getItem("deliveryDetails") || "{}"
+    );
+    const products = basketItems.map((item) => ({
+      product_id: item.id,
+      quantity: item.quantity,
+      price: item.price,
+    }));
+    const orderData = {
+      full_name: deliveryDetails.name || "",
+      fin_code: deliveryDetails.finCode || "",
+      number_prefix: deliveryDetails.countryCode || "+994",
+      number: deliveryDetails.phone || "",
+      filial_id: deliveryOption === "branch" ? selectedBranch.id : 1,
+      products: products,
+      isAggreementTrue: isAggreementTrue,
+    };
+    console.log(orderData);
+    if (isAggreementTrue || deliveryOption) {
+      navigate("/completeOrder", { state: orderData });
+    }
+  };
   return (
     <div className={style.basket_common_cont}>
       <h1>Ümumi</h1>
 
       <div className={style.price_content}>
         <hr />
-        {/* {basketItems.map((Item, index) => {
-          return (
-            <div className={style.item_total_price} key={index}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                }}
-              >
-                <p className={style.product_title}>{Item.name}</p>
-                <div style={{ textAlign: "end", width: "100%" }}>
-                  <p className={style.discount_text_total}>
-                    {Item.discount_price ? `${Item.discount_price} azn` : ""}
-                  </p>
-                  <p className={style.product_price}>{Item.price} azn</p>
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  textAlign: "end",
-                }}
-              >
-                <p className={style.product_title}>Çatdırlma</p>
-                <span className={style.product_price}>5.00 azn</span>
-              </div>
-            </div>
-          );
-        })} */}
-
-
-
-
         <div className={style.discounts_container}>
-        {totalDiscount > 0 && (
-          < >
+          {totalDiscount > 0 && (
             <div className={style.discount_blue_cont}>
               <p>Endirim</p>
-              <p>-{discountedPrice} azn</p> {/* Display the total discount */}
+              <p>-{totalDiscount} azn</p>
             </div>
-
-            {/* Render Discount Code Section if applicable */}
+          )}
+          {discountCode && (
             <div
               className={style.discount_blue_cont}
               style={{ backgroundColor: "#C0DCFD" }}
             >
               <p>Endirim kodu</p>
-              {/* <p>-{discountedPrice} azn</p> Display discount code */}
+              <span>{discountCode} azn</span>
             </div>
-          </>
-        )}
-          <div className={style.total_price}>
-            <p>Əvvəlki</p>
-            <span>{totalPrice} azn</span>
+          )}
+          {discountedPrice !== 0 && (
+            <div
+              className={style.discount_blue_cont}
+              style={{ backgroundColor: "#e0f4ff" }}
+            >
+              <p>Cəmi</p>
+              <span>{totalPrice} azn</span>
+            </div>
+          )}
+          <div
+            className={style.total_cont}
+            style={{ backgroundColor: "#aee9b1" }}
+          >
+            <p>{discountedPrice !== 0 ? "Yekun məbləğ" : "Cəmi"}</p>
+            <span>
+              {discountedPrice === 0 ? totalPrice : discountedPrice} azn
+            </span>
           </div>
-          <div className={style.total_price}>
-            <p>Cəmi</p>
-            <span>{totalDiscount} azn</span>
-          </div>
-
         </div>
 
         <div className={style.agreement_complete_btn}>
@@ -113,15 +126,22 @@ export default function BasketTotalPrice({
                 {isAggreementTrue && <img src={CheckBox} alt="CheckBox" />}
               </span>
             </div>
-            <p className={style.check_box_text}>
-              Öncədən bildirilən çatdırlma <span>qaydaları</span> və{" "}
-              <span>təlimatarı</span> oxudum və razıyam
+            <p onClick={toggleAggreement} className={style.check_box_text}>
+              Öncədən bildirilən çatdırlma{" "}
+              <Link to={"/warrantyTerms"}>qaydaları</Link> və{" "}
+              <Link to={"/warrantyTerms"}>təlimatarı</Link> oxudum və razıyam
             </p>
           </div>
+          <p className={style.err_message} style={{ marginTop: "-10px" }}>
+            {errorMessage}
+          </p>
 
-          <Link to={"/completeOrder"} className={style.complete_order_btn}>
+          <div
+            className={style.complete_order_btn}
+            onClick={handleCompleteOrder}
+          >
             <span>Sifarişi tamamla</span>
-          </Link>
+          </div>
         </div>
       </div>
     </div>

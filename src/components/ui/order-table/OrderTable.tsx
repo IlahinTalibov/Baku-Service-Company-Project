@@ -9,15 +9,18 @@ import price_icon from "../../../assets/images/order-history/price.svg";
 import quantity_icon from "../../../assets/images/order-history/quantity.svg";
 import date_icon from "../../../assets/images/order-history/date.svg";
 import status_icon from "../../../assets/images/order-history/status.svg";
+import EmptyData from "../../emptyData/emptyData";
 type Column = {
   key: string;
   label: string;
 };
 
 type Order = {
+  id: number;
   order_code: string;
   total_price: string;
   full_name: string;
+  fin_code: string;
   total_quantity: number;
   created_at: string;
   status: {
@@ -36,6 +39,7 @@ type OrderTableProps = {
     name: string;
     color_code: string;
   }[];
+  orderType: "default" | "service" | "accessory";
 };
 
 export default function OrderTable({
@@ -43,164 +47,199 @@ export default function OrderTable({
   orders,
   columns,
   statusFilters,
+  orderType,
 }: OrderTableProps) {
   const [isFollowOrderModal, setIsFollowOrderModal] = useState(false);
   const [selectedStatusId, setSelectedStatusId] = useState<number | null>(null);
+  const [statusDetail, setStatusDetail] = useState({
+    status: 0,
+    id: 0,
+    fin: "",
+    order_code: "",
+  });
   const applyFilter = (statusId: number | null) => {
     setSelectedStatusId(statusId);
   };
   const filteredOrders = selectedStatusId
-    ? orders.filter(order => order.status.id === selectedStatusId)
+    ? orders.filter((order) => order.status.id === selectedStatusId)
     : orders;
 
   return (
-    <div>
-      <p className={style.title}>{title}</p>
+    <>
+      {orders?.length === 0 ? (
+        <EmptyData title="Hazırda sifariş etdiyiniz heç bir məhsul yoxdur." />
+      ) : (
+        <div>
+          <p className={style.title}>{title}</p>
 
-      {/* Filter buttons */}
-      <div className={style.filter_buttons}>
-        <button
-          className={`${style.filter_btn} ${
-            !selectedStatusId ? style.active_filter_btn : ""
-          }`}
-          onClick={() => applyFilter(null)}
-        >
-          Bütün sifarişlər
-        </button>
-        {statusFilters.map((status) => (
-          <button
-            key={status.id}
-            className={`${style.filter_btn} ${
-              selectedStatusId === status.id ? style.active_filter_btn : ""
-            }`}
-            onClick={() => applyFilter(status.id)}
-          >
-            {status.name}
-          </button>
-        ))}
-      </div>
-      <table className={style.order_table}>
-        <thead>
-          <tr>
-            {columns.map((column) => (
-              <th key={column.key}>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 8,
+          {/* Filter buttons */}
+          <div className={style.filter_buttons}>
+            <button
+              className={`${style.filter_btn} ${
+                !selectedStatusId ? style.active_filter_btn : ""
+              }`}
+              onClick={() => applyFilter(null)}
+            >
+              Bütün sifarişlər
+            </button>
+            {statusFilters.map((status) => (
+              <button
+                key={status.id}
+                className={`${style.filter_btn} ${
+                  selectedStatusId === status.id ? style.active_filter_btn : ""
+                }`}
+                onClick={() => applyFilter(status.id)}
+              >
+                {status.name}
+              </button>
+            ))}
+          </div>
+          <table className={style.order_table}>
+            <thead>
+              <tr>
+                {columns.map((column) => (
+                  <th key={column.key}>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 8,
+                      }}
+                    >
+                      {column.key === "status" && (
+                        <img src={status_icon_} alt="" />
+                      )}
+                      <p>{column.label}</p>
+                    </div>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+
+            <tbody>
+              {filteredOrders.map((order, index) => (
+                <tr
+                  key={index}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = "#f0f5fd";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = "";
                   }}
                 >
-                  {column.key === "status" && <img src={status_icon_} alt="" />}
-                  <p>{column.label}</p>
-                </div>
-              </th>
-            ))}
-          </tr>
-        </thead>
+                  <td>{order.order_code}</td>
+                  <td>{formatDate(order.created_at)}</td>
+                  <td>{order.total_price}</td>
+                  <td>{order.total_quantity}</td>
+                  <td>
+                    <div
+                      className={style.table_status_btn}
+                      style={{ backgroundColor: order.status?.color_code }}
+                    >
+                      {order.status?.name}
+                    </div>
+                  </td>
+                  <td>
+                    <button
+                      onClick={() => {
+                        setIsFollowOrderModal(true);
+                        setStatusDetail({
+                          status: order?.status?.id,
+                          id: order.id,
+                          fin: order.fin_code,
+                          order_code: order.order_code,
+                        });
+                      }}
+                      className={style.table_edit_btn}
+                    >
+                      Sifarişi izlə
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
-        <tbody>
-          {filteredOrders.map((order, index) => (
-            <tr
-              key={index}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "#f0f5fd";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "";
-              }}
-            >
-              <td>{order.order_code}</td>
-              <td>{formatDate(order.created_at)}</td>
-              <td>{order.total_price}</td>
-              <td>{order.total_quantity}</td>
-              <td>
-                <div
-                  className={style.table_status_btn}
-                  style={{ backgroundColor: order.status.color_code }}
-                >
-                  {order.status.name}
-                </div>
-              </td>
-              <td>
-                <button
-                  onClick={() => setIsFollowOrderModal(true)}
-                  className={style.table_edit_btn}
-                >
-                  Sifarişi izlə
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+          <div className={style.order_cards_container}>
+            {filteredOrders?.map((item) => {
+              return (
+                <div className={style.order_card}>
+                  <div className={style.order_rows_container}>
+                    <div className={style.display_flex}>
+                      <div className={style.order_card_column_item}>
+                        <img src={order_code_icon} alt="" />
+                        <div>
+                          <span>Sifarşin kodu</span>
+                          <p>{item.order_code}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className={style.display_flex}>
+                      <div className={style.order_card_column_item}>
+                        <img src={quantity_icon} alt="" />
+                        <div>
+                          <span>Ədəd</span>
+                          <p>{item.total_quantity}</p>
+                        </div>
+                      </div>
 
-      <div className={style.order_cards_container}>
-        {filteredOrders?.map((item) => {
-          return (
-            <div className={style.order_card}>
-              <div className={style.order_rows_container}>
-                <div className={style.display_flex}>
-                  <div className={style.order_card_column_item}>
-                    <img src={order_code_icon} alt="" />
-                    <div>
-                      <span>Sifarşin kodu</span>
-                      <p>{item.order_code}</p>
+                      <div className={style.order_card_column_item}>
+                        <img src={price_icon} alt="" />
+                        <div>
+                          <span>Qiymət</span>
+                          <p>{item.total_price}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className={style.display_flex}>
+                      <div className={style.order_card_column_item}>
+                        <img src={date_icon} alt="" />
+                        <div>
+                          <span>Tarix</span>
+                          <p>{formatDate(item.created_at)}</p>
+                        </div>
+                      </div>
+
+                      <div className={style.order_card_column_item}>
+                        <img src={status_icon} alt="" />
+                        <div>
+                          <span>Status</span>
+                          <p>{item.status?.name}</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
+
+                  <button
+                    onClick={() => {
+                      setIsFollowOrderModal(true);
+                      setStatusDetail({
+                        status: item.status?.id,
+                        id: item.id,
+                        fin: item.fin_code,
+                        order_code: item.order_code,
+                      });
+                    }}
+                    className={style.follow_order_btn}
+                  >
+                    Sifarişi izlə
+                  </button>
                 </div>
-                <div className={style.display_flex}>
-                  <div className={style.order_card_column_item}>
-                    <img src={quantity_icon} alt="" />
-                    <div>
-                      <span>Ədəd</span>
-                      <p>{item.total_quantity}</p>
-                    </div>
-                  </div>
+              );
+            })}
+          </div>
 
-                  <div className={style.order_card_column_item}>
-                    <img src={price_icon} alt="" />
-                    <div>
-                      <span>Qiymət</span>
-                      <p>{item.total_price}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className={style.display_flex}>
-                  <div className={style.order_card_column_item}>
-                    <img src={date_icon} alt=""/>
-                    <div>
-                      <span>Tarix</span>
-                      <p>{formatDate(item.created_at)}</p>
-                    </div>
-                  </div>
-
-                  <div className={style.order_card_column_item}>
-                    <img src={status_icon} alt="" />
-                    <div>
-                      <span>Status</span>
-                      <p>{item.status.name}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setIsFollowOrderModal(true)}
-                className={style.follow_order_btn}
-              >
-                Sifarişi izlə
-              </button>
-            </div>
-          );
-        })}
-      </div>
-
-      {isFollowOrderModal && (
-        <OrderFollowModal setIsModalVisible={setIsFollowOrderModal} />
+          {isFollowOrderModal && (
+            <OrderFollowModal
+              orderType={orderType}
+              statusDetail={statusDetail}
+              setIsModalVisible={setIsFollowOrderModal}
+            />
+          )}
+        </div>
       )}
-    </div>
+    </>
   );
 }

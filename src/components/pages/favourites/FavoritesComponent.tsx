@@ -10,14 +10,16 @@ import { AppDispatch } from "../../../redux/store";
 import HomeServices from "../../../pages/home/homeService/HomeService";
 import BasketServices from "../../basket/basketService/BasketService";
 import { fetchBasketData } from "../../../redux/Slices/BasketSlice";
+import LoadingComponent from "../../LodingComponent/LoadingComponent";
 
 const FavoritesComponent = () => {
   const [loading, setLoading] = useState(false);
   const [favorites, setFavorites] = useState<any[]>([]);
-  const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({}); // Update loading state to track each product's loading state
+  const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({});
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
+    setLoading(true);
     const fetchFavorites = async () => {
       try {
         const response = await HomeServices.getFavorites();
@@ -28,6 +30,8 @@ const FavoritesComponent = () => {
       } catch (error) {
         console.error("Məhsul gəlmədi", error);
         setFavorites([]);
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -79,10 +83,14 @@ const FavoritesComponent = () => {
     } finally {
       setLoadingBasketAdd((prevState: any) => ({
         ...prevState,
-        [id]: false, // End loading for this specific product
+        [id]: false, 
       }));
     }
   };
+
+  if (loading) {
+    <LoadingComponent bgColor="#fff" />;
+  }
 
   const renderItem = (item: any) => {
     return (
@@ -107,9 +115,7 @@ const FavoritesComponent = () => {
 
         <div className={styles.price_container}>
           <span>
-            {item.discount_price && (
-              <span>{item.discount_price} AZN</span>
-            )}
+            {item.discount_price && <span>{item.discount_price} AZN</span>}
           </span>
           <p className={styles.current_price}>{item.price} azn</p>
         </div>
@@ -151,26 +157,11 @@ const FavoritesComponent = () => {
       )}
 
       <div className={styles.favorites_items_container}>
-        {loading ? (
-          <p>Yüklənir...</p>
-        ) : favorites.length === 0 ? (
-          <p
-            style={{
-              textAlign: "center",
-              fontSize: 24,
-              fontWeight: "500",
-              marginTop: "80px",
-            }}
-          >
-            Sevimli məhsul yoxdur
-          </p>
-        ) : (
-          <ProductsItemList
-            columns={4}
-            data={favorites}
-            renderCard={renderItem}
-          />
-        )}
+        <ProductsItemList
+          columns={4}
+          data={favorites}
+          renderCard={renderItem}
+        />
       </div>
     </div>
   );
