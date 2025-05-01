@@ -76,7 +76,9 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       console.log("Wishlist zamanı xəta baş verdi:", error);
       if (error instanceof AxiosError) {
         // showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
-        showErrorModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
+        showErrorModalForlogin(
+          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
+        );
       } else {
         showErrorModal("Bir hata oluştu.");
       }
@@ -94,13 +96,13 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       });
       dispatch(fetchBasketData());
       console.log(response, "Basket add");
-
     } catch (error) {
       console.log("Basket add zamanı xəta baş verdi:", error);
       if (error instanceof AxiosError) {
         // showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
-        showErrorModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
-
+        showErrorModalForlogin(
+          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
+        );
       } else {
         showErrorModal("Bir hata oluştu.");
       }
@@ -112,17 +114,15 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
     Modal.success({
       title: "Uğurlu",
       content: message,
-      onOk() { },
+      onOk() {},
     });
-
   };
   const showErrorModal = (message: string) => {
     Modal.error({
       title: "Xəta",
       content: message,
-      onOk() { },
+      onOk() {},
     });
-
   };
 
   const showErrorModalForlogin = (message: string) => {
@@ -133,24 +133,26 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
           <p>{message}</p>
           <div>
             <button
-              onClick={() => window.location.href = "/login"}
-              style={{ color: "blue", cursor: "pointer", border: "none", background: "none" }}
+              onClick={() => (window.location.href = "/login")}
+              style={{
+                color: "blue",
+                cursor: "pointer",
+                border: "none",
+                background: "none",
+              }}
             >
               Daxil ol
             </button>
-
           </div>
         </div>
       ),
       okText: "Oxudum",
-      onOk() { },
+      onOk() {},
     });
   };
 
-
   return (
     <div className={styles.homeProductCard} style={customStyle}>
-
       <Link to={`/productDetail/${productId}`} key={productId}>
         <div className={styles.homeProductCardImgContainer}>
           <img
@@ -192,7 +194,15 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
         {isNew === 1 && <p className={styles.newAndOldText}>Yeni</p>}
         <h2 className={styles.productTitle}>{title}</h2>
         <div className={styles.priceContainer}>
-          {discount_percentage && discount_percentage > 0 ? (
+          {/* {discount_percentage && discount_percentage > 0 ? (
+            <>
+              <p className={styles.oldPrice}>{price} azn</p>
+              <p className={styles.price}>{discount_price} azn</p>
+            </>
+          ) : (
+            <p className={styles.price}>{price} azn</p>
+          )} */}
+          {discount_price ? (
             <>
               <p className={styles.oldPrice}>{price} azn</p>
               <p className={styles.price}>{discount_price} azn</p>
@@ -213,8 +223,8 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
             <ReactLoading
               type={"spin"}
               color={"#3983f0"}
-              height={"15%"}
-              width={"15%"}
+              height={"10%"}
+              width={"10%"}
             />
           </div>
         ) : (

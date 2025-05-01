@@ -59,7 +59,15 @@ interface ApiItem {
   name: string;
   parent_id: number;
 }
-
+interface ServiceCategory {
+  id: number;
+  name: string;
+  services: {
+    id: number;
+    name: string;
+    service_group_id: number;
+  }[];
+}
 const Header: React.FC = () => {
   const location = useLocation();
   const dispatch = useDispatch();
@@ -86,6 +94,7 @@ const Header: React.FC = () => {
   const [navlinks, setNavlinks] = useState<boolean>(false);
   const [showMore, setShowMore] = useState(false);
   const [categories, setCategories] = useState<ApiCategory[]>([]);
+  const [services, setServices] = useState([]);
   const userInfoDropdownRef = useRef<HTMLDivElement>(null);
   const searchDropdownRef = useRef<HTMLDivElement>(null);
   const navbarRef = useRef<HTMLDivElement>(null);
@@ -118,6 +127,18 @@ const Header: React.FC = () => {
       try {
         const data = await HeaderProductCategories.AllHeaderProductCategories();
         setCategories(data.data.data);
+      } catch (error) {
+        console.error("Məlumat alınmadı:", error);
+      }
+    };
+
+    fetchData();
+  }, []);
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const data = await HeaderProductCategories.AllHeaderServices();
+        setServices(data.data.data);
       } catch (error) {
         console.error("Məlumat alınmadı:", error);
       }
@@ -186,14 +207,20 @@ const Header: React.FC = () => {
   // };
 
   const handleDropdownClick = (
-    e: React.MouseEvent<HTMLAnchorElement, MouseEvent>
+    e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
+    type: "products" | "services"
   ): void => {
     e.preventDefault();
-    if (isDropdownOpen && activeCategory === categories) {
+
+    if (isDropdownOpen && path === type) {
       setActiveCategory(null);
       setIsDropdownOpen(false);
-    } else {
-      // Transform API data to match expected structure
+      return;
+    }
+
+    setPath(type);
+
+    if (type === "products") {
       const transformedCategories: ApiCategory[] = categories.map(
         (category) => ({
           ...category,
@@ -207,11 +234,12 @@ const Header: React.FC = () => {
           })),
         })
       );
-
       setActiveCategory(transformedCategories);
-      setIsDropdownOpen(true);
-      setPath("products");
+    } else if (type === "services") {
+      setActiveCategory(services);
     }
+
+    setIsDropdownOpen(true);
   };
 
   const handleMobileDropdownClick = (dropdown: ApiCategory[] | null) => {
@@ -359,13 +387,13 @@ const Header: React.FC = () => {
                   <NavLink
                     className={({ isActive }) =>
                       `${styles.link} ${
-                        isActive || location.pathname.startsWith("/products") 
+                        isActive || location.pathname.startsWith("/products")
                           ? styles.active
                           : ""
                       }`
                     }
                     to="/products"
-                    onClick={(e) => handleDropdownClick(e)}
+                    onClick={(e) => handleDropdownClick(e, "products")}
                   >
                     {translations?.products}
                   </NavLink>
@@ -393,6 +421,7 @@ const Header: React.FC = () => {
                       }`
                     }
                     to="/services"
+                    onClick={(e) => handleDropdownClick(e, "services")}
                   >
                     {translations?.services}
                   </NavLink>
@@ -423,9 +452,7 @@ const Header: React.FC = () => {
                 )}
                 {isMobileDropdownOpen && (
                   <li className={styles.nav_list}>
-                    <p className={styles.link} >
-                      {translations?.others}
-                    </p>
+                    <p className={styles.link}>{translations?.others}</p>
                   </li>
                 )}
 
@@ -440,7 +467,7 @@ const Header: React.FC = () => {
                 <HeaderDropDownMobile
                   path={path}
                   onClick={() => setHoveredCategory(hoveredCategory)}
-                  activeCategory={categories} 
+                  activeCategory={categories}
                   isMobileDropdownOpen={isMobileDropdownOpen}
                   setMobileNavbar={setMobileNavbar}
                 />

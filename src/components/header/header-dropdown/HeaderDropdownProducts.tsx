@@ -4,34 +4,14 @@ import { NavLink } from "react-router-dom";
 import LogoIcon from "../../../assets/images/header/icons/LogoDropDownpng.png";
 
 interface HeaderDropdownProps {
-  activeCategory: ApiCategory[];
+  activeCategory: any[]; // Changed to any to accommodate both product and service data
   hoveredCategory: string | null;
-  activeItems: ApiSubCategory[] | null;
+  activeItems: any[] | null; // Changed to any
   setHoveredCategory: (name: string | null) => void;
-  setActiveItems: (items: ApiSubCategory[] | null) => void;
+  setActiveItems: (items: any[] | null) => void; // Changed to any
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   path: string;
-}
-
-interface ApiCategory {
-  id: number;
-  name: string;
-  parent_id: number | null;
-  children?: ApiSubCategory[];
-}
-
-interface ApiSubCategory {
-  id: number;
-  name: string;
-  parent_id: number;
-  children?: ApiItem[];
-}
-
-interface ApiItem {
-  id: number;
-  name: string;
-  parent_id: number;
 }
 
 const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
@@ -47,39 +27,64 @@ const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
     if (path === "products" && activeCategory.length > 0) {
       setHoveredCategory(activeCategory[0].name);
       setActiveItems(activeCategory[0]?.children || null);
+    } else if (path === "services" && activeCategory.length > 0) {
+      setHoveredCategory(activeCategory[0].name);
+      setActiveItems(activeCategory[0]?.services || null);
     }
   }, [activeCategory, path, setActiveItems, setHoveredCategory]);
 
   return (
     <div
       className={styles.dropdownContainer}
-      style={{ height: path === "services" ? "60vh" : "75vh" }}
+      style={{ height: path === "services" ? "50vh" : "75vh" }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
       <div className={styles.dropDownContent}>
         {path === "services" ? (
-          // Services content remains the same
-          <div className={styles.servicesLeftContent}>
-            <h2 className={styles.servicesLeftTitle}>Xidmətlər</h2>
-            <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-              <img
-                className={styles.servicesLeftImg}
-                src={LogoIcon}
-                alt={LogoIcon}
-              />
-              <p className={styles.servicesLeftText}>
-                Bütün servis xidmətləri
-                <br /> professional peşəkarlar tərəfindən qısa bir zamanda
-                aparılır.
-              </p>
+          <>
+            <div className={styles.servicesLeftContent}>
+              <h2 className={styles.servicesLeftTitle}>Xidmətlər</h2>
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: 24 }}
+              >
+                <img
+                  className={styles.servicesLeftImg}
+                  src={LogoIcon}
+                  alt={LogoIcon}
+                />
+                <p className={styles.servicesLeftText}>
+                  Bütün servis xidmətləri
+                  <br /> professional peşəkarlar tərəfindən qısa bir zamanda
+                  aparılır.
+                </p>
+              </div>
             </div>
-          </div>
+
+            <div className={styles.servicesRightContent}>
+              {activeCategory.map((category) => (
+                <div key={category.id} className={styles.serviceGroup}>
+                  <h3 className={styles.serviceGroupTitle}>{category.name}</h3>
+                  <div className={styles.serviceItemsContainer}>
+                    {category.services?.map((service: any) => (
+                      <div key={service.id} className={styles.serviceItem}>
+                        <NavLink
+                          to={`/itemRepair/${service.id}`}
+                          className={styles.serviceLink}
+                        >
+                          {service.name}
+                        </NavLink>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
         ) : (
-          // Products content updated for API structure
           <>
             <ul className={styles.categoryItems}>
-              {activeCategory.map((category, index) => (
+              {activeCategory.map((category) => (
                 <li
                   key={category.id}
                   className={styles.dropdown_category}
@@ -99,28 +104,26 @@ const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
             </ul>
 
             <div className={styles.dropDownLeft}>
-              {activeItems?.map((subCategory) => (
-                <ul key={subCategory.id} className={styles.itemList}>
-                  <li className={styles.itemsTitle}>
-                    <NavLink
-                      to={`/products/${subCategory.id}`}
-                      className={styles.link}
-                    >
-                      {subCategory.name}
-                    </NavLink>
-                  </li>
-                  {subCategory.children?.map((item) => (
-                    <li key={item.id} className={styles.categoryItem}>
-                      <NavLink
-                        to={`/products/${item.id}`}
-                        className={styles.link}
-                      >
-                        {item.name}
+              <div className={styles.columnContainer}>
+                {activeItems?.map((subCategory) => (
+                  <div key={subCategory.id} className={styles.column}>
+                    <h3 className={styles.columnTitle}>
+                      <NavLink to={`/products/${subCategory.id}`}>
+                        {subCategory.name}
                       </NavLink>
-                    </li>
-                  ))}
-                </ul>
-              ))}
+                    </h3>
+                    <ul className={styles.columnItems}>
+                      {subCategory.children?.map((item: any) => (
+                        <li key={item.id} className={styles.columnItem}>
+                          <NavLink to={`/products/${item.id}`}>
+                            {item.name}
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
           </>
         )}

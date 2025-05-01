@@ -65,43 +65,89 @@
       }
     }
     .dropDownLeft {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      grid-auto-flow: dense; 
-      align-items: start; 
-      gap: 20px;
+      width: 80%;
       overflow-y: auto;
+      .columnContainer {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        align-items: flex-start;
+        .column {
+          .columnTitle {
+            color: #000000de;
+            text-decoration: none;
+            font-size: 20px;
+            line-height: 24px;
+            letter-spacing: 0.15px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ebebeb;
+            a {
+              color: #000;
+              text-decoration: none;
+            }
+          }
+          .columnItems {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            .columnItem {
+              a {
+                color: #00000099;
+                font-size: 16px;
+                line-height: 24px;
+                letter-spacing: 0.15px;
+                font-weight: 500;
+                text-decoration: none;
+                &:hover {
+                  color: #000;
+                  text-decoration: underline;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .servicesRightContent {
+      width: 70%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
-      .itemList {
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        break-inside: avoid; 
-        page-break-inside: avoid; 
-        .itemsTitle {
+      align-items: start;
+      grid-auto-rows: min-content;
+      .serviceGroup {
+        height: min-content;
+        .serviceGroupTitle {
           color: #000000de;
-          text-decoration: none;
           font-size: 20px;
           line-height: 24px;
           letter-spacing: 0.15px;
           font-weight: 500;
-          margin-bottom: 8px;
-          flex-shrink: 0;
+          padding-bottom: 8px;
         }
-        .item {
-          padding: 4px 8px;
-          flex-shrink: 0;
-          &:hover {
-            background: #ebebeb;
-          }
-          .link {
-            color: #00000099;
-            font-size: 16px;
-            line-height: 24px;
-            letter-spacing: 0.15px;
-            font-weight: 500;
-            text-decoration: none;
+        .serviceItemsContainer {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          .serviceItem {
+            .serviceLink {
+              color: #00000099;
+              font-size: 16px;
+              line-height: 24px;
+              letter-spacing: 0.15px;
+              font-weight: 500;
+              text-decoration: none;
+              &:hover {
+                color: #000;
+                text-decoration: underline;
+              }
+            }
           }
         }
       }

@@ -3,15 +3,17 @@ import { $api } from "../../../api/api";
 
 export class HeaderProvide {
   static async getHeaderProductCategories() {
-    const language = "en";
-    const headers = {
-      "Accept-Language": language,
-    };
-
     try {
-      const response = await $axios.get($api("get_header_categories"), {
-        headers,
-      });
+      const response = await $axios.get($api("get_header_categories"));
+      return response;
+    } catch (error) {
+      console.error("API request error:", error);
+      throw error;
+    }
+  }
+  static async getHeaderServices() {
+    try {
+      const response = await $axios.get($api("get_header_services"));
       return response;
     } catch (error) {
       console.error("API request error:", error);
@@ -19,13 +21,8 @@ export class HeaderProvide {
     }
   }
   static async getSearchProducts(searchKeyword: string) {
-    const language = "en";
-    const headers = {
-      "Accept-Language": language,
-    };
     try {
       const response = await $axios.get($api("get_search_product"), {
-        headers,
         params: { keyword: searchKeyword },
       });
       return response;
@@ -35,14 +32,8 @@ export class HeaderProvide {
     }
   }
   static async getFilterItems(id: number) {
-    const language = "en";
-    const headers = {
-      "Accept-Language": language,
-    };
     try {
-      const response = await $axios.get($api("filter_items_id", { id }), {
-        headers,
-      });
+      const response = await $axios.get($api("filter_items_id", { id }));
       return response;
     } catch (error) {
       console.log("search error", error);
@@ -51,12 +42,8 @@ export class HeaderProvide {
   }
 
   static async getFilterData(payload: number) {
-    const language = "en";
-    const headers = {
-      "Accept-Language": language,
-    };
     try {
-      const response = await $axios.post($api("filter_data"), payload, { headers });
+      const response = await $axios.post($api("filter_data"), payload);
       return response;
     } catch (error) {
       console.log("search error", error);

@@ -34,7 +34,7 @@ export default function ProductsItemListForFilter({
   onPageChange: (page: number) => void;
 }) {
   const [columnWidth, setColumnWidth] = useState(
-    `calc(${100 / columns}% - 20px)`
+    `calc(${100 / columns}% - 30px)`
   );
 
   const handlePageClick = (url: string | null) => {
@@ -51,9 +51,9 @@ export default function ProductsItemListForFilter({
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth <= 993) {
-        setColumnWidth("calc(50% - 20px)");
+        setColumnWidth("calc(50% - 30px)");
       } else {
-        setColumnWidth(`calc(${100 / columns}% - 20px)`);
+        setColumnWidth(`calc(${100 / columns}% - 14px)`);
       }
     };
 
@@ -73,9 +73,9 @@ export default function ProductsItemListForFilter({
           gap: "20px",
         }}
       >
-        {data?.map((product: any) => (
+        {data?.map((product: any, index: number) => (
           <div
-            key={product.id}
+            key={index}
             style={{
               flex: `0 0 ${columnWidth}`,
               boxSizing: "border-box",

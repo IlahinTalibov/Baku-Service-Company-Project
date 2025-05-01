@@ -37,14 +37,15 @@ $api = (service: string, params?: { [key: string]: any }): string => {
     get_filials: "/branches",
     get_about: "/about",
     get_search_product: "/search",
-    translations: '/translation',
+    translations: "/translation",
     post_changepasword: "/changePassword",
     post_repair: "/apply-service",
-    filter_items_id: '/get-filter-items/{id}',
-    filter_data: '/filter-data',
+    filter_items_id: "/get-filter-items/{id}",
+    filter_data: "/filter-data",
     post_order: "/accessory-order",
     get_order_category: "/order-category",
-    get_order:"/orders"
+    get_order: "/orders",
+    get_header_services: "/getHeaderService",
   };
   if (typeof services[service] === "string") {
     services[service] = { path: String(services[service]) };

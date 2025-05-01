@@ -12,8 +12,16 @@ import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import ProductsItemListForFilter from "./ProductsItemListForFilter";
 import EmptyData from "../../emptyData/emptyData";
 
-const tabs = ["Popular", "Endirimli", "Ucuzdan bahaya", "Bahadan ucuza"];
-
+const tabs = [
+  { name: "Popular", value: 1 },
+  { name: "Endirimli", value: 1 },
+  { name: "Ucuzdan bahaya", value: 0 },
+  { name: "Bahadan ucuza", value: 1 },
+];
+interface tabTypes {
+  name: string;
+  value: number;
+}
 export default function ProductsComponent() {
   const [activeTab, setActiveTab] = useState("Popular");
   const [columns, setColumns] = useState<number>(3);
@@ -26,6 +34,10 @@ export default function ProductsComponent() {
   const [loading, setLoading] = useState(false);
   const [initialLoad, setInitialLoad] = useState(true);
   const [hasFilters, setHasFilters] = useState(false);
+  const [price, setPrice] = useState({
+    min: 0,
+    max: 0,
+  });
   const [pagination, setPagination] = useState({
     currentPage: 1,
     totalPages: 1,
@@ -44,11 +56,40 @@ export default function ProductsComponent() {
     brand_id: null as number | null,
     color_id: null as number | null,
     specification: [] as Array<{ option_id: number[] }>,
+    most_sells: 0,
+    discount: 0,
+    order: 0,
   });
 
-  const handleTabClick = (tab: string) => {
-    setActiveTab(tab);
+  const handleTabClick = (tab: tabTypes) => {
+    setActiveTab(tab.name);
     setPagination((prev) => ({ ...prev, currentPage: 1 }));
+
+    // Create a new filters object with all sorting options reset
+    const updatedFilters = {
+      ...filters,
+      most_sells: 0,
+      discount: 0,
+      order: 0,
+    };
+
+    // Set the appropriate filter based on the selected tab
+    switch (tab.name) {
+      case "Popular":
+        updatedFilters.most_sells = 1;
+        break;
+      case "Endirimli":
+        updatedFilters.discount = 1;
+        break;
+      case "Ucuzdan bahaya":
+        updatedFilters.order = 1; // Ascending (cheap to expensive)
+        break;
+      case "Bahadan ucuza":
+        updatedFilters.order = 2; // Descending (expensive to cheap)
+        break;
+    }
+
+    setFilters(updatedFilters);
   };
 
   useEffect(() => {
@@ -62,6 +103,10 @@ export default function ProductsComponent() {
         setColors(result?.colors);
         setBrands(result?.brands);
         setSpecs(result?.resultSpecs);
+        setPrice({
+          min: result?.price.min,
+          max: result?.price.max,
+        });
       } catch (error) {
         console.log("Error loading filter items", error);
       } finally {
@@ -77,6 +122,9 @@ export default function ProductsComponent() {
       const payload: any = {
         category_id: Number(id),
         page: pagination.currentPage,
+        most_sells: filters.most_sells,
+        discount: filters.discount,
+        order: filters.order,
       };
 
       const appliedFilters = {
@@ -100,8 +148,6 @@ export default function ProductsComponent() {
       HeaderProductCategories.getFilterData(payload).then((res) => {
         const result = res?.data?.data;
         setProductData(result?.data);
-        console.log(result);
-
         setPagination({
           currentPage: result?.current_page,
           totalPages: result?.last_page,
@@ -126,9 +172,9 @@ export default function ProductsComponent() {
     setFilters((prev) => ({
       ...prev,
       ...newFilters,
-      category_id: Number(id), 
+      category_id: Number(id),
     }));
-    setPagination((prev) => ({ ...prev, currentPage: 1 })); 
+    setPagination((prev) => ({ ...prev, currentPage: 1 }));
   };
 
   const handlePageChange = (page: number) => {
@@ -167,15 +213,15 @@ export default function ProductsComponent() {
 
             <div className={style.tabs_icons}>
               <div className={style.tab_buttons}>
-                {tabs.map((tab) => (
+                {tabs.map((tab, index) => (
                   <button
-                    key={tab}
+                    key={index}
                     onClick={() => handleTabClick(tab)}
                     className={`${style.tab_button} ${
-                      activeTab === tab ? style.tab_button_active : ""
+                      activeTab === tab.name ? style.tab_button_active : ""
                     }`}
                   >
-                    {tab}
+                    {tab.name}
                   </button>
                 ))}
               </div>
@@ -183,13 +229,13 @@ export default function ProductsComponent() {
               <div className={style.header_icons}>
                 <button onClick={() => setColumns(2)}>
                   <img
-                    src={columns == 2 ? selectedTwoItem : unselectedTwoItem}
+                    src={columns === 2 ? selectedTwoItem : unselectedTwoItem}
                     alt=""
                   />
                 </button>
                 <button onClick={() => setColumns(3)}>
                   <img
-                    src={columns == 3 ? selectedList : unselectedList}
+                    src={columns === 3 ? selectedList : unselectedList}
                     alt=""
                   />
                 </button>
@@ -210,12 +256,15 @@ export default function ProductsComponent() {
 
           <div className={style.filter_products}>
             <ProductsFilter
+              min_price={price.min}
+              max_price={price.max}
               colors={colors}
               brands={brands}
               subcategories={subCategoris}
               specs={specs}
               updateFilters={updateFilters}
               currentFilters={filters}
+              products={productData}
             />
             {showInContentEmptyState ? (
               <div className={style.empty_state_container}>
@@ -231,6 +280,9 @@ export default function ProductsComponent() {
                       brand_id: null,
                       color_id: null,
                       specification: [],
+                      most_sells: 0,
+                      discount: 0,
+                      order: 0,
                     });
                     setTimeout(() => setLoading(false), 800);
                   }}

@@ -4,31 +4,36 @@ import PlusIcon from "../../../assets/images/product-detail/Plus.svg";
 import style from "./products.module.scss";
 import FilterSection from "./FilterSection";
 import { Slider } from "antd";
+import { Link } from "react-router-dom";
 
 interface FilterSectionProps {
+  min_price: number;
+  max_price: number;
   colors: any[];
   brands: any[];
   subcategories: any[];
   specs: any[];
   updateFilters: (newFilters: any) => void;
   currentFilters: any;
+  products?: any[];
 }
 
 export default function ProductsFilter({
+  min_price,
+  max_price,
   colors,
   brands,
   subcategories,
   specs,
   updateFilters,
   currentFilters,
+  products = [],
 }: FilterSectionProps) {
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [selectedSpecs, setSelectedSpecs] = useState<Record<string, string[]>>(
     {}
   );
-
-  // Dynamically create initial open sections based on available data
   const createInitialOpenSections = () => {
     const sections: Record<string, boolean> = {
       subcategories: subcategories.length > 0,
@@ -36,10 +41,8 @@ export default function ProductsFilter({
       brand: brands.length > 0,
       color: colors.length > 0,
     };
-
-    // Add specs sections (first two open by default)
     specs.forEach((spec, index) => {
-      sections[spec.spec_name] = index < 2; // First two specs open
+      sections[spec.spec_name] = index < 2;
     });
 
     return sections;
@@ -56,16 +59,28 @@ export default function ProductsFilter({
       setSelectedColors(newColors);
       updateFilters({ color_id: newColors[0]?.color_id });
     } else {
-      // Handle specs selections
       setSelectedSpecs((prev) => {
         const currentValues = prev[category] || [];
         const newValues = currentValues.includes(item)
           ? currentValues.filter((i) => i !== item)
           : [...currentValues, item];
 
-        // Update API filters for specifications
         const specIndex = specs.findIndex((s) => s.spec_name === category);
-        if (specIndex >= 0) {
+
+        // Check if all specs are empty
+        const allSpecsEmpty = specs.every((spec, idx) => {
+          if (idx === specIndex) {
+            return newValues.length === 0;
+          } else {
+            const currentSpecValues = prev[spec.spec_name] || [];
+            return currentSpecValues.length === 0;
+          }
+        });
+
+        if (allSpecsEmpty) {
+          // Clear all specs filters
+          updateFilters({ specification: [] });
+        } else if (specIndex >= 0) {
           const newSpecs = [...currentFilters.specification];
           newSpecs[specIndex] = {
             option_id: newValues.map((v) => v.option_id),
@@ -77,14 +92,6 @@ export default function ProductsFilter({
       });
     }
   };
-
-  const handlePriceChange = (min: string, max: string) => {
-    updateFilters({
-      min_price: min ? Number(min) : null,
-      max_price: max ? Number(max) : null,
-    });
-  };
-
   const toggleSection = (section: string) => {
     setOpenSections((prev) => ({
       ...prev,
@@ -92,14 +99,71 @@ export default function ProductsFilter({
     }));
   };
 
+  const handleSliderChange = (value: number[]) => {
+    if (value[0] !== currentFilters.min_price) {
+      updateFilters({
+        min_price: value[0],
+        max_price: currentFilters.max_price,
+      });
+    } else if (value[1] !== currentFilters.max_price) {
+      updateFilters({
+        min_price: currentFilters.min_price,
+        max_price: value[1],
+      });
+    }
+  };
+  const handleMinInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    if (value === "") {
+      updateFilters({
+        min_price: null,
+        max_price: currentFilters.max_price,
+      });
+      return;
+    }
+    const numValue = Number(value);
+    if (!isNaN(numValue)) {
+      updateFilters({
+        min_price: numValue,
+        max_price: currentFilters.max_price,
+      });
+    }
+  };
+
+  const handleMaxInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    if (value === "") {
+      updateFilters({
+        min_price: currentFilters.min_price,
+        max_price: null,
+      });
+      return;
+    }
+    const numValue = Number(value);
+    if (!isNaN(numValue)) {
+      updateFilters({
+        min_price: currentFilters.min_price,
+        max_price: numValue,
+      });
+    }
+  };
+
   return (
     <div className={style.filter_container}>
       {subcategories.length > 0 && (
         <div>
-          <p className={style.title}> Alt kataqoriya</p>
+          <p className={style.title}> Alt kataqoriyalar</p>
           <div className={style.subtitle}>
             {subcategories.map((item: any) => {
-              return <p key={item.id}>{item.name}</p>;
+              return (
+                <Link
+                  className={style.link}
+                  to={`/products/${item.id}`}
+                  key={item.id}
+                >
+                  {item.name}
+                </Link>
+              );
             })}
           </div>
         </div>
@@ -121,40 +185,40 @@ export default function ProductsFilter({
         </div>
 
         {openSections.price && (
-          <div className={style.filter_price_content}>
-            <input
-              type="text"
-              placeholder="20.00 azn"
-              className={style.price_input}
-              onChange={(e) =>
-                handlePriceChange(e.target.value, currentFilters.max_price)
-              }
-              value={currentFilters.min_price || ""}
-            />
-            <input
-              type="text"
-              placeholder="80.000 azn"
-              className={style.price_input}
-              onChange={(e) =>
-                handlePriceChange(currentFilters.min_price, e.target.value)
-              }
-              value={currentFilters.max_price || ""}
-            />
+          <div>
+            <div className={style.filter_price_content}>
+              <input
+                type="number"
+                placeholder={`${min_price} azn`}
+                className={style.price_input}
+                onChange={handleMinInputChange}
+                value={currentFilters.min_price || ""}
+              />
+              <input
+                type="number"
+                placeholder={`${max_price} azn`}
+                className={style.price_input}
+                onChange={handleMaxInputChange}
+                value={currentFilters.max_price || ""}
+              />
+            </div>
+            <div style={{ marginTop: "30px" }}>
+              <Slider
+                range
+                value={[
+                  currentFilters.min_price || min_price,
+                  currentFilters.max_price || max_price,
+                ]}
+                styles={{
+                  track: { backgroundColor: "#000" },
+                  rail: { backgroundColor: "#e0e0e0" },
+                  handle: { color: "#000" },
+                }}
+                onChange={handleSliderChange}
+              />
+            </div>
           </div>
         )}
-        <Slider
-          min={0}
-          max={20000}
-          defaultValue={10000}
-          styles={{
-            track: { backgroundColor: "#000" },
-            rail: { backgroundColor: "#e0e0e0" },
-            handle: { color: "#000" },
-          }}
-          onChange={(value) =>
-            handlePriceChange(currentFilters.min_price, value.toString())
-          }
-        />
       </div>
 
       {colors.length > 0 && (
@@ -199,6 +263,7 @@ export default function ProductsFilter({
           fieldName="option_text"
         />
       ))}
+      <div className={style.bottom_spacer}></div>
     </div>
   );
 }

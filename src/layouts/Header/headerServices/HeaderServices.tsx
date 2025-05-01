@@ -5,6 +5,10 @@ export default class HeaderProductCategories {
     const res = await HeaderProvide.getHeaderProductCategories();
     return res;  
   }
+  static async AllHeaderServices() {
+    const res = await HeaderProvide.getHeaderServices();
+    return res;  
+  }
 
   static async getSearchProduct(searchKeyword: string) {
     const res = await HeaderProvide.getSearchProducts(searchKeyword);  

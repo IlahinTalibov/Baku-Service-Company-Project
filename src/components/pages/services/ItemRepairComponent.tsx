@@ -1,30 +1,39 @@
-import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";  
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import styles from "./Services.module.scss";
-import heroImg from "../../../assets/images/pages/blog/bg.png";
 import HomeServices from "../../../pages/home/homeService/HomeService";
+import LoadingComponent from "../../LodingComponent/LoadingComponent";
 
 export default function ItemRepairComponent() {
-  const { id } = useParams<{ id: string }>(); 
+  const { id } = useParams<{ id: string }>();
   const [serviceDetailsData, setserviceDetailsData] = useState<any>(null);
-
-   useEffect(() => {
-     const fetchData = async () => {
-       try {
-         const res = await HomeServices.serviceDetails({ service_id: id });
- 
-         setserviceDetailsData(res.data);
-       } catch (error) {
-         console.log(error, " data error");
-       }
-     };
-     fetchData();
-   }, []);
-  
-
+  const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    setLoading(true);
+    const fetchData = async () => {
+      try {
+        const res = await HomeServices.serviceDetails({ service_id: id });
+        setserviceDetailsData(res.data);
+      } catch (error) {
+        console.log(error, " data error");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, [id]);
+  if (loading) {
+    return <LoadingComponent bgColor="#fff" />;
+  }
   return (
     <section className="container" id="item-repair-section">
-      { serviceDetailsData?.image && <img className={styles.hero_img} src={serviceDetailsData?.image} alt="Hero Image" />}
+      {serviceDetailsData?.image && (
+        <img
+          className={styles.hero_img}
+          src={serviceDetailsData?.image}
+          alt="Hero"
+        />
+      )}
 
       <div className={styles.service_solutions_content}>
         <h2>{serviceDetailsData?.name}</h2>
@@ -32,7 +41,10 @@ export default function ItemRepairComponent() {
           <span>{serviceDetailsData?.description}</span>
         </div>
 
-       <Link to="/applyService"> <button>Müraciət et</button></Link>
+        <Link to="/applyService">
+          {" "}
+          <button>Müraciət et</button>
+        </Link>
       </div>
     </section>
   );
