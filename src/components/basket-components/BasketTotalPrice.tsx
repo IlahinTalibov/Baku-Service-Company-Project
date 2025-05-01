@@ -82,7 +82,7 @@ export default function BasketTotalPrice({
           < >
             <div className={style.discount_blue_cont}>
               <p>Endirim</p>
-              <p>-{totalDiscount} azn</p> {/* Display the total discount */}
+              <p>-{discountedPrice} azn</p> {/* Display the total discount */}
             </div>
 
             {/* Render Discount Code Section if applicable */}
@@ -91,7 +91,7 @@ export default function BasketTotalPrice({
               style={{ backgroundColor: "#C0DCFD" }}
             >
               <p>Endirim kodu</p>
-              <p>-{discountedPrice} azn</p> {/* Display discount code */}
+              {/* <p>-{discountedPrice} azn</p> Display discount code */}
             </div>
           </>
         )}
@@ -101,7 +101,7 @@ export default function BasketTotalPrice({
           </div>
           <div className={style.total_price}>
             <p>Cəmi</p>
-            <span>{discountedPrice} azn</span>
+            <span>{totalDiscount} azn</span>
           </div>
 
         </div>

@@ -131,6 +131,12 @@
   }
 }
 
+.ModalErrorLogout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+}
 
 @media (max-width: 993px) {
   .display_flex {

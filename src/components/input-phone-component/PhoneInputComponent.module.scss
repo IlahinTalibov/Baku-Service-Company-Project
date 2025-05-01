@@ -19,6 +19,11 @@
       border-radius: 16px;
       transition: border-color 0.2s;
       outline: none;
+      padding: 10px;
+    }
+
+    .phoneCodeSelect::after {
+      color: red;
     }
 
     .liveSupportFormInput {
@@ -36,6 +41,7 @@
     }
   }
 }
+
 .errorMessage {
   visibility: hidden;
   transition: visibility 0.3s ease-in-out;
@@ -50,7 +56,7 @@
   margin: 0;
   padding: 0;
   margin-left: 4px;
- 
+
 
 }
 

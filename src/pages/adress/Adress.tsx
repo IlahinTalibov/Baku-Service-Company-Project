@@ -11,16 +11,16 @@ function Adress() {
     const fetchBranches = async () => {
       try {
         const response = await AdressServices.getAdress();
-        console.log("Fetched Data:", response);
+        // console.log("Fetched Data:", response);
 
         if (response?.data && Array.isArray(response.data)) {
           setAdress(response.data);
         } else {
-          console.error("Gələn verilər array deyil:", response);
+          // console.error("Gələn verilər array deyil:", response);
           setAdress([]);
         }
       } catch (error) {
-        console.error("Şöbələri çəkərkən xəta baş verdi:", error);
+        // console.error("Şöbələri çəkərkən xəta baş verdi:", error);
       }
     };
 
@@ -33,10 +33,10 @@ function Adress() {
         <div className={styles.row}>
           <p className={styles.address_text}>Ünvanlarımız</p>
 
-          <div className={styles.search_box}>
+          {/* <div className={styles.search_box}>
             <input type="text" placeholder="Axtar..." />
             <img className={styles.searchIcon} src={searchIcon} alt="icon" />
-          </div>
+          </div> */}
         </div>
         <div className={styles.addresses}>
           {adress?.map((element, i) => {

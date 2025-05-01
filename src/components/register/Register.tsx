@@ -231,7 +231,7 @@ const Register = () => {
                 label="Ad, Soyad"
                 type="text"
                 name="name"
-                placeholder="Ad"
+                placeholder=""
                 value={formValues.name}
                 onChange={handleInputChange}
                 error={errorMessages.name}
@@ -241,7 +241,7 @@ const Register = () => {
                 label="Fin"
                 type="text"
                 name="fin"
-                placeholder="Fin"
+                placeholder=""
                 value={formValues.fin}
                 onChange={handleInputChange}
                 error={errorMessages.fin}
@@ -252,7 +252,7 @@ const Register = () => {
               label="E-poçt"
               type="email"
               name="email"
-              placeholder="poçt"
+              placeholder=""
               value={formValues.email}
               onChange={handleInputChange}
               error={errorMessages.email}
@@ -275,7 +275,7 @@ const Register = () => {
                 label="Şifrə"
                 type="password"
                 name="password"
-                placeholder="Şifrə"
+                placeholder=""
                 isPassword={true}
                 isShowPassword={isShowPassword}
                 toggleShowPassword={() => setIsShowPassword(!isShowPassword)}
@@ -287,7 +287,7 @@ const Register = () => {
                 label="Təkrar şifrə"
                 type="password"
                 name="confirmPassword"
-                placeholder="Təkrar şifrə"
+                placeholder=""
                 isPassword={true}
                 isShowPassword={isShowRepeatPassword}
                 toggleShowPassword={() => setIsShowRepeatPassword(!isShowRepeatPassword)}

@@ -4,6 +4,7 @@ import InputComponent from "../../../input/InputComponent";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import SelectComponent from "../../../select/SelectComponent";
 import { ServicesProvider } from "../../services/ServicrsProvider/ServicesProvider";
+import { Modal } from "antd"; // Ant Design Modal'ı import et
 
 const options = [
   { value: "1", label: "Texnikanın quraşdırılması" },
@@ -95,7 +96,8 @@ export default function AccessoryOrderForm({
       const response = await ServicesProvider.PostOrder(postData);
       console.log("Order successful", response);
       setIsLoading(false);
-      // Optionally clear form or show success message
+      showSuccessModal(response.data.message)
+
     } catch (error: any) {
       console.error("Error submitting order", error);
       setIsLoading(false);
@@ -112,12 +114,51 @@ export default function AccessoryOrderForm({
         setErrors(newErrors);
       } else {
         // Handle other types of errors
-        setErrors({
-          general: "Göndərilmə zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin."
-        });
+        // setErrors({
+        //   general: "Göndərilmə zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin."
+        // });
+        showWarningModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
+
       }
     }
   };
+
+
+
+  const showSuccessModal = (message: any) => {
+    Modal.success({
+      title: "Uğurlu",
+      content: message,
+      okText: "oxudum",
+      onOk() { },
+    });
+
+  };
+
+  const showWarningModalForlogin = (message: string) => {
+    Modal.warning({
+      title: "Məlumat",
+      content: (
+        <div className={style.ModalErrorLogout}>
+          <p>{message}</p>
+          <div>
+            <button
+              onClick={() => window.location.href = "/login"}
+              style={{ color: "blue", cursor: "pointer", border: "none", background: "none", marginTop: "" }}
+            >
+              Daxil ol
+            </button>
+
+          </div>
+        </div>
+      ),
+      okText: "Oxudum",
+      onOk() { },
+    });
+  };
+
+
+
 
   return (
     <form onSubmit={handleSubmit} className={style.form_content}>

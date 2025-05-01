@@ -164,7 +164,7 @@ function ContactFormComponent() {
             label="Ad"
             type="text"
             name="name"
-            placeholder="Ad"
+            placeholder=""
             value={formData.name}
             onChange={handleChange}
             error={errorMessages.name}
@@ -174,7 +174,7 @@ function ContactFormComponent() {
             label="Soyad"
             type="text"
             name="surname"
-            placeholder="Soyad"
+            placeholder=""
             value={formData.surname}
             onChange={handleChange}
             error={errorMessages.surname}
@@ -186,7 +186,7 @@ function ContactFormComponent() {
             label="E-posta"
             type="email"
             name="email"
-            placeholder="example@gmail.com"
+            placeholder=""
             value={formData.email}
             onChange={handleChange}
             error={errorMessages.email}
