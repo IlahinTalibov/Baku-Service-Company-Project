@@ -2,7 +2,6 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import BasketServices from "../../components/basket/basketService/BasketService";
 import { IProductDetail } from "../../components/product-detail-component/type/Type";
 
-// Sepet verisini almak için kullanılan async thunk
 export const fetchBasketData = createAsyncThunk(
   "basket/fetchBasketData",
   async (_, { rejectWithValue }) => {

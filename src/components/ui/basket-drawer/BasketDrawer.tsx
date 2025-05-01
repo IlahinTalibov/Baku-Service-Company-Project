@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import styles from "./BasketDrawer.module.scss";
-import itemImage from "../../../assets/images/basket/Frame.png";
 import heartIcon from "../../../assets/images/product-section/icon/heart.svg";
 import trushIcon from "../../../assets/images/basket/TrashSimple.svg";
 import { useNavigate } from "react-router-dom";
@@ -8,7 +7,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../redux/store";
 import { fetchBasketData } from "../../../redux/Slices/BasketSlice";
 import BasketServices from "../../basket/basketService/BasketService";
+import HomeServices from "../../../pages/home/homeService/HomeService";
 import ReactLoading from "react-loading";
+import { Modal } from "antd";
+import { AxiosError } from "axios";
 
 interface BasketDrawerProps {
   isOpen: boolean;
@@ -21,45 +23,88 @@ export default function BasketDrawer({
 }: BasketDrawerProps): JSX.Element {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [wishlistLoading, setWishlistLoading] = useState<number | null>(null);
   const dispatch = useDispatch<AppDispatch>();
-  const [totalPrice, setTotalPrice] = useState([]);
+  const [totalPrice, setTotalPrice] = useState<number>(0);
   const { basketItems, status } = useSelector(
     (state: RootState) => state.basket
   );
-
-
-  // console.log("basketItems",basketItems)
 
   const handleNavigateToBasket = () => {
     navigate("/basket");
     setIsOpen(false);
   };
 
-  // Sepetten öğe silme işlemi
   const DeletItem = async (id: number) => {
     setLoading(true);
     try {
       await BasketServices.DeleteBasket(id);
-      // Sepeti güncelle
       dispatch(fetchBasketData());
     } catch (err: any) {
-      // console.log(err, "err");
+      console.error("Delete error:", err);
     } finally {
       setLoading(false);
     }
   };
 
-  // Sepeti temizleme işlemi
   const ClearItem = async () => {
     setLoading(true);
     try {
       await BasketServices.ClearBasket();
-      dispatch(fetchBasketData()); // Sepeti güncelle
+      dispatch(fetchBasketData());
     } catch (err: any) {
-      // console.log(err, "err");
+      console.error("Clear basket error:", err);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleAddToWishlist = async (id: number, event: React.MouseEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setWishlistLoading(id);
+    
+    try {
+      const response = await HomeServices.addProductToWishlist({ product_id: id });
+      if (response.status) {
+        console.log("Added to wishlist successfully");
+      }
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        showErrorModalForlogin(
+          "Sevimlilərə əlavə etmək üçün daxil olun"
+        );
+      } else {
+        console.error("Wishlist error:", error);
+      }
+    } finally {
+      setWishlistLoading(null);
+    }
+  };
+
+  const showErrorModalForlogin = (message: string) => {
+    Modal.error({
+      title: "Xəta",
+      content: (
+        <div className={styles.ModalErrorLogout}>
+          <p>{message}</p>
+          <div>
+            <button
+              onClick={() => (window.location.href = "/login")}
+              style={{
+                color: "blue",
+                cursor: "pointer",
+                border: "none",
+                background: "none",
+              }}
+            >
+              Daxil ol
+            </button>
+          </div>
+        </div>
+      ),
+      okText: "Bağla",
+    });
   };
 
   useEffect(() => {
@@ -68,9 +113,8 @@ export default function BasketDrawer({
       try {
         const res = await BasketServices.TotalBasket();
         setTotalPrice(res.total_price);
-        console.log("draver", res.total_price)
       } catch (err: any) {
-        console.log(err, "err");
+        console.error("Total basket error:", err);
       } finally {
         setLoading(false);
       }
@@ -91,7 +135,7 @@ export default function BasketDrawer({
         <div className={styles.cart_items}>
           <button className={styles.clearItems} onClick={() => ClearItem()}>
             <img src={trushIcon} alt="Remove from Cart" />
-            <p className={styles.clearText}>Hamsnı sil</p>
+            <p className={styles.clearText}>Hamısını sil</p>
           </button>
           {loading ? (
             <div style={{
@@ -113,69 +157,67 @@ export default function BasketDrawer({
               </button>
             </div>
           ) : (
-            basketItems.map((item) => {
-              // if (!item.product) {
-              //   console.log("Product sahəsi mövcud deyil:", item);
-              //   return null; // Eğer product veya gerekli alanlar eksikse, render etmiyoruz
-              // }
-
-              return (
-                <div key={item.id} className={styles.cart_item}>
-                  <img
-                    src={item.cover_image}
-                    alt={item.name}
-                    className={styles.cart_item_image}
-                  />
-                  <div className={styles.cart_item_details}>
-                    <div className={styles.cart_name_price}>
-                      <p className={styles.title}>{item.name}</p>
-                      <div>
-                        {item.discount_price ? (
-                          <>
-                            <p className={styles.prev_price}>
-                              <span>{item.price}</span> azn
-                            </p>
-                            <p className={styles.current_price}>
-                              {item.discount_price} azn
-                            </p>
-                          </>
-                        ) : (
-                          <p className={styles.current_price}>
-                            {item.price} azn
+            basketItems.map((item) => (
+              <div key={item.id} className={styles.cart_item}>
+                <img
+                  src={item.cover_image}
+                  alt={item.name}
+                  className={styles.cart_item_image}
+                />
+                <div className={styles.cart_item_details}>
+                  <div className={styles.cart_name_price}>
+                    <p className={styles.title}>{item.name}</p>
+                    <div>
+                      {item.discount_price ? (
+                        <>
+                          <p className={styles.prev_price}>
+                            <span>{item.price}</span> azn
                           </p>
-                        )}
-                      </div>
+                          <p className={styles.current_price}>
+                            {item.discount_price} azn
+                          </p>
+                        </>
+                      ) : (
+                        <p className={styles.current_price}>
+                          {item.price} azn
+                        </p>
+                      )}
                     </div>
-                    <div className={styles.amount_buttons}>
-                      <p>{item.quantity} ədəd</p>
-                      <div className={styles.buttons_container}>
-                        <button>
+                  </div>
+                  <div className={styles.amount_buttons}>
+                    <p>{item.quantity} ədəd</p>
+                    <div className={styles.buttons_container}>
+                      <button onClick={(e) => handleAddToWishlist(item.id, e)}>
+                        {wishlistLoading === item.id ? (
+                          <ReactLoading 
+                            type={"spin"} 
+                            color={"#de3d31"} 
+                            height={20} 
+                            width={20} 
+                          />
+                        ) : (
                           <img src={heartIcon} alt="Add to Wishlist" />
-                        </button>
-                        <button onClick={() => DeletItem(item.id)}>
-                          <img src={trushIcon} alt="Remove from Cart" />
-                        </button>
-                      </div>
+                        )}
+                      </button>
+                      <button onClick={() => DeletItem(item.id)}>
+                        <img src={trushIcon} alt="Remove from Cart" />
+                      </button>
                     </div>
                   </div>
                 </div>
-              );
-            })
+              </div>
+            ))
           )}
         </div>
 
         <div className={styles.cart_summary}>
-
           <div className={styles.discount}>
             <span>Endirim: </span>
-            {
-              basketItems.map((item, index) => {
-
-                return (
-                  <p>{item.discount_price}</p>
-                )
-              })
-            }
+            {basketItems
+              .filter(item => item.discount_price)
+              .map((item, index) => (
+                <p key={index}>{item.price - item.discount_price} AZN</p>
+              ))}
           </div>
           <div>
             <span>Cəmi:</span>

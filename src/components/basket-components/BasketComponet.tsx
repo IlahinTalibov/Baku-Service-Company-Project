@@ -7,30 +7,48 @@ import DeliveryDetails from "./DeliveryDetails";
 import BasketItems from "./BasketItems";
 import BasketTotalPrice from "./BasketTotalPrice";
 import BasketServices from "../basket/basketService/BasketService";
+import ReactLoading from "react-loading";
 
 export default function BasketComponet() {
   const [isAggreementTrue, setIsAggreementTrue] = useState<boolean>(false);
   const dispatch = useDispatch<AppDispatch>();
   const { basketItems, status, error } = useSelector((state: RootState) => state.basket);
-  const [basketProducts, setbasketProducts] = useState([]);
+  const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchBasket = async () => {
+      setLoading(true);
       try {
-        const data = await BasketServices.AllBasket();
-        console.log("basketAllData data:", data.data);
-        setbasketProducts(data.data);
+        await dispatch(fetchBasketData());
       } catch (error) {
-        console.error("Məlumat alınmadı:", error);
+        console.error("Səbət məlumatları alınmadı:", error);
+      } finally {
+        setLoading(false);
       }
     };
 
-    fetchData();
-  }, []); 
+    fetchBasket();
+  }, [dispatch]);
 
   const toggleAggreement = () => {
     setIsAggreementTrue(!isAggreementTrue);
   };
+
+  if (loading) {
+    return (
+      // <div className={style.loading_container}>
+          <div className={style.loading_container}>
+        <ReactLoading
+          type={"spin"}
+          color={"#4B3DE3"}
+          height={"50px"}
+          width={"50px"}
+          
+        />
+      </div>
+      // </div>
+    );
+  }
 
   return (
     <div className={style.basket_section}>
@@ -39,11 +57,11 @@ export default function BasketComponet() {
 
         <div className={style.content}>
           <div className={style.basket_left_container}>
-            {basketProducts.length === 0 ? (
+            {basketItems.length === 0 ? (
               <p className={style.empty_basket_message}>Səbətinizdə heç bir məhsul yoxdur</p>
             ) : (
               <>
-                <BasketItems items={basketProducts} />
+                <BasketItems items={basketItems} />
                 <DeliveryDetails />
               </>
             )}
@@ -66,7 +84,7 @@ export default function BasketComponet() {
             <BasketTotalPrice
               toggleAggreement={toggleAggreement}
               isAggreementTrue={isAggreementTrue}
-              basketItems={basketProducts}
+              basketItems={basketItems}
             />
           </div>
         </div>

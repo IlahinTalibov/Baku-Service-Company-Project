@@ -12,7 +12,7 @@ import { AppDispatch } from "../../redux/store";
 import { useDispatch } from "react-redux";
 import { fetchBasketData } from "../../redux/Slices/BasketSlice";
 import BasketServices from "../basket/basketService/BasketService";
-import { Modal } from "antd"; // Ant Design Modal'ı import et
+import { Modal } from "antd"; 
 import { AxiosError } from "axios";
 
 interface HomeProductCardProps {

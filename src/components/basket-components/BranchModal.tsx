@@ -28,7 +28,7 @@ const BranchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
   }, []);
   
 
-  if (!isOpen) return null; // ✅ Hook'lardan SONRA erken return
+  if (!isOpen) return null; 
 
   const filteredBranches = branches.filter((branch) =>
     branch.name.toLowerCase().includes(search.toLowerCase())
@@ -45,7 +45,6 @@ const BranchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
           </button>
         </div>
 
-        {/* Search input */}
         <div className={style.modal_search}>
           <input
             type="text"
@@ -55,7 +54,6 @@ const BranchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
           />
         </div>
 
-        {/* If loading, show a loading indicator */}
         {loading ? (
           <div className={style.loading}>Yükleniyor...</div>
         ) : (
