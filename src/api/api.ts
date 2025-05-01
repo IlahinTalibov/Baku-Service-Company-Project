@@ -43,7 +43,8 @@ $api = (service: string, params?: { [key: string]: any }): string => {
     filter_items_id: '/get-filter-items/{id}',
     filter_data: '/filter-data',
     post_order: "/accessory-order",
-    get_order_category: "/order-category"
+    get_order_category: "/order-category",
+    get_order:"/orders"
   };
   if (typeof services[service] === "string") {
     services[service] = { path: String(services[service]) };

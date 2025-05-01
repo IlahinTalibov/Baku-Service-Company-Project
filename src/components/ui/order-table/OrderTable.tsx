@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import style from "./OrderTable.module.scss";
 import arrow_right from "../../../assets/images/order-history/arrowRight.svg";
 import OrderFollowModal from "../order-follow-modal/OrderFollowModal";
@@ -8,6 +8,7 @@ import price_icon from "../../../assets/images/order-history/price.svg";
 import quantity_icon from "../../../assets/images/order-history/quantity.svg";
 import date_icon from "../../../assets/images/order-history/date.svg";
 import status_icon from "../../../assets/images/order-history/status.svg";
+import OrderServices from "../../../pages/order/orderServices/orderServices";
 
 type Filter = {
   label: string;
@@ -28,6 +29,21 @@ type OrderTableProps = {
   columns: Column[];
   filters: Filter[];
 };
+type Status = {
+  id: number;
+  name: string; // Burada statusun name sahəsinin tipi stringdir
+};
+type Filial={
+  created_at:string
+}
+type Order = {
+  order_code: string;
+  total_price: string;
+  full_name: string;
+  created_at:string;
+  status:Status;
+  filial:Filial
+};
 
 export default function OrderTable({
   title,
@@ -45,8 +61,8 @@ export default function OrderTable({
     selectedFilterIndex === 0
       ? dataSource
       : dataSource.filter(
-          (item) => item.status === filters[selectedFilterIndex].label
-        );
+        (item) => item.status === filters[selectedFilterIndex].label
+      );
 
   const lastItemIndex = currentPage * itemsPerPage;
   const firstItemIndex = lastItemIndex - itemsPerPage;
@@ -65,6 +81,29 @@ export default function OrderTable({
     setSelectedFilterIndex(index);
   };
 
+  // ///////////////////
+
+  const [order, setOrder] = useState<Order[]>([]); // Burada Order[] tipini təyin edirik
+
+  const fetchData = async () => {
+    try {
+      const response = await OrderServices.allOrder();
+      // console.log("API Response:", response.data.data.description);
+      // console.log("orderssas", response.data.data.data)
+      setOrder(response.data.data.data)
+    } catch (error) {
+      // console.error("Error fetching data", error);
+
+    }
+  };
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+
+
+
+
   return (
     <div>
       <p className={style.title}>{title}</p>
@@ -72,9 +111,8 @@ export default function OrderTable({
         {filters.map((filter, index) => (
           <button
             key={index}
-            className={`${style.filter_btn} ${
-              selectedFilterIndex === index ? style.active_filter_btn : ""
-            }`}
+            className={`${style.filter_btn} ${selectedFilterIndex === index ? style.active_filter_btn : ""
+              }`}
             onClick={() => applyFilter(index)}
           >
             {filter.label}
@@ -96,9 +134,8 @@ export default function OrderTable({
           <button
             key={index}
             onClick={() => changePage(index + 1)}
-            className={`${style.pagination_btn} ${style.pagination_item} ${
-              currentPage === index + 1 ? style.pagination_active_item : ""
-            }`}
+            className={`${style.pagination_btn} ${style.pagination_item} ${currentPage === index + 1 ? style.pagination_active_item : ""
+              }`}
           >
             {index + 1}
           </button>
@@ -126,7 +163,7 @@ export default function OrderTable({
         </thead>
 
         <tbody>
-          {currentItems.map((siparis, index) => (
+          {order.map((siparis, index) => (
             <tr
               key={index}
               onMouseEnter={(e) => {
@@ -136,18 +173,18 @@ export default function OrderTable({
                 e.currentTarget.style.backgroundColor = "";
               }}
             >
-              <td>{siparis.orderCode}</td>
-              <td>{siparis.date}</td>
-              <td>{siparis.price}</td>
-              <td>{siparis.customer}</td>
+              <td>{siparis.order_code}</td>
+              <td>{siparis.created_at}</td>
+              <td>{siparis.total_price}</td>
+              <td>{siparis.full_name}</td>
               <td>
                 <div
                   className={style.table_status_btn}
                   style={{
-                    backgroundColor: siparis.statusColor,
+                    backgroundColor: "red",
                   }}
                 >
-                  {siparis.status}
+                  {siparis.status.name}
                 </div>
               </td>
               <td>
@@ -159,6 +196,7 @@ export default function OrderTable({
                 </button>
               </td>
             </tr>
+            
           ))}
         </tbody>
       </table>

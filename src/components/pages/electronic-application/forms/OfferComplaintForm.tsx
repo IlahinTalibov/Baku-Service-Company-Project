@@ -1,14 +1,8 @@
 import React, { useState } from "react";
 import InputComponent from "../../../input/InputComponent";
-import SelectComponent from "../../../select/SelectComponent";
-import style from "../ElectronicApplication.module.scss";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import ContactServices from "../../../../pages/contact/ContactServices/ContactServices";
-
-const options = [
-  { value: "1", label: "Texnikanın quraşdırılması" },
-  { value: "2", label: "Texnikanın təmiri" },
-];
+import style from "../ElectronicApplication.module.scss";
 
 interface OfferComplaintFormProps {
   handleInputChange: (
@@ -26,7 +20,7 @@ interface OfferComplaintFormProps {
     number_prefix: string;
     number: string;
     address: string;
-    text:string
+    text: string;
   };
 }
 
@@ -75,7 +69,7 @@ export default function OfferComplaintForm({
         const backendErrors = error.response.data.errors;
         const newErrors: FormErrors = {};
 
-        Object.keys(backendErrors).forEach(key => {
+        Object.keys(backendErrors).forEach((key) => {
           newErrors[key] = backendErrors[key][0]; // Take the first error message
         });
 
@@ -97,7 +91,7 @@ export default function OfferComplaintForm({
             label="Ad,soyad"
             type="text"
             name="full_name"
-            placeholder="example"
+            placeholder=""
             value={formValues.full_name}
             onChange={handleInputChange}
             error={errors.full_name}
@@ -128,7 +122,7 @@ export default function OfferComplaintForm({
             label="E-poçt"
             type="email"
             name="email"
-            placeholder="example@gmail.com"
+            placeholder=""
             value={formValues.email}
             onChange={handleInputChange}
             error={errors.email}
@@ -141,10 +135,10 @@ export default function OfferComplaintForm({
           label="Təklif və ya şikayətin məzmunu"
           type="text"
           name="note"
-          placeholder="example"
+          placeholder=""
           value={formValues.text}
           onChange={handleInputChange}
-          error={errors.note}
+          error={errors.text} // Show error from backend here
         />
 
         <button

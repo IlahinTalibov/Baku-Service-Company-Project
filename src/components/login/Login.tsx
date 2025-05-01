@@ -87,11 +87,14 @@ const Login = () => {
         localStorage.setItem("BscToken", res.token);
         dispatch(setIsUser(true));
         navigate("/");
+      } else if (res.message) {
+        // Handle general error message from backend
+        showErrorModal(res.message);
       }
     } catch (err) {
       if (err instanceof AxiosError) {
         const errorData = err.response?.data;
-        // alert(err.response?.data)
+
         // Handle field-specific errors from backend
         if (errorData?.errors) {
           setErrorMessages({
@@ -101,14 +104,14 @@ const Login = () => {
               : "",
           });
         }
-        // Handle single error message format (as shown in your image)
+        // Handle single error message format
         else if (errorData?.message) {
-          if (errorData.message.includes("sifre")) {
+          if (errorData.message.includes("şifrə") || errorData.message.includes("password")) {
             setErrorMessages((prev) => ({
               ...prev,
               password: errorData.message,
             }));
-          } else if (errorData.message.includes("email")) {
+          } else if (errorData.message.includes("email") || errorData.message.includes("Email")) {
             setErrorMessages((prev) => ({
               ...prev,
               email: errorData.message,
@@ -131,7 +134,7 @@ const Login = () => {
     Modal.error({
       title: "Hata",
       content: message,
-      onOk() {},
+      onOk() { },
     });
   };
 

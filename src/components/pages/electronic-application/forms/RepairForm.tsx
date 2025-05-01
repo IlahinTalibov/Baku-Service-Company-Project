@@ -33,6 +33,7 @@ interface RepairFormProps {
     number_prefix: string;
     number: string;
     address: string;
+    text:string
     // servicesOrder: { id: number; name?: string }[];
   };
 }
@@ -116,7 +117,7 @@ export default function RepairForm({
             label="Ad, soyad"
             type="text"
             name="full_name"
-            placeholder="example"
+            placeholder=""
             value={formValues.full_name}
             onChange={handleInputChange}
             error={errors.full_name}
@@ -142,7 +143,7 @@ export default function RepairForm({
             label="E-poçt"
             type="email"
             name="email"
-            placeholder="example@gmail.com"
+            placeholder=""
             value={formValues.email}
             onChange={handleInputChange}
             error={errors.email}
@@ -170,7 +171,7 @@ export default function RepairForm({
           label="Cihazın modeli"
           type="text"
           name="model"
-          placeholder="example"
+          placeholder=""
           value={formValues.model}
           onChange={handleInputChange}
           error={errors.model}
@@ -180,7 +181,7 @@ export default function RepairForm({
           label="Problemi"
           type="text"
           name="problem"
-          placeholder="example"
+          placeholder=""
           value={formValues.problem}
           onChange={handleInputChange}
           error={errors.problem}
@@ -204,18 +205,18 @@ export default function RepairForm({
         <InputComponent
           label="Qeyd"
           type="text"
-          name="note"
-          placeholder="example"
-          value={formValues.note}
+          name="text"
+          placeholder=""
+          value={formValues.text}
           onChange={handleInputChange}
-          error={errors.note}
+          error={errors.text}
         />
 
         <InputComponent
           label="Ünvan"
           type="text"
           name="address"
-          placeholder="address"
+          placeholder=""
           value={formValues.address}
           onChange={handleInputChange}
           error={errors.address}

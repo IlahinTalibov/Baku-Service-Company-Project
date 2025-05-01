@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import OrderTable from "../../ui/order-table/OrderTable";
+import OrderServices from "../../../pages/order/orderServices/orderServices";
 
 const columns = [
   { key: "orderCode", label: "Sifariş kodu" },
@@ -52,7 +53,27 @@ const filters = [
   { label: "Geri qaytarılan sifarişlər" },
 ];
 
+
+
 export default function OrderHistory() {
+
+  // const [order, setOrder] = useState([])
+
+  // const fetchData = async () => {
+  //   try {
+  //     const response = await OrderServices.allOrder();
+  //     // console.log("API Response:", response.data.data.description);
+  //     console.log("order", response.data.data.data)
+  //     setOrder(response.data.data.data)
+  //   } catch (error) {
+  //     // console.error("Error fetching data", error);
+
+  //   }
+  // };
+  // useEffect(() => {
+  //   fetchData();
+  // }, []);
+
   return (
     <section className="container">
       <OrderTable
@@ -60,6 +81,7 @@ export default function OrderHistory() {
         dataSource={dataSource}
         columns={columns}
         filters={filters}
+        // order={order}
       />
     </section>
   );
