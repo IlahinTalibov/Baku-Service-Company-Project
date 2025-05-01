@@ -4,6 +4,7 @@ import SelectComponent from "../../../select/SelectComponent";
 import style from "../ElectronicApplication.module.scss";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import SelectedServices from "../../services/ServicesServices/ServicesServis";
+import { Modal } from "antd"; // Ant Design Modal'ı import et
 
 const productOptions = [
   { value: 1, label: "Texnikanın quraşdırılması" },
@@ -16,6 +17,10 @@ const serviceTypeOptions = [
 ];
 
 
+interface ApiResponse {
+  message?: string;
+  // digər fieldlər
+}
 
 interface RepairFormProps {
   handleInputChange: (
@@ -33,7 +38,7 @@ interface RepairFormProps {
     number_prefix: string;
     number: string;
     address: string;
-    text:string
+    text: string
     // servicesOrder: { id: number; name?: string }[];
   };
 }
@@ -60,18 +65,23 @@ export default function RepairForm({
 }: RepairFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setErrors({});
+    setSuccessMessage(null); // Reset success message on new submission
 
     try {
-      await SelectedServices.PostRepair({
+      const response = await SelectedServices.PostRepair({
         ...formValues,
         service_type: String(formValues.service_type),
       });
-      alert("Müraciətiniz göndərildi!");
+
+      const apiResponse = response.data as ApiResponse;
+      setSuccessMessage(apiResponse.message || "Müraciətiniz uğurla göndərildi!");
+      showSuccessModal(apiResponse.message)
     } catch (error: any) {
       if (error.response?.data?.errors) {
         const backendErrors = error.response.data.errors;
@@ -83,7 +93,8 @@ export default function RepairForm({
 
         setErrors(newErrors);
       } else {
-        alert("Xəta baş verdi: " + error.message);
+        setSuccessMessage(null);
+        showWarningModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
       }
     } finally {
       setIsSubmitting(false);
@@ -107,6 +118,40 @@ export default function RepairForm({
   useEffect(() => {
     fetchData();
   }, []);
+
+
+
+  const showSuccessModal = (message: any) => {
+    Modal.success({
+      title: "Uğurlu",
+      content: message,
+      onOk() { },
+    });
+
+  };
+
+  const showWarningModalForlogin = (message: string) => {
+    Modal.warning({
+      title: "Məlumat",
+      content: (
+        <div className={style.ModalErrorLogout}>
+          <p>{message}</p>
+          <div>
+            <button
+              onClick={() => window.location.href = "/login"}
+              style={{ color: "blue", cursor: "pointer", border: "none", background: "none", marginTop: "" }}
+            >
+              Daxil ol
+            </button>
+
+          </div>
+        </div>
+      ),
+      okText: "Oxudum",
+      onOk() { },
+    });
+  };
+
 
 
   return (

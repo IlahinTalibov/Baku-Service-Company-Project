@@ -1,70 +1,71 @@
 import React from "react";
 import styles from "./aboutComponent.module.scss";
 
-import img1 from "../../../assets/images/vacancies/vacancies1.png";
-import img2 from "../../../assets/images/vacancies/vacancies2.png";
-import img3 from "../../../assets/images/vacancies/vacancies3.png";
-import img4 from "../../../assets/images/vacancies/vacancies4.png";
-import img5 from "../../../assets/images/vacancies/vacancies5.png";
-import img6 from "../../../assets/images/vacancies/vacancies6.png";
+// `about` objesinin içinde dinamik resimler bekliyoruz
+interface AboutImagesProps {
+  about: {
+    description?: string;
+    content?: string;
+    images?: string[]; // images opsiyonel
+  };
+}
 
-export default function AboutImages() {
+const AboutImages: React.FC<AboutImagesProps> = ({ about }) => {
   return (
     <div className={styles.about_hero_container}>
       <div className={styles.images_container}>
         <div className={styles.three_images}>
           <div className={styles.two_images}>
-            <div className={styles.image}>
-              <img src={img1} alt="Team working on table" />
-            </div>
-            <div className={styles.image}>
-              <img src={img2} alt="Team looking at a laptop" />
-            </div>
+            {/* Dinamik olarak resimleri alıyoruz ve sırasıyla gösteriyoruz */}
+            {about.images && about.images.slice(0, 2).map((image, index) => (
+              <div key={index} className={styles.image}>
+                <img src={image} alt={`Image ${index + 1}`} />
+              </div>
+            ))}
           </div>
 
           <div className={styles.image}>
-            <img src={img3} alt="Discussion around paper" />
+            <img src={about.images ? about.images[2] : ""} alt="Image 3" />
           </div>
         </div>
 
         <div className={styles.three_images}>
           <div className={styles.two_images}>
-            <div className={styles.image}>
-              <img src={img4} alt="Meeting with people standing" />
-            </div>
-            <div className={styles.image}>
-              <img src={img5} alt="Laptop presentation" />
-            </div>
+            {about.images && about.images.slice(3, 5).map((image, index) => (
+              <div key={index + 3} className={styles.image}>
+                <img src={image} alt={`Image ${index + 4}`} />
+              </div>
+            ))}
           </div>
           <div className={styles.image}>
-            <img src={img6} alt="Whiteboard brainstorming" />
+            <img src={about.images ? about.images[5] : ""} alt="Image 6" />
           </div>
         </div>
       </div>
 
       <div className={styles.about_images_mobile}>
         <div className={styles.image}>
-          <img src={img6} alt="Whiteboard brainstorming" />
+          <img src={about.images ? about.images[5] : ""} alt="Mobile Image" />
         </div>
 
         <div className={styles.two_images}>
-          <div className={styles.image}>
-            <img src={img1} alt="Team working on table" />
-          </div>
-          <div className={styles.image}>
-            <img src={img2} alt="Team looking at a laptop" />
-          </div>
+          {about.images && about.images.slice(0, 2).map((image, index) => (
+            <div key={index} className={styles.image}>
+              <img src={image} alt={`Mobile Image ${index + 1}`} />
+            </div>
+          ))}
         </div>
       </div>
 
       <div className={styles.text_container}>
         <h2>Haqqımızda</h2>
-
         <p>
           1995-ci ildən öz fəaliyyətinə başlayan BAKU SERVICE COMPANY şirkəti
-          artıq 23 ildən çoxdur ki, müştərilərin xidmətindədir. 
+          artıq 23 ildən çoxdur ki, müştərilərin xidmətindədir. 
         </p>
       </div>
     </div>
   );
-}
+};
+
+export default AboutImages;

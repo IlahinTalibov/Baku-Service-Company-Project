@@ -9,6 +9,7 @@ import quantity_icon from "../../../assets/images/order-history/quantity.svg";
 import date_icon from "../../../assets/images/order-history/date.svg";
 import status_icon from "../../../assets/images/order-history/status.svg";
 import OrderServices from "../../../pages/order/orderServices/orderServices";
+import { formatDate } from "../../../extentions/date";
 
 type Filter = {
   label: string;
@@ -29,27 +30,49 @@ type OrderTableProps = {
   columns: Column[];
   filters: Filter[];
 };
+
 type Status = {
   id: number;
-  name: string; // Burada statusun name sahəsinin tipi stringdir
+  name: string;
+  color_code: string;
 };
-type Filial={
-  created_at:string
-}
+
+type Filial = {
+  created_at: string;
+};
+
 type Order = {
   order_code: string;
   total_price: string;
   full_name: string;
-  created_at:string;
-  status:Status;
-  filial:Filial
+  created_at: string;
+  status: Status;
+  filial: Filial;
 };
+
+interface PaginationLink {
+  url: string | null;
+  label: string;
+  active: boolean;
+}
+
+interface Pagination {
+  current_page: number;
+  total: number;
+  per_page: number;
+  totalItems: number;
+  next_page_url: string | null;
+  prev_page_url: string | null;
+  links?: PaginationLink[];
+}
+
 
 export default function OrderTable({
   title,
   dataSource,
   columns,
   filters,
+  
 }: OrderTableProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedFilterIndex, setSelectedFilterIndex] = useState(0);
@@ -81,43 +104,39 @@ export default function OrderTable({
     setSelectedFilterIndex(index);
   };
 
-  // ///////////////////
-
   const [order, setOrder] = useState<Order[]>([]); // Burada Order[] tipini təyin edirik
-
+  const [filterTab, setFiltertab] = useState<Order[]>([]);
   const fetchData = async () => {
     try {
       const response = await OrderServices.allOrder();
-      // console.log("API Response:", response.data.data.description);
-      // console.log("orderssas", response.data.data.data)
-      setOrder(response.data.data.data)
+      setOrder(response.data.data.data);
+      setFiltertab(response.data.data.data);
     } catch (error) {
-           // console.error("Error fetching data", error);
-
+      // console.error("Error fetching data", error);
     }
   };
+
   useEffect(() => {
     fetchData();
   }, []);
-
-
-
-
 
   return (
     <div>
       <p className={style.title}>{title}</p>
       <div className={style.filter_buttons}>
-        {filters.map((filter, index) => (
-          <button
-            key={index}
-            className={`${style.filter_btn} ${selectedFilterIndex === index ? style.active_filter_btn : ""
-              }`}
-            onClick={() => applyFilter(index)}
-          >
-            {filter.label}
-          </button>
-        ))}
+        {order
+          .map((item) => item.status.name) // Hər bir status.name'ı çıxarırıq
+          .filter((value, index, self) => self.indexOf(value) === index) // Yalnız unikal dəyərləri saxlayırıq
+          .map((uniqueStatus, index) => (
+            <button
+              key={index}
+              className={`${style.filter_btn} ${selectedFilterIndex === index ? style.active_filter_btn : ""
+                }`}
+              onClick={() => applyFilter(index)}
+            >
+              {uniqueStatus}
+            </button>
+          ))}
       </div>
 
       <div className={style.pagination_controls}>
@@ -134,7 +153,9 @@ export default function OrderTable({
           <button
             key={index}
             onClick={() => changePage(index + 1)}
-            className={`${style.pagination_btn} ${style.pagination_item} ${currentPage === index + 1 ? style.pagination_active_item : ""
+            className={`${style.pagination_btn} ${style.pagination_item} ${currentPage === index + 1
+              ? style.pagination_active_item
+              : ""
               }`}
           >
             {index + 1}
@@ -174,14 +195,14 @@ export default function OrderTable({
               }}
             >
               <td>{siparis.order_code}</td>
-              <td>{siparis.created_at}</td>
+              <td>{formatDate(siparis.filial.created_at)}</td>
               <td>{siparis.total_price}</td>
               <td>{siparis.full_name}</td>
               <td>
                 <div
                   className={style.table_status_btn}
                   style={{
-                    backgroundColor: "red",
+                    backgroundColor: siparis.status.color_code,
                   }}
                 >
                   {siparis.status.name}
@@ -196,7 +217,6 @@ export default function OrderTable({
                 </button>
               </td>
             </tr>
-            
           ))}
         </tbody>
       </table>
@@ -209,7 +229,6 @@ export default function OrderTable({
                 <div className={style.display_flex}>
                   <div className={style.order_card_column_item}>
                     <img src={order_code_icon} />
-
                     <div>
                       <span>Sifarşin kodu</span>
                       <p>{item.orderCode}</p>
@@ -217,7 +236,6 @@ export default function OrderTable({
                   </div>
                   <div className={style.order_card_column_item}>
                     <img src={person_icon} />
-
                     <div>
                       <span>Alıcı</span>
                       <p>{item.customer}</p>
@@ -227,7 +245,6 @@ export default function OrderTable({
                 <div className={style.display_flex}>
                   <div className={style.order_card_column_item}>
                     <img src={quantity_icon} />
-
                     <div>
                       <span>Ədəd</span>
                       <p>{item.price}</p>
@@ -236,7 +253,6 @@ export default function OrderTable({
 
                   <div className={style.order_card_column_item}>
                     <img src={price_icon} />
-
                     <div>
                       <span>Qiymət</span>
                       <p>{item.price}</p>
@@ -247,7 +263,6 @@ export default function OrderTable({
                 <div className={style.display_flex}>
                   <div className={style.order_card_column_item}>
                     <img src={date_icon} />
-
                     <div>
                       <span>Tarix</span>
                       <p>{item.date}</p>
@@ -256,7 +271,6 @@ export default function OrderTable({
 
                   <div className={style.order_card_column_item}>
                     <img src={status_icon} />
-
                     <div>
                       <span>Status</span>
                       <p>{item.status}</p>

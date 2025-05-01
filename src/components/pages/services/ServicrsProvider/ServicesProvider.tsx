@@ -4,14 +4,10 @@ import { $api } from "../../../../api/api";
 
 export class ServicesProvider {
     static async getSelectedServices() {
-        const language = "en";
-
-        const headers = {
-            "Accept-Language": language,
-        };
+       
 
         try {
-            const response = await $axios.get($api("selected_services"), { headers });
+            const response = await $axios.get($api("selected_services"));
             console.log("Response received:", response);
             return response;
         } catch (error) {
@@ -26,12 +22,8 @@ export class ServicesProvider {
         return await $axios.post($api("post_order"), postData)
     }
     static async getOrderCategory() {
-        const language = "en";
-
-        const headers = {
-            "Accept-Language": language,
-        };
-        return await $axios.get($api("get_order_category"),{headers})
+        
+        return await $axios.get($api("get_order_category"))
     }
 
 }

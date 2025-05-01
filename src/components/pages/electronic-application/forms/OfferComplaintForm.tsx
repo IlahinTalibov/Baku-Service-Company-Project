@@ -3,6 +3,7 @@ import InputComponent from "../../../input/InputComponent";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import ContactServices from "../../../../pages/contact/ContactServices/ContactServices";
 import style from "../ElectronicApplication.module.scss";
+import { Modal } from "antd"; // Ant Design Modal'ı import et
 
 interface OfferComplaintFormProps {
   handleInputChange: (
@@ -46,7 +47,7 @@ export default function OfferComplaintForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setErrors({}); // Clear previous errors
+    setErrors({});
 
     try {
       const response = await ContactServices.PostContact({
@@ -57,15 +58,13 @@ export default function OfferComplaintForm({
         text: formValues.note,
       });
       console.log("Response:", response);
-      // Success message or action
       setLoading(false);
-      // Optionally clear form or show success message
+      showSuccessModal(response.data.message)
     } catch (error: any) {
       console.error("Error:", error);
       setLoading(false);
 
       if (error.response?.data?.errors) {
-        // Handle backend validation errors
         const backendErrors = error.response.data.errors;
         const newErrors: FormErrors = {};
 
@@ -83,6 +82,14 @@ export default function OfferComplaintForm({
     }
   };
 
+  const showSuccessModal = (message: any) => {
+    Modal.success({
+      title: "Uğurlu",
+      content: message,
+      onOk() { },
+    });
+
+  };
   return (
     <form onSubmit={handleSubmit} className={style.form_content}>
       <div className={style.display_flex}>
@@ -136,9 +143,9 @@ export default function OfferComplaintForm({
           type="text"
           name="note"
           placeholder=""
-          value={formValues.text}
+          value={formValues.note}
           onChange={handleInputChange}
-          error={errors.text} // Show error from backend here
+          error={errors.text}
         />
 
         <button

@@ -22,10 +22,13 @@ export default function BasketDrawer({
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch<AppDispatch>();
-  const [totalPrice, setTotalPrice] = useState(0);
+  const [totalPrice, setTotalPrice] = useState([]);
   const { basketItems, status } = useSelector(
     (state: RootState) => state.basket
   );
+
+
+  // console.log("basketItems",basketItems)
 
   const handleNavigateToBasket = () => {
     navigate("/basket");
@@ -59,13 +62,13 @@ export default function BasketDrawer({
     }
   };
 
-  // Sepet toplamını almak
   useEffect(() => {
     const TotalItem = async () => {
       setLoading(true);
       try {
         const res = await BasketServices.TotalBasket();
-        setTotalPrice(res.data);
+        setTotalPrice(res.total_price);
+        console.log("draver", res.total_price)
       } catch (err: any) {
         console.log(err, "err");
       } finally {
@@ -73,9 +76,8 @@ export default function BasketDrawer({
       }
     };
     TotalItem();
-  }, [basketItems]); // Sepet güncellenirse toplamı güncelle
+  }, [basketItems]);
 
-  // Sepet verilerini yükleme
   useEffect(() => {
     if (status === "idle") {
       dispatch(fetchBasketData());
@@ -92,24 +94,26 @@ export default function BasketDrawer({
             <p className={styles.clearText}>Hamsnı sil</p>
           </button>
           {loading ? (
-            <div
-              style={{
-                height: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <ReactLoading
-                type={"spin"}
-                color={"#3983f0"}
-                height={40}
-                width={40}
-              />
+            <div style={{
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}>
+              <ReactLoading type={"spin"} color={"#3983f0"} height={40} width={40} />
+            </div>
+          ) : basketItems.length === 0 ? (
+            <div className={styles.empty_cart}>
+              <p>Səbətiniz boşdur</p>
+              <button
+                className={styles.continue_shopping}
+                onClick={() => setIsOpen(false)}
+              >
+                {/* Alış-verişə davam edin */}
+              </button>
             </div>
           ) : (
             basketItems.map((item) => {
-              console.log("second", item)
               // if (!item.product) {
               //   console.log("Product sahəsi mövcud deyil:", item);
               //   return null; // Eğer product veya gerekli alanlar eksikse, render etmiyoruz
@@ -161,9 +165,17 @@ export default function BasketDrawer({
         </div>
 
         <div className={styles.cart_summary}>
+
           <div className={styles.discount}>
             <span>Endirim: </span>
-            <p>10 AZN</p>
+            {
+              basketItems.map((item, index) => {
+
+                return (
+                  <p>{item.discount_price}</p>
+                )
+              })
+            }
           </div>
           <div>
             <span>Cəmi:</span>
