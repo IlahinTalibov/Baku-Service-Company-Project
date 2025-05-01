@@ -1,65 +1,74 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import OrderTable from "../../ui/order-table/OrderTable";
-import OrdersFollowModal from "./OrdersFollowModal";
+import OrderServices from "../../../pages/order/orderServices/orderServices";
+import LoadingComponent from "../../LodingComponent/LoadingComponent";
 
 const columns = [
-  { key: "orderCode", label: "Sifariş kodu" },
+  { key: "order_code", label: "Sifariş kodu" },
   { key: "date", label: "Tarix" },
   { key: "price", label: "Qiymət" },
-  { key: "customer", label: "Alıcı" },
+  { key: "quantity", label: "Ədəd" },
   { key: "status", label: "Status" },
   { key: "edit", label: "Düzəliş et" },
 ];
 
-const dataSource = [
-  {
-    orderCode: "8907802678",
-    date: "11.12.2024",
-    price: "1 ədəd",
-    customer: "Günar Mərdanova",
-    status: "Davam edən sifarişlər",
-    statusColor: "#D7E35F",
-  },
-  {
-    orderCode: "8907802678",
-    date: "11.12.2024",
-    price: "1 ədəd",
-    customer: "Günar Mərdanova",
-    status: "Davam edən sifarişlər",
-    statusColor: "#D7E35F",
-  },
-  {
-    orderCode: "8907802678",
-    date: "11.12.2024",
-    price: "1 ədəd",
-    customer: "Günar Mərdanova",
-    status: "Ləğv olunan sifarişlər",
-    statusColor: "#F44336",
-  },
-  {
-    orderCode: "8907802678",
-    date: "11.12.2024",
-    price: "1 ədəd",
-    customer: "Günar Mərdanova",
-    status: "Davam edən sifarişlər",
-    statusColor: "#D7E35F",
-  },
-];
+type Status = {
+  id: number;
+  name: string;
+  color_code: string;
+};
 
-const filters = [
-  { label: "Bütün" },
-  { label: "Davam edən sifarişlər" },
-  { label: "Ləğv olunan sifarişlər" },
-];
+type Filial = {
+  created_at: string;
+};
+
+type Order = {
+  order_code: string;
+  total_price: string;
+  full_name: string;
+  total_quantity: number;
+  created_at: string;
+  status: Status;
+  filial: Filial;
+  quantity: number;
+};
 
 export default function ServiceOrdersComponents() {
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [statusFilters, setStatusFilters] = useState<Status[]>([]);
+  const [loading, setLoading] = useState(false);
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      const response = await OrderServices.allServiceOrder();
+      setOrders(response.data.data);
+      const uniqueStatuses = response.data.data
+        .map((item: Order) => item.status)
+        .filter(
+          (status: Status, index: number, self: Status[]) =>
+            self.findIndex((s) => s.id === status.id) === index
+        );
+      setStatusFilters(uniqueStatuses);
+    } catch (error) {
+      console.error("Error fetching data", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+  if (loading) {
+    return <LoadingComponent bgColor="#fff" />;
+  }
   return (
     <section className="container">
       <OrderTable
         title={"Xidmət sifariş tarixçəsi"}
-        dataSource={dataSource}
+        orders={orders}
         columns={columns}
-        filters={filters}
+        statusFilters={statusFilters}
       />
     </section>
   );
