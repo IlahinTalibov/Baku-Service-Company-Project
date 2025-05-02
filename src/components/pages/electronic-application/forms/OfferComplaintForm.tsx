@@ -1,9 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import InputComponent from "../../../input/InputComponent";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import ContactServices from "../../../../pages/contact/ContactServices/ContactServices";
 import style from "../ElectronicApplication.module.scss";
 import { Modal } from "antd"; // Ant Design Modal'ı import et
+import { fetchUserData } from "../../../../redux/Slices/userSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../../../redux/store";
 
 interface OfferComplaintFormProps {
   handleInputChange: (
@@ -43,6 +46,82 @@ export default function OfferComplaintForm({
 }: OfferComplaintFormProps) {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
+  const dispatch = useDispatch<AppDispatch>();  // `AppDispatch` tipini əlavə edirik
+  const userData = useSelector((state: RootState) => state.user.userData);
+
+  useEffect(() => {
+    dispatch(fetchUserData());  // `fetchUserData` action-u ilə məlumatları çəkmək
+  }, [dispatch]);
+
+
+
+      useEffect(() => {
+        if (userData) {
+          handleInputChange({
+            target: {
+              name: "full_name",
+              value: `${userData.name} ${userData.surname}` || ""
+            }
+          } as React.ChangeEvent<HTMLInputElement>);
+    
+          handleInputChange({
+            target: {
+              name: "email",
+              value: userData.email || ""
+            }
+          } as React.ChangeEvent<HTMLInputElement>);
+    
+       
+    
+          handleInputChange({
+            target: {
+              name: "number",
+              value: userData.number || ""
+            }
+          } as React.ChangeEvent<HTMLInputElement>);
+        }
+      }, [userData]); 
+
+
+
+  //   if (userData) {
+  //     handleInputChange({
+  //       target: {
+  //         name: "full_name",
+  //         value: `${userData.name} ${userData.surname}` || ""
+  //       }
+  //     } as React.ChangeEvent<HTMLInputElement>);
+
+  //     handleInputChange({
+  //       target: {
+  //         name: "email",
+  //         value: userData.email || ""
+  //       }
+  //     } as React.ChangeEvent<HTMLInputElement>);
+
+  //     handleInputChange({
+  //       target: {
+  //         name: "number_prefix",
+  //         value: userData.number_prefix || ""
+  //       }
+  //     } as React.ChangeEvent<HTMLInputElement>);
+
+  //     handleInputChange({
+  //       target: {
+  //         name: "number",
+  //         value: userData.number || ""
+  //       }
+  //     } as React.ChangeEvent<HTMLInputElement>);
+  //   }
+  // }, [userData]);
+  const [formData, setFormData] = useState({
+    name: userData?.name || "",
+    surname: userData?.surname || "",
+    email: userData?.email || "",
+    number_prefix: "994",
+    number: userData?.number || "",
+    message: "",
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,7 +165,7 @@ export default function OfferComplaintForm({
     Modal.success({
       title: "Uğurlu",
       content: message,
-      okText:"oxudum",
+      okText: "oxudum",
       onOk() { },
     });
 

@@ -150,7 +150,7 @@ export default function BasketDrawer({
           </div>
         ) : (
           <>
-            <h2>Səbət</h2>
+            <h2 style={{ fontWeight: "550"}}>Səbət</h2>
             <div className={styles.cart_items}>
               <button className={styles.clearItems} onClick={() => ClearItem()}>
                 <img src={trushIcon} alt="Remove from Cart" />

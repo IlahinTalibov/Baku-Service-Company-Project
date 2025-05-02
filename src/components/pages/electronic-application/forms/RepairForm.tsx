@@ -5,7 +5,9 @@ import style from "../ElectronicApplication.module.scss";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import SelectedServices from "../../services/ServicesServices/ServicesServis";
 import { Modal } from "antd"; // Ant Design Modal'ı import et
-
+import { fetchUserData } from "../../../../redux/Slices/userSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../../../redux/store";
 const productOptions = [
   { value: 1, label: "Texnikanın quraşdırılması" },
   { value: 2, label: "Texnikanın təmiri" },
@@ -56,6 +58,13 @@ interface FormErrors {
   address?: string;
   [key: string]: string | undefined;
 }
+interface FormData {
+  full_name: string;
+  number_prefix: string;
+  number: string;
+  email: string;
+  text: string;
+}
 
 export default function RepairForm({
   handleInputChange,
@@ -66,6 +75,46 @@ export default function RepairForm({
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const dispatch = useDispatch<AppDispatch>();  // `AppDispatch` tipini əlavə edirik
+  const userData = useSelector((state: RootState) => state.user.userData);
+
+  useEffect(() => {
+    dispatch(fetchUserData());  // `fetchUserData` action-u ilə məlumatları çəkmək
+  }, [dispatch]);
+
+
+  useEffect(() => {
+    if (userData) {
+      handleInputChange({
+        target: {
+          name: "full_name",
+          value: `${userData.name} ${userData.surname}` || ""
+        }
+      } as React.ChangeEvent<HTMLInputElement>);
+
+      handleInputChange({
+        target: {
+          name: "email",
+          value: userData.email || ""
+        }
+      } as React.ChangeEvent<HTMLInputElement>);
+
+      handleInputChange({
+        target: {
+          name: "number_prefix",
+          value: userData.number_prefix || ""
+        }
+      } as React.ChangeEvent<HTMLInputElement>);
+
+      handleInputChange({
+        target: {
+          name: "number",
+          value: userData.number || ""
+        }
+      } as React.ChangeEvent<HTMLInputElement>);
+    }
+  }, [userData]); 
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -202,7 +251,7 @@ export default function RepairForm({
           name="subcategory_id"
           options={servicesOrder.map((service) => ({
             value: service.id,
-            label: service.name || "Ad yoxdur", 
+            label: service.name || "Ad yoxdur",
           }))}
           value={formValues.subcategory_id}
           onChange={(value) =>

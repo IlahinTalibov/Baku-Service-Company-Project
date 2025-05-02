@@ -34,7 +34,6 @@ function ContactFormComponent() {
     dispatch(fetchUserData());  // `fetchUserData` action-u ilə məlumatları çəkmək
   }, [dispatch]);
 
-  // Əlavə kodlar...
   console.log("userDataaaa", userData);
   const [formData, setFormData] = useState({
     name: userData?.name || "",
@@ -56,7 +55,6 @@ function ContactFormComponent() {
     number_prefix: "",
   });
 
-  // İstifadəçi məlumatları dəyişdikdə formu yeniləyirik
   useEffect(() => {
     if (userData) {
       setFormData(prev => ({

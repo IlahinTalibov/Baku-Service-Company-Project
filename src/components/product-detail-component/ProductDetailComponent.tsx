@@ -1,28 +1,21 @@
 import React, { useEffect, useState } from "react";
 import style from "../product-detail/productDetail.module.scss";
 import arrow_right from "../../assets/images/product-detail/ArrowRight.svg";
-import star_icon from "../../assets/images/product-detail/starIcon.svg";
-import start_icon_fill from "../../assets/images/product-detail/starIconFill.svg";
+// import star_icon from "../../assets/images/product-detail/starIcon.svg";
+// import start_icon_fill from "../../assets/images/product-detail/starIconFill.svg";
 import heart_icon from "../../assets/images/product-detail/heartIcon.svg";
-import HeartIcon from "../../assets/images/product-section/icon/heart.svg";
+// import HeartIcon from "../../assets/images/product-section/icon/heart.svg";
 import HeartIconLight from "../../assets/images/product-section/icon/heartLight.svg";
 import ReactLoading from "react-loading";
-import share_icon from "../../assets/images/product-detail/shareIcon.svg";
-import basketIcon from "../../assets/images/header/icons/basket.svg";
+// import share_icon from "../../assets/images/product-detail/shareIcon.svg";
+// import basketIcon from "../../assets/images/header/icons/basket.svg";
 
-import { useParams } from "react-router-dom";
-import {
-  IColor,
-  IProduct,
-  IProductDetail,
-  IProductImg,
-  IProductInfo,
-} from "./type/Type";
+import { useNavigate, useParams } from "react-router-dom";
+import { IColor, IProductDetail, IProductImg, IProductInfo } from "./type/Type";
 import LoadingComponent from "../LodingComponent/LoadingComponent";
 import HomeServices from "../../pages/home/homeService/HomeService";
 import InfoAccordion from "./InfoAccordion";
 import Comments from "./Comments";
-import ErrorPage from "../errorPage/ErrorPage";
 import BasketServices from "../basket/basketService/BasketService";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "../../redux/store";
@@ -59,7 +52,7 @@ export default function ProductDetailComponent() {
     warehouse_id: 1,
     weight: "",
     is_new: 0,
-    wishlist_status: true
+    wishlist_status: true,
   });
   const [productDetail, setProductDetail] = useState<IProductInfo[]>([
     {
@@ -70,32 +63,31 @@ export default function ProductDetailComponent() {
 
   const [productColor, setProductColor] = useState<IColor[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<any | null>(null);
+  // const [error, setError] = useState<any | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loadingWishlist, setLoadingWishlist] = useState(false);
   const [loadingBasketAdd, setLoadingBasketAdd] = useState(false);
-  const [wishlistStatusState, setWishlistStatusState] =
-    useState<boolean>(false);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
   const dispatch = useDispatch<AppDispatch>();
-
+  const navigate = useNavigate();
   const handleAddBasket = async (id: number, event: React.MouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
     setLoadingBasketAdd(true);
     try {
-      const response = await BasketServices.AddBasket({
+      await BasketServices.AddBasket({
         product_id: id,
         quantity: 1,
       });
       dispatch(fetchBasketData());
     } catch (error) {
       if (error instanceof AxiosError) {
-        showErrorModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
-
+        showErrorModalForlogin(
+          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
+        );
       } else {
       }
     } finally {
@@ -106,21 +98,21 @@ export default function ProductDetailComponent() {
   const handleAddToWishlist = async (id: number, event: React.MouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
+    const previousStatus = product.wishlist_status;
+    setProduct((prev) => ({ ...prev, wishlist_status: !previousStatus }));
     setLoadingWishlist(true);
     try {
-      const response = await HomeServices.addProductToWishlist({
+      await HomeServices.addProductToWishlist({
         product_id: id,
       });
-      if (response.status) {
-        setWishlistStatusState(response.add_type);
-        dispatch(fetchFavorites());
-      } else {
-        setWishlistStatusState(response.add_type);
-      }
+      dispatch(fetchFavorites());
     } catch (error) {
+      setProduct((prev) => ({ ...prev, wishlist_status: previousStatus }));
+
       if (error instanceof AxiosError) {
-        showErrorModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
-      } else {
+        showErrorModalForlogin(
+          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
+        );
       }
     } finally {
       setLoadingWishlist(false);
@@ -131,14 +123,10 @@ export default function ProductDetailComponent() {
     try {
       const res = await HomeServices.ShowProduct({ id: product_id });
       setProductColor(res.colors);
-      // console.log(res.colors)
       setProductImg(res.product.images);
       setProduct(res.product);
-      setWishlistStatusState(res.product.wishlist_status);
       setProductDetail(res.product_details);
-      // console.log("detail", res.product)
     } catch (error: any) {
-      setError(error.response);
     } finally {
       setLoading(false);
     }
@@ -167,20 +155,9 @@ export default function ProductDetailComponent() {
   };
 
   const translateValue = -currentIndex * 20;
-
-  const toggleModal = () => {
-    setIsModalOpen(!isModalOpen);
-  };
-
   if (loading) {
     return <LoadingComponent bgColor={"#fff"} />;
   }
-  // if (error?.data?.success) {
-  //   return (
-  //     <ErrorPage errorCode={error?.status} errorMessage={error?.data?.message} />
-  //   );
-  // }
-
   const showErrorModalForlogin = (message: string) => {
     Modal.warning({
       title: "Məlumat",
@@ -189,8 +166,13 @@ export default function ProductDetailComponent() {
           <p>{message}</p>
           <div>
             <button
-              onClick={() => window.location.href = "/login"}
-              style={{ color: "blue", cursor: "pointer", border: "none", background: "none" }}
+              onClick={() => (window.location.href = "/login")}
+              style={{
+                color: "blue",
+                cursor: "pointer",
+                border: "none",
+                background: "none",
+              }}
             >
               Daxil ol
             </button>
@@ -205,7 +187,7 @@ export default function ProductDetailComponent() {
         </div>
       ),
       okText: "Oxudum",
-      onOk() { },
+      onOk() {},
     });
   };
 
@@ -218,30 +200,29 @@ export default function ProductDetailComponent() {
             alt="Product"
           />
           <button className={style.heart_btn}>
-            <img src={heart_icon} className={style.heart_icon} />
+            <img src={heart_icon} className={style.heart_icon} alt="" />
           </button>
         </div>
 
         <div className={style.thumbnail_images}>
-          {/* Eğer productImg dizisi varsa ve içinde resim varsa, göster */}
           {productImg && productImg.length > 0 && (
             <>
               <button onClick={handlePrev} className={style.prev_button}>
-                <img src={arrow_right} />
+                <img src={arrow_right} alt="" />
               </button>
               <div className={style.thumbnailsContainer}>
                 <div
                   className={style.thumbnails}
                   style={{ transform: `translateX(${translateValue}px)` }}
                 >
-
                   {productImg.map((image, index) => (
                     <img
                       key={index}
                       src={image.path}
                       alt={`Thumbnail ${index + 1}`}
-                      className={`${style.thumbnail_image} ${currentIndex === index ? style.active_img : ""
-                        }`}
+                      className={`${style.thumbnail_image} ${
+                        currentIndex === index ? style.active_img : ""
+                      }`}
                       onClick={() => handleThumbnailClick(index)}
                     />
                   ))}
@@ -249,12 +230,11 @@ export default function ProductDetailComponent() {
               </div>
 
               <button className={style.next_button} onClick={handleNext}>
-                <img src={arrow_right} />
+                <img src={arrow_right} alt="" />
               </button>
             </>
           )}
         </div>
-
       </div>
 
       <div className={style.details_section}>
@@ -276,34 +256,37 @@ export default function ProductDetailComponent() {
           </button>
         </div> */}
 
-        {productColor && productColor.some(item => item.color_code && item.name) && (
-          <div className={style.colorOptions}>
-            <h1>Rəng</h1>
-            <div className={style.colors}>
-              {productColor.map((item) => (
-                item.color_code && item.name ? (
-                  <div
-                    key={item.color_id}
-                    className={style.color_container}
-                    style={{
-                      borderRadius: "10px",
-                      border: item.name.toLowerCase() === "ağ" ? "1px solid gray" : "none", // Add border for "Ag"
-                    }}
-                  >
-                    {/* <p>{item.name}</p> */}
-                    <button
-                      onClick={() => fetchProductData(String(item.product_id))}
-                      style={{ backgroundColor: item.color_code }}
-                    ></button>
-                  </div>
-                ) : null
-              ))}
+        {productColor &&
+          productColor.some((item) => item.color_code && item.name) && (
+            <div className={style.colorOptions}>
+              <h1>Rəng</h1>
+              <div className={style.colors}>
+                {productColor.map((item) =>
+                  item.color_code && item.name ? (
+                    <div
+                      key={item.color_id}
+                      className={style.color_container}
+                      style={{
+                        borderRadius: "10px",
+                        border:
+                          item.name.toLowerCase() === "ağ"
+                            ? "1px solid gray"
+                            : "none", // Add border for "Ag"
+                      }}
+                    >
+                      {/* <p>{item.name}</p> */}
+                      <button
+                        onClick={() =>
+                          fetchProductData(String(item.product_id))
+                        }
+                        style={{ backgroundColor: item.color_code }}
+                      ></button>
+                    </div>
+                  ) : null
+                )}
+              </div>
             </div>
-          </div>
-        )}
-
-
-
+          )}
 
         <div className={style.price}>
           <span className={style.old_price}>
@@ -311,13 +294,21 @@ export default function ProductDetailComponent() {
           </span>
 
           <span className={style.new_price}>
-            {product.discount_price ? `${product.discount_price} AZN` : `${product.price} AZN`}
+            {product.discount_price
+              ? `${product.discount_price} AZN`
+              : `${product.price} AZN`}
           </span>
         </div>
 
         <div className={style.actions}>
           <div className={style.actions_div}>
-            <button className={style.order_button}>
+            <button
+              className={style.order_button}
+              onClick={(e) => {
+                handleAddBasket(Number(productId), e);
+                navigate("/basket");
+              }}
+            >
               <span>Sifariş et</span>
             </button>
             {loadingBasketAdd ? (
@@ -347,31 +338,27 @@ export default function ProductDetailComponent() {
             )}
           </div>
           <div className={style.actions_div}>
-            {/* // Dəyişiklik 1: Button stilində */}
             <button
               className={style.heart_btn}
-              style={{ background: product.wishlist_status ? "#DE3D31" : "#fff" }} 
               onClick={(e) => handleAddToWishlist(Number(productId), e)}
+              style={{
+                backgroundColor: product.wishlist_status ? "#DE3D31" : "#000",
+              }}
             >
               {loadingWishlist ? (
                 <div className={style.loadingHeartIcon}>
                   <ReactLoading
                     type={"spin"}
-                    color={product.wishlist_status ? "#DE3D31" : "#fff" }
+                    color={"#fff"}
                     height={"50%"}
                     width={"50%"}
+                    
                   />
                 </div>
-              ) : wishlistStatusState ? ( // Burada da wishlistStatusState istifadə edirik
-                <img src={HeartIconLight} alt="Heart Icon" />
               ) : (
-                <img src={HeartIcon} alt="Heart Icon" />
+                <img src={HeartIconLight} alt="Heart Icon" />
               )}
             </button>
-
-
-
-
             {/* <button className={style.share_btn}>
               <img src={share_icon} />
             </button> */}

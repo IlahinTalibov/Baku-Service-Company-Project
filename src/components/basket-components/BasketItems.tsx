@@ -20,23 +20,28 @@ type BasketItemsProps = {
 const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
   const dispatch = useDispatch<AppDispatch>();
   const { status } = useSelector((state: RootState) => state.basket);
-  const [loadingStates, setLoadingStates] = useState<{[key: number]: boolean}>({});
+  const [loadingStates, setLoadingStates] = useState<{
+    [key: number]: boolean;
+  }>({});
 
   const handleIncrement = async (id: number, quantity: number) => {
-    setLoadingStates(prev => ({...prev, [id]: true}));
+    setLoadingStates((prev) => ({ ...prev, [id]: true }));
     try {
-      await BasketServices.UpdateBasket({ product_id: id, quantity: quantity + 1 });
+      await BasketServices.UpdateBasket({
+        product_id: id,
+        quantity: quantity + 1,
+      });
       dispatch(incrementQuantity(id));
       await dispatch(fetchBasketData()); // Yenilə
     } catch (err) {
       console.error("Məhsul artırılarkən xəta:", err);
     } finally {
-      setLoadingStates(prev => ({...prev, [id]: false}));
+      setLoadingStates((prev) => ({ ...prev, [id]: false }));
     }
   };
 
   const DeletItem = async (id: number) => {
-    setLoadingStates(prev => ({...prev, [id]: true}));
+    setLoadingStates((prev) => ({ ...prev, [id]: true }));
     try {
       await BasketServices.DeleteBasket(id);
       dispatch(removeItem(id));
@@ -44,12 +49,12 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
     } catch (err: any) {
       console.error("Məhsul silinərkən xəta:", err);
     } finally {
-      setLoadingStates(prev => ({...prev, [id]: false}));
+      setLoadingStates((prev) => ({ ...prev, [id]: false }));
     }
   };
 
   const handleDecrement = async (id: number, quantity: number) => {
-    setLoadingStates(prev => ({...prev, [id]: true}));
+    setLoadingStates((prev) => ({ ...prev, [id]: true }));
     try {
       if (quantity > 1) {
         await BasketServices.UpdateBasket({
@@ -64,28 +69,28 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
     } catch (err) {
       console.error("Məhsul azaldılarkən xəta:", err);
     } finally {
-      setLoadingStates(prev => ({...prev, [id]: false}));
+      setLoadingStates((prev) => ({ ...prev, [id]: false }));
     }
   };
 
-  if (status === "loading") {
-    return (
-      <div className={style.loading_container}>
-        <ReactLoading
-          type={"spin"}
-          color={"#4B3DE3"}
-          height={"50px"}
-          width={"50px"}
-        />
-      </div>
-    );
-  }
+  // if (status === "loading") {
+  //   return (
+  //     <div className={style.loading_container}>
+  //       <ReactLoading
+  //         type={"spin"}
+  //         color={"#4B3DE3"}
+  //         height={"50px"}
+  //         width={"50px"}
+  //       />
+  //     </div>
+  //   );
+  // }
 
   return (
     <div className={style.container_basket}>
       {items.map((item: any) => {
         const isLoading = loadingStates[item.id] || false;
-        
+
         return (
           <div key={item.id} className={style.basket_items}>
             <div className={style.basket_item}>
@@ -131,11 +136,7 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
                   onClick={() => DeletItem(item.id)}
                   disabled={isLoading}
                 >
-                  {isLoading ? (
-                    <div className={style.mini_loader}></div>
-                  ) : (
-                    <img src={trashIcon} alt="sil" />
-                  )}
+                  <img src={trashIcon} alt="sil" />
                 </button>
               </div>
             </div>
