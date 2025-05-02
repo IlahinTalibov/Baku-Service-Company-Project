@@ -15,16 +15,16 @@ export default class OrderServices {
     const res = await OrderProvider.getAccessoryOrder();
     return res;
   }
-  static async cancelOrder(id: number) {
-    const res = await OrderProvider.cancelOrder(id);
+  static async cancelOrder(id: number, reason: string) {
+    const res = await OrderProvider.cancelOrder(id, reason);
     return res;
   }
-  static async cancelServiceOrder(id: number) {
-    const res = await OrderProvider.cancelServiceOrder(id);
+  static async cancelServiceOrder(id: number,reason: string) {
+    const res = await OrderProvider.cancelServiceOrder(id, reason);
     return res;
   }
-  static async cancelAccessoryOrder(id: number) {
-    const res = await OrderProvider.cancelAccessoryOrder(id);
+  static async cancelAccessoryOrder(id: number,reason: string) {
+    const res = await OrderProvider.cancelAccessoryOrder(id, reason);
     return res;
   }
 }

@@ -6,6 +6,7 @@ import LoadingComponent from "../../LodingComponent/LoadingComponent";
 const columns = [
   { key: "order_code", label: "Sifariş kodu" },
   { key: "date", label: "Tarix" },
+  { key: "address", label: "Ünvan" },
   { key: "status", label: "Status" },
   { key: "edit", label: "Düzəliş et" },
 ];
@@ -16,15 +17,23 @@ type Status = {
   color_code: string;
 };
 
+type Filial = {
+  created_at: string;
+  name: string;
+};
+
 type Order = {
   id: number;
   order_code: string;
   total_price: string;
   full_name: string;
   fin_code: string;
+  status_history: [];
   total_quantity: number;
   created_at: string;
   status: Status;
+  address: string;
+  filial: Filial;
   quantity: number;
 };
 
@@ -32,7 +41,7 @@ export default function OrderAccessoryHistory() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [statusFilters, setStatusFilters] = useState<Status[]>([]);
   const [loading, setLoading] = useState(false);
-  const [reload, setReload] = useState(false)
+  const [reload, setReload] = useState(false);
 
   const fetchData = async () => {
     setLoading(true);
@@ -68,7 +77,7 @@ export default function OrderAccessoryHistory() {
         orders={orders}
         columns={columns}
         statusFilters={statusFilters}
-        orderType="accessory" 
+        orderType="accessory"
         setReload={setReload}
       />
     </section>

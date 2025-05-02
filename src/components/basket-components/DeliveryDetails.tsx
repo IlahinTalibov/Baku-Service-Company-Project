@@ -47,14 +47,14 @@ const DeliveryDetails = ({
   };
   const validateForm = () => {
     const errMsg = "Bu xananı doldurmaq tələb olunur";
+    const finCodeRegex = /^\d{7}$/; // yalnız 7 rəqəm
 
     const errors = {
       name: formData.name.trim() ? "" : errMsg,
-      finCode: !formData.finCode.trim()
-        ? errMsg
-        : formData.finCode.length !== 7
-        ? "Fin kod 7 simvoldan ibarət olmalıdır"
-        : "",
+      finCode:
+        formData.finCode && !finCodeRegex.test(formData.finCode)
+          ? "Fin kod 7 rəqəmdən ibarət olmalıdır"
+          : "",
       address: formData.address.trim() ? "" : errMsg,
       phone: formData.phone.trim() ? "" : errMsg,
     };
@@ -64,7 +64,6 @@ const DeliveryDetails = ({
     return !Object.values(errors).some((error) => error);
   };
 
-  // Update the handleSubmit function in DeliveryDetails
   const handleSubmit = (e: any) => {
     e.preventDefault();
     if (!validateForm()) return;

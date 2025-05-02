@@ -348,14 +348,14 @@ export default function ProductDetailComponent() {
           <div className={style.actions_div}>
             <button
               className={style.heart_btn}
-              style={{ background: product.wishlist_status ? "#DE3D31" : "transparent" }} // Red when in wishlist, transparent otherwise
+              style={{ background: product.wishlist_status ? "#DE3D31" : "#fff" }} 
               onClick={(e) => handleAddToWishlist(Number(productId), e)}
             >
               {loadingWishlist ? (
                 <div className={style.loadingHeartIcon}>
                   <ReactLoading
                     type={"spin"}
-                    color={"#fff"}
+                    color={product.wishlist_status ? "#DE3D31" : "#fff" }
                     height={"50%"}
                     width={"50%"}
                   />
