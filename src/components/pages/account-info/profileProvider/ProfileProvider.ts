@@ -22,9 +22,7 @@ export class ProfileProvider {
     }
 
     static async updateProfile(data: ProfileData) {
-        // const apiUrl = $api("/edit-user-profile");
-        // console.log("API URL (updateProfile):", apiUrl);  // URL-i konsola çap edirik
-        // return await $axios.post(apiUrl,);
+      
         return await axios.post('https://ailemiz.az/api/edit-user-profile', data,{
             headers:{
                 Authorization:`Bearer ${localStorage.getItem("BscToken")}` 

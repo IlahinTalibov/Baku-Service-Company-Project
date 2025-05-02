@@ -3,10 +3,10 @@ import style from "./accountInfoComponent.module.scss";
 import InputComponent from "../../input/InputComponent";
 import PhoneInputComponent from "../../input-phone-component/PhoneInputComponent";
 import ProfileServices from "./profileService/ProfileService";
-import { Modal } from "antd"; // Ant Design Modal'ı import et
 import { AxiosError } from "axios";
+import LoadingComponent from "../../LodingComponent/LoadingComponent";
+import { Modal } from "antd";
 
-// ProfileData interface-inin burada təyin edilməsi
 interface ProfileData {
   name: string;
   surname: string;
@@ -14,27 +14,38 @@ interface ProfileData {
   number: string;
   address: string;
   fin: string;
-  // current_password: string;
   new_password: string;
   confirm_password: string;
   number_prefix: string;
-  password: string;  // `password` əlavə etdik
+  password: string;
 }
 
 export default function AccountInfoForm() {
-  const [profileData, setProfileData] = useState<ProfileData | null>(null);  // type added
-  const [profileDataLoading, setProfileDataLoading] = useState<boolean>(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formValues, setFormValues] = useState({
     name: "",
     surname: "",
     email: "",
-    number_prefix: "",
+    number_prefix: "+994", // Keep the + sign
     phoneNumber: "",
     fin: "",
     currentPassword: "",
     newPassword: "",
     confirmPassword: "",
     address: "",
+  });
+
+  const [errors, setErrors] = useState({
+    name: "",
+    surname: "",
+    email: "",
+    phoneNumber: "",
+    fin: "",
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+    address: "",
+    general: "",
   });
 
   useEffect(() => {
@@ -44,24 +55,21 @@ export default function AccountInfoForm() {
   const fetchProfileData = async () => {
     try {
       const response = await ProfileServices.ProfileData();
-      setProfileData(response);  // Now response is typed as ProfileData
-      console.log(response)
-      // Set form values from the response data
-      setFormValues((prevValues) => ({
-        ...prevValues,
-        name: response.name || prevValues.name,
-        surname: response.surname || prevValues.surname,
-        email: response.email || prevValues.email,
-        phoneNumber: response.number || prevValues.phoneNumber,
-        fin: response.fin || prevValues.fin,
-        number_prefix: `+${response.number_prefix || ""}` || prevValues.number_prefix,
-        address: response.address || prevValues.address,
-      }));
+
+      setFormValues({
+        name: response.name || "",
+        surname: response.surname || "",
+        email: response.email || "",
+        phoneNumber: response.number || "",
+        fin: response.fin || "",
+        number_prefix: `+${response.number_prefix || "994"}`, // Ensure the + sign is included
+        address: response.address || "",
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
     } catch (error) {
       console.error("Məlumat alınmadı", error);
-      setProfileData(null);  // if error occurs, reset profile data
-    } finally {
-      setProfileDataLoading(false);
     }
   };
 
@@ -70,76 +78,114 @@ export default function AccountInfoForm() {
   ) => {
     const { name, value } = e.target;
 
-    setFormValues((prevValues) => ({
-      ...prevValues,
-      [name]: value,
+    setErrors(prev => ({
+      ...prev,
+      [name]: "",
+      general: ""
+    }));
+
+    setFormValues(prev => ({
+      ...prev,
+      [name]: value
     }));
   };
 
   const handleSubmit = async () => {
-    const { currentPassword, newPassword, confirmPassword } = formValues;
+    setErrors({
+      name: "",
+      surname: "",
+      email: "",
+      phoneNumber: "",
+      fin: "",
+      currentPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+      address: "",
+      general: "",
+    });
 
-    if (newPassword !== confirmPassword) {
-      showErrorModal("Yeni şifrə və şifrə təsdiqi eyni olmalıdır.");
+    setIsSubmitting(true);
+
+    // Check if phone number is empty, if so, show error
+    if (!formValues.phoneNumber) {
+      setErrors(prev => ({
+        ...prev,
+        phoneNumber: "Telefon nömrəsi tələb olunur."
+      }));
+      setIsSubmitting(false);
       return;
     }
 
-    const profileData: ProfileData = {
-      name: formValues.name,
-      surname: formValues.surname,
-      email: formValues.email,
-      number: formValues.phoneNumber,
-      address: formValues.address,
-      fin: formValues.fin,
-      // current_password: formValues.currentPassword,
-      new_password: formValues.newPassword,
-      confirm_password: formValues.confirmPassword,
-      // phone_prefix: formValues.number_prefix,
-      number_prefix: formValues.number_prefix,
-      password: formValues.currentPassword,
-    };
-
     try {
-      console.log("profileData", profileData)
-      const response = await ProfileServices.UpdateProfile(profileData);
-      console.log(response)
+      const data: ProfileData = {
+        name: formValues.name,
+        surname: formValues.surname,
+        email: formValues.email,
+        number: `${formValues.number_prefix} ${formValues.phoneNumber}`, // Combine prefix with phone number
+        address: formValues.address,
+        fin: formValues.fin,
+        new_password: formValues.newPassword,
+        confirm_password: formValues.confirmPassword,
+        password: formValues.currentPassword,
+        number_prefix: formValues.number_prefix, // Include the number prefix here
+      };
+
+      const response = await ProfileServices.UpdateProfile(data);
 
       if (response.success) {
-        // alert(response.message);
-        showSuccessModal(response.message)
+        Modal.success({
+          title: "Uğurlu",
+          content: response.message,
+        });
       } else {
-        console.log(response.message)
-        showErrorModal(response.message);
-
-        // alert("Şəxsi məlumatları dəyişdirmək mümkün olmadı: " + response.message);
+        const backendErrors = response.errors || {};
+        setErrors({
+          name: backendErrors.name?.[0] || "",
+          surname: backendErrors.surname?.[0] || "",
+          email: backendErrors.email?.[0] || "",
+          phoneNumber: backendErrors.number?.[0] || "",
+          fin: backendErrors.fin?.[0] || "",
+          currentPassword: backendErrors.password?.[0] || "",
+          newPassword: backendErrors.new_password?.[0] || "",
+          confirmPassword: backendErrors.confirm_password?.[0] || "",
+          address: backendErrors.address?.[0] || "",
+          general: response.message || "",
+        });
       }
     } catch (error) {
       if (error instanceof AxiosError) {
-        showErrorModal(error?.response?.data?.message || "Xəta baş verdi");
+        const errorResponse = error.response?.data;
+
+        if (errorResponse?.errors) {
+          const backendErrors = errorResponse.errors;
+          setErrors({
+            name: backendErrors.name?.[0] || "",
+            surname: backendErrors.surname?.[0] || "",
+            email: backendErrors.email?.[0] || "",
+            phoneNumber: backendErrors.number?.[0] || "",
+            fin: backendErrors.fin?.[0] || "",
+            currentPassword: backendErrors.password?.[0] || "",
+            newPassword: backendErrors.new_password?.[0] || "",
+            confirmPassword: backendErrors.confirm_password?.[0] || "",
+            address: backendErrors.address?.[0] || "",
+            general: errorResponse.message || "",
+          });
+        } else {
+          setErrors(prev => ({
+            ...prev,
+            general: errorResponse?.message || "Xəta baş verdi"
+          }));
+        }
       } else {
-        // Eğer err başka bir türse, genel hata mesajı ver
-        showErrorModal("Xəta baş verdi");
+        setErrors(prev => ({
+          ...prev,
+          general: "Gözlənilməz xəta baş verdi"
+        }));
       }
+    } finally {
+      setIsSubmitting(false);
     }
   };
-
-  const showErrorModal = (message: string) => {
-    Modal.error({
-      title: "Xəta",
-      content: message,
-      onOk() { },
-    });
-
-  };
-  const showSuccessModal = (message: string) => {
-    Modal.success({
-      title: "Uğurlu",
-      content: message,
-      onOk() { },
-    });
-
-  };
-
 
   return (
     <div className={style.account_info_container}>
@@ -149,22 +195,24 @@ export default function AccountInfoForm() {
         <div className={style.form_content}>
           <div className={style.form_column}>
             <InputComponent
-              label="Ad və Soyadiniz"
+              label="Ad"
               type="text"
               name="name"
-              placeholder="example"
+              placeholder="Adınız"
               value={formValues.name}
               onChange={handleInputChange}
+              error={errors.name}
             />
 
-            {/* <InputComponent
+            <InputComponent
               label="Soyad"
               type="text"
               name="surname"
-              placeholder="example"
+              placeholder="Soyadınız"
               value={formValues.surname}
               onChange={handleInputChange}
-            /> */}
+              error={errors.surname}
+            />
 
             <InputComponent
               label="E-poçt"
@@ -173,6 +221,7 @@ export default function AccountInfoForm() {
               placeholder="example@gmail.com"
               value={formValues.email}
               onChange={handleInputChange}
+              error={errors.email}
             />
 
             <PhoneInputComponent
@@ -184,16 +233,17 @@ export default function AccountInfoForm() {
               onChange={handleInputChange}
               selectedCode={formValues.number_prefix}
               onCodeChange={handleInputChange}
+              error={errors.phoneNumber} // error will only be shown if phone number is empty
             />
 
             <InputComponent
-              label="Şəxsiyyət vəsiqəsinin fin kodu"
+              label="FIN kod"
               type="text"
               name="fin"
-              placeholder="Fin kod"
+              placeholder="FIN kodunuz"
               value={formValues.fin}
               onChange={handleInputChange}
-              // maxLength={7}
+              error={errors.fin}
             />
           </div>
 
@@ -202,40 +252,55 @@ export default function AccountInfoForm() {
               label="Mövcud şifrə"
               type="password"
               name="currentPassword"
-              placeholder="*********"
+              placeholder="********"
               value={formValues.currentPassword}
               onChange={handleInputChange}
+              error={errors.currentPassword}
             />
 
             <InputComponent
               label="Yeni şifrə"
               type="password"
               name="newPassword"
-              placeholder="*********"
+              placeholder="********"
               value={formValues.newPassword}
               onChange={handleInputChange}
+              error={errors.newPassword}
             />
 
             <InputComponent
               label="Şifrə təsdiqi"
               type="password"
               name="confirmPassword"
-              placeholder="****"
+              placeholder="********"
               value={formValues.confirmPassword}
               onChange={handleInputChange}
+              error={errors.confirmPassword}
             />
 
             <InputComponent
               label="Ünvan"
               type="text"
               name="address"
-              placeholder="Bakı şəhəri"
+              placeholder="Yaşadığınız ünvan"
               value={formValues.address}
               onChange={handleInputChange}
+              error={errors.address}
             />
 
-            <button className={style.submit_button} onClick={handleSubmit}>
-              Təsdiqlə
+            {/* Ümumi error mesajını göstərəcəyik */}
+            {errors.general && (
+              <div className={style.general_error}>
+                <p>{errors.general}</p>
+              </div>
+            )}
+
+            <button
+              className={style.submit_button}
+              onClick={handleSubmit}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? <LoadingComponent /> : "Yadda Saxla"}
             </button>
           </div>
         </div>
