@@ -14,15 +14,22 @@ type Column = {
   key: string;
   label: string;
 };
+type Filial = {
+  created_at: string;
+  name: string;
+};
 
 type Order = {
   id: number;
   order_code: string;
   total_price: string;
   full_name: string;
+  status_history: [];
   fin_code: string;
   total_quantity: number;
+  address: string;
   created_at: string;
+  filial: Filial;
   status: {
     id: number;
     name: string;
@@ -53,11 +60,18 @@ export default function OrderTable({
 }: OrderTableProps) {
   const [isFollowOrderModal, setIsFollowOrderModal] = useState(false);
   const [selectedStatusId, setSelectedStatusId] = useState<number | null>(null);
-  const [statusDetail, setStatusDetail] = useState({
+  const [statusDetail, setStatusDetail] = useState<{
+    status: number;
+    id: number;
+    fin: string;
+    order_code: string;
+    status_history: never[];
+  }>({
     status: 0,
     id: 0,
     fin: "",
     order_code: "",
+    status_history: [],
   });
   const applyFilter = (statusId: number | null) => {
     setSelectedStatusId(statusId);
@@ -65,6 +79,8 @@ export default function OrderTable({
   const filteredOrders = selectedStatusId
     ? orders.filter((order) => order.status.id === selectedStatusId)
     : orders;
+
+  console.log(orders.map((el) => el.address));
 
   return (
     <>
@@ -134,6 +150,11 @@ export default function OrderTable({
                   <td>{formatDate(order.created_at)}</td>
                   {order.total_price && <td>{order.total_price}</td>}
                   {order.total_quantity && <td>{order.total_quantity}</td>}
+                  {order.total_quantity && <td>{order.total_quantity}</td>}
+                  {(order.filial || order.address) && (
+                    <td>{order.filial ? order.filial?.name : order.address}</td>
+                  )}
+
                   <td>
                     <div
                       className={style.table_status_btn}
@@ -151,6 +172,7 @@ export default function OrderTable({
                           id: order.id,
                           fin: order.fin_code,
                           order_code: order.order_code,
+                          status_history: order.status_history,
                         });
                       }}
                       className={style.table_edit_btn}
@@ -164,9 +186,9 @@ export default function OrderTable({
           </table>
 
           <div className={style.order_cards_container}>
-            {filteredOrders?.map((item) => {
+            {filteredOrders?.map((item, idx) => {
               return (
-                <div className={style.order_card}>
+                <div key={idx} className={style.order_card}>
                   <div className={style.order_rows_container}>
                     <div className={style.display_flex}>
                       <div className={style.order_card_column_item}>
@@ -225,6 +247,7 @@ export default function OrderTable({
                         id: item.id,
                         fin: item.fin_code,
                         order_code: item.order_code,
+                        status_history: item.status_history,
                       });
                     }}
                     className={style.follow_order_btn}
@@ -236,14 +259,15 @@ export default function OrderTable({
             })}
           </div>
 
-          {isFollowOrderModal && (
-            <OrderFollowModal
-              orderType={orderType}
-              statusDetail={statusDetail}
-              setIsModalVisible={setIsFollowOrderModal}
-              setReload={setReload}
-            />
-          )}
+          {/* {isFollowOrderModal && ( */}
+          <OrderFollowModal
+            orderType={orderType}
+            statusDetail={statusDetail}
+            isFollowOrderModal={isFollowOrderModal}
+            setIsModalVisible={setIsFollowOrderModal}
+            setReload={setReload}
+          />
+          {/* )} */}
         </div>
       )}
     </>
