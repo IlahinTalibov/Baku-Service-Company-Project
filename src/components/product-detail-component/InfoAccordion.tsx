@@ -15,14 +15,14 @@ const InfoAccordion: React.FC<InfoAccordionProps> = ({ data }) => {
   const items: CollapseProps["items"] = [
     {
       key: "1",
-      label: (
+      label: data.length > 0 && (
         <div className={style.collapse_header_text_container}>
           <p>Xüsusiyyətlər</p>
           <span>Xüsusiyyətləri görmək üçün kilikləyin</span>
         </div>
       ),
 
-      children: (
+      children: data.length > 0 ? (
         <div className={style.open_collapse}>
           {data.map((item, index) => (
             <div className={style.collapse_content} key={index}>
@@ -31,28 +31,30 @@ const InfoAccordion: React.FC<InfoAccordionProps> = ({ data }) => {
             </div>
           ))}
         </div>
-      ),
-    },
-    {
-      key: "2",
-      label: (
-        <div className={style.collapse_header_text_container}>
-          <p>Çatdırılma şərtləri</p>
-          <span>Xüsusiyyətləri görmək üçün kilikləyin</span>
-        </div>
-      ),
+      ) : null,
+    }
 
-      children: (
-        <div className={style.open_collapse}>
-          {[...Array(3)].map((_, index) => (
-            <div className={style.collapse_content} key={index}>
-              <p>Zəmanət</p>
-              <span>2 il</span>
-            </div>
-          ))}
-        </div>
-      ),
-    },
+
+    // {
+    //   key: "2",
+    //   label: (
+    //     <div className={style.collapse_header_text_container}>
+    //       <p>Çatdırılma şərtləri</p>
+    //       <span>Xüsusiyyətləri görmək üçün kilikləyin</span>
+    //     </div>
+    //   ),
+
+    //   children: (
+    //     <div className={style.open_collapse}>
+    //       {[...Array(3)].map((_, index) => (
+    //         <div className={style.collapse_content} key={index}>
+    //           <p>Zəmanət</p>
+    //           <span>2 il</span>
+    //         </div>
+    //       ))}
+    //     </div>
+    //   ),
+    // },
   ];
 
   const customExpandIcon = (panelProps: any) => {
