@@ -352,6 +352,7 @@ export default function ProductDetailComponent() {
                     color={"#fff"}
                     height={"50%"}
                     width={"50%"}
+                    
                   />
                 </div>
               ) : (

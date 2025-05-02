@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import style from "../basket/basketPage.module.scss";
 import BranchModal from "./BranchModal";
 import InputComponent from "../input/InputComponent";
@@ -7,6 +7,9 @@ import PlusSvg from "../../assets/images/product-detail/PlusSvg.svg";
 import CaretDown from "../../assets/images/product-detail/CaretDown.svg";
 import CheckBox from "../../assets/images/basket/Checkbox.png";
 import EditIon from "../../assets/images/basket/edit.svg";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../redux/store";
+import { fetchUserData } from "../../redux/Slices/userSlice";
 interface DeliveryDetailsProps {
   deliveryOption: "branch" | "address" | null;
   setDeliveryOption: (option: "branch" | "address" | null) => void;
@@ -15,6 +18,7 @@ interface DeliveryDetailsProps {
   addressDetails: any;
   setAddressDetails: (details: any) => void;
 }
+
 
 const DeliveryDetails = ({
   deliveryOption,
@@ -33,6 +37,29 @@ const DeliveryDetails = ({
     address: "",
     phone: "",
   });
+
+  const dispatch = useDispatch<AppDispatch>();  // `AppDispatch` tipini əlavə edirik
+  const userData = useSelector((state: RootState) => state.user.userData);
+
+  useEffect(() => {
+    dispatch(fetchUserData());  // `fetchUserData` action-u ilə məlumatları çəkmək
+  }, [dispatch]);
+
+  useEffect(() => {
+    dispatch(fetchUserData());
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (userData) {
+      setFormData(prev => ({
+        ...prev,
+        name: `${userData.name || ""} ${userData.surname || ""}`.trim(),
+        phone: userData.number || "",
+        finCode: userData.fin || "" 
+      }));
+    }
+  }, [userData]);
+
   const [formData, setFormData] = useState({
     name: "",
     finCode: "",

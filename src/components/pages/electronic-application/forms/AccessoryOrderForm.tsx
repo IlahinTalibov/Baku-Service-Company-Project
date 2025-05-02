@@ -6,6 +6,9 @@ import SelectComponent from "../../../select/SelectComponent";
 import { ServicesProvider } from "../../services/ServicrsProvider/ServicesProvider";
 import { Modal } from "antd"; // Ant Design Modal'ı import et
 import SelectedServices from "../../services/ServicesServices/ServicesServis";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../../../redux/store";
+import { fetchUserData } from "../../../../redux/Slices/userSlice";
 
 const options = [
   { value: "1", label: "Texnikanın quraşdırılması" },
@@ -52,6 +55,48 @@ export default function AccessoryOrderForm({
 }: AccessoryOrderFormProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
+
+  const dispatch = useDispatch<AppDispatch>();  // `AppDispatch` tipini əlavə edirik
+  const userData = useSelector((state: RootState) => state.user.userData);
+
+  useEffect(() => {
+    dispatch(fetchUserData());  // `fetchUserData` action-u ilə məlumatları çəkmək
+  }, [dispatch]);
+
+
+  useEffect(() => {
+    if (userData) {
+      handleInputChange({
+        target: {
+          name: "full_name",
+          value: `${userData.name} ${userData.surname}` || ""
+        }
+      } as React.ChangeEvent<HTMLInputElement>);
+
+      handleInputChange({
+        target: {
+          name: "email",
+          value: userData.email || ""
+        }
+      } as React.ChangeEvent<HTMLInputElement>);
+
+      handleInputChange({
+        target: {
+          name: "number_prefix",
+          value: userData.number_prefix || ""
+        }
+      } as React.ChangeEvent<HTMLInputElement>);
+
+      handleInputChange({
+        target: {
+          name: "number",
+          value: userData.number || ""
+        }
+      } as React.ChangeEvent<HTMLInputElement>);
+    }
+  }, [userData]);
+
+
 
   const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
