@@ -485,22 +485,6 @@ const Header: React.FC = () => {
                 setActiveItems={setActiveItems}
               />
             )}
-            {isUserInfoDropdown && (
-              <div ref={userInfoDropdownRef}>
-                <UserInfoDropdown
-                  onMouseEnter={() => setHoveredCategory(hoveredCategory)}
-                  onMouseLeave={handleMouseLeave}
-                />
-              </div>
-            )}
-            {isSearchDropdown && (
-              <div ref={searchDropdownRef}>
-                <SearchDropDown
-                  onMouseEnter={() => setHoveredCategory(hoveredCategory)}
-                  onMouseLeave={handleMouseLeave}
-                />
-              </div>
-            )}
             <div className={styles.header_bottom_end}>
               <div className={styles.functional_icons}>
                 <div
@@ -605,7 +589,22 @@ const Header: React.FC = () => {
           </div>
         </div>
       </div>
-
+      {isUserInfoDropdown && (
+        <div ref={userInfoDropdownRef}>
+          <UserInfoDropdown
+            onMouseEnter={() => setHoveredCategory(hoveredCategory)}
+            onMouseLeave={handleMouseLeave}
+          />
+        </div>
+      )}
+      {isSearchDropdown && (
+        <div ref={searchDropdownRef}>
+          <SearchDropDown
+            onMouseEnter={() => setHoveredCategory(hoveredCategory)}
+            onMouseLeave={handleMouseLeave}
+          />
+        </div>
+      )}
       {isBasketOpen && (
         <BasketDrawer isOpen={isBasketOpen} setIsOpen={setIsBasketOpen} />
       )}

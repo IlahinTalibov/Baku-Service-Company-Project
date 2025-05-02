@@ -33,12 +33,16 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
       const response = await HeaderProductCategories.getSearchProduct(keyword); // keyword parametri ilə çağırılır
       console.log("API Cavabı:", response); // API cavabını tam olaraq yoxlayın
 
-      if (response.data && response.data.products && response.data.products.length > 0) {
+      if (
+        response.data &&
+        response.data.products &&
+        response.data.products.length > 0
+      ) {
         setSearchData(response.data.products);
         console.log("Məhsullar:", response.data.products); // Məhsulları konsola yazdırın
       } else {
         console.log("Məhsullar tapılmadı");
-        setSearchData([]); 
+        setSearchData([]);
       }
     } catch (error) {
       console.error("Xəta baş verdi:", error); // Xətanı daha yaxşı tapmaq üçün
@@ -48,9 +52,9 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
   };
 
   const searchHandler = (searchValue: string) => {
-    setSearchValue(searchValue);  // searchValue state-ni yenilə
-    if (searchValue === '') {
-      setSearchData([]);  // searchValue boş olduqda, nəticələri sıfırla
+    setSearchValue(searchValue); // searchValue state-ni yenilə
+    if (searchValue === "") {
+      setSearchData([]); // searchValue boş olduqda, nəticələri sıfırla
     } else {
       fetchData(searchValue); // Search value dəyişdikcə yeni məlumatı API-dən gətir
     }
@@ -58,7 +62,7 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
 
   // Komponentin yüklənməsi ilə bir dəfə çağırılacaq
   useEffect(() => {
-    setSearchData([]);  // İlk açılışda heç bir nəticə göstərilmesin
+    setSearchData([]); // İlk açılışda heç bir nəticə göstərilmesin
   }, []);
 
   return (
@@ -73,7 +77,7 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
             placeholder="Axtar"
             className={styles.searchInput}
             value={searchValue}
-            onChange={(e) => searchHandler(e.target.value)}  // searchValue dəyişəndə searchHandler çağırılır
+            onChange={(e) => searchHandler(e.target.value)} // searchValue dəyişəndə searchHandler çağırılır
           />
           {searchValue && (
             <img
@@ -81,7 +85,7 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
               src={Xicon}
               alt="X icon"
               onClick={() => {
-                setSearchValue('');
+                setSearchValue("");
                 setSearchData([]); // X ikona basıldığında nəticələri sıfırla
               }}
               style={{ cursor: "pointer" }}
@@ -101,12 +105,16 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
                   height={50}
                   width={50}
                 />
-                <p className={styles.loadingText}>Yüklənir...</p> {/* Loading mesajı */}
+                <p className={styles.loadingText}>Yüklənir...</p>{" "}
+                {/* Loading mesajı */}
               </div>
             ) : searchValue && searchData.length === 0 ? ( // Nəticə yoxdursa bu mesajı göstərəcək
-              <p className={styles.endSearchContendText}>Heç bir nəticə tapılmadı</p>
+              <p className={styles.endSearchContendText}>
+                Heç bir nəticə tapılmadı
+              </p>
             ) : (
-              searchData.length > 0 && searchData.map((product, index) => (
+              searchData.length > 0 &&
+              searchData.map((product, index) => (
                 <Link
                   to={`/productDetail/${product.id}`} // <-- Link əlavə olundu
                   key={index}
