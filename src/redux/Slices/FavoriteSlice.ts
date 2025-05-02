@@ -4,14 +4,14 @@ import HomeServices from "../../pages/home/homeService/HomeService";
 
 interface FavoriteState {
   favorites: any[];
-  favoritesCount: number;  // Favorites count-u əlavə etdik
+  favoritesCount: number; 
   loading: boolean;
   error: string | null;
 }
 
 const initialState: FavoriteState = {
   favorites: [],
-  favoritesCount: 0,  // Başlanğıcda favorites count sıfırdır
+  favoritesCount: 0,  
   loading: false,
   error: null,
 };
@@ -29,13 +29,11 @@ const favoriteSlice = createSlice({
   initialState,
   reducers: {
     removeFavorite: (state, action) => {
-      // Sevimli məhsulu silirik və favorites count-u yeniləyirik
       const productId = action.payload;
       state.favorites = state.favorites.filter(item => item.id !== productId);
       state.favoritesCount = state.favorites.length;  // Yeni count
     },
     clearFavorites: (state) => {
-      // Sevimliləri tamamilə silirik və count-u sıfırlayırıq
       state.favorites = [];
       state.favoritesCount = 0;
     },
@@ -60,6 +58,6 @@ const favoriteSlice = createSlice({
 
 export const { removeFavorite, clearFavorites } = favoriteSlice.actions;
 export const selectFavorites = (state: RootState) => state.favorites.favorites;
-export const selectFavoritesCount = (state: RootState) => state.favorites.favoritesCount;  // count-u seçirik
+export const selectFavoritesCount = (state: RootState) => state.favorites.favoritesCount;
 
 export default favoriteSlice.reducer;

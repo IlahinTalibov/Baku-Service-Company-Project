@@ -13,12 +13,13 @@ import { fetchBasketData } from "../../../redux/Slices/BasketSlice";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import { Link } from "react-router-dom";  // Add Link for routing
 import EmptyData from "../../emptyData/emptyData";
-// import EmptyData from "../../EmptyData"; // Import EmptyData component
+import { clearFavorites, removeFavorite } from "../../../redux/Slices/FavoriteSlice";
 
 const FavoritesComponent = () => {
   const [loading, setLoading] = useState(false);
   const [favorites, setFavorites] = useState<any[]>([]);
   const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({});
+  const [favoritesCount, setFavoritesCount] = useState(0); // New state for the count
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
@@ -29,10 +30,12 @@ const FavoritesComponent = () => {
 
         if (response.status) {
           setFavorites(response.data);
+          setFavoritesCount(response.data.length); // Update count after fetching favorites
         }
       } catch (error) {
         console.error("Məhsul gəlmədi", error);
         setFavorites([]);
+        setFavoritesCount(0); // Set count to 0 if there's an error
       } finally {
         setLoading(false);
       }
@@ -41,15 +44,14 @@ const FavoritesComponent = () => {
     fetchFavorites();
   }, []);
 
+
   const handleRemoveFromFavorites = async (productId: number) => {
     setLoading(true);
     try {
       const response = await HomeServices.removeFromWishlist(productId);
 
       if (response.status === true) {
-        setFavorites((prevFavorites) =>
-          prevFavorites.filter((item: any) => item.id !== productId)
-        );
+        dispatch(removeFavorite(productId));  // Dispatch action to update favorites count
       }
     } catch (error) {
       console.error("Xəta baş verdi:", error);
@@ -61,9 +63,11 @@ const FavoritesComponent = () => {
   const handleClearFavorites = async () => {
     try {
       const res = await HomeServices.clearWishlist();
-      setFavorites([]);
+      dispatch(clearFavorites());  // Dispatch action to clear the Redux favorites
+      setFavorites([]);            // Clear the local state as well
+      setFavoritesCount(0);        // Reset the count in the local state
     } catch (error) {
-      console.error("Tüm favoriler silinirken xəta oluştu:", error);
+      console.error('Tüm favoriler silinirken xəta oluştu:', error);
     }
   };
 
@@ -168,7 +172,7 @@ const FavoritesComponent = () => {
           </div>
         </>
       ) : (
-        <EmptyData  title="Sevimlilərinizdə məhsul yoxdur" /> // Empty data message if favorites is empty
+        <EmptyData title="Sevimlilərinizdə məhsul yoxdur" />
       )}
     </div>
   );

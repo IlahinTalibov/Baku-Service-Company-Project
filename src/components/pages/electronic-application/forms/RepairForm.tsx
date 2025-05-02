@@ -202,7 +202,7 @@ export default function RepairForm({
           name="subcategory_id"
           options={servicesOrder.map((service) => ({
             value: service.id,
-            label: service.name || "Ad yoxdur", // əgər 'name' yoxdursa, "Ad yoxdur" göstər
+            label: service.name || "Ad yoxdur", 
           }))}
           value={formValues.subcategory_id}
           onChange={(value) =>

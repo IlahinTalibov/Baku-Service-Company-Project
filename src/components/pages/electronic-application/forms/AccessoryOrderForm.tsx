@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import style from "../ElectronicApplication.module.scss";
 import InputComponent from "../../../input/InputComponent";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import SelectComponent from "../../../select/SelectComponent";
 import { ServicesProvider } from "../../services/ServicrsProvider/ServicesProvider";
 import { Modal } from "antd"; // Ant Design Modal'ı import et
+import SelectedServices from "../../services/ServicesServices/ServicesServis";
 
 const options = [
   { value: "1", label: "Texnikanın quraşdırılması" },
@@ -156,8 +157,22 @@ export default function AccessoryOrderForm({
       onOk() { },
     });
   };
+  const [servicesOrder, setServicesOrder] = useState<{ id: number; name?: string }[]>([]);
 
+  const fetchData = async () => {
+    try {
+      const res = await SelectedServices.ServicesOrder();
+      // setServicesOrder(res);
+      // console.log(res.data)
+      setServicesOrder(res.data)
 
+    } catch (error) {
+      // console.log(error)
+    }
+  };
+  useEffect(() => {
+    fetchData();
+  }, []);
 
 
   return (
@@ -208,17 +223,20 @@ export default function AccessoryOrderForm({
       </div>
 
       <div className={style.display_flex}>
-        {/* <SelectComponent
-          label="Xidmət növü"
-          name="service_type"
-          options={options}
-          value={formValues.service_type}
+        <SelectComponent
+          label="Cihazın növü"
+          name="category_id"
+          options={servicesOrder.map((service) => ({
+            value: service.id,
+            label: service.name || "Ad yoxdur",
+          }))}
+          value={formValues.category_id}
           onChange={(value) =>
-            handleSelectChange({ name: "service_type", value })
+            handleSelectChange({ name: "category_id", value })
           }
           placeholder="Seçin"
-          error={errors.service_type}
-        /> */}
+          error={errors.category_id}
+        />
 
         <InputComponent
           label="Cihazın modeli"

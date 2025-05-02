@@ -58,7 +58,8 @@ export default function ProductDetailComponent() {
     updated_by: 2,
     warehouse_id: 1,
     weight: "",
-    is_new: 0
+    is_new: 0,
+    wishlist_status: true
   });
   const [productDetail, setProductDetail] = useState<IProductInfo[]>([
     {
@@ -91,16 +92,12 @@ export default function ProductDetailComponent() {
         quantity: 1,
       });
       dispatch(fetchBasketData());
-      // console.log(response, "Basket add");
     } catch (error) {
       if (error instanceof AxiosError) {
-        // showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
         showErrorModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
 
       } else {
-        // alert("Bir hata oluştu.");
       }
-      // console.log("Basket add zamanı xəta baş verdi:", error);
     } finally {
       setLoadingBasketAdd(false);
     }
@@ -114,7 +111,6 @@ export default function ProductDetailComponent() {
       const response = await HomeServices.addProductToWishlist({
         product_id: id,
       });
-      // console.log(response);
       if (response.status) {
         setWishlistStatusState(response.add_type);
         dispatch(fetchFavorites());
@@ -123,12 +119,9 @@ export default function ProductDetailComponent() {
       }
     } catch (error) {
       if (error instanceof AxiosError) {
-        // showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
         showErrorModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
       } else {
-        // showErrorModal("Bir hata oluştu.");
       }
-      // console.log("Wishlist zamanı xəta baş verdi:", error);
     } finally {
       setLoadingWishlist(false);
     }
@@ -189,8 +182,8 @@ export default function ProductDetailComponent() {
   // }
 
   const showErrorModalForlogin = (message: string) => {
-    Modal.error({
-      title: "Xəta",
+    Modal.warning({
+      title: "Məlumat",
       content: (
         <div className={style.ModalErrorLogout}>
           <p>{message}</p>
@@ -289,7 +282,13 @@ export default function ProductDetailComponent() {
             <div className={style.colors}>
               {productColor.map((item) => (
                 item.color_code && item.name ? (
-                  <div key={item.color_id} className={style.color_container}>
+                  <div
+                    key={item.color_id}
+                    className={style.color_container}
+                    style={{
+                      border: item.name.toLowerCase() === "ag" ? "1px solid gray" : "none", // Add border for "Ag"
+                    }}
+                  >
                     <p>{item.name}</p>
                     <button
                       onClick={() => fetchProductData(String(item.product_id))}
@@ -301,6 +300,7 @@ export default function ProductDetailComponent() {
             </div>
           </div>
         )}
+
 
 
 
@@ -348,7 +348,7 @@ export default function ProductDetailComponent() {
           <div className={style.actions_div}>
             <button
               className={style.heart_btn}
-              style={{ background: wishlistStatusState ? "#DE3D31 " : "#f6f5f3" }}
+              style={{ background: product.wishlist_status ? "#DE3D31" : "transparent" }} // Red when in wishlist, transparent otherwise
               onClick={(e) => handleAddToWishlist(Number(productId), e)}
             >
               {loadingWishlist ? (
@@ -360,13 +360,15 @@ export default function ProductDetailComponent() {
                     width={"50%"}
                   />
                 </div>
-              ) : wishlistStatusState ? (
+              ) : product.wishlist_status ? (
                 <img src={HeartIconLight} alt="Heart Icon" />
               ) : (
                 <img src={HeartIcon} alt="Heart Icon" />
               )}
-              {/* <img src={basketIcon} className={style.basket_icon} /> */}
             </button>
+
+
+
 
             {/* <button className={style.share_btn}>
               <img src={share_icon} />
