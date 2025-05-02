@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from "react";
 import styles from "./passwordRecovery.module.scss";
-import { setChangePassword, setIsForgetPassword, setIsLogin, setIsRecoveryPassword } from "../../redux/Slices/userSlice";
+import {
+  setChangePassword,
+  setIsForgetPassword,
+  setIsLogin,
+  setIsOtpVerified,
+  setIsRecoveryPassword,
+  setIsRegister,
+} from "../../redux/Slices/userSlice";
 import BackIcon from "../../assets/images/login/backIcon.png";
 import Logo from "../../assets/images/login/LogoLogin.png";
 import CloseIcon from "../../assets/images/login/CloseButton.png";
@@ -11,7 +18,7 @@ import Button from "../shared/Button/MainButton";
 import { verifyOtp } from "../../api/authApi";
 
 interface propsTypes {
-  email?: string
+  email?: string;
 }
 const PasswordRecovery: React.FC<propsTypes> = () => {
   const dispatch = useDispatch();
@@ -21,13 +28,15 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
   const [error, setError] = useState<string>("");
   const email = useSelector((state: any) => state.user.ForgetPasswordEmail);
 
-  console.log("email", email)
+  console.log("email", email);
 
   const handleChange = (otp: string) => setOtp(Number(otp));
 
   const LoginClose = () => {
     dispatch(setIsForgetPassword(false));
     dispatch(setIsRecoveryPassword(false));
+    dispatch(setIsRegister(false));
+    dispatch(setIsOtpVerified(false));
     dispatch(setIsLogin(true));
   };
 
@@ -39,7 +48,7 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
   const handleVerifyOtp = async () => {
     setLoading(true);
 
-    setError(""); 
+    setError("");
 
     if (!email || email.trim() === "") {
       setError("Zəhmət olmasa, email daxil edin!");
@@ -60,12 +69,14 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
       dispatch(setIsRecoveryPassword(false));
       dispatch(setIsForgetPassword(false));
       dispatch(setIsLogin(false));
-      dispatch(setChangePassword(true))
-
+      dispatch(setChangePassword(true));
     } catch (error: any) {
       console.error("OTP təsdiq edilərkən xəta:", error);
       // Assuming the error response has a message property
-      setError(error.response?.data?.message || "Xəta baş verdi, zəhmət olmasa yenidən cəhd edin");
+      setError(
+        error.response?.data?.message ||
+          "Xəta baş verdi, zəhmət olmasa yenidən cəhd edin"
+      );
     } finally {
       setLoading(false);
     }

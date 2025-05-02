@@ -291,6 +291,9 @@
           color: #fff;
           display: flex;
           justify-content: center;
+          &:disabled{
+            background: #3984f495;
+          }
         }
       }
     }

@@ -5,7 +5,9 @@ import {
   setForgetPaswordEmail,
   setIsForgetPassword,
   setIsLogin,
+  setIsOtpVerified,
   setIsRecoveryPassword,
+  setIsRegister,
 } from "../../redux/Slices/userSlice";
 import BackIcon from "../../assets/images/login/backIcon.png";
 import Logo from "../../assets/images/login/LogoLogin.png";
@@ -49,12 +51,15 @@ const ForgetPassword = () => {
 
   const LoginClose = () => {
     dispatch(setIsForgetPassword(false));
+    dispatch(setIsRecoveryPassword(false));
+    dispatch(setIsRegister(false));
+    dispatch(setIsOtpVerified(false));
     dispatch(setIsLogin(true));
   };
 
   const ForgetPasswordNavigation = () => {
     dispatch(setIsForgetPassword(false));
-    dispatch(setChangePassword(true));
+    dispatch(setIsLogin(true));
   };
 
   const GoToRecoveryPassword = async () => {

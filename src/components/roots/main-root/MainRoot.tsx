@@ -1,19 +1,18 @@
 import { Outlet } from "react-router-dom";
 import Header from "../../../layouts/Header/Header";
 import Footer from "../../../layouts/Footer/Footer";
-import ScrollToTopOnPageChange from "../../ScrollToTopOnPageChange";
+import ScrollToTop from "../../ScrollToTopOnPageChange";
 
-const MainRoot = (): JSX.Element => {  // ReactNode əvəzinə JSX.Element istifadə edin
+const MainRoot = (): JSX.Element => {
   return (
-    <div>
-      <ScrollToTopOnPageChange />
+    <>
+      <ScrollToTop />
       <Header />
       <main>
-
-      <Outlet />
+        <Outlet />
       </main>
       <Footer />
-    </div>
+    </>
   );
 };
 

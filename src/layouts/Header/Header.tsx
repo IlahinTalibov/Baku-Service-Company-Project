@@ -131,7 +131,7 @@ const Header: React.FC = () => {
   //   setIsDropdownOpen(false);
   // };
   const dispatch_ = useAppDispatch();
-
+  const token = localStorage.getItem("BscToken");
   useEffect(() => {
     dispatch_(getTranslations());
   }, [dispatch_]);
@@ -567,7 +567,7 @@ const Header: React.FC = () => {
                   </a>
                 </div>
               </div>
-              {isUser ? (
+              {token ? (
                 <div className={styles.functional_icons}>
                   <div
                     className={styles.icon_box}

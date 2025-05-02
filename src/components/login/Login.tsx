@@ -76,7 +76,6 @@ const Login = () => {
   };
 
   const login = async () => {
-    // Clear previous errors
     setErrorMessages({
       email: "",
       password: "",
@@ -86,42 +85,35 @@ const Login = () => {
     setLoading(true);
     try {
       const res = await LoginService.login(formValues);
-
       if (res.status) {
         localStorage.setItem("BscToken", res.token);
         dispatch(setIsUser(true));
         navigate("/");
       } else if (res.message) {
-        // Backend tərəfindən gələn mesajı inputun altında göstəririk
         setErrorMessages((prev) => ({
           ...prev,
-          general: res.message,  // Ümumi mesajı yalnız selectin altında göstərəcəyik
+          general: res.message, 
         }));
       }
     } catch (err) {
       if (err instanceof AxiosError) {
         const errorData = err.response?.data;
-
-        // Backenddən gələn xətaları form sahələrində göstərmək
         if (errorData?.errors) {
           setErrorMessages({
             email: errorData.errors.email ? errorData.errors.email[0] : "",
             password: errorData.errors.password
               ? errorData.errors.password[0]
               : "",
-            general: "",  // Ümumi xəta mesajını sıfırlayırıq
+            general: "", 
           });
         }
-        // Yalnızca ümumi mesaj varsa, səhv mesajını göstərəcəyik
         else if (errorData?.message) {
           setErrorMessages({
-            email: errorData.message.includes("email")
-              ? errorData.message
-              : "",
+            email: errorData.message.includes("email") ? errorData.message : "",
             password: errorData.message.includes("password")
               ? errorData.message
               : "",
-            general: errorData.message,  // Ümumi səhv mesajını buraya veririk
+            general: errorData.message, 
           });
         }
       } else {
@@ -167,7 +159,7 @@ const Login = () => {
               placeholder="Email"
               value={formValues.email}
               onChange={handleInputChange}
-              error={errorMessages.email}  // Error mesajını yalnız inputun altında göstərəcəyik
+              error={errorMessages.email} 
             />
 
             <InputComponent
@@ -180,7 +172,7 @@ const Login = () => {
               toggleShowPassword={() => setIsShowPassword(!isShowPassword)}
               value={formValues.password}
               onChange={handleInputChange}
-              error={errorMessages.password}  // Error mesajını yalnız inputun altında göstərəcəyik
+              error={errorMessages.password} 
             />
 
             <div className={styles.checkBoxContainer}>
@@ -202,8 +194,6 @@ const Login = () => {
                 Şifrəni unutdunmu?
               </p>
             </div>
-
-            {/* Error mesajlarını yalnız selectin altında göstəririk */}
             {errorMessages.general && (
               <div className={styles.errorMessages}>
                 <p>{errorMessages.general}</p>

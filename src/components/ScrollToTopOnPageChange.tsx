@@ -1,20 +1,24 @@
+// ScrollToTop.tsx
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-function ScrollToTopOnPageChange() {
-  const { pathname } = useLocation();
+const ScrollToTop = () => {
+  const location = useLocation();
 
   useEffect(() => {
-    // Daha etibarlı versiya:
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       window.scrollTo({
         top: 0,
-        behavior: "smooth"
+        behavior: "auto", 
       });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
     }, 0);
-  }, [pathname]);
+
+    return () => clearTimeout(timer);
+  }, [location.pathname]);
 
   return null;
-}
+};
 
-export default ScrollToTopOnPageChange;
+export default ScrollToTop;

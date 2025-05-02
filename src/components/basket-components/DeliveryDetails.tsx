@@ -19,7 +19,6 @@ interface DeliveryDetailsProps {
   setAddressDetails: (details: any) => void;
 }
 
-
 const DeliveryDetails = ({
   deliveryOption,
   setDeliveryOption,
@@ -38,11 +37,11 @@ const DeliveryDetails = ({
     phone: "",
   });
 
-  const dispatch = useDispatch<AppDispatch>();  // `AppDispatch` tipini əlavə edirik
+  const dispatch = useDispatch<AppDispatch>(); // `AppDispatch` tipini əlavə edirik
   const userData = useSelector((state: RootState) => state.user.userData);
 
   useEffect(() => {
-    dispatch(fetchUserData());  // `fetchUserData` action-u ilə məlumatları çəkmək
+    dispatch(fetchUserData()); // `fetchUserData` action-u ilə məlumatları çəkmək
   }, [dispatch]);
 
   useEffect(() => {
@@ -51,14 +50,16 @@ const DeliveryDetails = ({
 
   useEffect(() => {
     if (userData) {
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
         name: `${userData.name || ""} ${userData.surname || ""}`.trim(),
         phone: userData.number || "",
-        finCode: userData.fin || "" 
+        finCode: userData.fin || "",
       }));
     }
   }, [userData]);
+
+  console.log(userData);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -74,13 +75,14 @@ const DeliveryDetails = ({
   };
   const validateForm = () => {
     const errMsg = "Bu xananı doldurmaq tələb olunur";
-    const finCodeRegex = /^\d{7}$/; // yalnız 7 rəqəm
-
+    const finCodeRegex = /^[a-zA-Z]{7}$/;
     const errors = {
       name: formData.name.trim() ? "" : errMsg,
       finCode:
-        formData.finCode && !finCodeRegex.test(formData.finCode)
-          ? "Fin kod 7 rəqəmdən ibarət olmalıdır"
+        formData.finCode && formData.finCode.length > 0
+          ? !finCodeRegex.test(formData.finCode)
+            ? "Fin kod yalnız hərflərdən ibarət olmalıdır (7 simvol)"
+            : ""
           : "",
       address: formData.address.trim() ? "" : errMsg,
       phone: formData.phone.trim() ? "" : errMsg,
@@ -90,6 +92,19 @@ const DeliveryDetails = ({
 
     return !Object.values(errors).some((error) => error);
   };
+
+  useEffect(() => {
+    if (userData) {
+      setFormData((prev) => ({
+        ...prev,
+        name:
+          prev.name ||
+          `${userData.name || ""} ${userData.surname || ""}`.trim(),
+        phone: prev.phone || userData.number || "",
+        finCode: prev.finCode || userData.fin || "",
+      }));
+    }
+  }, [userData]);
 
   const handleSubmit = (e: any) => {
     e.preventDefault();

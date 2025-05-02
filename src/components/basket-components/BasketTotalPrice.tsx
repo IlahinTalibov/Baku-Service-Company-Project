@@ -135,12 +135,13 @@ export default function BasketTotalPrice({
             {errorMessage}
           </p>
 
-          <div
+          <button
+            disabled={!isAggreementTrue}
             className={style.complete_order_btn}
             onClick={handleCompleteOrder}
           >
             <span>Sifarişi tamamla</span>
-          </div>
+          </button>
         </div>
       </div>
     </div>
