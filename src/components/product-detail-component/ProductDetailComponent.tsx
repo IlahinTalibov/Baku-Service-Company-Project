@@ -286,10 +286,11 @@ export default function ProductDetailComponent() {
                     key={item.color_id}
                     className={style.color_container}
                     style={{
-                      border: item.name.toLowerCase() === "ag" ? "1px solid gray" : "none", // Add border for "Ag"
+                      borderRadius: "10px",
+                      border: item.name.toLowerCase() === "ağ" ? "1px solid gray" : "none", // Add border for "Ag"
                     }}
                   >
-                    <p>{item.name}</p>
+                    {/* <p>{item.name}</p> */}
                     <button
                       onClick={() => fetchProductData(String(item.product_id))}
                       style={{ backgroundColor: item.color_code }}
@@ -346,9 +347,9 @@ export default function ProductDetailComponent() {
             )}
           </div>
           <div className={style.actions_div}>
+            {/* // Dəyişiklik 1: Button stilində */}
             <button
               className={style.heart_btn}
-              style={{ background: product.wishlist_status ? "#DE3D31" : "#fff" }} 
               onClick={(e) => handleAddToWishlist(Number(productId), e)}
             >
               {loadingWishlist ? (
@@ -360,7 +361,7 @@ export default function ProductDetailComponent() {
                     width={"50%"}
                   />
                 </div>
-              ) : product.wishlist_status ? (
+              ) : wishlistStatusState ? ( // Burada da wishlistStatusState istifadə edirik
                 <img src={HeartIconLight} alt="Heart Icon" />
               ) : (
                 <img src={HeartIcon} alt="Heart Icon" />

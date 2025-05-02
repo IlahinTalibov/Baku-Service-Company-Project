@@ -8,7 +8,10 @@ const MainRoot = (): JSX.Element => {  // ReactNode əvəzinə JSX.Element istif
     <div>
       <ScrollToTopOnPageChange />
       <Header />
+      <main>
+
       <Outlet />
+      </main>
       <Footer />
     </div>
   );

@@ -11,7 +11,27 @@ const InfoAccordion: React.FC<InfoAccordionProps> = ({ data }) => {
   const onChange = (key: string | string[]) => {
     console.log(key);
   };
+    // {
+    //   key: "2",
+    //   label: (
+    //     <div className={style.collapse_header_text_container}>
+    //       <p>Çatdırılma şərtləri</p>
+    //       <span>Xüsusiyyətləri görmək üçün kilikləyin</span>
+    //     </div>
+    //   ),
 
+    //   children: (
+    //     <div className={style.open_collapse}>
+    //       {[...Array(3)].map((_, index) => (
+    //         <div className={style.collapse_content} key={index}>
+    //           <p>Zəmanət</p>
+    //           <span>2 il</span>
+    //         </div>
+    //       ))}
+    //     </div>
+    //   ),
+    // },
+  ];
   // const items: CollapseProps["items"] = [
   //   {
   //     key: "1",

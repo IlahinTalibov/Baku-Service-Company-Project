@@ -1,5 +1,35 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
+import ProfileServices from '../../components/pages/account-info/profileService/ProfileService';
 
+// ProfileData tipi
+interface ProfileData {
+  name: string;
+  surname: string;
+  email: string;
+  number: string;
+  address: string;
+  fin: string;
+  new_password: string;
+  confirm_password: string;
+  number_prefix: string;
+  password: string;
+}
+
+// UserData tipi
+interface UserData {
+  name: string;
+  surname: string;
+  email: string;
+  number: string;
+  number_prefix: string;
+  fin: string;
+  address: string;
+  password: string;
+  new_password: string;
+  confirm_password: string;
+}
+
+// UserState tipi
 interface UserState {
   isUser: boolean;
   isLogin: boolean;
@@ -7,10 +37,12 @@ interface UserState {
   isForgetPassword: boolean;
   isRecoveryPassword: boolean;
   isOtpVerified: boolean;
-  isModalMessage: boolean,
+  isModalMessage: boolean;
   ForgetPasswordEmail: string;
   isChangePassword: boolean;
-
+  userData: UserData | null;
+  loading: boolean;
+  error: string | null;
 }
 
 const initialState: UserState = {
@@ -22,10 +54,24 @@ const initialState: UserState = {
   isOtpVerified: false,
   isModalMessage: false,
   ForgetPasswordEmail: "",
-  isChangePassword: false
-
-
+  isChangePassword: false,
+  userData: null,
+  loading: false,
+  error: null,
 };
+
+// fetchUserData asinxron action-u
+export const fetchUserData = createAsyncThunk(
+  'user/fetchUserData',
+  async (_, thunkAPI) => {
+    try {
+      const response = await ProfileServices.ProfileData();  // İstifadəçi məlumatlarını alırıq
+      return response;  // Müvəffəqiyyətli cavab olaraq bu məlumatı geri qaytarırıq
+    } catch (error: any) {
+      return thunkAPI.rejectWithValue('Məlumat alınmadı');  // Xəta baş verərsə, xətanı qaytarırıq
+    }
+  }
+);
 
 const userSlice = createSlice({
   name: 'user',
@@ -58,9 +104,48 @@ const userSlice = createSlice({
     setChangePassword(state, action: PayloadAction<boolean>) {
       state.isChangePassword = action.payload;
     },
-
+    setUserData(state, action: PayloadAction<UserData>) {
+      state.userData = action.payload;
+    },
+    updateUserData(state, action: PayloadAction<Partial<UserData>>) {
+      if (state.userData) {
+        state.userData = { ...state.userData, ...action.payload };
+      }
+    },
+    clearUserData(state) {
+      state.userData = null;
+    }
   },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchUserData.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchUserData.fulfilled, (state, action) => {
+        state.loading = false;
+        state.userData = action.payload;  // Burada `userData` redux store-a əlavə olunur
+      })
+      .addCase(fetchUserData.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload as string;  // Xəta baş verərsə, xətanı saxlayırıq
+      });
+  }
 });
 
-export const { setIsUser, setIsRegister, setIsLogin, setIsForgetPassword, setIsRecoveryPassword, setIsOtpVerified, setIsMessage, setForgetPaswordEmail, setChangePassword } = userSlice.actions;
+export const {
+  setIsUser,
+  setIsRegister,
+  setIsLogin,
+  setIsForgetPassword,
+  setIsRecoveryPassword,
+  setIsOtpVerified,
+  setIsMessage,
+  setForgetPaswordEmail,
+  setChangePassword,
+  setUserData,
+  updateUserData,
+  clearUserData
+} = userSlice.actions;
+
 export default userSlice.reducer;

@@ -5,7 +5,13 @@ function ScrollToTopOnPageChange() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // Daha etibarlı versiya:
+    setTimeout(() => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }, 0);
   }, [pathname]);
 
   return null;
