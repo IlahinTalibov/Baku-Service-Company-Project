@@ -68,11 +68,12 @@ export default function BasketTotalPrice({
       fin_code: deliveryDetails.finCode || "",
       number_prefix: deliveryDetails.countryCode || "+994",
       number: deliveryDetails.phone || "",
-      filial_id: deliveryOption === "branch" ? selectedBranch.id : 1,
+      address: deliveryDetails.address || "",
+      filial_id: deliveryOption === "branch" ? selectedBranch.id : null,
       products: products,
       isAggreementTrue: isAggreementTrue,
     };
-    console.log(orderData);
+    console.log(deliveryDetails.address);
     if (isAggreementTrue || deliveryOption) {
       navigate("/completeOrder", { state: orderData });
     }
@@ -113,9 +114,7 @@ export default function BasketTotalPrice({
             style={{ backgroundColor: "#aee9b1" }}
           >
             <p>{discountedPrice !== 0 ? "Yekun məbləğ" : "Cəmi"}</p>
-            <span>
-              {totalDiscount === 0 ? totalPrice : totalDiscount} azn
-            </span>
+            <span>{totalDiscount === 0 ? totalPrice : totalDiscount} azn</span>
           </div>
         </div>
 

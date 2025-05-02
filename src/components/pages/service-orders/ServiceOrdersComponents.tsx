@@ -6,6 +6,7 @@ import LoadingComponent from "../../LodingComponent/LoadingComponent";
 const columns = [
   { key: "order_code", label: "Sifariş kodu" },
   { key: "date", label: "Tarix" },
+  { key: "address", label: "Ünvan" },
   { key: "status", label: "Status" },
   { key: "edit", label: "Düzəliş et" },
 ];
@@ -18,6 +19,7 @@ type Status = {
 
 type Filial = {
   created_at: string;
+  name: string;
 };
 
 type Order = {
@@ -26,9 +28,11 @@ type Order = {
   total_price: string;
   full_name: string;
   fin_code: string;
+  status_history: [];
   total_quantity: number;
   created_at: string;
   status: Status;
+  address: string;
   filial: Filial;
   quantity: number;
 };

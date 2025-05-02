@@ -350,17 +350,14 @@ export default function ProductDetailComponent() {
             {/* // Dəyişiklik 1: Button stilində */}
             <button
               className={style.heart_btn}
-              style={{
-                background: wishlistStatusState ? "#DE3D31" : "white", // Burada wishlistStatusState istifadə edirik
-                border: wishlistStatusState ? "none" : "1px solid #D9D9D9" // Əgər favoridədirsə border olmasın
-              }}
+              style={{ background: product.wishlist_status ? "#DE3D31" : "#fff" }} 
               onClick={(e) => handleAddToWishlist(Number(productId), e)}
             >
               {loadingWishlist ? (
                 <div className={style.loadingHeartIcon}>
                   <ReactLoading
                     type={"spin"}
-                    color={"#fff"}
+                    color={product.wishlist_status ? "#DE3D31" : "#fff" }
                     height={"50%"}
                     width={"50%"}
                   />

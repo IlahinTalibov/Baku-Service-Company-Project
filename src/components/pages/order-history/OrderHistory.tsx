@@ -8,6 +8,7 @@ const columns = [
   { key: "date", label: "Tarix" },
   { key: "price", label: "Qiymət" },
   { key: "quantity", label: "Ədəd" },
+  { key: "address", label: "Ünvan" },
   { key: "status", label: "Status" },
   { key: "edit", label: "Düzəliş et" },
 ];
@@ -18,18 +19,26 @@ type Status = {
   color_code: string;
 };
 
+
+type Filial = {
+  created_at: string;
+  name: string;
+};
+
 type Order = {
   id: number;
   order_code: string;
   total_price: string;
   full_name: string;
   fin_code: string;
+  status_history: [];
   total_quantity: number;
   created_at: string;
   status: Status;
+  address: string;
+  filial: Filial;
   quantity: number;
 };
-
 export default function OrderHistory() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [statusFilters, setStatusFilters] = useState<Status[]>([]);

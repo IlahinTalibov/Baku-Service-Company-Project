@@ -87,7 +87,7 @@ const Header: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isSearchDropdown, setIsSearchDropdown] = useState(false);
   const [path, setPath] = useState<string>("");
-  const isUser = useSelector((state: RootState) => state.user.isUser);
+  const isUser = useSelector((state: RootState) => state.user);
   const [mobileNavbar, setMobileNavbar] = useState(false);
   const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
   const [isBasketOpen, setIsBasketOpen] = useState(false);
@@ -110,7 +110,9 @@ const Header: React.FC = () => {
     (state: RootState) => state.favorites.favorites
   );
   // Header.tsx
-  const favoritesCount = useSelector((state: RootState) => state.favorites.favoritesCount);
+  const favoritesCount = useSelector(
+    (state: RootState) => state.favorites.favoritesCount
+  );
 
   // Debug üçün:
   useEffect(() => {
@@ -395,18 +397,20 @@ const Header: React.FC = () => {
             </div>
             <div
               ref={navbarRef}
-              className={`${mobileNavbar
+              className={`${
+                mobileNavbar
                   ? `${styles.navbar} ${styles.open} `
                   : styles.navbar
-                }`}
+              }`}
             >
               <ul className={styles.navlink_lists}>
                 <li className={styles.nav_list}>
                   <NavLink
                     className={({ isActive }) =>
-                      `${styles.link} ${isActive || location.pathname.startsWith("/products")
-                        ? styles.active
-                        : ""
+                      `${styles.link} ${
+                        isActive || location.pathname.startsWith("/products")
+                          ? styles.active
+                          : ""
                       }`
                     }
                     to="/products"
@@ -431,9 +435,10 @@ const Header: React.FC = () => {
                 <li className={styles.nav_list}>
                   <NavLink
                     className={({ isActive }) =>
-                      `${styles.link} ${isActive || location.pathname.startsWith("/services")
-                        ? styles.active
-                        : ""
+                      `${styles.link} ${
+                        isActive || location.pathname.startsWith("/services")
+                          ? styles.active
+                          : ""
                       }`
                     }
                     to="/services"
