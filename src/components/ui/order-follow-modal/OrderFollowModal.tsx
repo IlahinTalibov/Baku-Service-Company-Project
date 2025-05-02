@@ -48,6 +48,7 @@ export default function OrderFollowModal({
     } catch (error) {
       console.error("Sifarişi ləğv etmək alınmadı", error);
     }
+    // navigate("/cancelOrder");
   };
 
   return (

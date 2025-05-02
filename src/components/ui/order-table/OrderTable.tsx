@@ -176,21 +176,24 @@ export default function OrderTable({
                       </div>
                     </div>
                     <div className={style.display_flex}>
-                      <div className={style.order_card_column_item}>
-                        <img src={quantity_icon} alt="" />
-                        <div>
-                          <span>Ədəd</span>
-                          <p>{item.total_quantity}</p>
+                      {item.total_quantity && (
+                        <div className={style.order_card_column_item}>
+                          <img src={quantity_icon} alt="" />
+                          <div>
+                            <span>Ədəd</span>
+                            <p>{item.total_quantity}</p>
+                          </div>
                         </div>
-                      </div>
-
-                      <div className={style.order_card_column_item}>
-                        <img src={price_icon} alt="" />
-                        <div>
-                          <span>Qiymət</span>
-                          <p>{item.total_price}</p>
+                      )}
+                      {item.total_price && (
+                        <div className={style.order_card_column_item}>
+                          <img src={price_icon} alt="" />
+                          <div>
+                            <span>Qiymət</span>
+                            <p>{item.total_price}</p>
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
 
                     <div className={style.display_flex}>

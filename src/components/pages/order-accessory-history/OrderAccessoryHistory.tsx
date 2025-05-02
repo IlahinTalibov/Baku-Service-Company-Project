@@ -6,8 +6,6 @@ import LoadingComponent from "../../LodingComponent/LoadingComponent";
 const columns = [
   { key: "order_code", label: "Sifariş kodu" },
   { key: "date", label: "Tarix" },
-  { key: "price", label: "Qiymət" },
-  { key: "quantity", label: "Ədəd" },
   { key: "status", label: "Status" },
   { key: "edit", label: "Düzəliş et" },
 ];
