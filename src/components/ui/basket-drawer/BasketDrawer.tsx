@@ -122,7 +122,7 @@ export default function BasketDrawer({
         });
       } catch (err: any) {
         console.error("Total basket error:", err);
-      } 
+      }
     };
     TotalItem();
   }, [basketItems]);
@@ -238,15 +238,17 @@ export default function BasketDrawer({
               {total.total_discount_price !== 0 && (
                 <div className={styles.discount}>
                   <span>Endirim: </span>
-                  <p>-{total.total_discount_price} AZN</p>
+                  <p>-{total.discounted_price} AZN</p>
                 </div>
               )}
               <div className={styles.total_discount}>
-                <span>Yekun məbləğ:</span>
+                <span>
+                  {total.total_discount_price === 0 ? "Cəmi:" : "Yekun məbləğ:"}
+                </span>
                 <p style={{ color: "#2767E9" }}>
-                  {total.discounted_price === 0
+                  {total.total_discount_price === 0
                     ? total.total_price
-                    : total.discounted_price}{" "}
+                    : total.total_discount_price}{" "}
                   AZN
                 </p>
               </div>

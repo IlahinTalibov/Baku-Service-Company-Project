@@ -87,7 +87,7 @@ export default function BasketTotalPrice({
           {totalDiscount > 0 && (
             <div className={style.discount_blue_cont}>
               <p>Endirim</p>
-              <p>-{totalDiscount} azn</p>
+              <p>-{discountedPrice} azn</p>
             </div>
           )}
           {discountCode && (
@@ -114,7 +114,7 @@ export default function BasketTotalPrice({
           >
             <p>{discountedPrice !== 0 ? "Yekun məbləğ" : "Cəmi"}</p>
             <span>
-              {discountedPrice === 0 ? totalPrice : discountedPrice} azn
+              {totalDiscount === 0 ? totalPrice : totalDiscount} azn
             </span>
           </div>
         </div>

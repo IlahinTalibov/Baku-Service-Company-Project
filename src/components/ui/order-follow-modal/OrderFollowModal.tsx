@@ -27,12 +27,14 @@ interface OrderFollowModalProps {
   statusDetail: { status: number; id: number; fin: string; order_code: string };
   setIsModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
   orderType: "default" | "service" | "accessory";
+  onCancelOrder?: (orderId: number) => void;
 }
 
 export default function OrderFollowModal({
   statusDetail,
   setIsModalVisible,
   orderType,
+  onCancelOrder
 }: OrderFollowModalProps) {
   // const navigate = useNavigate();
   const hanleCancelOrder = async () => {
@@ -72,15 +74,16 @@ export default function OrderFollowModal({
                 <p>{statusDetail.order_code}</p>
               </div>
             </div>
+            {statusDetail.fin && (
+              <div className={styles.icon_text_container}>
+                <img src={LockIcon} alt="" />
 
-            <div className={styles.icon_text_container}>
-              <img src={LockIcon} alt="" />
-
-              <div>
-                <p>Fin kod</p>
-                <p>{statusDetail.fin}</p>
+                <div>
+                  <p>Fin kod</p>
+                  <p>{statusDetail.fin}</p>
+                </div>
               </div>
-            </div>
+            )}
           </div>
           {statusDetail.status !== 5 && (
             <div className={styles.cancel_order_btn} onClick={hanleCancelOrder}>

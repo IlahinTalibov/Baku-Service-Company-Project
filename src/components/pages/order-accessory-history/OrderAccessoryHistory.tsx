@@ -56,6 +56,16 @@ export default function OrderAccessoryHistory() {
     fetchData();
   }, []);
 
+  const handleCancelOrder = async (orderId: number) => {
+    try {
+      await OrderServices.cancelAccessoryOrder(orderId);
+      // Sifarişləri yenilə
+      setOrders(orders.filter((order) => order.id !== orderId));
+    } catch (error) {
+      console.error("Sifariş ləğv edilərkən xəta baş verdi", error);
+    }
+  };
+
   if (loading) {
     return <LoadingComponent bgColor="#fff" />;
   }
@@ -67,7 +77,8 @@ export default function OrderAccessoryHistory() {
         orders={orders}
         columns={columns}
         statusFilters={statusFilters}
-        orderType="accessory" 
+        orderType="accessory"
+        onCancelOrder={handleCancelOrder}
       />
     </section>
   );

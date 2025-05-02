@@ -40,6 +40,7 @@ type OrderTableProps = {
     color_code: string;
   }[];
   orderType: "default" | "service" | "accessory";
+  onCancelOrder?: (orderId: number) => void;
 };
 
 export default function OrderTable({
@@ -48,6 +49,7 @@ export default function OrderTable({
   columns,
   statusFilters,
   orderType,
+  onCancelOrder,
 }: OrderTableProps) {
   const [isFollowOrderModal, setIsFollowOrderModal] = useState(false);
   const [selectedStatusId, setSelectedStatusId] = useState<number | null>(null);
@@ -63,7 +65,6 @@ export default function OrderTable({
   const filteredOrders = selectedStatusId
     ? orders.filter((order) => order.status.id === selectedStatusId)
     : orders;
-
   return (
     <>
       {orders?.length === 0 ? (
@@ -130,8 +131,8 @@ export default function OrderTable({
                 >
                   <td>{order.order_code}</td>
                   <td>{formatDate(order.created_at)}</td>
-                  <td>{order.total_price}</td>
-                  <td>{order.total_quantity}</td>
+                  {order.total_price && <td>{order.total_price}</td>}
+                  {order.total_quantity && <td>{order.total_quantity}</td>}
                   <td>
                     <div
                       className={style.table_status_btn}
@@ -239,6 +240,7 @@ export default function OrderTable({
               orderType={orderType}
               statusDetail={statusDetail}
               setIsModalVisible={setIsFollowOrderModal}
+              onCancelOrder={onCancelOrder}
             />
           )}
         </div>
