@@ -109,6 +109,17 @@ const Header: React.FC = () => {
   const favorites = useSelector(
     (state: RootState) => state.favorites.favorites
   );
+  // Header.tsx
+  const favoritesCount = useSelector((state: RootState) => state.favorites.favoritesCount);
+
+  // Debug üçün:
+  useEffect(() => {
+    console.log("Favorites count in Header:", favoritesCount);
+  }, [favoritesCount]);
+
+  // const totalQuantity = useSelector((state: RootState) => state.basket.totalQuantity);
+  // const favorites = useSelector((state: RootState) => state.favorites.favorites);
+
   // const handleLanguageSelect = (lang: {
   //   id: number;
   //   lang: string;
@@ -384,20 +395,18 @@ const Header: React.FC = () => {
             </div>
             <div
               ref={navbarRef}
-              className={`${
-                mobileNavbar
+              className={`${mobileNavbar
                   ? `${styles.navbar} ${styles.open} `
                   : styles.navbar
-              }`}
+                }`}
             >
               <ul className={styles.navlink_lists}>
                 <li className={styles.nav_list}>
                   <NavLink
                     className={({ isActive }) =>
-                      `${styles.link} ${
-                        isActive || location.pathname.startsWith("/products")
-                          ? styles.active
-                          : ""
+                      `${styles.link} ${isActive || location.pathname.startsWith("/products")
+                        ? styles.active
+                        : ""
                       }`
                     }
                     to="/products"
@@ -422,10 +431,9 @@ const Header: React.FC = () => {
                 <li className={styles.nav_list}>
                   <NavLink
                     className={({ isActive }) =>
-                      `${styles.link} ${
-                        isActive || location.pathname.startsWith("/services")
-                          ? styles.active
-                          : ""
+                      `${styles.link} ${isActive || location.pathname.startsWith("/services")
+                        ? styles.active
+                        : ""
                       }`
                     }
                     to="/services"
@@ -510,7 +518,7 @@ const Header: React.FC = () => {
                         fontSize: 12,
                       }}
                     >
-                      {favorites.length}
+                      {favoritesCount}
                     </p>
                   </div>
                   <Link to={"/favourites"}>

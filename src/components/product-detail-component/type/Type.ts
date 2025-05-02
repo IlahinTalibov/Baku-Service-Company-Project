@@ -22,7 +22,9 @@ export interface IProductDetail {
   updated_by: number;
   warehouse_id: number;
   weight: string;
-  is_new:number
+  is_new:number;
+  wishlist_status:boolean
+
 }
 
 export interface IProductInfo {
