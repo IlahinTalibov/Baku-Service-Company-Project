@@ -6,7 +6,7 @@ interface InputComponentProps {
   label?: string;
   type: string;
   name: string;
-  placeholder: string;
+  placeholder?: string;
   value?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   isPassword?: boolean;

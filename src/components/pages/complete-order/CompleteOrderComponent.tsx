@@ -1,21 +1,39 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ModalComponent from "../../ui/modal-component/ModalComponent";
 import styles from "./CompleteOrder.module.scss";
 import ErrorIcon from "../../../assets/images/ErrorIcon.svg";
 import SuccessIcon from "../../../assets/images/SuccessIcon.svg";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import BasketServices from "../../basket/basketService/BasketService";
 
 const paymentType = [
   // { typeName: "Apple pay" },
   // { typeName: "Google pay" },
   // { typeName: "Kart ilə" },
   // { typeName: "Köçürmə" },
-  { typeName: "Nagd Odenis" },
+  { typeName: "Nağd Ödəniş" },
 ];
 
 export default function CompleteOrderComponent() {
   const [isPaymentSuccess, setIsPaymentSuccess] = useState(false);
   const [isPaymentTypeSelected, setIsPaymentTypeSelected] = useState(false);
+  const { state: orderData } = useLocation();
+
+  console.log(orderData);
+
+  const handleCreateOrder = () => {
+    BasketServices.CreateOrder(orderData)
+      .then((res) => {
+        console.log("Sifariş göndərildi:", res);
+        setIsPaymentTypeSelected(true); // BUNU ƏLAVƏ ET
+        setIsPaymentSuccess(true)
+      })
+      .catch((err) => {
+        console.error("Sifariş uğursuz oldu:", err);
+        setIsPaymentSuccess(false);
+        setIsPaymentTypeSelected(true); // ƏLAVƏ BURADA DA ET
+      });
+  };
 
   return (
     <ModalComponent title={""}>
@@ -54,7 +72,7 @@ export default function CompleteOrderComponent() {
             <div className={styles.buttons_container}>
               {paymentType?.map((item) => (
                 <button
-                  onClick={() => setIsPaymentTypeSelected(true)}
+                  onClick={handleCreateOrder}
                   className={styles.payment_item}
                 >
                   {item.typeName}

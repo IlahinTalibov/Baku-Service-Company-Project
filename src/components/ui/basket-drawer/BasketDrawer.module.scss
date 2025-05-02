@@ -21,6 +21,30 @@
     border-top-left-radius: 20px;
     border-bottom-left-radius: 20px;
 
+    .empty_cart {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      .empty_title {
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 500;
+      }
+      .continue_shopping {
+        width: 100%;
+        background-color: #3983F4;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        border-radius: 16px;
+        margin-top: 20px;
+        font-size: 14px;
+      }
+    }
+
     h2 {
       margin-bottom: 20px;
       font-size: 32px;
@@ -35,15 +59,15 @@
       gap: 16px;
       overflow-y: scroll;
       padding-right: 8px;
-.clearItems{
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap:10px;
-  .clearText{
-color:red;
-  }
-}
+      .clearItems {
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 10px;
+        .clearText {
+          color: red;
+        }
+      }
       &::-webkit-scrollbar {
         width: 5px;
       }
@@ -149,8 +173,7 @@ color:red;
       padding-top: 10px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-
+      gap: 8px;
       div {
         display: flex;
         justify-content: space-between;
@@ -161,12 +184,32 @@ color:red;
       .discount {
         background-color: #dbf0dc;
         border-radius: 12px;
-
         span,
         p {
           font-weight: 600;
         }
-
+        p {
+          font-size: 18px;
+        }
+      }
+      .total {
+        background-color: #ffffff;
+        border-radius: 12px;
+        span,
+        p {
+          font-weight: 600;
+        }
+        p {
+          font-size: 16px;
+        }
+      }
+      .total_discount {
+        background-color: #ffffff;
+        border-radius: 12px;
+        span,
+        p {
+          font-weight: 600;
+        }
         p {
           font-size: 20px;
         }
@@ -192,6 +235,7 @@ color:red;
       }
 
       &.view_cart_button {
+        margin-top: 32px;
         border: 1px solid #3983f4;
         color: #3983f4;
         text-align: center;

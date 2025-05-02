@@ -3,37 +3,36 @@ import style from "../basket/basketPage.module.scss";
 import CheckBox from "../../assets/images/basket/Checkbox.png";
 import BasketServices from "../basket/basketService/BasketService";
 
-const BranchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
-  const [selectedBranch, setSelectedBranch] = useState<number | null>(null);
-  const [search, setSearch] = useState("");
-  const [branches, setBranches] = useState<any[]>([]);  
+const BranchModal = ({
+  isOpen,
+  onClose,
+  onSelectBranch,
+  selectedBranch,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  onSelectBranch: (branch: any) => void;
+  selectedBranch: any;
+}) => {
+  const [branches, setBranches] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const getData = async () => {
       try {
         const response = await BasketServices.AllFilials();
-        console.log("Gələn data:", response);
-        
-        setBranches(response.data.data); 
-  
+        setBranches(response.data.data);
         setLoading(false);
       } catch (error) {
         console.log("Məlumat alınmadı:", error);
         setLoading(false);
       }
     };
-  
+
     getData();
   }, []);
-  
 
-  if (!isOpen) return null; 
-
-  const filteredBranches = branches.filter((branch) =>
-    branch.name.toLowerCase().includes(search.toLowerCase())
-  );
- 
+  if (!isOpen) return null;
 
   return (
     <div className={style.modal_overlay}>
@@ -44,16 +43,6 @@ const BranchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
             ✕
           </button>
         </div>
-
-        <div className={style.modal_search}>
-          <input
-            type="text"
-            placeholder="Axtar"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-
         {loading ? (
           <div className={style.loading}>Yükleniyor...</div>
         ) : (
@@ -61,12 +50,14 @@ const BranchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
             {branches.map((branch) => (
               <div key={branch.id} className={style.branch_item}>
                 <button
-                  onClick={() => setSelectedBranch(branch.id)}
+                  onClick={() => onSelectBranch(branch)}
                   className={style.check_box}
                 >
-                  {selectedBranch === branch.id && <img src={CheckBox} />}
+                  {selectedBranch?.id === branch.id && (
+                    <img src={CheckBox} alt="" />
+                  )}
                 </button>
-                <div>
+                <div onClick={() => onSelectBranch(branch)}>
                   <strong>{branch.name}</strong>
                   <p>{branch.address}</p>
                 </div>

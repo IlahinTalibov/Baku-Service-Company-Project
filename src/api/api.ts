@@ -47,6 +47,11 @@ $api = (service: string, params?: { [key: string]: any }): string => {
     get_order: "/orders",
     get_header_services: "/getHeaderService",
     get_order_services: "orders/service-order",
+    create_order: "/orders",
+    get_order_accessory: "/orders/accessory-order",
+    cancel_order: "/orders/cancel-order/{id}",
+    cancel_service_order: "/orders/cancel-service-order/{id}",
+    cancel_accessory_order: "/orders/cancel-accessory-order/{id}",
     get_news: "/news",
   };
   if (typeof services[service] === "string") {

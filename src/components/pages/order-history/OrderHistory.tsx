@@ -19,9 +19,11 @@ type Status = {
 };
 
 type Order = {
+  id: number;
   order_code: string;
   total_price: string;
   full_name: string;
+  fin_code: string;
   total_quantity: number;
   created_at: string;
   status: Status;
@@ -67,6 +69,7 @@ export default function OrderHistory() {
         orders={orders}
         columns={columns}
         statusFilters={statusFilters}
+        orderType="default" 
       />
     </section>
   );

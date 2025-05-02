@@ -1,20 +1,27 @@
 import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from 'react-redux';
-import { fetchBasketData } from '../../redux/Slices/BasketSlice';
-import { AppDispatch, RootState } from '../../redux/store';
+import { useDispatch, useSelector } from "react-redux";
+import { fetchBasketData } from "../../redux/Slices/BasketSlice";
+import { AppDispatch, RootState } from "../../redux/store";
 import style from "../basket/basketPage.module.scss";
 import DeliveryDetails from "./DeliveryDetails";
 import BasketItems from "./BasketItems";
 import BasketTotalPrice from "./BasketTotalPrice";
-import BasketServices from "../basket/basketService/BasketService";
 import ReactLoading from "react-loading";
+import EmptyData from "../emptyData/emptyData";
 
 export default function BasketComponet() {
   const [isAggreementTrue, setIsAggreementTrue] = useState<boolean>(false);
   const dispatch = useDispatch<AppDispatch>();
-  const { basketItems, status, error } = useSelector((state: RootState) => state.basket);
+  const { basketItems } = useSelector((state: RootState) => state.basket);
   const [loading, setLoading] = useState<boolean>(false);
-
+  const [discountCode, setDiscountCode] = useState("");
+  const [deliveryOption, setDeliveryOption] = useState<
+    "branch" | "address" | null
+  >(null);
+  const [selectedBranch, setSelectedBranch] = useState<any>(null);
+  const [addressDetails, setAddressDetails] = useState<any>(null);
+  const [deliveryOptionErrorMessage, setDeliveryOptionErrorMessage] =
+    useState("");
   useEffect(() => {
     const fetchBasket = async () => {
       setLoading(true);
@@ -36,59 +43,67 @@ export default function BasketComponet() {
 
   if (loading) {
     return (
-      // <div className={style.loading_container}>
-          <div className={style.loading_container}>
+      <div className={style.loading_container}>
         <ReactLoading
           type={"spin"}
           color={"#4B3DE3"}
           height={"50px"}
           width={"50px"}
-          
         />
       </div>
-      // </div>
     );
   }
-
   return (
     <div className={style.basket_section}>
-      <div className={style.container}>
-        <p className={style.title}>Səbət</p>
+      {basketItems?.length === 0 ? (
+        <EmptyData title="Səbətinizdə heç bir məhsul yoxdur" />
+      ) : (
+        <div className={style.container}>
+          <p className={style.title}>Səbət</p>
 
-        <div className={style.content}>
-          <div className={style.basket_left_container}>
-            {basketItems.length === 0 ? (
-              <p className={style.empty_basket_message}>Səbətinizdə heç bir məhsul yoxdur</p>
-            ) : (
-              <>
-                <BasketItems items={basketItems} />
-                <DeliveryDetails />
-              </>
-            )}
-          </div>
-
-          <div className={style.basket_right_container}>
-            <div className={style.basket_common_cont}>
-              <p className={style.discount_text}>Endirim kodu</p>
-
-              <div className={style.discount_cont}>
-                <input placeholder="endirim kodu" />
-                <button className={style.submit_btn}>
-                  <span>Təsdiq et</span>
-                </button>
-              </div>
-
-              <p style={{ color: "#4B3DE3" }}>Tətbiq et 20% endirim qazan!</p>
+          <div className={style.content}>
+            <div className={style.basket_left_container}>
+              <BasketItems items={basketItems} />
+              <DeliveryDetails
+                deliveryOption={deliveryOption}
+                setDeliveryOption={setDeliveryOption}
+                selectedBranch={selectedBranch}
+                setSelectedBranch={setSelectedBranch}
+                addressDetails={addressDetails}
+                setAddressDetails={setAddressDetails}
+              />
+              <p className={style.err_message}>{deliveryOptionErrorMessage}</p>
             </div>
 
-            <BasketTotalPrice
-              toggleAggreement={toggleAggreement}
-              isAggreementTrue={isAggreementTrue}
-              basketItems={basketItems}
-            />
+            <div className={style.basket_right_container}>
+              <div className={style.basket_common_cont}>
+                <p className={style.discount_text}>Endirim kodu</p>
+
+                <div className={style.discount_cont}>
+                  <input
+                    placeholder="endirim kodu"
+                    onChange={(e) => setDiscountCode(e.target.value)}
+                  />
+                  <button className={style.submit_btn}>
+                    <span>Təsdiq et</span>
+                  </button>
+                </div>
+                <p style={{ color: "#4B3DE3" }}>Tətbiq et 20% endirim qazan!</p>
+              </div>
+              <BasketTotalPrice
+                discountCode={discountCode}
+                toggleAggreement={toggleAggreement}
+                isAggreementTrue={isAggreementTrue}
+                basketItems={basketItems}
+                deliveryOption={deliveryOption}
+                selectedBranch={selectedBranch}
+                addressDetails={addressDetails}
+                setDeliveryOptionErrorMessage={setDeliveryOptionErrorMessage}
+              />
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

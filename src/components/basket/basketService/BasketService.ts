@@ -9,6 +9,10 @@ export default class BasketServices {
     const res = await BasketProvider.postAddBasket(payload);
     return res.data;
   }
+  static async CreateOrder(payload: any) {
+    const res = await BasketProvider.createOrder(payload);
+    return res.data;
+  }
   static async UpdateBasket(payload: { product_id: number; quantity: number }) {
     const res = await BasketProvider.putBasket(payload);
     return res.data;
