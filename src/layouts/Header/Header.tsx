@@ -523,7 +523,7 @@ const Header: React.FC = () => {
                         fontSize: 12,
                       }}
                     >
-                      {favoritesCount}
+                      {token ? favoritesCount : 0}
                     </p>
                   </div>
                   <Link to={"/favourites"}>
@@ -554,7 +554,7 @@ const Header: React.FC = () => {
                         fontSize: 12,
                       }}
                     >
-                      {totalQuantity}
+                      {token ? totalQuantity : 0}
                     </p>
                   </div>
 
