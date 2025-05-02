@@ -12,12 +12,13 @@ import BasketServices from "../../basket/basketService/BasketService";
 import { fetchBasketData } from "../../../redux/Slices/BasketSlice";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import { Link } from "react-router-dom";  // Add Link for routing
+import EmptyData from "../../emptyData/emptyData";
+// import EmptyData from "../../EmptyData"; // Import EmptyData component
 
 const FavoritesComponent = () => {
   const [loading, setLoading] = useState(false);
   const [favorites, setFavorites] = useState<any[]>([]);
   const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({});
-  // const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({});
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
@@ -83,20 +84,20 @@ const FavoritesComponent = () => {
     } finally {
       setLoadingBasketAdd((prevState: any) => ({
         ...prevState,
-        [id]: false, 
+        [id]: false,
       }));
     }
   };
 
   if (loading) {
-    <LoadingComponent bgColor="#fff" />;
+    return <LoadingComponent bgColor="#fff" />;
   }
 
   const renderItem = (item: any) => {
     return (
       <div className={styles.swiper_item_service} key={item.id}>
         <div className={styles.swiper_image}>
-          <Link to={`/productDetail/${item.id}`}> {/* Link to the product detail page */}
+          <Link to={`/productDetail/${item.id}`}>
             <img src={item.cover_image || HomeHeroCard} alt={item.title} />
           </Link>
           {item.discount_percentage && (
@@ -146,28 +147,31 @@ const FavoritesComponent = () => {
 
   return (
     <div className="container">
-      {favorites.length > 0 && (
-        <div className={styles.favorites_title_Cont}>
-          <h1 className={styles.favorites_title}>Sevimlilərim</h1>
-          <button
-            className={styles.clear_all_btn}
-            onClick={handleClearFavorites}
-          >
-            Hamısını Sil
-          </button>
-        </div>
-      )}
+      {favorites.length > 0 ? (
+        <>
+          <div className={styles.favorites_title_Cont}>
+            <h1 className={styles.favorites_title}>Sevimlilərim</h1>
+            <button
+              className={styles.clear_all_btn}
+              onClick={handleClearFavorites}
+            >
+              Hamısını Sil
+            </button>
+          </div>
 
-      <div className={styles.favorites_items_container}>
-        <ProductsItemList
-          columns={4}
-          data={favorites}
-          renderCard={renderItem}
-        />
-      </div>
+          <div className={styles.favorites_items_container}>
+            <ProductsItemList
+              columns={4}
+              data={favorites}
+              renderCard={renderItem}
+            />
+          </div>
+        </>
+      ) : (
+        <EmptyData  title="Sevimlilərinizdə məhsul yoxdur" /> // Empty data message if favorites is empty
+      )}
     </div>
   );
 };
 
 export default FavoritesComponent;
-

@@ -28,7 +28,7 @@ function ContactFormComponent() {
     name: "",
     surname: "",
     email: "",
-    number_prefix: "",
+    number_prefix: "994",
     number: "",
     message: "",
   });
@@ -111,7 +111,7 @@ function ContactFormComponent() {
           name: "",
           surname: "",
           email: "",
-          number_prefix: "",
+          number_prefix: "994",
           number: "",
           message: "",
         });
