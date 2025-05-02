@@ -17,7 +17,7 @@ const FavoritesComponent = () => {
   const [loading, setLoading] = useState(false);
   const [favorites, setFavorites] = useState<any[]>([]);
   const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({});
-  const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({});
+  // const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({});
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {

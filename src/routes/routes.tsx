@@ -28,7 +28,7 @@ import VacancyApply from "../pages/vacancyAplly/VacancyApply";
 import CancelOrder from "../pages/cancelOrder/CancelOrder";
 import Exit from "../pages/exit/Exit";
 import CompleteOrder from "../pages/completeOrder/CompleteOrder";
-import ErrorPage from "../components/errorPage/ErrorPage";
+// import ErrorPage from "../components/errorPage/ErrorPage";
 import OrderAccessoryHistory from "../components/pages/order-accessory-history/OrderAccessoryHistory";
 import ErrorPage from "../pages/error/ErrorPageClient";
 import News from "../pages/news/News";
