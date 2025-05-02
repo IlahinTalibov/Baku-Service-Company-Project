@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import ProductsItemList from "../products/ProductsItemList";
 import styles from "./Favorites.module.scss";
-import basketIcon from "../../../assets/images/product-section/icon/basket.svg";
+import BasketIcon from "../../../assets/images/product-section/icon/ShoppingCart.svg";
 import HomeHeroCard from "../../../assets/images/pages/home/hero-section/homeheroCard.jpeg";
 import CloseIcon from "../../../assets/images/Close.svg";
 import ReactLoading from "react-loading";
@@ -11,10 +11,12 @@ import HomeServices from "../../../pages/home/homeService/HomeService";
 import BasketServices from "../../basket/basketService/BasketService";
 import { fetchBasketData } from "../../../redux/Slices/BasketSlice";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
+import { Link } from "react-router-dom";  // Add Link for routing
 
 const FavoritesComponent = () => {
   const [loading, setLoading] = useState(false);
   const [favorites, setFavorites] = useState<any[]>([]);
+  const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({});
   const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({});
   const dispatch = useDispatch<AppDispatch>();
 
@@ -47,8 +49,6 @@ const FavoritesComponent = () => {
         setFavorites((prevFavorites) =>
           prevFavorites.filter((item: any) => item.id !== productId)
         );
-      } else {
-        console.error("Silinmə zamanı xəta baş verdi:", response);
       }
     } catch (error) {
       console.error("Xəta baş verdi:", error);
@@ -96,7 +96,9 @@ const FavoritesComponent = () => {
     return (
       <div className={styles.swiper_item_service} key={item.id}>
         <div className={styles.swiper_image}>
-          <img src={item.cover_image || HomeHeroCard} alt={item.title} />
+          <Link to={`/productDetail/${item.id}`}> {/* Link to the product detail page */}
+            <img src={item.cover_image || HomeHeroCard} alt={item.title} />
+          </Link>
           {item.discount_percentage && (
             <div className={styles.percent}>-{item.discount_percentage}%</div>
           )}
@@ -133,7 +135,7 @@ const FavoritesComponent = () => {
             />
           ) : (
             <>
-              <img src={basketIcon} alt="Basket Icon" />
+              <img src={BasketIcon} alt="Basket Icon" />
               Səbətə əlavə et
             </>
           )}
@@ -168,3 +170,4 @@ const FavoritesComponent = () => {
 };
 
 export default FavoritesComponent;
+

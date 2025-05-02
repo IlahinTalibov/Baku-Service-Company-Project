@@ -126,8 +126,8 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
   };
 
   const showErrorModalForlogin = (message: string) => {
-    Modal.error({
-      title: "Xəta",
+    Modal.warning({
+      title: "Bildiris",
       content: (
         <div className={styles.ModalErrorLogout}>
           <p>{message}</p>

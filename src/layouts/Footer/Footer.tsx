@@ -13,6 +13,7 @@ import { getTranslations } from "../../redux/Slices/dictionarySlice";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { useAppDispatch } from "../../hooks/hook";
+// import path from "path";
 
 interface Partner {
   id: number;
@@ -80,6 +81,10 @@ const Footer = () => {
           name: translations.career,
           path: "career",
         },
+        {
+          name:translations.news,
+          path:"news"
+        }
       ],
     },
     {

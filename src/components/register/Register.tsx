@@ -178,7 +178,7 @@ const Register = () => {
         });
       } else {
         console.log("Xəta məlumatı:", error);
-        alert("Qeydiyyat zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.");
+        // alert("Qeydiyyat zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.");
       }
     }
   };

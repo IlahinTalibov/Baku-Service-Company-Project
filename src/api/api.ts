@@ -52,6 +52,7 @@ $api = (service: string, params?: { [key: string]: any }): string => {
     cancel_order: "/orders/cancel-order/{id}",
     cancel_service_order: "/orders/cancel-service-order/{id}",
     cancel_accessory_order: "/orders/cancel-accessory-order/{id}",
+    get_news: "/news",
   };
   if (typeof services[service] === "string") {
     services[service] = { path: String(services[service]) };
