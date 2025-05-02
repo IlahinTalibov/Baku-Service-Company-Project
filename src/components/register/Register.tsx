@@ -31,7 +31,7 @@ const Register = () => {
   const [formValues, setFormValues] = useState({
     name: "",
     email: "",
-    number_prefix: "",
+    number_prefix: "994",
     number: "",
     password: "",
     confirmPassword: "",
@@ -152,7 +152,7 @@ const Register = () => {
       setFormValues({
         name: "",
         email: "",
-        number_prefix: "",
+        number_prefix: "994",
         number: "",
         password: "",
         confirmPassword: "",
