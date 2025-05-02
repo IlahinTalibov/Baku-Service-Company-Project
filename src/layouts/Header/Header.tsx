@@ -99,6 +99,7 @@ const Header: React.FC = () => {
   const searchDropdownRef = useRef<HTMLDivElement>(null);
   const navbarRef = useRef<HTMLDivElement>(null);
   const otherLinksRef = useRef<HTMLUListElement>(null);
+  const productsDropdownRef = useRef<HTMLDivElement>(null);
   const totalQuantity = useSelector(
     (state: RootState) => state.basket.totalQuantity
   );
@@ -181,10 +182,17 @@ const Header: React.FC = () => {
       ) {
         setIsSearchDropdown(false);
       }
+      if (
+        productsDropdownRef.current &&
+        !productsDropdownRef.current.contains(event.target) &&
+        !event.target.closest(`.${styles.nav_list}`)?.contains(event.target)
+      ) {
+        setActiveCategory(null);
+        setIsDropdownOpen(false);
+      }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
@@ -473,18 +481,6 @@ const Header: React.FC = () => {
                 />
               )}
             </div>
-            {isDropdownOpen && activeCategory && !mobileNavbar && (
-              <HeaderDropdownProducts
-                path={path}
-                onMouseEnter={() => setHoveredCategory(hoveredCategory)}
-                onMouseLeave={handleMouseLeave}
-                activeCategory={activeCategory}
-                hoveredCategory={hoveredCategory}
-                activeItems={activeItems}
-                setHoveredCategory={setHoveredCategory}
-                setActiveItems={setActiveItems}
-              />
-            )}
             <div className={styles.header_bottom_end}>
               <div className={styles.functional_icons}>
                 <div
@@ -589,6 +585,20 @@ const Header: React.FC = () => {
           </div>
         </div>
       </div>
+      {isDropdownOpen && activeCategory && !mobileNavbar && (
+        <div ref={productsDropdownRef}>
+          <HeaderDropdownProducts
+            path={path}
+            onMouseEnter={() => setHoveredCategory(hoveredCategory)}
+            onMouseLeave={handleMouseLeave}
+            activeCategory={activeCategory}
+            hoveredCategory={hoveredCategory}
+            activeItems={activeItems}
+            setHoveredCategory={setHoveredCategory}
+            setActiveItems={setActiveItems}
+          />
+        </div>
+      )}
       {isUserInfoDropdown && (
         <div ref={userInfoDropdownRef}>
           <UserInfoDropdown
