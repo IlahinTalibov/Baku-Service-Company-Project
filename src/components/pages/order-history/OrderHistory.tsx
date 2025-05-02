@@ -34,7 +34,7 @@ export default function OrderHistory() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [statusFilters, setStatusFilters] = useState<Status[]>([]);
   const [loading, setLoading] = useState(false);
-
+  const [reload, setReload] = useState(false);
   const fetchData = async () => {
     setLoading(true);
     try {
@@ -56,7 +56,7 @@ export default function OrderHistory() {
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [reload]);
 
   if (loading) {
     return <LoadingComponent bgColor="#fff" />;
@@ -69,7 +69,8 @@ export default function OrderHistory() {
         orders={orders}
         columns={columns}
         statusFilters={statusFilters}
-        orderType="default" 
+        orderType="default"
+        setReload={setReload}
       />
     </section>
   );

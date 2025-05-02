@@ -32,6 +32,7 @@ export default function OrderAccessoryHistory() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [statusFilters, setStatusFilters] = useState<Status[]>([]);
   const [loading, setLoading] = useState(false);
+  const [reload, setReload] = useState(false)
 
   const fetchData = async () => {
     setLoading(true);
@@ -54,17 +55,7 @@ export default function OrderAccessoryHistory() {
 
   useEffect(() => {
     fetchData();
-  }, []);
-
-  const handleCancelOrder = async (orderId: number) => {
-    try {
-      await OrderServices.cancelAccessoryOrder(orderId);
-      // Sifarişləri yenilə
-      setOrders(orders.filter((order) => order.id !== orderId));
-    } catch (error) {
-      console.error("Sifariş ləğv edilərkən xəta baş verdi", error);
-    }
-  };
+  }, [reload]);
 
   if (loading) {
     return <LoadingComponent bgColor="#fff" />;
@@ -77,8 +68,8 @@ export default function OrderAccessoryHistory() {
         orders={orders}
         columns={columns}
         statusFilters={statusFilters}
-        orderType="accessory"
-        onCancelOrder={handleCancelOrder}
+        orderType="accessory" 
+        setReload={setReload}
       />
     </section>
   );

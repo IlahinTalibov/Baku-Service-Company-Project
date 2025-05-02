@@ -37,6 +37,7 @@ export default function ServiceOrdersComponents() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [statusFilters, setStatusFilters] = useState<Status[]>([]);
   const [loading, setLoading] = useState(false);
+  const [reload, setReload] = useState(false);
   const fetchData = async () => {
     setLoading(true);
     try {
@@ -70,6 +71,7 @@ export default function ServiceOrdersComponents() {
         columns={columns}
         statusFilters={statusFilters}
         orderType="service"
+        setReload={setReload}
       />
     </section>
   );

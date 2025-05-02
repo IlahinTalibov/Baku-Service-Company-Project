@@ -25,10 +25,8 @@ import ItemRepair from "../pages/services/ItemRepair";
 import Favorites from "../pages/favorites/Favorites";
 import LoginScreen from "../pages/login/LoginScreen";
 import VacancyApply from "../pages/vacancyAplly/VacancyApply";
-import CancelOrder from "../pages/cancelOrder/CancelOrder";
 import Exit from "../pages/exit/Exit";
 import CompleteOrder from "../pages/completeOrder/CompleteOrder";
-// import ErrorPage from "../components/errorPage/ErrorPage";
 import OrderAccessoryHistory from "../components/pages/order-accessory-history/OrderAccessoryHistory";
 import ErrorPage from "../pages/error/ErrorPageClient";
 import News from "../pages/news/News";
@@ -148,10 +146,6 @@ const ROUTES: RouteObject[] = [
   {
     path: "/career/apply/:id",
     element: <VacancyApply />,
-  },
-  {
-    path: "/cancelOrder",
-    element: <CancelOrder />,
   },
   {
     path: "/exit",

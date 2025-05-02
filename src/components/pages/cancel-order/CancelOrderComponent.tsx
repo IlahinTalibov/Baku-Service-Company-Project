@@ -1,101 +1,108 @@
 import React, { useState } from "react";
-import ModalComponent from "../../ui/modal-component/ModalComponent";
-import { useNavigate } from "react-router-dom";
 import styles from "./CancelOrder.module.scss";
 import InputComponent from "../../input/InputComponent";
 import CancelOrderModal from "./CancelOrderModal";
+import OrderServices from "../../../pages/order/orderServices/orderServices";
+
+interface CancelOrderComponentProps {
+  orderId: number;
+  orderType: "default" | "service" | "accessory";
+  setIsModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
+  setReload: (value: boolean) => void;
+}
 
 const reasonData = [
-  { text: "Yalnış məhsul seçdim" },
+  { text: "Yanlış məhsul seçdim" },
   { text: "Daha sonra sifariş edəcəm" },
-  { text: "Daha sonra sifariş edəcəm" },
-  { text: "Daha sonra sifariş edəcəm" },
-  { text: "Daha sonra sifariş edəcəm" },
+  { text: "Qiymət uyğun deyil" },
+  { text: "Başqa yerdən alacam" },
+  { text: "Digər səbəb" },
 ];
 
-export default function CancelOrderComponent() {
-  const navigate = useNavigate();
+export default function CancelOrderComponent({
+  orderId,
+  orderType,
+  setIsModalVisible,
+  setReload,
+}: CancelOrderComponentProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [isCancelReasonVisible, setIsCancelReasonVisible] = useState(false);
+  const [otherReason, setOtherReason] = useState<string>("");
+  const [step, setStep] = useState<"initial" | "reason" | "success">("initial");
 
-  const [resultModal, setResultModal] = useState(false);
-
-  const handleGoBack = () => {
-    navigate(-1);
+  const handleCancel = async () => {
+    try {
+      if (orderType === "default") {
+        await OrderServices.cancelOrder(orderId);
+      } else if (orderType === "service") {
+        await OrderServices.cancelServiceOrder(orderId);
+      } else if (orderType === "accessory") {
+        await OrderServices.cancelAccessoryOrder(orderId);
+      }
+      setReload(true);
+      setStep("success");
+      setTimeout(() => {
+        setIsModalVisible(false);
+      }, 1500);
+    } catch (error) {
+      console.error("Sifariş ləğv edilərkən xəta baş verdi:", error);
+    }
   };
 
-  return resultModal ? (
-    <CancelOrderModal />
-  ) : (
-    <ModalComponent
-      title={isCancelReasonVisible ? "Sifarişi ləğv etmə səbəbi" : ""}
-      subTitle={
-        isCancelReasonVisible ? " Sifariş ləğv etmə səbəbini qeyd edin." : ""
-      }
-    >
-      {isCancelReasonVisible ? (
-        <div className={styles.reason_container}>
-          <div className={styles.buttons_container}>
-            {reasonData?.map((item, index) => (
-              <button className={styles.cancelReasonBtn}>
-                <div
-                  className={styles.checkBoxImg}
-                  onClick={() => setSelectedIndex(index)}
-                >
-                  {selectedIndex === index && (
-                    <span
-                      style={{
-                        width: 18,
-                        height: 18,
-                        background: "#000",
-                        borderRadius: 9999,
-                      }}
-                    ></span>
-                  )}
-                </div>
-                {item.text}
-              </button>
-            ))}
-          </div>
+  if (step === "success") return <CancelOrderModal />;
 
-          <InputComponent
-            label="Digər"
-            type="text"
-            name="name"
-            placeholder="Səbəbi qeyd edin"
-            onChange={() => {}}
-          />
-
+  return step === "reason" ? (
+    <div className={styles.reason_container}>
+      <div className={styles.buttons_container}>
+        {reasonData.map((item, index) => (
           <button
-            onClick={() => setResultModal(true)}
-            className={styles.cancel_btn}
+            key={index}
+            className={styles.cancelReasonBtn}
+            onClick={() => setSelectedIndex(index)}
           >
-            Ləğv et
+            <div className={styles.checkBoxImg}>
+              {selectedIndex === index && (
+                <span className={styles.checkedCircle}></span>
+              )}
+            </div>
+            {item.text}
           </button>
-        </div>
-      ) : (
-        <div className={styles.cancel_order_container}>
-          <div className={styles.header_container}>
-            <p className={styles.title}>Sifarişi ləğv et</p>
-            <span>
-              Sifariş kuriyerə təhvil verildikdən sonra ləğv etmək mükün deyil
-            </span>
-          </div>
+        ))}
+      </div>
 
-          <div className={styles.buttons_container}>
-            <button
-              onClick={() => setIsCancelReasonVisible(true)}
-              className={styles.cancel_btn}
-            >
-              Ləğv et
-            </button>
+      <InputComponent
+        label="Digər"
+        type="text"
+        name="cancelReason"
+        placeholder="Səbəbi qeyd edin"
+        onChange={(e) => setOtherReason(e.target.value)}
+        value={otherReason}
+      />
 
-            <button onClick={handleGoBack} className={styles.go_back_btn}>
-              Geri qayıt
-            </button>
-          </div>
-        </div>
-      )}
-    </ModalComponent>
+      <button className={styles.cancel_btn} onClick={handleCancel}>
+        Ləğv et
+      </button>
+    </div>
+  ) : (
+    <div className={styles.cancel_order_container}>
+      <div className={styles.header_container}>
+        <p className={styles.title}>Sifarişi ləğv et</p>
+        <span>
+          Sifariş kuriyerə təhvil verildikdən sonra ləğv etmək mümkün deyil
+        </span>
+      </div>
+
+      <div className={styles.buttons_container}>
+        <button onClick={() => setStep("reason")} className={styles.cancel_btn}>
+          Ləğv et
+        </button>
+
+        <button
+          onClick={() => setIsModalVisible(false)}
+          className={styles.go_back_btn}
+        >
+          Geri qayıt
+        </button>
+      </div>
+    </div>
   );
 }

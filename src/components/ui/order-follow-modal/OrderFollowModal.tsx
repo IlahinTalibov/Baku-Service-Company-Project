@@ -6,9 +6,8 @@ import LockIcon from "../../../assets/images/order-history/Lock.svg";
 import Traking from "../../../assets/images/order-history/traking.svg";
 import TrakingRed from "../../../assets/images/order-history/trakingRed.svg";
 import TrakingGreen from "../../../assets/images/order-history/trakingGreen.svg";
-import { Link, useNavigate } from "react-router-dom";
-import OrderServices from "../../../pages/order/orderServices/orderServices";
-
+// import { Link, useNavigate } from "react-router-dom";
+import CancelOrderComponent from "../../pages/cancel-order/CancelOrderComponent";
 interface Step {
   label: string;
   date: string;
@@ -27,31 +26,17 @@ interface OrderFollowModalProps {
   statusDetail: { status: number; id: number; fin: string; order_code: string };
   setIsModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
   orderType: "default" | "service" | "accessory";
-  onCancelOrder?: (orderId: number) => void;
+  setReload: (value: boolean) => void;
 }
 
 export default function OrderFollowModal({
   statusDetail,
   setIsModalVisible,
   orderType,
-  onCancelOrder
+  setReload,
 }: OrderFollowModalProps) {
-  // const navigate = useNavigate();
-  const hanleCancelOrder = async () => {
-    try {
-      if (orderType === "default") {
-        await OrderServices.cancelOrder(statusDetail.id);
-      } else if (orderType === "service") {
-        await OrderServices.cancelServiceOrder(statusDetail.id);
-      } else if (orderType === "accessory") {
-        await OrderServices.cancelAccessoryOrder(statusDetail.id);
-      }
-      setIsModalVisible(false);
-    } catch (error) {
-      console.error("Sifarişi ləğv etmək alınmadı", error);
-    }
-    // navigate("/cancelOrder");
-  };
+  const [isConfirmModalVisible, setIsConfirmModalVisible] =
+    React.useState(false);
 
   return (
     <div className={styles.overlay}>
@@ -85,8 +70,14 @@ export default function OrderFollowModal({
               </div>
             )}
           </div>
-          {statusDetail.status !== 5 && (
-            <div className={styles.cancel_order_btn} onClick={hanleCancelOrder}>
+          {statusDetail.status !== 5 && statusDetail.status !== 4 && (
+            <div
+              className={styles.cancel_order_btn}
+              onClick={() => {
+                setIsConfirmModalVisible(true);
+                setIsModalVisible(false);
+              }}
+            >
               <img src={CloseIcon} width={24} alt="" />
               <span>Sifarişi ləğv et</span>
             </div>
@@ -126,6 +117,16 @@ export default function OrderFollowModal({
           </div>
         </div>
       </div>
+      {isConfirmModalVisible && (
+        <div className={styles.confirm_modal}>
+          <CancelOrderComponent
+            orderId={statusDetail.id}
+            orderType={orderType}
+            setIsModalVisible={setIsModalVisible}
+            setReload={setReload}
+          />
+        </div>
+      )}
     </div>
   );
 }
