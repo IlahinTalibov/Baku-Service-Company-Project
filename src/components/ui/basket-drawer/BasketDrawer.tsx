@@ -253,8 +253,7 @@ export default function BasketDrawer({
                 </p>
               </div>
             </div>
-
-            <button className={styles.order_button}>Sifarişi et</button>
+            {/* <button className={styles.order_button}>Sifarişi et</button> */}
             <button
               onClick={handleNavigateToBasket}
               className={styles.view_cart_button}
