@@ -286,7 +286,7 @@ export default function ProductDetailComponent() {
                     key={item.color_id}
                     className={style.color_container}
                     style={{
-                      borderRadius:"10px",
+                      borderRadius: "10px",
                       border: item.name.toLowerCase() === "ağ" ? "1px solid gray" : "none", // Add border for "Ag"
                     }}
                   >
@@ -347,7 +347,7 @@ export default function ProductDetailComponent() {
             )}
           </div>
           <div className={style.actions_div}>
-          {/* // Dəyişiklik 1: Button stilində */}
+            {/* // Dəyişiklik 1: Button stilində */}
             <button
               className={style.heart_btn}
               style={{

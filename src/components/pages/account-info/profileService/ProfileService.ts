@@ -30,7 +30,7 @@ export default class ProfileServices {
   static async UpdateProfile(data: ProfileData) {  
     try {
       const res = await ProfileProvider.updateProfile(data); 
-
+// console.log("resres",res.data)
       return res.data;  
     } catch (error) {
       console.error("Profil məlumatları yenilənərkən səhv baş verdi:", error);

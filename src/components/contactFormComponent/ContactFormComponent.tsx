@@ -1,11 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import Button from "../shared/Button/MainButton";
 import styles from "./contactFormComponent.module.scss";
 import ContactServices from "../../pages/contact/ContactServices/ContactServices";
 import InputComponent from "../input/InputComponent";
 import PhoneInputComponent from "../input-phone-component/PhoneInputComponent";
-import { Modal } from "antd"; // Ant Design Modal'ı import et
-
+import { Modal } from "antd";
+import { AppDispatch, RootState } from "../../redux/store"; // RootState tipini import edin
+import { fetchUserData } from "../../redux/Slices/userSlice";
 interface FormData {
   full_name: string;
   number_prefix: string;
@@ -24,18 +26,27 @@ interface ErrorMessages {
 }
 
 function ContactFormComponent() {
+  // Redux-dan istifadəçi məlumatlarını oxuyuruq
+  const dispatch = useDispatch<AppDispatch>();  // `AppDispatch` tipini əlavə edirik
+  const userData = useSelector((state: RootState) => state.user.userData);
+
+  useEffect(() => {
+    dispatch(fetchUserData());  // `fetchUserData` action-u ilə məlumatları çəkmək
+  }, [dispatch]);
+
+  // Əlavə kodlar...
+  console.log("userDataaaa", userData);
   const [formData, setFormData] = useState({
-    name: "",
-    surname: "",
-    email: "",
-    number_prefix: "994",
-    number: "",
+    name: userData?.name || "",
+    surname: userData?.surname || "",
+    email: userData?.email || "",
+    number_prefix:  "994",
+    number: userData?.number || "",
     message: "",
   });
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string>("");
-
-  // Hata mesajlarını yönetmek için errorMessages state'i
   const [errorMessages, setErrorMessages] = useState<ErrorMessages>({
     name: "",
     surname: "",
@@ -44,6 +55,20 @@ function ContactFormComponent() {
     message: "",
     number_prefix: "",
   });
+
+  // İstifadəçi məlumatları dəyişdikdə formu yeniləyirik
+  useEffect(() => {
+    if (userData) {
+      setFormData(prev => ({
+        ...prev,
+        name: userData.name || prev.name,
+        surname: userData.surname || prev.surname,
+        email: userData.email || prev.email,
+        number_prefix: userData.number_prefix || prev.number_prefix,
+        number: userData.number || prev.number
+      }));
+    }
+  }, [userData]);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -60,7 +85,7 @@ function ContactFormComponent() {
     if (name === "name" || name === "surname") {
       setErrorMessages((prev: ErrorMessages) => ({
         ...prev,
-        [name]: "", // sadece ilgili input'un hata mesajını sıfırlıyoruz
+        [name]: "",
       }));
     }
   };
@@ -125,7 +150,7 @@ function ContactFormComponent() {
         const backendErrors = error.response.data.errors;
         setErrorMessages({
           name: backendErrors.full_name ? backendErrors.full_name[0] : "",
-          surname: backendErrors.surname ? backendErrors.surname[0] : "", // surname eklenmeli
+          surname: backendErrors.surname ? backendErrors.surname[0] : "",
           email: backendErrors.email ? backendErrors.email[0] : "",
           number: backendErrors.number ? backendErrors.number[0] : "",
           message: backendErrors.text ? backendErrors.text[0] : "",
@@ -143,14 +168,15 @@ function ContactFormComponent() {
     const { name, value } = e.target;
     setFormData((prevValues) => ({
       ...prevValues,
-      [name]: value, // Burada numberPrefix'in de güncellenmesi sağlanacak
+      [name]: value,
     }));
   };
+
   const showSuccessModal = (message: string) => {
     Modal.success({
       title: "Uğurlu",
       content: message,
-      onOk() {},
+      onOk() { },
     });
   };
 
@@ -218,15 +244,14 @@ function ContactFormComponent() {
           </div>
           {error ? (
             <p
-              className={`${styles.errorMessage} ${
-                error ? styles.visible : styles.hidden
-              }`}
+              className={`${styles.errorMessage} ${error ? styles.visible : styles.hidden
+                }`}
             >
               {error}
             </p>
           ) : (
             <p style={{ visibility: "hidden" }}>em</p>
-          )}{" "}
+          )}
         </div>
 
         <div className={styles.send_button}>
