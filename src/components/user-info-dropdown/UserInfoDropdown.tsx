@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import styles from "./userInfoDropdown.module.scss";
 import { NavLink } from "react-router-dom";
 import LogoIcon from "../../assets/images/header/icons/LogoDropDownpng.png";
@@ -11,21 +11,19 @@ import BoxIconLight from "../../assets/images/header/icons/boxIconLight.svg";
 import BagIconLight from "../../assets/images/header/icons/BagIconLight.svg";
 import PersonIconLight from "../../assets/images/header/icons/PersonIconLight.svg";
 import LogoutIcon from "../../assets/images/header/icons/logout.svg";
-import { useSelector, useDispatch } from "react-redux";
-import { RootState } from "../../redux/store";
-import ProfileServices from "../pages/account-info/profileService/ProfileService";
 interface HeaderDropdownProps {
   onMouseEnter: () => void;
   onMouseLeave: () => void;
+  user: any;
 }
 
 const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
   onMouseEnter,
   onMouseLeave,
+  user
 }) => {
+
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
-  const isUser = useSelector((state: RootState) => state.user.isUser);
-  const dispatch = useDispatch();
   const handleMouseEnter = (itemName: string) => {
     setHoveredItem(itemName);
   };
@@ -33,46 +31,7 @@ const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
   const handleMouseLeave = () => {
     setHoveredItem(null);
   };
-  const [profileData, setProfileData] = useState<any>({});
-  const [profileDataLoading, setProfileDataLoading] = useState<boolean>(true);
-  const [formValues, setFormValues] = useState({
-    name: "",
-    surname: "",
-    email: "",
-    phoneIndex: "",
-    phoneNumber: "",
-    fin: "",
-    currentPassword: "",
-    newPassword: "",
-    confirmPassword: "",
-    address: "",
-  });
 
-  const fetchProfileData = async () => {
-    try {
-      const response = await ProfileServices.ProfileData();
-      setProfileData(response.name);
-      console.log("response", response);
-
-      setFormValues((prevValues) => ({
-        ...prevValues,
-        name: response.name || prevValues.name,
-        surname: response.surname || prevValues.surname,
-        email: response.email || prevValues.email,
-        phoneNumber: response.number || prevValues.phoneNumber,
-        fin: response.fin || prevValues.fin,
-        address: response.address || prevValues.address,
-      }));
-    } catch (error) {
-      console.error("Məlumat alınmadı", error);
-      setProfileData({});
-    } finally {
-      setProfileDataLoading(false);
-    }
-  };
-  useEffect(() => {
-    fetchProfileData();
-  }, []);
   return (
     <div
       className={styles.dropdownContainer}
@@ -94,7 +53,7 @@ const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
 
         <div className={styles.dropDownLeft}>
           <ul className={styles.itemList}>
-            <li className={styles.itemsTitle}>{formValues.name}</li>
+            <li className={styles.itemsTitle}>{user?.name}</li>
             <li
               className={styles.item}
               onMouseEnter={() => handleMouseEnter("accountInfo")}

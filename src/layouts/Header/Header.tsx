@@ -20,7 +20,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import BasketDrawer from "../../components/ui/basket-drawer/BasketDrawer";
 import { useLocation } from "react-router-dom";
-import { setIsUser } from "../../redux/Slices/userSlice";
+import { fetchUserData, setIsUser } from "../../redux/Slices/userSlice";
 import HeaderDropdownProducts from "../../components/header/header-dropdown/HeaderDropdownProducts";
 import HeaderDropDownMobile from "../../components/header/header-dropdown-mobile/HeaderDropDownMobile";
 import HeaderProductCategories from "./headerServices/HeaderServices";
@@ -40,34 +40,6 @@ import { useAppDispatch } from "../../hooks/hook";
 //   },
 // ];
 
-interface ApiCategory {
-  id: number;
-  name: string;
-  parent_id: number | null;
-  children?: ApiSubCategory[];
-}
-
-interface ApiSubCategory {
-  id: number;
-  name: string;
-  parent_id: number;
-  children?: ApiItem[];
-}
-
-interface ApiItem {
-  id: number;
-  name: string;
-  parent_id: number;
-}
-interface ServiceCategory {
-  id: number;
-  name: string;
-  services: {
-    id: number;
-    name: string;
-    service_group_id: number;
-  }[];
-}
 const Header: React.FC = () => {
   const location = useLocation();
   const dispatch = useDispatch();
@@ -85,20 +57,17 @@ const Header: React.FC = () => {
   //   img: FlagAz,
   // });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [otherLinks, setOtherLinks] = useState(false);
   const [isSearchDropdown, setIsSearchDropdown] = useState(false);
   const [path, setPath] = useState<string>("");
-  const isUser = useSelector((state: RootState) => state.user);
   const [mobileNavbar, setMobileNavbar] = useState(false);
-  const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
+  // const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
   const [isBasketOpen, setIsBasketOpen] = useState(false);
-  const [navlinks, setNavlinks] = useState<boolean>(false);
-  const [showMore, setShowMore] = useState(false);
   const [categories, setCategories] = useState<ApiCategory[]>([]);
   const [services, setServices] = useState([]);
   const userInfoDropdownRef = useRef<HTMLDivElement>(null);
   const searchDropdownRef = useRef<HTMLDivElement>(null);
   const navbarRef = useRef<HTMLDivElement>(null);
-  const otherLinksRef = useRef<HTMLUListElement>(null);
   const productsDropdownRef = useRef<HTMLDivElement>(null);
   const totalQuantity = useSelector(
     (state: RootState) => state.basket.totalQuantity
@@ -106,21 +75,10 @@ const Header: React.FC = () => {
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
-  const favorites = useSelector(
-    (state: RootState) => state.favorites.favorites
-  );
-  // Header.tsx
   const favoritesCount = useSelector(
     (state: RootState) => state.favorites.favoritesCount
   );
-
-  // Debug üçün:
-  useEffect(() => {
-    console.log("Favorites count in Header:", favoritesCount);
-  }, [favoritesCount]);
-
-  // const totalQuantity = useSelector((state: RootState) => state.basket.totalQuantity);
-  // const favorites = useSelector((state: RootState) => state.favorites.favorites);
+  const user = useSelector((state: RootState) => state.user.userData);
 
   // const handleLanguageSelect = (lang: {
   //   id: number;
@@ -134,6 +92,7 @@ const Header: React.FC = () => {
   const token = localStorage.getItem("BscToken");
   useEffect(() => {
     dispatch_(getTranslations());
+    dispatch_(fetchUserData());
   }, [dispatch_]);
 
   useEffect(() => {
@@ -226,7 +185,12 @@ const Header: React.FC = () => {
   // const toggleDropdown = () => {
   //   setLangOpen((prevState) => !prevState);
   // };
-
+  useEffect(() => {
+    if (!mobileNavbar) {
+      setPath("");
+      setMobileNavbar(false);
+    }
+  }, [mobileNavbar]);
   const handleDropdownClick = (
     e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
     type: "products" | "services"
@@ -263,11 +227,6 @@ const Header: React.FC = () => {
     setIsDropdownOpen(true);
   };
 
-  const handleMobileDropdownClick = (dropdown: ApiCategory[] | null) => {
-    setActiveCategory(dropdown);
-    setIsMobileDropdownOpen(true);
-  };
-
   const handleMouseLeave = () => {
     setActiveCategory(null);
     setIsDropdownOpen(false);
@@ -285,49 +244,27 @@ const Header: React.FC = () => {
     if (mobileNavbar) {
       const firstCategory = navigation.find((nav) => nav.dropdown);
       if (firstCategory) {
-        // setActiveCategory(firstCategory.dropdown!);
         setPath("products");
       }
-      setIsMobileDropdownOpen(true);
+      setMobileNavbar(true);
     }
   }, [mobileNavbar]);
-
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 993) {
-        setIsMobileDropdownOpen(false);
         setMobileNavbar(false);
+        setOtherLinks(false)
       }
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 1279px)");
-    setNavlinks(mediaQuery.matches);
-    const handleChange = (e: MediaQueryListEvent) => setNavlinks(e.matches);
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
+  const closeMobileNavbar = () => {
+    setMobileNavbar(false);
+    setTimeout(() => setOtherLinks(false), 800);
+  };
 
-  useEffect(() => {
-    const handleClickOutside = (event: any) => {
-      if (navbarRef.current && !navbarRef.current.contains(event.target)) {
-        setMobileNavbar(false);
-      }
-      if (
-        otherLinksRef.current &&
-        !otherLinksRef.current.contains(event.target)
-      ) {
-        setShowMore(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
   return (
     <header id={styles.header}>
       <div className={styles.header_top}>
@@ -384,7 +321,10 @@ const Header: React.FC = () => {
             <div className={styles.header_bottom_start}>
               <div
                 className={styles.menu_icon}
-                onClick={() => setMobileNavbar(!mobileNavbar)}
+                onClick={() => {
+                  setMobileNavbar(!mobileNavbar);
+                  setOtherLinks(true);
+                }}
               >
                 <img src={menu_icon} alt="menu" />
               </div>
@@ -408,7 +348,9 @@ const Header: React.FC = () => {
                   <NavLink
                     className={({ isActive }) =>
                       `${styles.link} ${
-                        isActive || location.pathname.startsWith("/products")
+                        isActive ||
+                        location.pathname.startsWith("/products") ||
+                        path === "products"
                           ? styles.active
                           : ""
                       }`
@@ -419,7 +361,7 @@ const Header: React.FC = () => {
                     {translations?.products}
                   </NavLink>
                 </li>
-                {!isMobileDropdownOpen && (
+                {!otherLinks && (
                   <li className={styles.nav_list}>
                     <NavLink
                       className={({ isActive }) =>
@@ -436,7 +378,9 @@ const Header: React.FC = () => {
                   <NavLink
                     className={({ isActive }) =>
                       `${styles.link} ${
-                        isActive || location.pathname.startsWith("/services")
+                        isActive ||
+                        location.pathname.startsWith("/services") ||
+                        path === "services"
                           ? styles.active
                           : ""
                       }`
@@ -447,7 +391,7 @@ const Header: React.FC = () => {
                     {translations?.services}
                   </NavLink>
                 </li>
-                {!isMobileDropdownOpen && (
+                {!otherLinks && (
                   <li className={styles.nav_list}>
                     <NavLink
                       className={({ isActive }) =>
@@ -459,7 +403,7 @@ const Header: React.FC = () => {
                     </NavLink>
                   </li>
                 )}
-                {!isMobileDropdownOpen && (
+                {!otherLinks && (
                   <li className={styles.nav_list}>
                     <NavLink
                       className={({ isActive }) =>
@@ -471,16 +415,22 @@ const Header: React.FC = () => {
                     </NavLink>
                   </li>
                 )}
-                {isMobileDropdownOpen && (
+                {otherLinks && (
                   <li className={styles.nav_list}>
-                    <p className={styles.link}>{translations?.others}</p>
+                    <p
+                      style={{
+                        backgroundColor: path === "others" ? "black" : "white",
+                        color: path !== "others" ? "#00000099" : "white",
+                      }}
+                      className={styles.link}
+                      onClick={() => setPath("others")}
+                    >
+                      {translations?.others}
+                    </p>
                   </li>
                 )}
 
-                <div
-                  className={styles.x_icon}
-                  onClick={() => setMobileNavbar(false)}
-                >
+                <div className={styles.x_icon} onClick={closeMobileNavbar}>
                   <img src={close_icon} alt="menu" />
                 </div>
               </ul>
@@ -488,8 +438,8 @@ const Header: React.FC = () => {
                 <HeaderDropDownMobile
                   path={path}
                   onClick={() => setHoveredCategory(hoveredCategory)}
-                  activeCategory={categories}
-                  isMobileDropdownOpen={isMobileDropdownOpen}
+                  activeCategory={path === "services" ? services : categories}
+                  isMobileDropdownOpen={mobileNavbar}
                   setMobileNavbar={setMobileNavbar}
                 />
               )}
@@ -503,26 +453,8 @@ const Header: React.FC = () => {
                   <img src={search_icon} alt="search" />
                 </div>
                 <div className={styles.icon_box}>
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      left: -4,
-                      width: 20,
-                      height: 20,
-                      borderRadius: 999,
-                      background: "red",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <p
-                      style={{
-                        color: "#fff",
-                        fontSize: 12,
-                      }}
-                    >
+                  <div className={styles.count_wrapper}>
+                    <p className={styles.icon_text}>
                       {token ? favoritesCount : 0}
                     </p>
                   </div>
@@ -534,26 +466,8 @@ const Header: React.FC = () => {
                   className={styles.icon_box}
                   onClick={() => setIsBasketOpen(true)}
                 >
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      left: -4,
-                      width: 20,
-                      height: 20,
-                      borderRadius: 999,
-                      background: "red",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <p
-                      style={{
-                        color: "#fff",
-                        fontSize: 12,
-                      }}
-                    >
+                  <div className={styles.count_wrapper}>
+                    <p className={styles.icon_text}>
                       {token ? totalQuantity : 0}
                     </p>
                   </div>
@@ -588,7 +502,7 @@ const Header: React.FC = () => {
                 <div className={styles.header_login_btn}>
                   <Link to={"/login"}>
                     <Button
-                      text="Daxil ol"
+                      text={translations?.login}
                       className={styles.login_btn}
                     ></Button>
                   </Link>
@@ -617,6 +531,7 @@ const Header: React.FC = () => {
           <UserInfoDropdown
             onMouseEnter={() => setHoveredCategory(hoveredCategory)}
             onMouseLeave={handleMouseLeave}
+            user={user}
           />
         </div>
       )}

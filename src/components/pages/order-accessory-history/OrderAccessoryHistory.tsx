@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import OrderTable from "../../ui/order-table/OrderTable";
 import OrderServices from "../../../pages/order/orderServices/orderServices";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
+import EmptyData from "../../emptyData/emptyData";
 
 const columns = [
   { key: "order_code", label: "Sifariş kodu" },
@@ -72,14 +73,18 @@ export default function OrderAccessoryHistory() {
 
   return (
     <section className="container">
-      <OrderTable
-        title={"Aksesuar sifarişlərim"}
-        orders={orders}
-        columns={columns}
-        statusFilters={statusFilters}
-        orderType="accessory"
-        setReload={setReload}
-      />
+      {orders?.length === 0 ? (
+        <EmptyData title="Sizin hal hazırda heç bir sifarişiniz yoxdur." />
+      ) : (
+        <OrderTable
+          title={"Aksesuar sifarişlərim"}
+          orders={orders}
+          columns={columns}
+          statusFilters={statusFilters}
+          orderType="accessory"
+          setReload={setReload}
+        />
+      )}
     </section>
   );
 }

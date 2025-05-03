@@ -80,8 +80,6 @@ export default function OrderTable({
     ? orders.filter((order) => order.status.id === selectedStatusId)
     : orders;
 
-  console.log(orders.map((el) => el.address));
-
   return (
     <>
       {orders?.length === 0 ? (
@@ -100,7 +98,7 @@ export default function OrderTable({
             >
               Bütün sifarişlər
             </button>
-            {statusFilters.map((status) => (
+            {statusFilters?.map((status) => (
               <button
                 key={status.id}
                 className={`${style.filter_btn} ${
@@ -126,7 +124,11 @@ export default function OrderTable({
                       }}
                     >
                       {column.key === "status" && (
-                        <img src={status_icon_} alt="" />
+                        <img
+                          style={{ marginBottom: "1px" }}
+                          src={status_icon_}
+                          alt=""
+                        />
                       )}
                       <p>{column.label}</p>
                     </div>
@@ -150,11 +152,9 @@ export default function OrderTable({
                   <td>{formatDate(order.created_at)}</td>
                   {order.total_price && <td>{order.total_price}</td>}
                   {order.total_quantity && <td>{order.total_quantity}</td>}
-                  {order.total_quantity && <td>{order.total_quantity}</td>}
                   {(order.filial || order.address) && (
                     <td>{order.filial ? order.filial?.name : order.address}</td>
                   )}
-
                   <td>
                     <div
                       className={style.table_status_btn}
@@ -172,7 +172,7 @@ export default function OrderTable({
                           id: order.id,
                           fin: order.fin_code,
                           order_code: order.order_code,
-                          status_history: order.status_history,
+                          status_history: order?.status_history,
                         });
                       }}
                       className={style.table_edit_btn}
@@ -196,6 +196,13 @@ export default function OrderTable({
                         <div>
                           <span>Sifarşin kodu</span>
                           <p>{item.order_code}</p>
+                        </div>
+                      </div>
+                      <div className={style.order_card_column_item}>
+                        <img src={date_icon} alt="" />
+                        <div>
+                          <span>Tarix</span>
+                          <p>{formatDate(item.created_at)}</p>
                         </div>
                       </div>
                     </div>
@@ -222,20 +229,23 @@ export default function OrderTable({
 
                     <div className={style.display_flex}>
                       <div className={style.order_card_column_item}>
-                        <img src={date_icon} alt="" />
-                        <div>
-                          <span>Tarix</span>
-                          <p>{formatDate(item.created_at)}</p>
-                        </div>
-                      </div>
-
-                      <div className={style.order_card_column_item}>
                         <img src={status_icon} alt="" />
                         <div>
                           <span>Status</span>
                           <p>{item.status?.name}</p>
                         </div>
                       </div>
+                      {(item.filial || item.address) && (
+                        <div className={style.order_card_column_item}>
+                          <img src={status_icon} alt="" />
+                          <div>
+                            <span>Ünvan</span>
+                            <p>
+                              {item.filial ? item.filial?.name : item.address}
+                            </p>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -243,11 +253,11 @@ export default function OrderTable({
                     onClick={() => {
                       setIsFollowOrderModal(true);
                       setStatusDetail({
-                        status: item.status?.id,
+                        status: item?.status?.id,
                         id: item.id,
                         fin: item.fin_code,
                         order_code: item.order_code,
-                        status_history: item.status_history,
+                        status_history: item?.status_history,
                       });
                     }}
                     className={style.follow_order_btn}
@@ -258,8 +268,6 @@ export default function OrderTable({
               );
             })}
           </div>
-
-          {/* {isFollowOrderModal && ( */}
           <OrderFollowModal
             orderType={orderType}
             statusDetail={statusDetail}
@@ -267,7 +275,6 @@ export default function OrderTable({
             setIsModalVisible={setIsFollowOrderModal}
             setReload={setReload}
           />
-          {/* )} */}
         </div>
       )}
     </>

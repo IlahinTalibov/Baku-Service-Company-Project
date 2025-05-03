@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import OrderTable from "../../ui/order-table/OrderTable";
 import OrderServices from "../../../pages/order/orderServices/orderServices";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
+import EmptyData from "../../emptyData/emptyData";
 
 const columns = [
   { key: "order_code", label: "Sifariş kodu" },
@@ -18,7 +19,6 @@ type Status = {
   name: string;
   color_code: string;
 };
-
 
 type Filial = {
   created_at: string;
@@ -73,14 +73,18 @@ export default function OrderHistory() {
 
   return (
     <section className="container">
-      <OrderTable
-        title={"Sifarişlərim"}
-        orders={orders}
-        columns={columns}
-        statusFilters={statusFilters}
-        orderType="default"
-        setReload={setReload}
-      />
+      {orders?.length === 0 ? (
+        <EmptyData title="Sizin hal hazırda heç bir sifarişiniz yoxdur." />
+      ) : (
+        <OrderTable
+          title={"Sifarişlərim"}
+          orders={orders}
+          columns={columns}
+          statusFilters={statusFilters}
+          orderType="default"
+          setReload={setReload}
+        />
+      )}
     </section>
   );
 }

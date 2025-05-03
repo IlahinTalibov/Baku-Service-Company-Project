@@ -3,25 +3,9 @@ import styles from "./OrderFollowModal.module.scss";
 import CloseIcon from "../../../assets/images/login/CloseButton.png";
 import PackageIcon from "../../../assets/images/order-history/Package.svg";
 import LockIcon from "../../../assets/images/order-history/Lock.svg";
-import Traking from "../../../assets/images/order-history/traking.svg";
-import TrakingRed from "../../../assets/images/order-history/trakingRed.svg";
-import TrakingGreen from "../../../assets/images/order-history/trakingGreen.svg";
-// import { Link, useNavigate } from "react-router-dom";
+import order_track_arrow from "../../../assets/images/order-history/order_track_arrow.svg";
 import CancelOrderComponent from "../../pages/cancel-order/CancelOrderComponent";
 import { formatDate } from "../../../extentions/date";
-interface Step {
-  label: string;
-  date: string;
-  status: "completed" | "current" | "canceled";
-}
-
-const steps: Step[] = [
-  { label: "Sifariş qeydə alındı", date: "20.06.2024", status: "completed" },
-  { label: "Usta yoldadır", date: "20.06.2024", status: "completed" },
-  { label: "Təmir prosesi", date: "20.06.2024", status: "completed" },
-  { label: "Təmir olundu", date: "20.06.2024", status: "current" },
-  { label: "Sifariş ləğv olundu", date: "20.06.2024", status: "canceled" },
-];
 
 interface OrderFollowModalProps {
   statusDetail: {
@@ -105,15 +89,12 @@ export default function OrderFollowModal({
                         {step.status_name}
                       </div>
 
-                      {step.status_id !== 5 && step.status_id !== 3 && (
-                        <img src={TrakingGreen} alt="traking" />
-                      )}
-                      {/* {step.status_id === "current" && (
-                        <img src={Traking} alt="traking" />
-                      )} */}
-                      {(step.status_id === 5 || step.status_id === 3) && (
-                        <img src={TrakingRed} alt="traking" />
-                      )}
+                      <div
+                        style={{ backgroundColor: step?.color_code }}
+                        className={styles.status_box}
+                      >
+                        <img src={order_track_arrow} alt="" />
+                      </div>
 
                       <div className={styles.step_label_date_cont}>
                         <div className={styles.step_label}>{step.label}</div>
