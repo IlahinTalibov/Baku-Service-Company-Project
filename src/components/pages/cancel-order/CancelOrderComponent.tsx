@@ -3,6 +3,8 @@ import styles from "./CancelOrder.module.scss";
 import InputComponent from "../../input/InputComponent";
 import CancelOrderModal from "./CancelOrderModal";
 import OrderServices from "../../../pages/order/orderServices/orderServices";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
 interface CancelOrderComponentProps {
   orderId: number;
@@ -10,14 +12,6 @@ interface CancelOrderComponentProps {
   setIsModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
   setReload: (value: boolean) => void;
 }
-
-const reasonData = [
-  { text: "Yanlış məhsul seçdim" },
-  { text: "Daha sonra sifariş edəcəm" },
-  { text: "Qiymət uyğun deyil" },
-  { text: "Başqa yerdən alacam" },
-  { text: "Digər səbəb" },
-];
 
 export default function CancelOrderComponent({
   orderId,
@@ -29,9 +23,19 @@ export default function CancelOrderComponent({
   const [otherReason, setOtherReason] = useState<string>("");
   const [step, setStep] = useState<"initial" | "reason" | "success">("initial");
   const [errMessage, setErrMessage] = useState("");
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
+  const reasonData = [
+    { text: translations.cancel_raeson_1 },
+    { text: translations.cancel_raeson_2 },
+    { text: translations.cancel_raeson_3 },
+    { text: translations.cancel_raeson_4 },
+    { text: translations.cancel_other_raeson },
+  ];
   const handleCancel = async () => {
     if (selectedIndex === null) {
-      setErrMessage("Zəhmət olmasa, ləğv səbəbini seçin.");
+      setErrMessage(translations.note_the_reason);
       return;
     }
 
@@ -41,7 +45,7 @@ export default function CancelOrderComponent({
         : reasonData[selectedIndex].text;
 
     if (!reason) {
-      setErrMessage("Zəhmət olmasa, səbəbi qeyd edin.");
+      setErrMessage(translations.note_the_reason);
       return;
     }
 
@@ -99,10 +103,10 @@ export default function CancelOrderComponent({
 
           {selectedIndex === reasonData.length - 1 && (
             <InputComponent
-              label="Digər"
+              label={translations.others}
               type="text"
               name="cancelReason"
-              placeholder="Səbəbi qeyd edin"
+              placeholder={translations.write_reason}
               onChange={(e) => setOtherReason(e.target.value)}
               value={otherReason}
             />
@@ -115,10 +119,8 @@ export default function CancelOrderComponent({
       ) : (
         <div className={styles.cancel_order_container}>
           <div className={styles.header_container}>
-            <p className={styles.title}>Sifarişi ləğv et</p>
-            <span>
-              Sifariş kuriyerə təhvil verildikdən sonra ləğv etmək mümkün deyil
-            </span>
+            <p className={styles.title}>{translations.cancel_order}</p>
+            <span>{translations.cancel_warning}</span>
           </div>
 
           <div className={styles.buttons_container}>
@@ -126,14 +128,14 @@ export default function CancelOrderComponent({
               onClick={() => setStep("reason")}
               className={styles.cancel_btn}
             >
-              Ləğv et
+              {translations.cancel}
             </button>
 
             <button
               onClick={() => setIsModalVisible(false)}
               className={styles.go_back_btn}
             >
-              Geri qayıt
+              {translations.go_back}
             </button>
           </div>
         </div>

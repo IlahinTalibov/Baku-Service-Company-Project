@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import { useRef } from "react";
 import styles from "./swipperComponent.module.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
 import arrow_right from "../../../assets/images/product-detail/ArrowRight.svg";
@@ -17,16 +17,7 @@ export default function SwipperComponent({
   renderItem,
   slidesPerView,
 }: SwipperComponentProps) {
-  const [activeCenterIndex, setActiveCenterIndex] = useState<number>(0);
   const swiperRef = useRef<any>(null);
-
-  const handleSlideChange = (swiper: any) => {
-    const totalSlides = swiper.slides.length;
-    const centerIndex =
-      (swiper.realIndex + Math.floor(swiper.params.slidesPerView / 2)) %
-      totalSlides;
-    setActiveCenterIndex(centerIndex);
-  };
 
   const goToNextSlide = () => {
     if (swiperRef.current) {
@@ -51,11 +42,11 @@ export default function SwipperComponent({
               transform: " rotate(180deg)",
             }}
           >
-            <img src={arrow_right} />
+            <img src={arrow_right} alt="" />
           </button>
 
           <button onClick={goToNextSlide}>
-            <img src={arrow_right} />
+            <img src={arrow_right} alt="" />
           </button>
         </div>
       </div>
@@ -68,8 +59,6 @@ export default function SwipperComponent({
           slidesPerView={slidesPerView || 3}
           spaceBetween={24}
           className={styles.mySwiper}
-          onSlideChange={handleSlideChange}
-          onSwiper={handleSlideChange}
           breakpoints={{
             0: {
               slidesPerView: 1,
@@ -89,14 +78,8 @@ export default function SwipperComponent({
           }}
         >
           {data.map((item: any, idx: number) => {
-            const isActive = idx === activeCenterIndex;
             return (
-              <SwiperSlide
-                className={`${styles.slide} ${
-                  isActive ? styles.active_slide : ""
-                }`}
-                key={idx}
-              >
+              <SwiperSlide className={`${styles.slide}`} key={idx}>
                 {renderItem(item)}
               </SwiperSlide>
             );

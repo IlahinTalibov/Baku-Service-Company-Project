@@ -17,7 +17,10 @@ function App() {
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         <div className="App">
-          <RouterProvider router={router} future={{ v7_startTransition: true }}/>
+          <RouterProvider
+            router={router}
+            future={{ v7_startTransition: true }}
+          />
         </div>
       </PersistGate>
     </Provider>

@@ -3,6 +3,8 @@ import style from "../basket/basketPage.module.scss";
 import { Link, useNavigate } from "react-router-dom";
 import CheckBox from "../../assets/images/login/checkBox.png";
 import BasketServices from "../basket/basketService/BasketService";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 
 interface BasketTotalPriceProps {
   discountCode: string;
@@ -43,16 +45,16 @@ export default function BasketTotalPrice({
     TotalItem();
   }, [basketItems]);
   const navigate = useNavigate();
-
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const handleCompleteOrder = () => {
     if (!isAggreementTrue) {
-      setErrorMessage("Çatdırılma qaydaları və təlimatları qəbul edin.");
+      setErrorMessage(translations.accept_all_rules);
       return;
     }
     if (!deliveryOption) {
-      setDeliveryOptionErrorMessage(
-        "Zəhmət olmasa çatdırılma üsulunu seçin (ünvan və ya filial)"
-      );
+      setDeliveryOptionErrorMessage(translations.choose_address);
       return;
     }
     const deliveryDetails = JSON.parse(
@@ -80,14 +82,14 @@ export default function BasketTotalPrice({
   };
   return (
     <div className={style.basket_common_cont}>
-      <h1>Ümumi</h1>
+      <h1>{translations.all_data}</h1>
 
       <div className={style.price_content}>
         <hr />
         <div className={style.discounts_container}>
           {totalDiscount > 0 && (
             <div className={style.discount_blue_cont}>
-              <p>Endirim</p>
+              <p>{translations.discount}</p>
               <p>-{discountedPrice} azn</p>
             </div>
           )}
@@ -96,7 +98,7 @@ export default function BasketTotalPrice({
               className={style.discount_blue_cont}
               style={{ backgroundColor: "#C0DCFD" }}
             >
-              <p>Endirim kodu</p>
+              <p>{translations.discount_code}</p>
               <span>{discountCode} azn</span>
             </div>
           )}
@@ -105,7 +107,7 @@ export default function BasketTotalPrice({
               className={style.discount_blue_cont}
               style={{ backgroundColor: "#e0f4ff" }}
             >
-              <p>Cəmi</p>
+              <p>{translations.sum_data}</p>
               <span>{totalPrice} azn</span>
             </div>
           )}
@@ -113,7 +115,11 @@ export default function BasketTotalPrice({
             className={style.total_cont}
             style={{ backgroundColor: "#aee9b1" }}
           >
-            <p>{discountedPrice !== 0 ? "Yekun məbləğ" : "Cəmi"}</p>
+            <p>
+              {discountedPrice !== 0
+                ? translations.final_price
+                : translations.sum_data}
+            </p>
             <span>{totalDiscount === 0 ? totalPrice : totalDiscount} azn</span>
           </div>
         </div>
@@ -126,9 +132,10 @@ export default function BasketTotalPrice({
               </span>
             </div>
             <p onClick={toggleAggreement} className={style.check_box_text}>
-              Öncədən bildirilən çatdırlma{" "}
-              <Link to={"/warrantyTerms"}>qaydaları</Link> və{" "}
-              <Link to={"/warrantyTerms"}>təlimatarı</Link> oxudum və razıyam
+              {translations.accept_delivery_rules_part1}{" "}
+              <Link to={"/warrantyTerms"}>{translations.terms_}</Link> {translations.and}{" "}
+              <Link to={"/warrantyTerms"}>{translations.instructions_}</Link>{" "}
+              {translations.accept_delivery_rules_part2}
             </p>
           </div>
           <p className={style.err_message} style={{ marginTop: "-10px" }}>
@@ -140,7 +147,7 @@ export default function BasketTotalPrice({
             className={style.complete_order_btn}
             onClick={handleCompleteOrder}
           >
-            <span>Sifarişi tamamla</span>
+            <span>{translations.complete_order}</span>
           </button>
         </div>
       </div>

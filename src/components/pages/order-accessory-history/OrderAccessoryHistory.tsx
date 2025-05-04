@@ -3,14 +3,8 @@ import OrderTable from "../../ui/order-table/OrderTable";
 import OrderServices from "../../../pages/order/orderServices/orderServices";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import EmptyData from "../../emptyData/emptyData";
-
-const columns = [
-  { key: "order_code", label: "Sifariş kodu" },
-  { key: "date", label: "Tarix" },
-  { key: "address", label: "Ünvan" },
-  { key: "status", label: "Status" },
-  { key: "edit", label: "Düzəliş et" },
-];
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
 type Status = {
   id: number;
@@ -43,6 +37,17 @@ export default function OrderAccessoryHistory() {
   const [statusFilters, setStatusFilters] = useState<Status[]>([]);
   const [loading, setLoading] = useState(false);
   const [reload, setReload] = useState(false);
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
+
+  const columns = [
+    { key: "order_code", label: translations.order_code },
+    { key: "date", label: translations.date },
+    { key: "address", label: translations.address },
+    { key: "status", label: translations.status },
+    { key: "edit", label: translations.edit },
+  ];
 
   const fetchData = async () => {
     setLoading(true);
@@ -77,7 +82,7 @@ export default function OrderAccessoryHistory() {
         <EmptyData title="Sizin hal hazırda heç bir sifarişiniz yoxdur." />
       ) : (
         <OrderTable
-          title={"Aksesuar sifarişlərim"}
+          title={translations.my_accessory_orders}
           orders={orders}
           columns={columns}
           statusFilters={statusFilters}

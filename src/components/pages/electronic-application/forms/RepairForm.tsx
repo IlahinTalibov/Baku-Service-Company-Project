@@ -18,7 +18,6 @@ const serviceTypeOptions = [
   { value: 2, label: "Təmir" },
 ];
 
-
 interface ApiResponse {
   message?: string;
   // digər fieldlər
@@ -28,7 +27,10 @@ interface RepairFormProps {
   handleInputChange: (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => void;
-  handleSelectChange: (params: { name: string; value: string | number | undefined }) => void;
+  handleSelectChange: (params: {
+    name: string;
+    value: string | number | undefined;
+  }) => void;
   formValues: {
     full_name: string;
     email: string;
@@ -40,7 +42,7 @@ interface RepairFormProps {
     number_prefix: string;
     number: string;
     address: string;
-    text: string
+    text: string;
     // servicesOrder: { id: number; name?: string }[];
   };
 }
@@ -70,51 +72,49 @@ export default function RepairForm({
   handleInputChange,
   handleSelectChange,
   formValues,
-  // servicesOrder
-}: RepairFormProps) {
+}: // servicesOrder
+RepairFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const dispatch = useDispatch<AppDispatch>();  // `AppDispatch` tipini əlavə edirik
+  const dispatch = useDispatch<AppDispatch>(); // `AppDispatch` tipini əlavə edirik
   const userData = useSelector((state: RootState) => state.user.userData);
 
   useEffect(() => {
-    dispatch(fetchUserData());  // `fetchUserData` action-u ilə məlumatları çəkmək
+    dispatch(fetchUserData()); // `fetchUserData` action-u ilə məlumatları çəkmək
   }, [dispatch]);
-
 
   useEffect(() => {
     if (userData) {
       handleInputChange({
         target: {
           name: "full_name",
-          value: `${userData.name} ${userData.surname}` || ""
-        }
+          value: `${userData.name} ${userData.surname}` || "",
+        },
       } as React.ChangeEvent<HTMLInputElement>);
 
       handleInputChange({
         target: {
           name: "email",
-          value: userData.email || ""
-        }
+          value: userData.email || "",
+        },
       } as React.ChangeEvent<HTMLInputElement>);
 
       handleInputChange({
         target: {
           name: "number_prefix",
-          value: userData.number_prefix || ""
-        }
+          value: userData.number_prefix || "",
+        },
       } as React.ChangeEvent<HTMLInputElement>);
 
       handleInputChange({
         target: {
           name: "number",
-          value: userData.number || ""
-        }
+          value: userData.number || "",
+        },
       } as React.ChangeEvent<HTMLInputElement>);
     }
-  }, [userData]); 
-
+  }, [userData]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -129,8 +129,10 @@ export default function RepairForm({
       });
 
       const apiResponse = response.data as ApiResponse;
-      setSuccessMessage(apiResponse.message || "Müraciətiniz uğurla göndərildi!");
-      showSuccessModal(apiResponse.message)
+      setSuccessMessage(
+        apiResponse.message || "Müraciətiniz uğurla göndərildi!"
+      );
+      showSuccessModal(apiResponse.message);
     } catch (error: any) {
       if (error.response?.data?.errors) {
         const backendErrors = error.response.data.errors;
@@ -143,23 +145,25 @@ export default function RepairForm({
         setErrors(newErrors);
       } else {
         setSuccessMessage(null);
-        showWarningModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
+        showWarningModalForlogin(
+          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
+        );
       }
     } finally {
       setIsSubmitting(false);
     }
   };
 
-
-  const [servicesOrder, setServicesOrder] = useState<{ id: number; name?: string }[]>([]);
+  const [servicesOrder, setServicesOrder] = useState<
+    { id: number; name?: string }[]
+  >([]);
 
   const fetchData = async () => {
     try {
       const res = await SelectedServices.ServicesOrder();
       // setServicesOrder(res);
       // console.log(res.data)
-      setServicesOrder(res.data)
-
+      setServicesOrder(res.data);
     } catch (error) {
       // console.log(error)
     }
@@ -168,15 +172,16 @@ export default function RepairForm({
     fetchData();
   }, []);
 
-
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   const showSuccessModal = (message: any) => {
     Modal.success({
-      title: "Uğurlu",
+      title: translations.success,
       content: message,
-      onOk() { },
+      onOk() {},
     });
-
   };
 
   const showWarningModalForlogin = (message: string) => {
@@ -187,21 +192,24 @@ export default function RepairForm({
           <p>{message}</p>
           <div>
             <button
-              onClick={() => window.location.href = "/login"}
-              style={{ color: "blue", cursor: "pointer", border: "none", background: "none", marginTop: "" }}
+              onClick={() => (window.location.href = "/login")}
+              style={{
+                color: "blue",
+                cursor: "pointer",
+                border: "none",
+                background: "none",
+                marginTop: "",
+              }}
             >
-              Daxil ol
+              {translations.login}
             </button>
-
           </div>
         </div>
       ),
-      okText: "Oxudum",
-      onOk() { },
+      okText: translations.okay,
+      onOk() {},
     });
   };
-
-
 
   return (
     <form onSubmit={handleSubmit} className={style.form_content}>
@@ -293,7 +301,6 @@ export default function RepairForm({
           }
           placeholder="Seçin"
           error={errors.service_type}
-
         />
 
         <InputComponent

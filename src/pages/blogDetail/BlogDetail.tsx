@@ -1,5 +1,3 @@
-import React from "react";
-import BlogComponent from "../../components/pages/blog/BlogComponent";
 import ContactSection from "../../components/shared/Contact/ContactSection";
 import BlogDetailComponent from "../../components/pages/blog-detail/BlogDetailComponent";
 

@@ -46,43 +46,37 @@ export default function OfferComplaintForm({
 }: OfferComplaintFormProps) {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
-  const dispatch = useDispatch<AppDispatch>();  // `AppDispatch` tipini əlavə edirik
+  const dispatch = useDispatch<AppDispatch>(); // `AppDispatch` tipini əlavə edirik
   const userData = useSelector((state: RootState) => state.user.userData);
 
   useEffect(() => {
-    dispatch(fetchUserData());  // `fetchUserData` action-u ilə məlumatları çəkmək
+    dispatch(fetchUserData()); // `fetchUserData` action-u ilə məlumatları çəkmək
   }, [dispatch]);
 
+  useEffect(() => {
+    if (userData) {
+      handleInputChange({
+        target: {
+          name: "full_name",
+          value: `${userData.name} ${userData.surname}` || "",
+        },
+      } as React.ChangeEvent<HTMLInputElement>);
 
+      handleInputChange({
+        target: {
+          name: "email",
+          value: userData.email || "",
+        },
+      } as React.ChangeEvent<HTMLInputElement>);
 
-      useEffect(() => {
-        if (userData) {
-          handleInputChange({
-            target: {
-              name: "full_name",
-              value: `${userData.name} ${userData.surname}` || ""
-            }
-          } as React.ChangeEvent<HTMLInputElement>);
-    
-          handleInputChange({
-            target: {
-              name: "email",
-              value: userData.email || ""
-            }
-          } as React.ChangeEvent<HTMLInputElement>);
-    
-       
-    
-          handleInputChange({
-            target: {
-              name: "number",
-              value: userData.number || ""
-            }
-          } as React.ChangeEvent<HTMLInputElement>);
-        }
-      }, [userData]); 
-
-
+      handleInputChange({
+        target: {
+          name: "number",
+          value: userData.number || "",
+        },
+      } as React.ChangeEvent<HTMLInputElement>);
+    }
+  }, [userData]);
 
   //   if (userData) {
   //     handleInputChange({
@@ -138,7 +132,7 @@ export default function OfferComplaintForm({
       });
       console.log("Response:", response);
       setLoading(false);
-      showSuccessModal(response.data.message)
+      showSuccessModal(response.data.message);
     } catch (error: any) {
       console.error("Error:", error);
       setLoading(false);
@@ -155,20 +149,22 @@ export default function OfferComplaintForm({
       } else {
         // Handle other types of errors
         setErrors({
-          general: "Bir xəta baş verdi, zəhmət olmasa yenidən cəhd edin."
+          general: "Bir xəta baş verdi, zəhmət olmasa yenidən cəhd edin.",
         });
       }
     }
   };
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   const showSuccessModal = (message: any) => {
     Modal.success({
-      title: "Uğurlu",
+      title: translations.success,
       content: message,
-      okText: "oxudum",
-      onOk() { },
+      okText: translations.okay,
+      onOk() {},
     });
-
   };
   return (
     <form onSubmit={handleSubmit} className={style.form_content}>
@@ -194,12 +190,14 @@ export default function OfferComplaintForm({
             value={formValues.number}
             onChange={handleInputChange}
             selectedCode={formValues.number_prefix}
-            onCodeChange={(e) => handleInputChange({
-              target: {
-                name: "number_prefix",
-                value: e.target.value,
-              },
-            } as React.ChangeEvent<HTMLInputElement>)}
+            onCodeChange={(e) =>
+              handleInputChange({
+                target: {
+                  name: "number_prefix",
+                  value: e.target.value,
+                },
+              } as React.ChangeEvent<HTMLInputElement>)
+            }
             error={errors.number || errors.number_prefix}
           />
         </div>
@@ -238,9 +236,7 @@ export default function OfferComplaintForm({
       </div>
 
       {errors.general && (
-        <div className={style.error_message}>
-          {errors.general}
-        </div>
+        <div className={style.error_message}>{errors.general}</div>
       )}
     </form>
   );

@@ -30,6 +30,7 @@ import CompleteOrder from "../pages/completeOrder/CompleteOrder";
 import OrderAccessoryHistory from "../components/pages/order-accessory-history/OrderAccessoryHistory";
 import ErrorPage from "../pages/error/ErrorPageClient";
 import News from "../pages/news/News";
+import NewsDetail from "../pages/newsDetail/newsDetail";
 
 const ROUTES: RouteObject[] = [
   {
@@ -108,6 +109,10 @@ const ROUTES: RouteObject[] = [
       {
         path: "/blogDetail/:id",
         element: <BlogDetail />,
+      },
+      {
+        path: "/newsDetail/:id",
+        element: <NewsDetail />,
       },
       {
         path: "/videoTutorials",

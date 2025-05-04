@@ -159,6 +159,9 @@ function ContactFormComponent() {
       }
     }
   };
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -172,7 +175,7 @@ function ContactFormComponent() {
 
   const showSuccessModal = (message: string) => {
     Modal.success({
-      title: "Uğurlu",
+      title: translations.success,
       content: message,
       onOk() { },
     });

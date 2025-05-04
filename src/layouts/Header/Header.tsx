@@ -26,6 +26,7 @@ import HeaderDropDownMobile from "../../components/header/header-dropdown-mobile
 import HeaderProductCategories from "./headerServices/HeaderServices";
 import { getTranslations } from "../../redux/Slices/dictionarySlice";
 import { useAppDispatch } from "../../hooks/hook";
+import LoadingComponent from "../../components/LodingComponent/LoadingComponent";
 
 // const lang = [
 //   {
@@ -79,7 +80,9 @@ const Header: React.FC = () => {
     (state: RootState) => state.favorites.favoritesCount
   );
   const user = useSelector((state: RootState) => state.user.userData);
-
+  const translationsLoading = useSelector(
+    (state: RootState) => state.translations.loading
+  );
   // const handleLanguageSelect = (lang: {
   //   id: number;
   //   lang: string;
@@ -264,6 +267,10 @@ const Header: React.FC = () => {
     setMobileNavbar(false);
     setTimeout(() => setOtherLinks(false), 800);
   };
+
+  if (translationsLoading) {
+    <LoadingComponent bgColor="#fff" />;
+  }
 
   return (
     <header id={styles.header}>

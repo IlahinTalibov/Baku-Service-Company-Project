@@ -5,18 +5,23 @@ import ProfessionalService from "../../components/pages/about/ProfessionalServic
 import ContactSection from "../../components/shared/Contact/ContactSection";
 import styles from "./About.module.scss";
 import AboutServices from "./AboutServices/AboutServices";
+import LoadingComponent from "../../components/LodingComponent/LoadingComponent";
 
 const About = () => {
-  const [about, setAbout] = useState<{ description?: string; content?: string }>({});
-
+  const [about, setAbout] = useState<{
+    description?: string;
+    content?: string;
+  }>({});
+  const [loading, setLoading] = useState(false);
   const fetchData = async () => {
+    setLoading(true);
     try {
       const response = await AboutServices.allAbout();
-      // console.log("API Response:", response.data.data.description);
       setAbout(response.data.data);
     } catch (error) {
-      // console.error("Error fetching data", error);
       setAbout({});
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -24,18 +29,20 @@ const About = () => {
     fetchData();
   }, []);
 
+  if (loading) {
+    return <LoadingComponent bgColor="#fff" />;
+  }
+
   return (
     <div id={styles.about_page}>
       <section className={styles.our_mission}>
         <AboutImages about={about} />
         <div className="container">
           <div className={styles.our_mission_box}>
-            {/* <p className={styles.text_title}>Tarix</p> */}
             <div className={styles.our_mission_text}>
-              {/* `content` HTML olaraq göstərilir */}
               <div
                 dangerouslySetInnerHTML={{
-                  __html: about.content || "", // HTML-i təhlükəsiz şəkildə göstəririk
+                  __html: about.content || "",
                 }}
               />
             </div>

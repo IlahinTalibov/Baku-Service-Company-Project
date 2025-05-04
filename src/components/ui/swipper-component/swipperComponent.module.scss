@@ -49,22 +49,10 @@
     }
     .mySwiper {
       width: 100%;
-      
       .slide {
-        // border: 3px solid red;
         margin: 32px 0;
         transition: all 0.5s;
         border-radius: 20px;
-        overflow: hidden;
-        // height: 300px;
-      }
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        // border: 3px solid red;
-        // min-width: 170px;
       }
     }
   }

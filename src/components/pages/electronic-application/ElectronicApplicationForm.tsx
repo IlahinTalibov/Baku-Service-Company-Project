@@ -4,6 +4,11 @@ import RepairForm from "./forms/RepairForm";
 import OfferComplaintForm from "./forms/OfferComplaintForm";
 import AccessoryOrderForm from "./forms/AccessoryOrderForm";
 import SelectedServices from "../services/ServicesServices/ServicesServis";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
+import { useAppDispatch } from "../../../hooks/hook";
+import { getTranslations } from "../../../redux/Slices/dictionarySlice";
+import LoadingComponent from "../../LodingComponent/LoadingComponent";
 interface Service {
   // Define the properties of a service object here
   id: number;
@@ -27,7 +32,7 @@ export default function ElectronicApplicationForm() {
     category_id: 1,
     model_number: "",
     image: "",
-    text:""
+    text: "",
   });
 
   const handleInputChange = (
@@ -47,6 +52,18 @@ export default function ElectronicApplicationForm() {
       }));
     }
   };
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
+  const translationsLoading = useSelector(
+    (state: RootState) => state.translations.loading
+  );
+
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(getTranslations());
+  }, [dispatch]);
 
   const handleSelectChange = ({
     name,
@@ -77,53 +94,50 @@ export default function ElectronicApplicationForm() {
       category_id: 1,
       model_number: "",
       image: "",
-      text:""
+      text: "",
     });
   }, [activeTab]);
-
-
-
+  if (translationsLoading) {
+    return <LoadingComponent bgColor="#fff" />;
+  }
   return (
     <div className={style.form_container}>
-      <h2>Təmir üçün elektron müraciət</h2>
-      <p>
-        Siz formu dolduraraq təmir üçün müraciət edə bilərsiniz. Əməkdaşlarımız
-        qısa zamanda əlaqə saxlayacaq.
-      </p>
+      <h2>{translations.apply_services}</h2>
+      <p>{translations.apply_services_info}</p>
 
       {/* Tab Buttons */}
       <div className={style.tabs}>
         <button
-          className={`${style.tab_button} ${activeTab === "repair" ? style.active : ""
-            }`}
+          className={`${style.tab_button} ${
+            activeTab === "repair" ? style.active : ""
+          }`}
           onClick={() => setActiveTab("repair")}
         >
-          Təmir və quraşdırma
+          {translations.repair_install}
         </button>
         <button
-          className={`${style.tab_button} ${activeTab === "accessory" ? style.active : ""
-            }`}
+          className={`${style.tab_button} ${
+            activeTab === "accessory" ? style.active : ""
+          }`}
           onClick={() => setActiveTab("accessory")}
         >
-          Aksesuara sifarişi və alış
+          {translations.order_buy_accessory}
         </button>
         <button
-          className={`${style.tab_button} ${activeTab === "complaint" ? style.active : ""
-            }`}
+          className={`${style.tab_button} ${
+            activeTab === "complaint" ? style.active : ""
+          }`}
           onClick={() => setActiveTab("complaint")}
         >
-          Təklif və şikayət
+          {translations.suggest_complaint}
         </button>
       </div>
-
-      {/* Form */}
       <div className={style.form}>
         {activeTab === "repair" && (
           <RepairForm
             handleInputChange={handleInputChange}
             handleSelectChange={handleSelectChange}
             formValues={formValues}
-            // servicesOrder={servicesOrder}
           />
         )}
 

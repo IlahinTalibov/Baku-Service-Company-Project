@@ -5,6 +5,8 @@ import style from "./products.module.scss";
 import FilterSection from "./FilterSection";
 import { Slider } from "antd";
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
 interface FilterSectionProps {
   min_price: number;
@@ -47,7 +49,9 @@ export default function ProductsFilter({
 
     return sections;
   };
-
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const [openSections, setOpenSections] = useState(createInitialOpenSections);
   const handleSelect = (category: string, item: any) => {
     if (category === "brand") {
@@ -135,7 +139,6 @@ export default function ProductsFilter({
     if (value === "") {
       updateFilters({
         min_price: currentFilters.min_price,
-        max_price: null,
       });
       return;
     }
@@ -152,7 +155,7 @@ export default function ProductsFilter({
     <div className={style.filter_container}>
       {subcategories.length > 0 && (
         <div>
-          <p className={style.title}> Alt kataqoriyalar</p>
+          <p className={style.title}> {translations.subcategories }</p>
           <div className={style.subtitle}>
             {subcategories.map((item: any) => {
               return (

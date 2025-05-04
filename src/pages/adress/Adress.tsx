@@ -3,6 +3,8 @@ import styles from "./adress.module.scss";
 import AdressServices from "./adressService/AdressService";
 import searchIcon from "../../assets/images/pages/contact/searchIcon.svg";
 import location from "../../assets/images/pages/contact/location.svg";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 
 function Adress() {
   const [adress, setAdress] = useState<any[]>([]);
@@ -27,11 +29,15 @@ function Adress() {
     fetchBranches();
   }, []);
 
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
+
   return (
     <section className={styles.addresses_section}>
       <div className="container">
         <div className={styles.row}>
-          <p className={styles.address_text}>Ünvanlarımız</p>
+          <p className={styles.address_text}>{translations.our_address}</p>
 
           {/* <div className={styles.search_box}>
             <input type="text" placeholder="Axtar..." />
@@ -57,8 +63,9 @@ function Adress() {
                   <p>{element.number}</p>
                   <p>{element.email}</p>
                 </div>
-
-                <button className={styles.show_map}>Xəritədə göstər</button>
+                <button className={styles.show_map}>
+                  {translations.show_in_map}
+                </button>
               </div>
             );
           })}

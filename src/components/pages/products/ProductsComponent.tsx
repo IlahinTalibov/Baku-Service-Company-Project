@@ -11,19 +11,18 @@ import { useParams } from "react-router-dom";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import ProductsItemListForFilter from "./ProductsItemListForFilter";
 import EmptyData from "../../emptyData/emptyData";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
-const tabs = [
-  { name: "Popular", value: 1 },
-  { name: "Endirimli", value: 1 },
-  { name: "Ucuzdan bahaya", value: 0 },
-  { name: "Bahadan ucuza", value: 1 },
-];
 interface tabTypes {
   name: string;
   value: number;
 }
 export default function ProductsComponent() {
-  const [activeTab, setActiveTab] = useState("Popular");
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
+  const [activeTab, setActiveTab] = useState(translations.popular_tab);
   const [columns, setColumns] = useState<number>(3);
   const [productData, setProductData] = useState([]);
   const [colors, setColors] = useState([]);
@@ -49,6 +48,13 @@ export default function ProductsComponent() {
   });
   const { id } = useParams();
 
+  const tabs = [
+    { name: translations.popular_tab, value: 1 },
+    { name: translations.discount_tab, value: 1 },
+    { name: translations.cheap_to_expensive, value: 0 },
+    { name: translations.expensive_to_cheap, value: 1 },
+  ];
+
   const [filters, setFilters] = useState({
     category_id: Number(id),
     min_price: null as number | null,
@@ -64,28 +70,24 @@ export default function ProductsComponent() {
   const handleTabClick = (tab: tabTypes) => {
     setActiveTab(tab.name);
     setPagination((prev) => ({ ...prev, currentPage: 1 }));
-
-    // Create a new filters object with all sorting options reset
     const updatedFilters = {
       ...filters,
       most_sells: 0,
       discount: 0,
       order: 0,
     };
-
-    // Set the appropriate filter based on the selected tab
     switch (tab.name) {
-      case "Popular":
+      case translations.popular_tab:
         updatedFilters.most_sells = 1;
         break;
-      case "Endirimli":
+      case translations.discount_tab:
         updatedFilters.discount = 1;
         break;
-      case "Ucuzdan bahaya":
-        updatedFilters.order = 1; // Ascending (cheap to expensive)
+      case translations.cheap_to_expensive:
+        updatedFilters.order = 1;
         break;
-      case "Bahadan ucuza":
-        updatedFilters.order = 2; // Descending (expensive to cheap)
+      case translations.expensive_to_cheap:
+        updatedFilters.order = 2;
         break;
     }
 

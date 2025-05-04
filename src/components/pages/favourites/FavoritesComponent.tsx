@@ -5,15 +5,18 @@ import BasketIcon from "../../../assets/images/product-section/icon/ShoppingCart
 import HomeHeroCard from "../../../assets/images/pages/home/hero-section/homeheroCard.jpeg";
 import CloseIcon from "../../../assets/images/Close.svg";
 import ReactLoading from "react-loading";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "../../../redux/store";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../../redux/store";
 import HomeServices from "../../../pages/home/homeService/HomeService";
 import BasketServices from "../../basket/basketService/BasketService";
 import { fetchBasketData } from "../../../redux/Slices/BasketSlice";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
-import { Link } from "react-router-dom";  // Add Link for routing
+import { Link } from "react-router-dom"; // Add Link for routing
 import EmptyData from "../../emptyData/emptyData";
-import { clearFavorites, removeFavorite } from "../../../redux/Slices/FavoriteSlice";
+import {
+  clearFavorites,
+  removeFavorite,
+} from "../../../redux/Slices/FavoriteSlice";
 
 const FavoritesComponent = () => {
   const [loading, setLoading] = useState(false);
@@ -44,6 +47,9 @@ const FavoritesComponent = () => {
     fetchFavorites();
   }, []);
 
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   const handleRemoveFromFavorites = async (productId: number) => {
     setLoading(true);
@@ -51,7 +57,7 @@ const FavoritesComponent = () => {
       const response = await HomeServices.removeFromWishlist(productId);
 
       if (response.status === true) {
-        dispatch(removeFavorite(productId));  // Dispatch action to update favorites count
+        dispatch(removeFavorite(productId)); // Dispatch action to update favorites count
       }
     } catch (error) {
       console.error("Xəta baş verdi:", error);
@@ -63,11 +69,11 @@ const FavoritesComponent = () => {
   const handleClearFavorites = async () => {
     try {
       const res = await HomeServices.clearWishlist();
-      dispatch(clearFavorites());  // Dispatch action to clear the Redux favorites
-      setFavorites([]);            // Clear the local state as well
-      setFavoritesCount(0);        // Reset the count in the local state
+      dispatch(clearFavorites()); // Dispatch action to clear the Redux favorites
+      setFavorites([]); // Clear the local state as well
+      setFavoritesCount(0); // Reset the count in the local state
     } catch (error) {
-      console.error('Tüm favoriler silinirken xəta oluştu:', error);
+      console.error("Tüm favoriler silinirken xəta oluştu:", error);
     }
   };
 
@@ -116,7 +122,7 @@ const FavoritesComponent = () => {
           </div>
         </div>
 
-        <p className={styles.item_text}>Yeni</p>
+        <p className={styles.item_text}>{translations.new}</p>
 
         <p className={styles.item_title}>{item.name}</p>
 
@@ -141,7 +147,7 @@ const FavoritesComponent = () => {
           ) : (
             <>
               <img src={BasketIcon} alt="Basket Icon" />
-              Səbətə əlavə et
+              {translations.add_to_basket}
             </>
           )}
         </button>
@@ -154,12 +160,14 @@ const FavoritesComponent = () => {
       {favorites.length > 0 ? (
         <>
           <div className={styles.favorites_title_Cont}>
-            <h1 className={styles.favorites_title}>Sevimlilərim</h1>
+            <h1 className={styles.favorites_title}>
+              {translations.my_wishlist}
+            </h1>
             <button
               className={styles.clear_all_btn}
               onClick={handleClearFavorites}
             >
-              Hamısını Sil
+              {translations.delete_all}
             </button>
           </div>
 
@@ -172,7 +180,7 @@ const FavoritesComponent = () => {
           </div>
         </>
       ) : (
-        <EmptyData title="Sevimlilərinizdə məhsul yoxdur" />
+        <EmptyData title={translations.no_wishlist_data} />
       )}
     </div>
   );

@@ -1,6 +1,6 @@
 .about_hero_container {
   background-color: #191b32;
-  padding: 40px;
+  padding: 40px 0;
   display: flex;
   flex-direction: column;
   gap: 40px;
@@ -8,7 +8,7 @@
   .images_container {
     display: flex;
     gap: 24px;
-
+margin-bottom: 40px;
     .three_images {
       flex: 1;
       display: flex;
@@ -51,6 +51,20 @@
 
   .about_images_mobile {
     display: none;
+  }
+}
+.image_service {
+  height: 300px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  .img {
+    border-radius: 24px;
+    width: 100%;
+    height: 100% !important;
+    display: block;
+    object-fit: cover;
   }
 }
 

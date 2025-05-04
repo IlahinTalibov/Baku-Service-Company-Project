@@ -1,43 +1,40 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import SwipperComponent from "../../ui/swipper-component/SwipperComponent";
-import blogImg from "../../../assets/images/pages/about/bg (1).png";
 import styles from "./blog.module.scss";
 import arrow_right from "../../../assets/images/pages/blog/ArrowRightWhite.png";
 import HomeServices from "../../../pages/home/homeService/HomeService";
 import { Link } from "react-router-dom";
-
-// const blogData = [
-//   {
-//     id: 1,
-//     title: "Güzəştli xidmətlə bağlı yeniliklər",
-//     image: blogImg,
-//   },
-//   {
-//     id: 2,
-//     title: "Güzəştli xidmətlə bağlı yeniliklər",
-//     image: blogImg,
-//   },
-// ];
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
+import LoadingComponent from "../../LodingComponent/LoadingComponent";
 
 const BlogComponent = () => {
   const [allBlogs, setAllBlogs] = useState<any[]>([]);
-
+  const [loading, setLoading] = useState(false);
   useEffect(() => {
+    setLoading(true);
     const fetchData = async () => {
       try {
         const res = await HomeServices.AllBlogsData();
-        console.log(res.data, "AllBlogsData");
-
         if (res.status && Array.isArray(res.data)) {
           setAllBlogs(res.data);
         }
       } catch (error) {
         console.log(error, " data error");
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchData();
   }, []);
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
+
+  if (loading) {
+    return <LoadingComponent bgColor="#fff" />;
+  }
 
   const renderBlogItem = (item: any) => {
     return (
@@ -45,13 +42,11 @@ const BlogComponent = () => {
         <div className={styles.blog_image}>
           <img src={item.image} alt={item.title} />
         </div>
-
+        <p>{item.date}</p>
         <div className={styles.title_btn}>
           <h3 style={{ margin: "12px 0 8px", fontSize: "18px" }}>
             {item.title}
-            {/* {item.id} */}
           </h3>
-
           <Link to={`/blogDetail/${item.id}`}>
             <button className={styles.arrow_btn}>
               <img src={arrow_right} alt="arrow" />
@@ -65,7 +60,7 @@ const BlogComponent = () => {
   return (
     <section className="container">
       <SwipperComponent
-        title={"Blog"}
+        title={translations.blog}
         data={allBlogs.length > 0 ? allBlogs : allBlogs}
         renderItem={renderBlogItem}
       />

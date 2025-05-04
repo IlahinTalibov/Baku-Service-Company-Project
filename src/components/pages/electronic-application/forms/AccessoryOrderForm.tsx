@@ -19,7 +19,10 @@ interface AccessoryOrderFormProps {
   handleInputChange: (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => void;
-  handleSelectChange: (params: { name: string; value: string | number }) => void;
+  handleSelectChange: (params: {
+    name: string;
+    value: string | number;
+  }) => void;
   formValues: {
     full_name: string;
     email: string;
@@ -56,47 +59,44 @@ export default function AccessoryOrderForm({
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
 
-  const dispatch = useDispatch<AppDispatch>();  // `AppDispatch` tipini əlavə edirik
+  const dispatch = useDispatch<AppDispatch>(); // `AppDispatch` tipini əlavə edirik
   const userData = useSelector((state: RootState) => state.user.userData);
 
   useEffect(() => {
-    dispatch(fetchUserData());  // `fetchUserData` action-u ilə məlumatları çəkmək
+    dispatch(fetchUserData()); // `fetchUserData` action-u ilə məlumatları çəkmək
   }, [dispatch]);
-
 
   useEffect(() => {
     if (userData) {
       handleInputChange({
         target: {
           name: "full_name",
-          value: `${userData.name} ${userData.surname}` || ""
-        }
+          value: `${userData.name} ${userData.surname}` || "",
+        },
       } as React.ChangeEvent<HTMLInputElement>);
 
       handleInputChange({
         target: {
           name: "email",
-          value: userData.email || ""
-        }
+          value: userData.email || "",
+        },
       } as React.ChangeEvent<HTMLInputElement>);
 
       handleInputChange({
         target: {
           name: "number_prefix",
-          value: userData.number_prefix || ""
-        }
+          value: userData.number_prefix || "",
+        },
       } as React.ChangeEvent<HTMLInputElement>);
 
       handleInputChange({
         target: {
           name: "number",
-          value: userData.number || ""
-        }
+          value: userData.number || "",
+        },
       } as React.ChangeEvent<HTMLInputElement>);
     }
   }, [userData]);
-
-
 
   const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -111,7 +111,9 @@ export default function AccessoryOrderForm({
     }
   };
 
-  const convertToBase64 = (file: File): Promise<string | ArrayBuffer | null> => {
+  const convertToBase64 = (
+    file: File
+  ): Promise<string | ArrayBuffer | null> => {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.readAsDataURL(file);
@@ -142,8 +144,7 @@ export default function AccessoryOrderForm({
       const response = await ServicesProvider.PostOrder(postData);
       console.log("Order successful", response);
       setIsLoading(false);
-      showSuccessModal(response.data.message)
-
+      showSuccessModal(response.data.message);
     } catch (error: any) {
       console.error("Error submitting order", error);
       setIsLoading(false);
@@ -153,7 +154,7 @@ export default function AccessoryOrderForm({
         const backendErrors = error.response.data.errors;
         const newErrors: FormErrors = {};
 
-        Object.keys(backendErrors).forEach(key => {
+        Object.keys(backendErrors).forEach((key) => {
           newErrors[key] = backendErrors[key][0]; // Take the first error message
         });
 
@@ -163,22 +164,24 @@ export default function AccessoryOrderForm({
         // setErrors({
         //   general: "Göndərilmə zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin."
         // });
-        showWarningModalForlogin("Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun")
-
+        showWarningModalForlogin(
+          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
+        );
       }
     }
   };
 
-
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   const showSuccessModal = (message: any) => {
     Modal.success({
-      title: "Uğurlu",
+      title: translations.success,
       content: message,
-      okText: "oxudum",
-      onOk() { },
+      okText: translations.okay,
+      onOk() {},
     });
-
   };
 
   const showWarningModalForlogin = (message: string) => {
@@ -189,28 +192,34 @@ export default function AccessoryOrderForm({
           <p>{message}</p>
           <div>
             <button
-              onClick={() => window.location.href = "/login"}
-              style={{ color: "blue", cursor: "pointer", border: "none", background: "none", marginTop: "" }}
+              onClick={() => (window.location.href = "/login")}
+              style={{
+                color: "blue",
+                cursor: "pointer",
+                border: "none",
+                background: "none",
+                marginTop: "",
+              }}
             >
               Daxil ol
             </button>
-
           </div>
         </div>
       ),
-      okText: "Oxudum",
-      onOk() { },
+      okText: translations.okay,
+      onOk() {},
     });
   };
-  const [servicesOrder, setServicesOrder] = useState<{ id: number; name?: string }[]>([]);
+  const [servicesOrder, setServicesOrder] = useState<
+    { id: number; name?: string }[]
+  >([]);
 
   const fetchData = async () => {
     try {
       const res = await SelectedServices.ServicesOrder();
       // setServicesOrder(res);
       // console.log(res.data)
-      setServicesOrder(res.data)
-
+      setServicesOrder(res.data);
     } catch (error) {
       // console.log(error)
     }
@@ -218,7 +227,6 @@ export default function AccessoryOrderForm({
   useEffect(() => {
     fetchData();
   }, []);
-
 
   return (
     <form onSubmit={handleSubmit} className={style.form_content}>
@@ -244,12 +252,14 @@ export default function AccessoryOrderForm({
             value={formValues.number}
             onChange={handleInputChange}
             selectedCode={formValues.number_prefix}
-            onCodeChange={(e) => handleInputChange({
-              target: {
-                name: "number_prefix",
-                value: e.target.value,
-              },
-            } as React.ChangeEvent<HTMLInputElement>)}
+            onCodeChange={(e) =>
+              handleInputChange({
+                target: {
+                  name: "number_prefix",
+                  value: e.target.value,
+                },
+              } as React.ChangeEvent<HTMLInputElement>)
+            }
             error={errors.number || errors.number_prefix}
           />
         </div>
@@ -308,11 +318,11 @@ export default function AccessoryOrderForm({
             <p className={style.error_message}>{errors.image}</p>
           )}
           {formValues.image && (
-            <div style={{ marginTop: '10px' }}>
+            <div style={{ marginTop: "10px" }}>
               <img
                 src={formValues.image}
                 alt="Preview"
-                style={{ maxWidth: '100px', maxHeight: '100px' }}
+                style={{ maxWidth: "100px", maxHeight: "100px" }}
               />
             </div>
           )}
@@ -325,7 +335,7 @@ export default function AccessoryOrderForm({
           type="text"
           name="address"
           placeholder=""
-          value={formValues.address || ''}
+          value={formValues.address || ""}
           onChange={handleInputChange}
           error={errors.address}
         />
@@ -350,9 +360,7 @@ export default function AccessoryOrderForm({
       </div>
 
       {errors.general && (
-        <div className={style.error_message}>
-          {errors.general}
-        </div>
+        <div className={style.error_message}>{errors.general}</div>
       )}
     </form>
   );

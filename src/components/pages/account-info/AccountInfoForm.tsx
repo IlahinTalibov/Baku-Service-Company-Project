@@ -6,6 +6,8 @@ import ProfileServices from "./profileService/ProfileService";
 import { AxiosError } from "axios";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import { Modal } from "antd";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
 interface ProfileData {
   name: string;
@@ -89,7 +91,9 @@ export default function AccountInfoForm() {
       [name]: value
     }));
   };
-
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const handleSubmit = async () => {
     setErrors({
       name: "",
@@ -134,7 +138,7 @@ export default function AccountInfoForm() {
 
       if (response.success) {
         Modal.success({
-          title: "Uğurlu",
+          title: translations.success,
           content: response.message,
         });
       } else {

@@ -10,6 +10,8 @@ import quantity_icon from "../../../assets/images/order-history/quantity.svg";
 import date_icon from "../../../assets/images/order-history/date.svg";
 import status_icon from "../../../assets/images/order-history/status.svg";
 import EmptyData from "../../emptyData/emptyData";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 type Column = {
   key: string;
   label: string;
@@ -73,6 +75,9 @@ export default function OrderTable({
     order_code: "",
     status_history: [],
   });
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const applyFilter = (statusId: number | null) => {
     setSelectedStatusId(statusId);
   };
@@ -83,7 +88,7 @@ export default function OrderTable({
   return (
     <>
       {orders?.length === 0 ? (
-        <EmptyData title="Hazırda sifariş etdiyiniz heç bir məhsul yoxdur." />
+        <EmptyData title={translations.no_orders_data} />
       ) : (
         <div>
           <p className={style.title}>{title}</p>
@@ -177,7 +182,7 @@ export default function OrderTable({
                       }}
                       className={style.table_edit_btn}
                     >
-                      Sifarişi izlə
+                      {translations.track_order}
                     </button>
                   </td>
                 </tr>
@@ -262,7 +267,7 @@ export default function OrderTable({
                     }}
                     className={style.follow_order_btn}
                   >
-                    Sifarişi izlə
+                    {translations.track_order}
                   </button>
                 </div>
               );

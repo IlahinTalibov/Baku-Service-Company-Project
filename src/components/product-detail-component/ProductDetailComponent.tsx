@@ -17,8 +17,8 @@ import HomeServices from "../../pages/home/homeService/HomeService";
 import InfoAccordion from "./InfoAccordion";
 import Comments from "./Comments";
 import BasketServices from "../basket/basketService/BasketService";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "../../redux/store";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../redux/store";
 import { fetchBasketData } from "../../redux/Slices/BasketSlice";
 import { fetchFavorites } from "../../redux/Slices/FavoriteSlice";
 import { Modal } from "antd";
@@ -153,6 +153,9 @@ export default function ProductDetailComponent() {
       );
     }
   };
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   const translateValue = -currentIndex * 20;
   if (loading) {
@@ -160,7 +163,7 @@ export default function ProductDetailComponent() {
   }
   const showErrorModalForlogin = (message: string) => {
     Modal.warning({
-      title: "Məlumat",
+      title: translations.info,
       content: (
         <div className={style.ModalErrorLogout}>
           <p>{message}</p>
@@ -174,7 +177,7 @@ export default function ProductDetailComponent() {
                 background: "none",
               }}
             >
-              Daxil ol
+              {translations.login}
             </button>
             {/* və ya
             <button
@@ -186,7 +189,7 @@ export default function ProductDetailComponent() {
           </div>
         </div>
       ),
-      okText: "Oxudum",
+      okText: translations.okay,
       onOk() {},
     });
   };
@@ -309,7 +312,7 @@ export default function ProductDetailComponent() {
                 navigate("/basket");
               }}
             >
-              <span>Sifariş et</span>
+              <span>{translations.make_order}</span>
             </button>
             {loadingBasketAdd ? (
               <div
@@ -333,7 +336,7 @@ export default function ProductDetailComponent() {
                 onClick={(e) => handleAddBasket(Number(productId), e)}
                 className={style.add_to_cart_button}
               >
-                <span>Səbətə əlavə et</span>
+                <span>{translations.add_to_basket}</span>
               </button>
             )}
           </div>
@@ -352,7 +355,6 @@ export default function ProductDetailComponent() {
                     color={"#fff"}
                     height={"50%"}
                     width={"50%"}
-                    
                   />
                 </div>
               ) : (

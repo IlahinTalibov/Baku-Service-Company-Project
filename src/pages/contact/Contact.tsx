@@ -4,24 +4,40 @@ import location from "../../assets/images/pages/contact/location.svg";
 import phone from "../../assets/images/pages/contact/phone.svg";
 import ContactFormComponent from "../../components/contactFormComponent/ContactFormComponent";
 import Adress from "../adress/Adress";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
+import { useEffect } from "react";
+import { useAppDispatch } from "../../hooks/hook";
+import { getTranslations } from "../../redux/Slices/dictionarySlice";
+import LoadingComponent from "../../components/LodingComponent/LoadingComponent";
 
 const Contact = () => {
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
+  const translationsLoading = useSelector(
+    (state: RootState) => state.translations.loading
+  );
+
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(getTranslations());
+  }, [dispatch]);
+  if (translationsLoading) {
+    return <LoadingComponent bgColor="#fff" />;
+  }
   return (
     <div id={styles.contact_page}>
       <section className={styles.contact_section}>
         <div className="container">
           <div className={styles.contact_section_box}>
             <div className={styles.comtact_informations}>
-              <h1 className={styles.contact_title}>Bizimlə əlaqə</h1>
-              <p className={styles.contact_text}>
-                Bizim mehriban müştəri dəstəyi komandamız istənilən problemdə
-                kömək etməyə hazırdır! Kiçik və böyük məişət əşyalarıyla bağlı
-                texniki dəstəyə ehtiyacınız varsa, bizə məlumat verməyiniz
-                kifayədir.
-              </p>
-              <p className={styles.guarantee}>
-                VIP Zəmanət Sertifikatı və Güzəştli servis xidməti
-              </p>
+              <h1 className={styles.contact_title}>
+                {translations.contact_us}
+              </h1>
+              <p className={styles.contact_text}>{translations.contact_text}</p>
+              <p className={styles.guarantee}>{translations.vip_offer}</p>
               <div className={styles.email_phone_number}>
                 <div className={styles.info_box}>
                   <img src={email} alt="email" />
@@ -38,7 +54,7 @@ const Contact = () => {
                     <img src={location} alt="location" />
                   </div>
                   <div className={styles.locate_text}>
-                    <p>Rəqəmsal texnikanın təmiri</p>
+                    <p>{translations.digital_repair}</p>
                     <p>Əhməd Rəcəbli 177</p>
                   </div>
                 </div>
@@ -47,7 +63,7 @@ const Contact = () => {
                     <img src={location} alt="location" />
                   </div>
                   <div className={styles.locate_text}>
-                    <p>Rəqəmsal texnikanın təmiri</p>
+                    <p>{translations.appliance_repair}</p>
                     <p>Əhməd Rəcəbli 177</p>
                   </div>
                 </div>

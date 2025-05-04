@@ -8,11 +8,11 @@ import { Link } from "react-router-dom";
 import HomeServices from "../../pages/home/homeService/HomeService";
 import ReactLoading from "react-loading";
 import { fetchFavorites } from "../../redux/Slices/FavoriteSlice";
-import { AppDispatch } from "../../redux/store";
-import { useDispatch } from "react-redux";
+import { AppDispatch, RootState } from "../../redux/store";
+import { useDispatch, useSelector } from "react-redux";
 import { fetchBasketData } from "../../redux/Slices/BasketSlice";
 import BasketServices from "../basket/basketService/BasketService";
-import { Modal } from "antd"; 
+import { Modal } from "antd";
 import { AxiosError } from "axios";
 
 interface HomeProductCardProps {
@@ -86,6 +86,9 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       setLoading(false);
     }
   };
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   const handleAddBasket = async (id: number) => {
     setLoadingBasketAdd(true);
@@ -99,7 +102,6 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
     } catch (error) {
       console.log("Basket add zamanı xəta baş verdi:", error);
       if (error instanceof AxiosError) {
-        // showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
         showErrorModalForlogin(
           "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
         );
@@ -110,24 +112,18 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       setLoadingBasketAdd(false);
     }
   };
-  const showSuccessModal = (message: string) => {
-    Modal.success({
-      title: "Uğurlu",
-      content: message,
-      onOk() {},
-    });
-  };
   const showErrorModal = (message: string) => {
     Modal.error({
-      title: "Xəta",
+      title: translations.error,
       content: message,
       onOk() {},
     });
   };
 
+
   const showErrorModalForlogin = (message: string) => {
     Modal.warning({
-      title: "Bildiris",
+      title: translations.info,
       content: (
         <div className={styles.ModalErrorLogout}>
           <p>{message}</p>
@@ -141,12 +137,12 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
                 background: "none",
               }}
             >
-              Daxil ol
+              {translations.login}
             </button>
           </div>
         </div>
       ),
-      okText: "Oxudum",
+      okText: translations.okay,
       onOk() {},
     });
   };

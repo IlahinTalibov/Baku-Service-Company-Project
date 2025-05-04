@@ -36,7 +36,9 @@ export default function BasketComponet() {
 
     fetchBasket();
   }, [dispatch]);
-
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const toggleAggreement = () => {
     setIsAggreementTrue(!isAggreementTrue);
   };
@@ -56,10 +58,10 @@ export default function BasketComponet() {
   return (
     <div className={style.basket_section}>
       {basketItems?.length === 0 ? (
-        <EmptyData title="Səbətinizdə heç bir məhsul yoxdur" />
+        <EmptyData title={translations.no_basket_data} />
       ) : (
         <div className={style.container}>
-          <p className={style.title}>Səbət</p>
+          <p className={style.title}>{translations.basket}</p>
 
           <div className={style.content}>
             <div className={style.basket_left_container}>
@@ -77,15 +79,17 @@ export default function BasketComponet() {
 
             <div className={style.basket_right_container}>
               <div className={style.basket_common_cont}>
-                <p className={style.discount_text}>Endirim kodu</p>
+                <p className={style.discount_text}>
+                  {translations.discount_code}
+                </p>
 
                 <div className={style.discount_cont}>
                   <input
-                    placeholder="endirim kodu"
+                    placeholder={translations.discount_code}
                     onChange={(e) => setDiscountCode(e.target.value)}
                   />
                   <button className={style.submit_btn}>
-                    <span>Təsdiq et</span>
+                    <span>{translations.confrim}</span>
                   </button>
                 </div>
                 <p style={{ color: "#4B3DE3" }}>Tətbiq et 20% endirim qazan!</p>
