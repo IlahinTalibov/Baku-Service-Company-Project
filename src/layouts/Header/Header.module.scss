@@ -106,12 +106,12 @@
         display: block;
         overflow: hidden;
         .navlink_lists {
+          padding: 8px 24px;
           display: flex;
           align-items: center;
           background: #f5f5f5;
           height: 54px;
           border-radius: 24px;
-          padding: 0;
           position: relative;
           .dropdown_navlinks {
             position: absolute;
@@ -120,7 +120,6 @@
             z-index: 44443;
             background: #f5f5f5;
             border-radius: 12px;
-            padding: 0;
             height: 110px;
             .nav_list {
               margin-top: 20px;
@@ -232,7 +231,7 @@
           .navlink_lists {
             .nav_list {
               .link {
-                padding: 6px 16px;
+                padding: 6px 12px;
               }
             }
           }
@@ -240,6 +239,22 @@
         .header_bottom_end {
           .functional_icons {
             column-gap: 8px;
+          }
+        }
+      }
+    }
+  }
+  @media (max-width: 1050px) {
+    .header_bottom {
+      .header_bottom_content {
+        .navbar {
+          .navlink_lists {
+            padding: 6px 8px;
+            .nav_list {
+              .link {
+                padding: 6px 8px;
+              }
+            }
           }
         }
       }
@@ -292,6 +307,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            padding: 0;
             .nav_list {
               .link {
                 padding: 4px 14px;

@@ -2,9 +2,13 @@ import Button from "../Button/MainButton";
 import styles from "./ContactSection.module.scss";
 import contact_bg from "../../../assets/images/contact-section/contact_section_background.png";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 const ContactSection = () => {
   const navigate = useNavigate();
-
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   return (
     <section id={styles.contact_section}>
       <div className={styles.background_image}>
@@ -13,23 +17,20 @@ const ContactSection = () => {
         <div className="container">
           <div className={styles.contact_section}>
             <div className={styles.contact_section_content}>
-              <h1 className={styles.contact_title}>Bizimlə əlaqə</h1>
+              <h1 className={styles.contact_title}>
+                {translations.contact_us}
+              </h1>
               <div className={styles.contact_info}>
                 <p className={styles.contact_text}>
-                  Bizim mehriban müştəri dəstəyi komandamız istənilən problemdə
-                  kömək etməyə hazırdır! Kiçik və böyük məişət əşyalarıyla bağlı
-                  texniki dəstəyə ehtiyacınız varsa, bizə məlumat verməyiniz
-                  kifayədir.
+                  {translations.contact_us_text}
                 </p>
-                <p className={styles.contact_text}>
-                  VIP Zəmanət Sertifikatı və Güzəştli servis xidməti
-                </p>
+                <p className={styles.contact_text}>{translations.vip_offer}</p>
               </div>
               <div className={styles.contact_button}>
                 <Button
                   onClick={() => navigate("/contact")}
                   className={styles.contact_btn}
-                  text="Bizimlə əlaqə"
+                  text={translations.contact_us}
                 ></Button>
               </div>
             </div>

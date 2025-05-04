@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import styles from "./ServicesSection.module.scss";
 import "swiper/css";
 import HomeServices from "../../../../pages/home/homeService/HomeService";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../../redux/store";
 
 interface ServiceSlide {
   id: number;
@@ -19,7 +21,9 @@ interface Partner {
 const ServicesSection = () => {
   const [activeIndexes, setActiveIndexes] = useState<number[]>([]);
   const [allPartners, setAllPartners] = useState<Partner[]>([]);
-
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const handleSlideChange = (swiper: any) => {
     const centerIndex = swiper.activeIndex;
     const newActiveIndexes = [
@@ -50,7 +54,7 @@ const ServicesSection = () => {
       <div className={styles.services_section}>
         <div className="container">
           <div className={styles.section_head}>
-            <h1 className={styles.title}>Rəsmi servis mərkəzi</h1>
+            <h1 className={styles.title}>{translations.service_center}</h1>
           </div>
         </div>
         <div className={styles.services_slider}>

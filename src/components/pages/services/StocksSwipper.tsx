@@ -58,7 +58,7 @@ export default function StocksSwipper() {
   return (
     <SwipperComponent
       data={allServicesData}
-      title="Paltaryuyan maşın üçün ehtiyyat hissələr"
+      title="Xidmətlər"
       renderItem={renderItem}
       slidesPerView={4}
       id="services-swipper"

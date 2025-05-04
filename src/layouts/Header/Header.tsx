@@ -253,7 +253,7 @@ const Header: React.FC = () => {
     const handleResize = () => {
       if (window.innerWidth > 993) {
         setMobileNavbar(false);
-        setOtherLinks(false)
+        setOtherLinks(false);
       }
     };
     window.addEventListener("resize", handleResize);
@@ -350,7 +350,7 @@ const Header: React.FC = () => {
                       `${styles.link} ${
                         isActive ||
                         location.pathname.startsWith("/products") ||
-                        path === "products"
+                        (mobileNavbar && path === "products")
                           ? styles.active
                           : ""
                       }`
@@ -379,8 +379,8 @@ const Header: React.FC = () => {
                     className={({ isActive }) =>
                       `${styles.link} ${
                         isActive ||
-                        location.pathname.startsWith("/services") ||
-                        path === "services"
+                        location.pathname.startsWith("/itemRepair") ||
+                        (mobileNavbar && path === "services")
                           ? styles.active
                           : ""
                       }`
@@ -441,6 +441,7 @@ const Header: React.FC = () => {
                   activeCategory={path === "services" ? services : categories}
                   isMobileDropdownOpen={mobileNavbar}
                   setMobileNavbar={setMobileNavbar}
+                  translations={translations}
                 />
               )}
             </div>
@@ -523,6 +524,7 @@ const Header: React.FC = () => {
             activeItems={activeItems}
             setHoveredCategory={setHoveredCategory}
             setActiveItems={setActiveItems}
+            translations={translations}
           />
         </div>
       )}
@@ -532,6 +534,7 @@ const Header: React.FC = () => {
             onMouseEnter={() => setHoveredCategory(hoveredCategory)}
             onMouseLeave={handleMouseLeave}
             user={user}
+            translations={translations}
           />
         </div>
       )}
@@ -540,6 +543,7 @@ const Header: React.FC = () => {
           <SearchDropDown
             onMouseEnter={() => setHoveredCategory(hoveredCategory)}
             onMouseLeave={handleMouseLeave}
+            translations={translations}
           />
         </div>
       )}

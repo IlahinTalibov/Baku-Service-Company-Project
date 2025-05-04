@@ -15,14 +15,15 @@ interface HeaderDropdownProps {
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   user: any;
+  translations: any;
 }
 
 const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
   onMouseEnter,
   onMouseLeave,
-  user
+  user,
+  translations,
 }) => {
-
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const handleMouseEnter = (itemName: string) => {
     setHoveredItem(itemName);
@@ -40,13 +41,13 @@ const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
     >
       <div className={styles.dropDownContent}>
         <div className={styles.servicesLeftContent}>
-          <h2 className={styles.servicesLeftTitle}>Hesabın idarəsi</h2>
+          <h2 className={styles.servicesLeftTitle}>
+            {translations?.control_account}
+          </h2>
           <div className={styles.iconText}>
             <img className={styles.servicesLeftImg} src={LogoIcon} alt="Logo" />
             <p className={styles.servicesLeftText}>
-              Bütün servis xidmətləri
-              <br />
-              professional peşəkarlar tərəfindən qısa bir zamanda aparılır.
+              {translations?.our_slogan}
             </p>
           </div>
         </div>
@@ -66,7 +67,7 @@ const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
                   }
                   alt="Hesab"
                 />
-                Hesab məlumatlarım
+                {translations?.my_info}
               </NavLink>
             </li>
             <li
@@ -77,9 +78,9 @@ const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
               <NavLink to={"/orders"} className={styles.link}>
                 <img
                   src={hoveredItem === "orders" ? BoxIconLight : BoxIcon}
-                  alt="Sifarişlərim"
+                  alt="orders"
                 />{" "}
-                Sifarişlərim
+                {translations?.my_orders}
               </NavLink>
             </li>
             <li
@@ -90,9 +91,9 @@ const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
               <NavLink to={"/serviceOrders"} className={styles.link}>
                 <img
                   src={hoveredItem === "services" ? BagIconLight : BagIcon}
-                  alt="Xidmət sifarişlərim"
+                  alt="orders"
                 />{" "}
-                Xidmət sifarişlərim
+                {translations?.my_service_orders}
               </NavLink>
             </li>
             <li
@@ -103,9 +104,9 @@ const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
               <NavLink to={"/accessoryOrders"} className={styles.link}>
                 <img
                   src={hoveredItem === "accessory" ? AccİonLight : Accİon}
-                  alt="Aksesuar sifarişlərim"
+                  alt="orders"
                 />{" "}
-                Aksesuar sifarişlərim
+                {translations?.my_accessory_orders}
               </NavLink>
             </li>
             <li className={styles.item}>
@@ -114,7 +115,8 @@ const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({
                 className={styles.link}
                 style={{ color: "red" }}
               >
-                <img src={LogoutIcon} alt="Çıxış" /> Çıxış
+                <img src={LogoutIcon} alt="Çıxış" />
+                {translations?.log_out}
               </NavLink>
             </li>
           </ul>

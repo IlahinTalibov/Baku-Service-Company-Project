@@ -4,12 +4,16 @@ import HomeHeroCardImage from "../../../../assets/images/pages/home/hero-section
 import { useEffect, useState } from "react";
 import HomeServices from "../../../../pages/home/homeService/HomeService";
 import Button from "../../../shared/Button/MainButton";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../../redux/store";
 const ProductSection = () => {
   const [bestSelData, setBestSel] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [moreProduct, setMoreProduct] = useState(12);
-
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -42,13 +46,13 @@ const ProductSection = () => {
     <section className={styles.productSection}>
       <div className="container">
         <div className={styles.titleContent}>
-          <p className={styles.text}>Ən çox satılan məhsullar</p>
-          <h2 className={styles.title}>Məhsullar</h2>
+          <p className={styles.text}>{translations.most_sells_products}</p>
+          <h2 className={styles.title}>{translations.products}</h2>
         </div>
 
         <div className={styles.cardBox}>
           {loading ? (
-            <p>Loading...</p>
+            <p>{translations.loading}...</p>
           ) : error ? (
             <p>{error}</p>
           ) : bestSelData.length > 0 ? (
@@ -64,13 +68,13 @@ const ProductSection = () => {
                   discount_price={product.discount_price}
                   price={product.price}
                   discount={product.discount_price}
-                  buttonText={"Səbətə əlavə et"}
+                  buttonText={translations.add_to_basket}
                   wishlistStatus={product.wishlist_status}
                   isNew={product.is_new}
                 />
               ))
           ) : (
-            <p>məhsul tapılmadı</p>
+            <p>{translations.no_products}</p>
           )}
         </div>
         <div className={styles.more_btn}>
@@ -78,8 +82,8 @@ const ProductSection = () => {
             <Button
               text={`${
                 moreProduct >= bestSelData.length
-                  ? "Daha az göstər"
-                  : "Daha çox"
+                  ? translations.show_less
+                  : translations.show_more
               }`}
               onClick={handleMoreData}
             />

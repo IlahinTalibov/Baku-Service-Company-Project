@@ -4,7 +4,8 @@ import arrow_right from "../../../../assets/images/pages/home/selected-services-
 import { Link } from "react-router-dom";
 import styles from "./OffersWeek.module.scss";
 import HomeServices from "../../../../pages/home/homeService/HomeService";
-
+import { useSelector } from "react-redux";
+import { RootState } from "../../../../redux/store";
 const OffersWeek = ({
   isControlBtnsVisible = false,
 }: {
@@ -23,6 +24,10 @@ const OffersWeek = ({
       swiperRef.current.swiper.slidePrev();
     }
   };
+
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   useEffect(() => {
     const fetchOfferWeek = async () => {
@@ -51,7 +56,7 @@ const OffersWeek = ({
             <div className={styles.offers_week_slider}>
               <div>
                 <div className={styles.section_head}>
-                  <h1 className={styles.title}>Həftənin təklifləri</h1>
+                  <h1 className={styles.title}>{translations.offers_week}</h1>
                   {!isControlBtnsVisible && (
                     <div className={styles.next_prev_buttons}>
                       <div
@@ -69,7 +74,7 @@ const OffersWeek = ({
               </div>
               <div className={styles.slider}>
                 {loading ? (
-                  <p>Yüklənir...</p>
+                  <p>{translations.loading}...</p>
                 ) : (
                   <Swiper
                     ref={swiperRef}
@@ -98,10 +103,7 @@ const OffersWeek = ({
                                 {offer.date}
                               </div>
                               <div className={styles.img}>
-                                <img
-                                  src={offer.cover_image}
-                                  alt={offer.name}
-                                />
+                                <img src={offer.cover_image} alt={offer.name} />
                               </div>
                               {offer.discount_percentage > 0 && (
                                 <div className={styles.cardDiscount}>

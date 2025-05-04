@@ -77,7 +77,11 @@
         gap: 12px;
         overflow-y: auto;
         max-height: 400px;
-
+        .loadingContainer {
+          display: flex;
+          justify-content: center;
+          padding: 40px 0;
+        }
         // scrollbar-width: none;
         .endSearchContendText {
           border: 1px solid #c7c7c7;

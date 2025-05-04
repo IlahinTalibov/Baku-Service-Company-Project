@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import styles from "./HeaderDropDownMobile.module.scss";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import arrow from "../../../assets/images/header/icons/arrow.svg";
 import back from "../../../assets/images/header/icons/back.svg";
 
@@ -10,6 +10,7 @@ interface HeaderDropdownProps {
   path: string;
   isMobileDropdownOpen: boolean;
   setMobileNavbar: (value: boolean) => void;
+  translations: any;
 }
 
 const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
@@ -18,6 +19,7 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
   path,
   isMobileDropdownOpen,
   setMobileNavbar,
+  translations,
 }) => {
   const [currentStep, setCurrentStep] = useState<number>(1);
   const [selectedCategory, setSelectedCategory] = useState<any>(null);
@@ -29,11 +31,14 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
     setSelectedCategory(null);
     setSelectedSubCategory(null);
   }, [path]);
-  
 
   // Initialize first category when dropdown opens
   useEffect(() => {
-    if (isMobileDropdownOpen && activeCategory.length > 0 && path !== "others") {
+    if (
+      isMobileDropdownOpen &&
+      activeCategory.length > 0 &&
+      path !== "others"
+    ) {
       setSelectedCategory(activeCategory[0]);
     }
   }, [isMobileDropdownOpen, activeCategory, path]);
@@ -59,7 +64,7 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
                 setCurrentStep(2);
               }}
             >
-              <div>{category.name}</div>
+              <Link to={`products/${category.id}`}>{category.name}</Link>
               <img src={arrow} alt="arrow" />
             </li>
           ))}
@@ -81,7 +86,7 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
                 setCurrentStep(3);
               }}
             >
-              <div>{subCategory.name}</div>
+              <Link to={`products/${subCategory.id}`}>{subCategory.name}</Link>
               <img src={arrow} alt="arrow" />
             </li>
           ))}
@@ -134,7 +139,7 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
         <ul className={styles.category_items}>
           <li className={styles.backButton} onClick={handleBackClick}>
             <img src={back} alt="back" />
-            <p>Xidmətlər</p>
+            <p>{translations?.services}</p>
           </li>
           {selectedCategory.services?.map((service: any) => (
             <li key={service.id}>
@@ -161,7 +166,7 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
           className={styles.dropdown_category}
           onClick={() => setMobileNavbar(false)}
         >
-          Kampaniyalar
+          {translations?.campaigns}
           <img src={arrow} alt="arrow" />
         </NavLink>
       </li>
@@ -171,7 +176,7 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
           className={styles.dropdown_category}
           onClick={() => setMobileNavbar(false)}
         >
-          Haqqımızda
+          {translations?.about_us}
           <img src={arrow} alt="arrow" />
         </NavLink>
       </li>
@@ -181,7 +186,7 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
           className={styles.dropdown_category}
           onClick={() => setMobileNavbar(false)}
         >
-          Əlaqə
+          {translations?.contact}
           <img src={arrow} alt="arrow" />
         </NavLink>
       </li>

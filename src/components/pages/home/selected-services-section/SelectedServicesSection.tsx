@@ -6,6 +6,8 @@ import Button from "../../../shared/Button/MainButton";
 import { Link, useNavigate } from "react-router-dom";
 import HomeServices from "../../../../pages/home/homeService/HomeService";
 import icon from "../../../../assets/images/pages/home/selected-services-section/stack.svg";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../../redux/store";
 
 const SelectedServicesSection = () => {
   const [servicesData, setServicesData] = useState<any[]>([]);
@@ -40,12 +42,15 @@ const SelectedServicesSection = () => {
     };
     fetchData();
   }, []);
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   return (
     <section id={styles.selected_services_section}>
       <div className="container">
         <div className={styles.selected_services_section}>
           <div className={styles.section_head}>
-            <h1 className={styles.title}>Seçilmiş xidmətlər</h1>
+            <h1 className={styles.title}>{translations.selected_services}</h1>
             <div className={styles.next_prev_buttons}>
               <div onClick={backToPrevSlide} className={styles.prev_btn}>
                 <img src={arrow_right} alt="" />
@@ -56,9 +61,7 @@ const SelectedServicesSection = () => {
             </div>
           </div>
           <p className={styles.subtitle}>
-            Bütün servis xidmətləri professional peşəkarlar tərəfindən qısa bir
-            zamanda aparılır. Təmir zamanı tam orjinal ehtiyat hissələrindən
-            istifadə olunur və görülən işlərə 6 aydan 12 ayadək zəmanət verilir.
+            {translations.selected_services_description}
           </p>
           <div className={styles.selected_services_slider}>
             <div className={styles.slider}>
@@ -149,7 +152,7 @@ const SelectedServicesSection = () => {
           </div>
           <div className={styles.apply_button}>
             <Link to={"applyService"}>
-              <Button className={styles.apply_btn} text="Müraciət et" />
+              <Button className={styles.apply_btn} text={translations.apply} />
             </Link>
           </div>
         </div>

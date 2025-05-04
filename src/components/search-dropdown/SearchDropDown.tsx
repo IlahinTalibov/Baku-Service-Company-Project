@@ -8,61 +8,50 @@ import { Link } from "react-router-dom"; // Link import edilir
 interface HeaderDropdownProps {
   onMouseEnter: () => void;
   onMouseLeave: () => void;
+  translations: any;
 }
 
 const SearchDropDown: React.FC<HeaderDropdownProps> = ({
   onMouseEnter,
   onMouseLeave,
+  translations,
 }) => {
-  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [searchValue, setSearchValue] = useState("");
   const [searchData, setSearchData] = useState<any[]>([]);
   const [loading, setLoading] = useState(false); // Loading state
 
-  const handleMouseEnter = (itemName: string) => {
-    setHoveredItem(itemName);
-  };
-
-  const handleMouseLeave = () => {
-    setHoveredItem(null);
-  };
-
   const fetchData = async (keyword: string) => {
-    setLoading(true); // API çağırışı başladığında loading'i true edirik
+    setLoading(true);
     try {
-      const response = await HeaderProductCategories.getSearchProduct(keyword); // keyword parametri ilə çağırılır
-      console.log("API Cavabı:", response); // API cavabını tam olaraq yoxlayın
-
+      const response = await HeaderProductCategories.getSearchProduct(keyword);
       if (
         response.data &&
         response.data.products &&
         response.data.products.length > 0
       ) {
         setSearchData(response.data.products);
-        console.log("Məhsullar:", response.data.products); // Məhsulları konsola yazdırın
+        console.log("Məhsullar:", response.data.products);
       } else {
         console.log("Məhsullar tapılmadı");
         setSearchData([]);
       }
     } catch (error) {
-      console.error("Xəta baş verdi:", error); // Xətanı daha yaxşı tapmaq üçün
+      console.error("Xəta baş verdi:", error);
     } finally {
-      setLoading(false); // API sorğusu bitdikdən sonra loading'i false edirik
+      setLoading(false);
     }
   };
 
   const searchHandler = (searchValue: string) => {
-    setSearchValue(searchValue); // searchValue state-ni yenilə
+    setSearchValue(searchValue);
     if (searchValue === "") {
-      setSearchData([]); // searchValue boş olduqda, nəticələri sıfırla
+      setSearchData([]);
     } else {
-      fetchData(searchValue); // Search value dəyişdikcə yeni məlumatı API-dən gətir
+      fetchData(searchValue);
     }
   };
-
-  // Komponentin yüklənməsi ilə bir dəfə çağırılacaq
   useEffect(() => {
-    setSearchData([]); // İlk açılışda heç bir nəticə göstərilmesin
+    setSearchData([]);
   }, []);
 
   return (
@@ -74,10 +63,10 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
       <div className={styles.dropDownContent}>
         <div className={styles.searchInputContent}>
           <input
-            placeholder="Axtar"
+            placeholder={translations?.search}
             className={styles.searchInput}
             value={searchValue}
-            onChange={(e) => searchHandler(e.target.value)} // searchValue dəyişəndə searchHandler çağırılır
+            onChange={(e) => searchHandler(e.target.value)}
           />
           {searchValue && (
             <img
@@ -86,18 +75,16 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
               alt="X icon"
               onClick={() => {
                 setSearchValue("");
-                setSearchData([]); // X ikona basıldığında nəticələri sıfırla
+                setSearchData([]);
               }}
               style={{ cursor: "pointer" }}
             />
           )}
         </div>
         <div className={styles.endSearch}>
-          <div className={styles.endSearchTitleContend}>
-            {/* Burada axtarışın başlığı ola bilər */}
-          </div>
+          <div className={styles.endSearchTitleContend}></div>
           <div className={styles.endSearchContendTexts}>
-            {loading ? ( // Loading vəziyyətini yoxlayırıq
+            {loading ? (
               <div className={styles.loadingContainer}>
                 <ReactLoading
                   type="spin"
@@ -105,21 +92,19 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
                   height={50}
                   width={50}
                 />
-                <p className={styles.loadingText}>Yüklənir...</p>{" "}
-                {/* Loading mesajı */}
               </div>
-            ) : searchValue && searchData.length === 0 ? ( // Nəticə yoxdursa bu mesajı göstərəcək
+            ) : searchValue && searchData.length === 0 ? (
               <p className={styles.endSearchContendText}>
-                Heç bir nəticə tapılmadı
+                {translations?.no_result}
               </p>
             ) : (
               searchData.length > 0 &&
               searchData.map((product, index) => (
                 <Link
-                  to={`/productDetail/${product.id}`} // <-- Link əlavə olundu
+                  to={`/productDetail/${product.id}`}
                   key={index}
                   className={styles.endSearchContendText}
-                  style={{ textDecoration: "none", color: "inherit" }} // Stilini qorumaq üçün
+                  style={{ textDecoration: "none", color: "inherit" }}
                 >
                   <div className={styles.searchCover}>
                     <img src={product.cover_image} alt="" />
@@ -132,8 +117,11 @@ const SearchDropDown: React.FC<HeaderDropdownProps> = ({
                       </div>
                     </div>
                     <div className={styles.searchDescription}>
-                      <p>{product.product_description}</p>
-                      <p>{product.product_slug}</p>
+                      <p>
+                        {product.product_description?.length > 50
+                          ? `${product.product_description.substring(0, 50)}...`
+                          : product.product_description}
+                      </p>
                     </div>
                   </div>
                 </Link>

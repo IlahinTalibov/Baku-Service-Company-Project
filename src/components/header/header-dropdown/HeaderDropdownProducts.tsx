@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import styles from "./HeaderDropdownProducts.module.scss";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import LogoIcon from "../../../assets/images/header/icons/LogoDropDownpng.png";
 
 interface HeaderDropdownProps {
@@ -12,6 +12,7 @@ interface HeaderDropdownProps {
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   path: string;
+  translations: any;
 }
 
 const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
@@ -22,6 +23,7 @@ const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
   onMouseEnter,
   onMouseLeave,
   path,
+  translations,
 }) => {
   useEffect(() => {
     if (path === "products" && activeCategory.length > 0) {
@@ -44,7 +46,9 @@ const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
         {path === "services" ? (
           <>
             <div className={styles.servicesLeftContent}>
-              <h2 className={styles.servicesLeftTitle}>Xidmətlər</h2>
+              <Link to={'services'} className={styles.servicesLeftTitle}>
+                {translations?.services}
+              </Link>
               <div
                 style={{ display: "flex", flexDirection: "column", gap: 24 }}
               >
@@ -54,9 +58,7 @@ const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
                   alt={LogoIcon}
                 />
                 <p className={styles.servicesLeftText}>
-                  Bütün servis xidmətləri
-                  <br /> professional peşəkarlar tərəfindən qısa bir zamanda
-                  aparılır.
+                  {translations?.our_slogan}
                 </p>
               </div>
             </div>

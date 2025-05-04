@@ -114,10 +114,9 @@
           }
         }
       }
-
       .footer_navlinks {
         display: flex;
-        column-gap: 32px;
+        column-gap: 60px;
         .category {
           width: 100%;
           .category_title {
@@ -126,6 +125,7 @@
             margin-bottom: 8px;
           }
           .navlinks_lists {
+            width: 150%;
             display: flex;
             flex-direction: column;
             row-gap: 8px;

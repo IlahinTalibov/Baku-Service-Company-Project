@@ -1,7 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import styles from "./Footer.module.scss";
 import Button from "../../components/shared/Button/MainButton";
-import footer_links from "../../constants/footerLinks";
 import light_logo from "../../assets/images/footer/icons/logo_footer.svg";
 import faceb from "../../assets/images/footer/icons/facebook.svg";
 import insta from "../../assets/images/footer/icons/insta.svg";
@@ -9,12 +8,8 @@ import wp from "../../assets/images/footer/icons/whatsapp.svg";
 import phone_footer from "../../assets/images/footer/icons/phone_footer.svg";
 import { useEffect, useState } from "react";
 import HomeServices from "../../pages/home/homeService/HomeService";
-import { getTranslations } from "../../redux/Slices/dictionarySlice";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
-import { useAppDispatch } from "../../hooks/hook";
-// import path from "path";
-
 interface Partner {
   id: number;
   name: string;
@@ -36,17 +31,13 @@ const Footer = () => {
 
     fetchData();
   }, []);
-
-
-
-  // ////////
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
 
   const footer_links = [
     {
-      category: "Məlumatlar",
+      category: translations.informations,
       items: [
         {
           name: translations.blog,
@@ -58,7 +49,24 @@ const Footer = () => {
         },
         {
           name: translations.news,
-          path: "",
+          path: "/news",
+        },
+        {
+          name: translations.videoTutorials,
+          path: "videoTutorials",
+        },
+      ],
+    },
+    {
+      category: translations.services,
+      items: [
+        {
+          name: translations.services,
+          path: "services",
+        },
+        {
+          name: translations.apply,
+          path: "applyService",
         },
         {
           name: translations.warrantyTerms,
@@ -67,55 +75,23 @@ const Footer = () => {
       ],
     },
     {
-      category: "Gizlilik",
-      items: [
-        {
-          name: translations.services,
-          path: "services",
-        },
-        {
-          name: translations.videoTutorials,
-          path: "videoTutorials",
-        },
-        {
-          name: translations.career,
-          path: "career",
-        },
-        {
-          name:translations.news,
-          path:"news"
-        }
-      ],
-    },
-    {
-      category: "Haqqımızda",
+      category: "BSC",
       items: [
         {
           name: translations.contact,
-          path: "",
+          path: "/contact",
         },
-        // {
-        //   name: "Ünvanlar",
-        //   path: "",
-        // },
         {
           name: translations.about_us,
           path: "about",
         },
         {
-          name: translations.products,
-          path: "products",
+          name: translations.career,
+          path: "career",
         },
       ],
     },
   ];
-
-  const dispatch_ = useAppDispatch();
-
-  useEffect(() => {
-    dispatch_(getTranslations());
-  }, [dispatch_]);
-
 
   return (
     <footer id={styles.footer}>
@@ -125,13 +101,10 @@ const Footer = () => {
             <div className={styles.our_partners}>
               <div className={styles.content}>
                 <h1 className={styles.partners_title}>
-                  Dəyərli partniyorlarımız
+                  {translations.dear_partners}
                 </h1>
                 <p className={styles.partners_subtitle}>
-                  Cras quis risus tincidunt Nullam Sed adipiscing ex vel turpis
-                  dui. libero, placerat volutpat eu tincidunt Cras tincidunt
-                  ultrices quam nisl. vel faucibus elit sapien tincidunt quis id
-                  non tortor. diam fringilla
+                  {translations.text_for_partners}
                 </p>
               </div>
               <div className={styles.partners}>
@@ -165,7 +138,7 @@ const Footer = () => {
           <div className={styles.footer_top_content}>
             <div className={styles.subscribe_us}>
               <p className={styles.subscribe_title}>
-                Etibarlı xidmət tərəfdaşınız
+                {translations.your_partner}
               </p>
               <form action="" className={styles.subscribe_form}>
                 <div className={styles.input_control}>
@@ -173,13 +146,13 @@ const Footer = () => {
                     type="email"
                     name=""
                     id=""
-                    placeholder="E-poçt"
+                    placeholder={translations.email}
                     required
                   />
                 </div>
                 <div className={styles.form_btn}>
                   <Button
-                    text="Abunə ol"
+                    text={translations.subscribe}
                     className={styles.subscribe_btn}
                   ></Button>
                 </div>
@@ -195,10 +168,15 @@ const Footer = () => {
             </div>
             <div className={styles.footer_navlinks}>
               <div className={styles.category}>
-                <h2 className={styles.category_title}>{translations?.informations}</h2>
+                <h2 className={styles.category_title}>
+                  {translations?.informations}
+                </h2>
                 <ul className={styles.navlinks_lists}>
                   {footer_links
-                    .find((section) => section.category === "Məlumatlar")
+                    .find(
+                      (section) =>
+                        section.category === translations.informations
+                    )
                     ?.items.map((item, idx) => (
                       <li key={idx} className={styles.nav_item}>
                         <Link className={styles.footer_link} to={item.path}>
@@ -210,11 +188,13 @@ const Footer = () => {
               </div>
               <div className={styles.category}>
                 <h2 className={styles.category_title}>
-                  {translations.security}
+                  {translations.services}
                 </h2>
                 <ul className={styles.navlinks_lists}>
                   {footer_links
-                    .find((section) => section.category === "Gizlilik")
+                    .find(
+                      (section) => section.category === translations.services
+                    )
                     ?.items.map((item, idx) => (
                       <li key={idx} className={styles.nav_item}>
                         <Link className={styles.footer_link} to={item.path}>
@@ -225,10 +205,10 @@ const Footer = () => {
                 </ul>
               </div>
               <div className={styles.category}>
-                <h2 className={styles.category_title}>{translations?.about_us}</h2>
+                <h2 className={styles.category_title}>BSC</h2>
                 <ul className={styles.navlinks_lists}>
                   {footer_links
-                    .find((section) => section.category === "Haqqımızda")
+                    .find((section) => section.category === "BSC")
                     ?.items.map((item, idx) => (
                       <li key={idx} className={styles.nav_item}>
                         <Link className={styles.footer_link} to={item.path}>
@@ -246,7 +226,9 @@ const Footer = () => {
         <div className="container">
           <div className={styles.footer_bottom_content}>
             <div className={styles.footer_logo}>
-              <img src={light_logo} alt="logo" />
+              <Link to={"/"}>
+                <img src={light_logo} alt="logo" />
+              </Link>
             </div>
             <div className={styles.smedia_rights}>
               <div className={styles.social_media}>
@@ -261,12 +243,9 @@ const Footer = () => {
                 </div>
               </div>
               <div className={styles.copy_rights}>
-                <p>
-                  Bütün hüquqlar qorunur. Sayt Soft Digiital tərəfindən
-                  hazırlanıb.
-                </p>
+                <p>{translations.copy_right_text}</p>
                 <p>© Baku Service Comp 2024</p>
-                <a href="/">Zəmanət şətləri</a>
+                <a href="/warrantyTerms">{translations.warrantyTerms}</a>
               </div>
             </div>
           </div>

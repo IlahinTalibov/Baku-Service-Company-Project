@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import styles from "./Campaigns.module.scss";
-import HomeCard from "../../home-card/HomeCard";
 import SwipperComponent from "../../ui/swipper-component/SwipperComponent";
 import basketIcon from "../../../assets/images/product-section/icon/basket.svg";
 import OffersWeek from "../home/offers-of-the-week/OffersWeek";
