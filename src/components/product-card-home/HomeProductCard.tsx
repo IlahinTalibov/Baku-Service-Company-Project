@@ -14,6 +14,9 @@ import { fetchBasketData } from "../../redux/Slices/BasketSlice";
 import BasketServices from "../basket/basketService/BasketService";
 import { Modal } from "antd";
 import { AxiosError } from "axios";
+import ModalMessage from "../modalMessage/ModalMessage";
+import ModalComponent from "../ui/modal-component/ModalComponent";
+import InfoModalComponent from "../modalMessage/InfoModalMessage";
 
 interface HomeProductCardProps {
   image: string;
@@ -76,9 +79,12 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       console.log("Wishlist zamanı xəta baş verdi:", error);
       if (error instanceof AxiosError) {
         // showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
-        showErrorModalForlogin(
-          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
-        );
+        InfoModalComponent({
+          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          title: translations.info,
+          okText: translations.okay,
+          loginText: translations.login,
+        });
       } else {
         showErrorModal("Bir hata oluştu.");
       }
@@ -102,9 +108,14 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
     } catch (error) {
       console.log("Basket add zamanı xəta baş verdi:", error);
       if (error instanceof AxiosError) {
-        showErrorModalForlogin(
-          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
-        );
+       
+InfoModalComponent({
+  message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+  title: translations.info,
+  okText: translations.okay,
+  loginText: translations.login,
+});
+        
       } else {
         showErrorModal("Bir hata oluştu.");
       }
@@ -121,31 +132,7 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
   };
 
 
-  const showErrorModalForlogin = (message: string) => {
-    Modal.warning({
-      title: translations.info,
-      content: (
-        <div className={styles.ModalErrorLogout}>
-          <p>{message}</p>
-          <div>
-            <button
-              onClick={() => (window.location.href = "/login")}
-              style={{
-                color: "blue",
-                cursor: "pointer",
-                border: "none",
-                background: "none",
-              }}
-            >
-              {translations.login}
-            </button>
-          </div>
-        </div>
-      ),
-      okText: translations.okay,
-      onOk() {},
-    });
-  };
+  
 
   return (
     <div className={styles.homeProductCard} style={customStyle}>

@@ -11,6 +11,7 @@ import HomeServices from "../../../pages/home/homeService/HomeService";
 import ReactLoading from "react-loading";
 import { Modal } from "antd";
 import { AxiosError } from "axios";
+import InfoModalComponent from "../../modalMessage/InfoModalMessage";
 
 interface BasketDrawerProps {
   isOpen: boolean;
@@ -62,7 +63,9 @@ export default function BasketDrawer({
       setLoading(false);
     }
   };
-
+ const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const handleAddToWishlist = async (id: number, event: React.MouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
@@ -77,8 +80,12 @@ export default function BasketDrawer({
       }
     } catch (error) {
       if (error instanceof AxiosError) {
-        showErrorModalForlogin("Sevimlilərə əlavə etmək üçün daxil olun");
-      } else {
+        InfoModalComponent({
+          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          title: translations.info,
+          okText: translations.okay,
+          loginText: translations.login,
+        });      } else {
         console.error("Wishlist error:", error);
       }
     } finally {
@@ -86,30 +93,7 @@ export default function BasketDrawer({
     }
   };
 
-  const showErrorModalForlogin = (message: string) => {
-    Modal.error({
-      title: "Xəta",
-      content: (
-        <div className={styles.ModalErrorLogout}>
-          <p>{message}</p>
-          <div>
-            <button
-              onClick={() => (window.location.href = "/login")}
-              style={{
-                color: "blue",
-                cursor: "pointer",
-                border: "none",
-                background: "none",
-              }}
-            >
-              Daxil ol
-            </button>
-          </div>
-        </div>
-      ),
-      okText: "Bağla",
-    });
-  };
+
 
   useEffect(() => {
     const TotalItem = async () => {

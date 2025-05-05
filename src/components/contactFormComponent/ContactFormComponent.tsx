@@ -8,6 +8,7 @@ import PhoneInputComponent from "../input-phone-component/PhoneInputComponent";
 import { Modal } from "antd";
 import { AppDispatch, RootState } from "../../redux/store"; // RootState tipini import edin
 import { fetchUserData } from "../../redux/Slices/userSlice";
+import SuccessModalMessage from "../modalMessage/SuccesModalMessage";
 interface FormData {
   full_name: string;
   number_prefix: string;
@@ -129,7 +130,11 @@ function ContactFormComponent() {
       const response = await ContactServices.PostContact(postData);
 
       if (response.status === 200) {
-        showSuccessModal("Mesajınız uğurla göndərildi!");
+        SuccessModalMessage({
+          message: "Mesajınız uğurla göndərildi",
+          title: translations.success,
+          okText: translations.okay,
+        });
         setFormData({
           name: "",
           surname: "",
@@ -173,13 +178,7 @@ function ContactFormComponent() {
     }));
   };
 
-  const showSuccessModal = (message: string) => {
-    Modal.success({
-      title: translations.success,
-      content: message,
-      onOk() { },
-    });
-  };
+
 
   return (
     <div className={styles.contact_form}>

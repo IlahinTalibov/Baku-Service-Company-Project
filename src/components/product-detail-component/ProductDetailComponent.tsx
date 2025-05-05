@@ -23,6 +23,7 @@ import { fetchBasketData } from "../../redux/Slices/BasketSlice";
 import { fetchFavorites } from "../../redux/Slices/FavoriteSlice";
 import { Modal } from "antd";
 import { AxiosError } from "axios";
+import InfoModalComponent from "../modalMessage/InfoModalMessage";
 
 export default function ProductDetailComponent() {
   const { productId } = useParams();
@@ -85,9 +86,12 @@ export default function ProductDetailComponent() {
       dispatch(fetchBasketData());
     } catch (error) {
       if (error instanceof AxiosError) {
-        showErrorModalForlogin(
-          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
-        );
+        InfoModalComponent({
+          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          title: translations.info,
+          okText: translations.okay,
+          loginText: translations.login,
+        });
       } else {
       }
     } finally {
@@ -110,9 +114,12 @@ export default function ProductDetailComponent() {
       setProduct((prev) => ({ ...prev, wishlist_status: previousStatus }));
 
       if (error instanceof AxiosError) {
-        showErrorModalForlogin(
-          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
-        );
+        InfoModalComponent({
+          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          title: translations.info,
+          okText: translations.okay,
+          loginText: translations.login,
+        });
       }
     } finally {
       setLoadingWishlist(false);
@@ -161,38 +168,7 @@ export default function ProductDetailComponent() {
   if (loading) {
     return <LoadingComponent bgColor={"#fff"} />;
   }
-  const showErrorModalForlogin = (message: string) => {
-    Modal.warning({
-      title: translations.info,
-      content: (
-        <div className={style.ModalErrorLogout}>
-          <p>{message}</p>
-          <div>
-            <button
-              onClick={() => (window.location.href = "/login")}
-              style={{
-                color: "blue",
-                cursor: "pointer",
-                border: "none",
-                background: "none",
-              }}
-            >
-              {translations.login}
-            </button>
-            {/* və ya
-            <button
-              onClick={() => window.location.href = "/register"}
-              style={{ color: "blue", cursor: "pointer", border: "none", background: "none" }}
-            >
-              Qeydiyyatdan keç
-            </button> */}
-          </div>
-        </div>
-      ),
-      okText: translations.okay,
-      onOk() {},
-    });
-  };
+
 
   return (
     <div className={style.product_detail}>

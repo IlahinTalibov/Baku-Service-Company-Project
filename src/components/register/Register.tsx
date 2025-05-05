@@ -52,19 +52,16 @@ const Register = () => {
 
     let isValid = true;
 
-    // Ad validasiyası
     if (!formValues.name.trim()) {
       newErrors.name = "Ad və soyad daxil edilməlidir";
       isValid = false;
     }
 
-    // Fin validasiyası
     if (!formValues.fin.trim()) {
       newErrors.fin = "Fin kodunu daxil edin";
       isValid = false;
     }
 
-    // Email validasiyası
     if (!formValues.email.trim()) {
       newErrors.email = "E-poçt ünvanı daxil edilməlidir";
       isValid = false;
@@ -73,7 +70,6 @@ const Register = () => {
       isValid = false;
     }
 
-    // Nömrə validasiyası
     if (!formValues.number_prefix) {
       newErrors.number_prefix = "Nömrə prefiksi seçilməlidir";
       isValid = false;
@@ -84,7 +80,6 @@ const Register = () => {
       isValid = false;
     }
 
-    // Şifrə validasiyası
     if (!formValues.password) {
       newErrors.password = "Şifrə daxil edilməlidir";
       isValid = false;
@@ -93,7 +88,6 @@ const Register = () => {
       isValid = false;
     }
 
-    // Təkrar şifrə validasiyası
     if (!formValues.confirmPassword) {
       newErrors.confirmPassword = "Şifrəni təsdiq edin";
       isValid = false;
@@ -102,7 +96,6 @@ const Register = () => {
       isValid = false;
     }
 
-    // İstifadəçi şərtləri validasiyası
     if (!isCheck) {
       newErrors.terms = "İstifadəçi şərtləri ilə razı olmalısınız";
       isValid = false;
@@ -119,7 +112,6 @@ const Register = () => {
       [name]: value,
     }));
 
-    // Error mesajını təmizlə
     if (errorMessages[name as keyof typeof errorMessages]) {
       setErrorMessages(prev => ({
         ...prev,
@@ -131,7 +123,6 @@ const Register = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Form validasiyasını yerinə yetir
     if (!validateForm()) {
       return;
     }
@@ -162,7 +153,6 @@ const Register = () => {
       RegisterNavigation();
 
     } catch (error: any) {
-      console.error("Qeydiyyat zamanı xəta:", error);
 
       if (error.response && error.response.status === 422) {
         const backendErrors = error.response.data.errors;
@@ -178,7 +168,6 @@ const Register = () => {
         });
       } else {
         console.log("Xəta məlumatı:", error);
-        // alert("Qeydiyyat zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.");
       }
     }
   };

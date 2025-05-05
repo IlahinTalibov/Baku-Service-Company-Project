@@ -60,7 +60,6 @@ const initialState: UserState = {
   error: null,
 };
 
-// fetchUserData asinxron action-u
 export const fetchUserData = createAsyncThunk(
   'user/fetchUserData',
   async (_, thunkAPI) => {

@@ -3,12 +3,14 @@
   padding: 12px 16px;
   border-radius: 24px;
   display: block;
+
   .swiper_image {
-    height: 300px;
+    height: 200px;
     width: 100%;
     display: flex;
     justify-content: center;
     margin-bottom: 40px;
+
     img {
       border-radius: 24px;
       width: 100%;
@@ -17,6 +19,7 @@
       object-fit: contain;
     }
   }
+
   .item_text {
     color: #f44336;
     text-align: start;
@@ -27,6 +30,50 @@
     color: #000000de;
     font-weight: 600;
     text-align: start;
+    height: 50px;
+    // border: 3px solid red;
+  }
+
+  .homeProductCardImg {
+    position: relative;
+    width: 100%;
+    border-radius: 24px;
+    height: 200px;
+    object-fit: contain;
+
+    .priceDiscount {
+      padding: 4px 8px;
+      background: #4caf50;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 24px;
+      letter-spacing: 0.15px;
+    }
+  }
+
+  .homeProductCardImgIcon {
+    width: 48px;
+    height: 48px;
+    background: #ffffff;
+    border-radius: 999px;
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .loadingHeartIcon {
+      background: #de3d31;
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
   }
 
   .price_container {
@@ -34,6 +81,7 @@
     align-items: center;
     gap: 8px;
     margin-top: 12px;
+
     .current_price {
       color: #000000de;
       font-weight: 600;
@@ -71,16 +119,36 @@
     padding: 4px 8px;
     color: #fff;
   }
+  @media (max-width:576px) {
+    .order_btn{
+      display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    border: 1px solid #3983f4;
+    border-radius: 16px;
+    padding: 12px 24px;
+    color: #3983f4;
+    width: 100%;
+    margin-top: 8px;
+    background: #fff;
+    font-size: 14px;
+    }
+  }
 }
+
 .campaigns_page {
   width: 100%;
   color: #fff;
   overflow-x: hidden !important;
+
   .heroSwiper {
     overflow: unset;
     position: relative;
+
     .heroSwiperSlide {
       border-radius: 20px;
+
       .cardDate {
         position: absolute;
         top: 24px;
@@ -96,6 +164,7 @@
         justify-content: "center";
         padding: 8px 16px;
       }
+
       .img {
         img {
           width: 100%;
@@ -104,6 +173,7 @@
           object-fit: cover;
         }
       }
+
       .cardDiscount {
         position: absolute;
         top: 24px;
@@ -115,12 +185,14 @@
         height: 112px;
         background: #de3d31;
         border-radius: 9999px;
+
         .discount {
           font-size: 32px;
           line-height: 48px;
           font-weight: 600;
         }
       }
+
       .cardBottom {
         position: absolute;
         bottom: 24px;
@@ -134,6 +206,7 @@
         display: flex;
         flex-direction: column;
         row-gap: 8px;
+
         .cardBottomTitle {
           color: #000000de;
           font-weight: 600;
@@ -141,6 +214,7 @@
           list-style: 48px;
           letter-spacing: 0.25;
         }
+
         .cardBottomText {
           color: #000000de;
           font-weight: 500;
@@ -151,6 +225,7 @@
       }
     }
   }
+
   @media (max-width: 993px) {
     .heroSwiper {
       .heroSwiperSlide {
@@ -159,11 +234,14 @@
             height: 350px;
           }
         }
+
         .cardBottom {
           width: 420px;
+
           .cardBottomTitle {
             font-size: 28px;
           }
+
           .cardBottomText {
             font-size: 20px;
           }
@@ -180,6 +258,7 @@
             height: 152px;
           }
         }
+
         .cardDate {
           left: 16px;
           top: 16px;
@@ -187,17 +266,20 @@
           line-height: 16px;
           padding: 4px 8px;
         }
+
         .cardDiscount {
           top: 16px;
           right: 16px;
           width: 40px;
           height: 40px;
+
           .discount {
             font-size: 14px;
             line-height: 24px;
             font-weight: 400;
           }
         }
+
         .cardBottom {
           width: fit-content;
           padding: 4px 8px;
@@ -205,11 +287,13 @@
           bottom: 16px;
           border-radius: 12px;
           gap: 0;
+
           .cardBottomTitle {
             font-size: 14px;
             line-height: 20px;
             margin: 0;
           }
+
           .cardBottomText {
             width: 200px;
             font-size: 12px;
@@ -221,5 +305,6 @@
         }
       }
     }
+   
   }
 }

@@ -8,6 +8,7 @@ import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import { Modal } from "antd";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
+import SuccessModalMessage from "../../modalMessage/SuccesModalMessage";
 
 interface ProfileData {
   name: string;
@@ -137,9 +138,10 @@ export default function AccountInfoForm() {
       const response = await ProfileServices.UpdateProfile(data);
 
       if (response.success) {
-        Modal.success({
+        SuccessModalMessage({
+          message: response.message,
           title: translations.success,
-          content: response.message,
+          okText: translations.okay,
         });
       } else {
         const backendErrors = response.errors || {};
@@ -292,7 +294,6 @@ export default function AccountInfoForm() {
               error={errors.address}
             />
 
-            {/* Ümumi error mesajını göstərəcəyik */}
             {errors.general && (
               <div className={style.general_error}>
                 <p>{errors.general}</p>
