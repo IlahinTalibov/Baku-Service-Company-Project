@@ -64,7 +64,7 @@ export default function OrderFollowModal({
                   </div>
                 )}
               </div>
-              {statusDetail.status !== 5 && statusDetail.status !== 4 && (
+              {statusDetail.status === 1 && (
                 <div
                   className={styles.cancel_order_btn}
                   onClick={() => {

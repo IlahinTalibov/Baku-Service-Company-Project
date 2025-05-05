@@ -47,6 +47,7 @@ interface RepairFormProps {
     text: string;
     // servicesOrder: { id: number; name?: string }[];
   };
+  userData: any;
 }
 
 interface FormErrors {
@@ -74,24 +75,18 @@ export default function RepairForm({
   handleInputChange,
   handleSelectChange,
   formValues,
+  userData,
 }: // servicesOrder
   RepairFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const dispatch = useDispatch<AppDispatch>(); 
-  const userData = useSelector((state: RootState) => state.user.userData);
-
-  useEffect(() => {
-    dispatch(fetchUserData()); 
-  }, [dispatch]);
-
   useEffect(() => {
     if (userData) {
       handleInputChange({
         target: {
           name: "full_name",
-          value: `${userData.name} ` || "",
+          value: userData.name || "",
         },
       } as React.ChangeEvent<HTMLInputElement>);
 
@@ -172,7 +167,8 @@ export default function RepairForm({
   const fetchData = async () => {
     try {
       const res = await SelectedServices.ServicesOrder();
-      console.log("salam", res.data.data)
+      // setServicesOrder(res);
+      console.log("salam", res.data.data);
       setServicesOrder(res.data.data);
     } catch (error) {
     }
@@ -184,8 +180,6 @@ export default function RepairForm({
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
-
-
 
   
 
@@ -214,7 +208,7 @@ export default function RepairForm({
             onChange={handleInputChange}
             selectedCode={formValues.number_prefix}
             onCodeChange={handleInputChange}
-            error={errors.number}
+            error={errors.number || errors.number_prefix}
           />
         </div>
 

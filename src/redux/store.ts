@@ -5,12 +5,10 @@ import userReducer from "./Slices/userSlice";
 import basketReducer from "./Slices/BasketSlice";
 import favoriteReducer from "./Slices/FavoriteSlice";
 import dictionaryReducer from "./Slices/dictionarySlice";
-
-// Persist olunacaq reducer-ləri təyin et
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["basket", "favorites"], // yalnız bu reducer-lər yadda saxlanacaq
+  whitelist: ["basket", "favorites"],
 };
 
 const rootReducer = combineReducers({
@@ -26,7 +24,7 @@ const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
-      serializableCheck: false, // redux-persist ilə uyğunsuzluğu aradan qaldırır
+      serializableCheck: false,
     }),
 });
 

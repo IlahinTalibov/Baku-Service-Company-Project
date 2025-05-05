@@ -45,27 +45,29 @@ const basketSlice = createSlice({
   name: "basket",
   initialState,
   reducers: {
-    // Sepete yeni bir ürün eklemek için kullanılır
+    clearBasket(state) {
+      state.basketItems = [];
+      state.totalQuantity = 0;
+      state.totalPrice = 0;
+    },
     addItem(state, action) {
-      const newItem = action.payload; // Gelen ürün
-      const existingItem = state.basketItems.find(item => item.id === newItem.id);
-
+      const newItem = action.payload;
+      const existingItem = state.basketItems.find(
+        (item) => item.id === newItem.id
+      );
       if (existingItem) {
-        // Eğer ürün zaten sepette varsa, sadece miktarı artır
         existingItem.quantity += newItem.quantity;
       } else {
-        // Eğer ürün sepetin içinde yoksa, yeni ürünü sepete ekle
         state.basketItems.push(newItem);
       }
-
-      // Sepet toplamlarını güncelle
       state.totalQuantity = state.basketItems.reduce(
         (total, item) => total + item.quantity,
         0
       );
 
       state.totalPrice = state.basketItems.reduce(
-        (total, item) => total + (item.discount_price || item.price) * item.quantity,
+        (total, item) =>
+          total + (item.discount_price || item.price) * item.quantity,
         0
       );
     },
@@ -102,7 +104,7 @@ const basketSlice = createSlice({
       );
     },
   },
-  
+
   extraReducers: (builder) => {
     builder
       .addCase(fetchBasketData.pending, (state) => {
@@ -132,5 +134,11 @@ const basketSlice = createSlice({
   },
 });
 
-export const { addItem, incrementQuantity, decrementQuantity, removeItem } = basketSlice.actions;
+export const {
+  clearBasket,
+  addItem,
+  incrementQuantity,
+  decrementQuantity,
+  removeItem,
+} = basketSlice.actions;
 export default basketSlice.reducer;

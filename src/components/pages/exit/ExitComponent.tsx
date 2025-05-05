@@ -1,11 +1,13 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 import ModalComponent from "../../ui/modal-component/ModalComponent";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import styles from "./Exit.module.scss";
 import { useDispatch } from "react-redux";
 import { setIsUser } from "../../../redux/Slices/userSlice";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import LoginService from "../../../pages/login/loginService/LoginService";
+import { persistor } from "../../../redux/store";
+import { clearBasket } from "../../../redux/Slices/BasketSlice";
 
 export default function ExitComponent() {
   const [loading, setLoading] = useState(false);
@@ -20,13 +22,15 @@ export default function ExitComponent() {
     setLoading(true);
     try {
       await LoginService.logout();
-        dispatch(setIsUser(false));
-        localStorage.removeItem("BscToken");
-        navigate("/login");
+      dispatch(setIsUser(false));
+      dispatch(clearBasket());
+      localStorage.removeItem("BscToken");
+      await persistor.purge();
+      navigate("/login");
     } catch (err) {
       setLoading(false);
       console.log(err, "logout error");
-    }finally{
+    } finally {
       setLoading(false);
     }
   };
@@ -37,10 +41,12 @@ export default function ExitComponent() {
       <div className={styles.exit_container}>
         <p>Hesabdan çıxmaq istəyirsiz?</p>
         <div className={styles.buttons_container}>
-          <li onClick={LogOut} className={styles.logout_btn}>
+          <button onClick={LogOut} className={styles.logout_btn}>
             Hesabdan çıx
-          </li>
-          <button onClick={handleGoBack}>Ləğv et</button>
+          </button>
+          <button className={styles.cancel_btn} onClick={handleGoBack}>
+            Ləğv et
+          </button>
         </div>
       </div>
     </ModalComponent>

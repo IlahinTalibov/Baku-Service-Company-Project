@@ -3,9 +3,7 @@ import InputComponent from "../../../input/InputComponent";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import ContactServices from "../../../../pages/contact/ContactServices/ContactServices";
 import style from "../ElectronicApplication.module.scss";
-import { Modal } from "antd"; // Ant Design Modal'ı import et
-import { fetchUserData } from "../../../../redux/Slices/userSlice";
-import { useDispatch, useSelector } from "react-redux";
+import {useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../../redux/store";
 import SuccessModalMessage from "../../../modalMessage/SuccesModalMessage";
 
@@ -27,6 +25,7 @@ interface OfferComplaintFormProps {
     address: string;
     text: string;
   };
+  userData: any;
 }
 
 interface FormErrors {
@@ -44,22 +43,16 @@ export default function OfferComplaintForm({
   formValues,
   handleInputChange,
   handleSelectChange,
+  userData,
 }: OfferComplaintFormProps) {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
-  const dispatch = useDispatch<AppDispatch>(); // `AppDispatch` tipini əlavə edirik
-  const userData = useSelector((state: RootState) => state.user.userData);
-
-  useEffect(() => {
-    dispatch(fetchUserData()); // `fetchUserData` action-u ilə məlumatları çəkmək
-  }, [dispatch]);
-
   useEffect(() => {
     if (userData) {
       handleInputChange({
         target: {
           name: "full_name",
-          value: `${userData.name} ${userData.surname}` || "",
+          value: userData.name || "",
         },
       } as React.ChangeEvent<HTMLInputElement>);
 
@@ -137,7 +130,7 @@ export default function OfferComplaintForm({
         message: response.data.message ?? "Müraciətiniz uğurla göndərildi!",
         title: translations.success ?? "",
         okText: translations.okay ?? "oxudum",
-     });
+      });
     } catch (error: any) {
       console.error("Error:", error);
       setLoading(false);
@@ -163,7 +156,6 @@ export default function OfferComplaintForm({
     (state: RootState) => state.translations.data
   );
 
- 
   return (
     <form onSubmit={handleSubmit} className={style.form_content}>
       <div className={style.display_flex}>
