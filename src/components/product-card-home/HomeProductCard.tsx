@@ -76,9 +76,7 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
         setWishlistStatusState(response.add_type);
       }
     } catch (error) {
-      console.log("Wishlist zamanı xəta baş verdi:", error);
       if (error instanceof AxiosError) {
-        // showErrorModal(error?.response?.data?.message || "Bir hata oluştu.");
         InfoModalComponent({
           message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
           title: translations.info,
@@ -104,9 +102,7 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
         quantity: 1,
       });
       dispatch(fetchBasketData());
-      console.log(response, "Basket add");
     } catch (error) {
-      console.log("Basket add zamanı xəta baş verdi:", error);
       if (error instanceof AxiosError) {
        
 InfoModalComponent({

@@ -9,6 +9,7 @@ import { fetchUserData } from "../../../../redux/Slices/userSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../../redux/store";
 import SuccessModalMessage from "../../../modalMessage/SuccesModalMessage";
+import InfoModalComponent from "../../../modalMessage/InfoModalMessage";
 const productOptions = [
   { value: 1, label: "Texnikanın quraşdırılması" },
   { value: 2, label: "Texnikanın təmiri" },
@@ -74,15 +75,15 @@ export default function RepairForm({
   handleSelectChange,
   formValues,
 }: // servicesOrder
-RepairFormProps) {
+  RepairFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const dispatch = useDispatch<AppDispatch>(); // `AppDispatch` tipini əlavə edirik
+  const dispatch = useDispatch<AppDispatch>(); 
   const userData = useSelector((state: RootState) => state.user.userData);
 
   useEffect(() => {
-    dispatch(fetchUserData()); // `fetchUserData` action-u ilə məlumatları çəkmək
+    dispatch(fetchUserData()); 
   }, [dispatch]);
 
   useEffect(() => {
@@ -135,9 +136,9 @@ RepairFormProps) {
       );
       // showSuccessModal(apiResponse.message);
       SuccessModalMessage({
-         message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
-         title: translations.success ?? "",
-         okText: translations.okay ?? "oxudum",
+        message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
+        title: translations.success ?? "",
+        okText: translations.okay ?? "oxudum",
       });
     } catch (error: any) {
       if (error.response?.data?.errors) {
@@ -151,9 +152,13 @@ RepairFormProps) {
         setErrors(newErrors);
       } else {
         setSuccessMessage(null);
-        showWarningModalForlogin(
-          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
-        );
+
+        InfoModalComponent({
+          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          title: translations.info,
+          okText: translations.okay,
+          loginText: translations.login,
+        });
       }
     } finally {
       setIsSubmitting(false);
@@ -167,11 +172,9 @@ RepairFormProps) {
   const fetchData = async () => {
     try {
       const res = await SelectedServices.ServicesOrder();
-      // setServicesOrder(res);
-      console.log("salam",res.data.data)
+      console.log("salam", res.data.data)
       setServicesOrder(res.data.data);
     } catch (error) {
-      // console.log(error)
     }
   };
   useEffect(() => {
@@ -182,34 +185,9 @@ RepairFormProps) {
     (state: RootState) => state.translations.data
   );
 
-  
 
-  const showWarningModalForlogin = (message: string) => {
-    Modal.warning({
-      title: "Məlumat",
-      content: (
-        <div className={style.ModalErrorLogout}>
-          <p>{message}</p>
-          <div>
-            <button
-              onClick={() => (window.location.href = "/login")}
-              style={{
-                color: "blue",
-                cursor: "pointer",
-                border: "none",
-                background: "none",
-                marginTop: "",
-              }}
-            >
-              {translations.login}
-            </button>
-          </div>
-        </div>
-      ),
-      okText: translations.okay,
-      onOk() {},
-    });
-  };
+
+  
 
   return (
     <form onSubmit={handleSubmit} className={style.form_content}>

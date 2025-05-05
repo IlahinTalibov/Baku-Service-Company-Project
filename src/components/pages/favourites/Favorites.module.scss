@@ -36,6 +36,14 @@
     .item_text {
       color: #f44336;
       text-align: start;
+      // position: absolute;
+      // top: -30px;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      color: #f44336;
+      letter-spacing: 0.5px;
+      margin-top: 10px;
     }
 
     .item_title {
@@ -89,10 +97,11 @@
       height: 200px;
       position: relative;
       // border: 3px solid red;
+      text-align: center;
       width: 100%;
       // background-color: white;
       img {
-        width: 100%;
+        // width: 100%;
         height: 100%;
         object-fit: cover;
         border-radius: 20px;
@@ -125,6 +134,10 @@
           height: 24px;
         }
       }
+    }
+    .oldAndNewText{
+      min-height: 45px;
+      // border: 3px solid red;
     }
   }
 }
