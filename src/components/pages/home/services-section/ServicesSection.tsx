@@ -38,8 +38,8 @@ const ServicesSection = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await HomeServices.AllPartners();
-        setAllPartners(res.partners);
+        const res = await HomeServices.getPartnors();
+        setAllPartners(res.services);
         setActiveIndexes([1, 2, 3, 4]);
       } catch (error) {
         console.log(error, " data error");
