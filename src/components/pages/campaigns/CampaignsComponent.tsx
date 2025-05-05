@@ -19,7 +19,6 @@ import ReactLoading from "react-loading";
 export default function CampaignsComponent() {
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [loadingBasketAdd, setLoadingBasketAdd] = useState(false);
   const [loadingProductIds, setLoadingProductIds] = useState<Set<number>>(
     new Set()
   );
@@ -76,7 +75,6 @@ export default function CampaignsComponent() {
   const dispatch = useDispatch<AppDispatch>();
 
   const handleAddBasket = async (id: number) => {
-    setLoadingBasketAdd(true);
     setLoadingProductIds((prev) => new Set(prev).add(id));
     try {
       const response = await BasketServices.AddBasket({
@@ -136,35 +134,37 @@ export default function CampaignsComponent() {
   };
   const renderItem = (item: any) => {
     return (
-      <a
-        className={styles.swiper_item_service}
-        href={`/productDetail/${item.id}`}
-      >
-        <div className={styles.swiper_image}>
-          <img src={item.cover_image} alt={item.name} />
-        </div>
-
-        <p className={styles.item_text}>{translations.new}</p>
-
-        <p className={styles.item_title}>{item.name}</p>
-
-        <div className={styles.price_container}>
-          {item.discount_price > 0 ? (
-            <>
-              <p className={styles.current_price}>{item.discount_price} AZN</p>
-              {item.price !== item.discount_price && (
-                <>
-                  <span>{item.price} AZN</span>
-                  <div className={styles.percent}>
-                    -{item.discount_percentage}%
-                  </div>
-                </>
-              )}
-            </>
-          ) : (
-            <p className={styles.current_price}>{item.price} AZN</p>
+      <div className={styles.swiper_item_service}>
+        <a href={`/productDetail/${item.id}`}>
+          <div className={styles.swiper_image}>
+            <img src={item.cover_image} alt={item.name} />
+          </div>
+          {item.is_new === 1 && (
+            <p className={styles.item_text}>{translations.new}</p>
           )}
-        </div>
+
+          <p className={styles.item_title}>{item.name}</p>
+
+          <div className={styles.price_container}>
+            {item.discount_price > 0 ? (
+              <>
+                <p className={styles.current_price}>
+                  {item.discount_price} AZN
+                </p>
+                {item.price !== item.discount_price && (
+                  <>
+                    <span>{item.price} AZN</span>
+                    <div className={styles.percent}>
+                      -{item.discount_percentage}%
+                    </div>
+                  </>
+                )}
+              </>
+            ) : (
+              <p className={styles.current_price}>{item.price} AZN</p>
+            )}
+          </div>
+        </a>
         {loadingProductIds.has(item.id) ? (
           <div
             style={{
@@ -172,8 +172,7 @@ export default function CampaignsComponent() {
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
-              padding: "4px 24px",
-              marginTop: "8px",
+              height: '54px',
             }}
           >
             <ReactLoading
@@ -191,7 +190,7 @@ export default function CampaignsComponent() {
             onClick={() => handleAddBasket(Number(item.id))}
           />
         )}
-      </a>
+      </div>
     );
   };
   if (loading) {

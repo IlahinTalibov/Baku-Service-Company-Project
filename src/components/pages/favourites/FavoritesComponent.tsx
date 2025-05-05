@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import ProductsItemList from "../products/ProductsItemList";
 import styles from "./Favorites.module.scss";
 import BasketIcon from "../../../assets/images/product-section/icon/ShoppingCart.svg";
@@ -11,7 +11,7 @@ import HomeServices from "../../../pages/home/homeService/HomeService";
 import BasketServices from "../../basket/basketService/BasketService";
 import { fetchBasketData } from "../../../redux/Slices/BasketSlice";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
-import { Link } from "react-router-dom"; // Add Link for routing
+import { Link } from "react-router-dom"; 
 import EmptyData from "../../emptyData/emptyData";
 import {
   clearFavorites,
@@ -22,7 +22,6 @@ const FavoritesComponent = () => {
   const [loading, setLoading] = useState(false);
   const [favorites, setFavorites] = useState<any[]>([]);
   const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({});
-  const [favoritesCount, setFavoritesCount] = useState(0); // New state for the count
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
@@ -33,12 +32,10 @@ const FavoritesComponent = () => {
 
         if (response.status) {
           setFavorites(response.data);
-          setFavoritesCount(response.data.length); // Update count after fetching favorites
         }
       } catch (error) {
         console.error("Məhsul gəlmədi", error);
         setFavorites([]);
-        setFavoritesCount(0); // Set count to 0 if there's an error
       } finally {
         setLoading(false);
       }
@@ -57,7 +54,7 @@ const FavoritesComponent = () => {
       const response = await HomeServices.removeFromWishlist(productId);
 
       if (response.status === true) {
-        dispatch(removeFavorite(productId)); // Dispatch action to update favorites count
+        dispatch(removeFavorite(productId)); 
       }
     } catch (error) {
       console.error("Xəta baş verdi:", error);
@@ -68,10 +65,9 @@ const FavoritesComponent = () => {
 
   const handleClearFavorites = async () => {
     try {
-      const res = await HomeServices.clearWishlist();
-      dispatch(clearFavorites()); // Dispatch action to clear the Redux favorites
-      setFavorites([]); // Clear the local state as well
-      setFavoritesCount(0); // Reset the count in the local state
+      await HomeServices.clearWishlist();
+      dispatch(clearFavorites()); 
+      setFavorites([]);
     } catch (error) {
       console.error("Tüm favoriler silinirken xəta oluştu:", error);
     }
@@ -80,11 +76,11 @@ const FavoritesComponent = () => {
   const handleAddToBasket = async (id: number) => {
     setLoadingBasketAdd((prevState: any) => ({
       ...prevState,
-      [id]: true, // Start loading for this specific product
+      [id]: true, 
     }));
 
     try {
-      const response = await BasketServices.AddBasket({
+      await BasketServices.AddBasket({
         product_id: id,
         quantity: 1,
       });
@@ -122,7 +118,9 @@ const FavoritesComponent = () => {
           </div>
         </div>
 
-        <p className={styles.item_text}>{translations.new}</p>
+        {item.is_new === 1 && (
+          <p className={styles.item_text}>{translations.new}</p>
+        )}
 
         <p className={styles.item_title}>{item.name}</p>
 

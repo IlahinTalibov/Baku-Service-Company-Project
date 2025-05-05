@@ -1,17 +1,25 @@
 import { useEffect, useState } from "react";
 import styles from "./Campaigns.module.scss";
 import SwipperComponent from "../../ui/swipper-component/SwipperComponent";
-import basketIcon from "../../../assets/images/product-section/icon/basket.svg";
+import basketIcon from "../../../assets/images/product-section/icon/ShoppingCart.svg";
 import OffersWeek from "../home/offers-of-the-week/OffersWeek";
 import CampaignsServices from "../../../pages/campaigns/campaignsSevice/CampaignsService";
-import { Link } from "react-router-dom";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
-import { RootState } from "../../../redux/store";
-import { useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../../redux/store";
+import { useDispatch, useSelector } from "react-redux";
+import { Modal } from "antd";
+import BasketServices from "../../basket/basketService/BasketService";
+import { fetchBasketData } from "../../../redux/Slices/BasketSlice";
+import ReactLoading from "react-loading";
+import { AxiosError } from "axios";
+import Button from "../../shared/Button/MainButton";
 
 export default function CampaignComp() {
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [loadingProductIds, setLoadingProductIds] = useState<Set<number>>(
+    new Set()
+  );
   useEffect(() => {
     fetchLastViewedProducts();
   }, []);
@@ -33,16 +41,78 @@ export default function CampaignComp() {
       setLoading(false);
     }
   };
+  const dispatch = useDispatch<AppDispatch>();
+  const handleAddBasket = async (id: number) => {
+    setLoadingProductIds((prev) => new Set(prev).add(id));
+    try {
+      const response = await BasketServices.AddBasket({
+        product_id: id,
+        quantity: 1,
+      });
+      dispatch(fetchBasketData());
+      console.log(response, "Basket add");
+    } catch (error) {
+      console.log("Basket add zamanı xəta baş verdi:", error);
+      if (error instanceof AxiosError) {
+        showErrorModalForlogin(
+          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
+        );
+      } else {
+        showErrorModal("Bir hata oluştu.");
+      }
+    }
+    setLoadingProductIds((prev) => {
+      const newSet = new Set(prev);
+      newSet.delete(id);
+      return newSet;
+    });
+  };
+  const showErrorModal = (message: string) => {
+    Modal.error({
+      title: translations.error,
+      content: message,
+      onOk() {},
+    });
+  };
 
+  const showErrorModalForlogin = (message: string) => {
+    Modal.warning({
+      title: translations.info,
+      content: (
+        <div className={styles.ModalErrorLogout}>
+          <p>{message}</p>
+          <div>
+            <button
+              onClick={() => (window.location.href = "/login")}
+              style={{
+                color: "blue",
+                cursor: "pointer",
+                border: "none",
+                background: "none",
+              }}
+            >
+              {translations.login}
+            </button>
+          </div>
+        </div>
+      ),
+      okText: translations.okay,
+      onOk() {},
+    });
+  };
   const renderItem = (item: any) => {
     return (
-      <Link to={`/productDetail/${item.id}`}>
-        <button className={styles.swiper_item_service}>
+      <div className={styles.swiper_item_service}>
+        <a href={`/productDetail/${item.id}`}>
           <div className={styles.swiper_image}>
             <img src={item.cover_image} alt={item.name} />
           </div>
-          <p className={styles.item_text}>{translations.new}</p>
+          {item.is_new === 1 && (
+            <p className={styles.item_text}>{translations.new}</p>
+          )}
+
           <p className={styles.item_title}>{item.name}</p>
+
           <div className={styles.price_container}>
             {item.discount_price > 0 ? (
               <>
@@ -62,12 +132,33 @@ export default function CampaignComp() {
               <p className={styles.current_price}>{item.price} AZN</p>
             )}
           </div>
-          <button className={styles.order_btn}>
-            <img src={basketIcon} alt={translations.add_to_basket} />
-            {translations.add_to_basket}
-          </button>
-        </button>
-      </Link>
+        </a>
+        {loadingProductIds.has(item.id) ? (
+          <div
+            style={{
+              width: "100%",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              height: "54px",
+            }}
+          >
+            <ReactLoading
+              type={"spin"}
+              color={"#3983f0"}
+              height={"10%"}
+              width={"10%"}
+            />
+          </div>
+        ) : (
+          <Button
+            className={styles.order_btn}
+            text={translations.add_to_basket}
+            icon={<img src={basketIcon} alt="Basket Icon" />}
+            onClick={() => handleAddBasket(Number(item.id))}
+          />
+        )}
+      </div>
     );
   };
   if (loading) {
