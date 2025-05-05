@@ -103,7 +103,7 @@
   }
 }
 
-@media only screen and (max-width: 900px) {
+@media (max-width: 993px) {
   .homeCard {
     width: 100%;
     min-height: 300px;
@@ -188,7 +188,6 @@
       }
 
       .cardContentBottom {
-        background: #fff;
         padding: 12px 16px;
         border-radius: 16px;
         display: flex;

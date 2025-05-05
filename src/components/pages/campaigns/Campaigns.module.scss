@@ -72,3 +72,154 @@
     color: #fff;
   }
 }
+.campaigns_page {
+  width: 100%;
+  color: #fff;
+  overflow-x: hidden !important;
+  .heroSwiper {
+    overflow: unset;
+    position: relative;
+    .heroSwiperSlide {
+      border-radius: 20px;
+      .cardDate {
+        position: absolute;
+        top: 24px;
+        left: 24px;
+        background: #de3d31;
+        border-radius: 16px;
+        color: #fff;
+        font-weight: 500;
+        font-size: 20px;
+        line-height: 24px;
+        display: flex;
+        align-items: "center";
+        justify-content: "center";
+        padding: 8px 16px;
+      }
+      .img {
+        img {
+          width: 100%;
+          height: 600px;
+          border-radius: 20px;
+          object-fit: cover;
+        }
+      }
+      .cardDiscount {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 112px;
+        height: 112px;
+        background: #de3d31;
+        border-radius: 9999px;
+        .discount {
+          font-size: 32px;
+          line-height: 48px;
+          font-weight: 600;
+        }
+      }
+      .cardBottom {
+        position: absolute;
+        bottom: 24px;
+        left: 24px;
+        background: #ffffffcc;
+        color: #000000de;
+        border-radius: 24px;
+        padding: 16px 28px;
+        width: 500px;
+        width: fit-content;
+        display: flex;
+        flex-direction: column;
+        row-gap: 8px;
+        .cardBottomTitle {
+          color: #000000de;
+          font-weight: 600;
+          font-size: 32px;
+          list-style: 48px;
+          letter-spacing: 0.25;
+        }
+        .cardBottomText {
+          color: #000000de;
+          font-weight: 500;
+          font-size: 24px;
+          line-height: 32px;
+          letter-spacing: 0.25;
+        }
+      }
+    }
+  }
+  @media (max-width: 993px) {
+    .heroSwiper {
+      .heroSwiperSlide {
+        .img {
+          img {
+            height: 350px;
+          }
+        }
+        .cardBottom {
+          width: 420px;
+          .cardBottomTitle {
+            font-size: 28px;
+          }
+          .cardBottomText {
+            font-size: 20px;
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 576px) {
+    .heroSwiper {
+      .heroSwiperSlide {
+        .img {
+          img {
+            height: 152px;
+          }
+        }
+        .cardDate {
+          left: 16px;
+          top: 16px;
+          font-size: 12px;
+          line-height: 16px;
+          padding: 4px 8px;
+        }
+        .cardDiscount {
+          top: 16px;
+          right: 16px;
+          width: 40px;
+          height: 40px;
+          .discount {
+            font-size: 14px;
+            line-height: 24px;
+            font-weight: 400;
+          }
+        }
+        .cardBottom {
+          width: fit-content;
+          padding: 4px 8px;
+          left: 16px;
+          bottom: 16px;
+          border-radius: 12px;
+          gap: 0;
+          .cardBottomTitle {
+            font-size: 14px;
+            line-height: 20px;
+            margin: 0;
+          }
+          .cardBottomText {
+            width: 200px;
+            font-size: 12px;
+            line-height: 16px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+        }
+      }
+    }
+  }
+}

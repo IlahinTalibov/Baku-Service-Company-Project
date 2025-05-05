@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import styles from "./Campaigns.module.scss";
-import HomeCard from "../../home-card/HomeCard";
 import SwipperComponent from "../../ui/swipper-component/SwipperComponent";
 import basketIcon from "../../../assets/images/product-section/icon/ShoppingCart.svg";
 import OffersWeek from "../home/offers-of-the-week/OffersWeek";
@@ -26,7 +25,7 @@ export default function CampaignsComponent() {
   const [showCamaing, setShowCamaing] = useState<{
     name: string | undefined;
     text: string | undefined;
-    discount: string | undefined;
+    discount: number | undefined;
     start_date: string | undefined;
     cover_image: string | undefined;
     description: string | undefined;
@@ -172,7 +171,7 @@ export default function CampaignsComponent() {
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
-              height: '54px',
+              height: "54px",
             }}
           >
             <ReactLoading
@@ -197,54 +196,34 @@ export default function CampaignsComponent() {
     return <LoadingComponent bgColor={"#fff"} />;
   }
   return (
-    <section>
+    <section className={styles.campaigns_page}>
       <div className="container">
-        <HomeCard
-          customStyles={{
-            homeCard: {
-              padding: 24,
-            },
-            cardDiscount: {
-              width: 100,
-              height: 100,
-              color: "#fff",
-              fontSize: "32px",
-              fontWeight: 500,
-            },
-            cardDate: {
-              width: 137,
-              height: 48,
-              fontSize: 24,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            },
-            cardContentBottom: {},
-            cardBottomTitle: {
-              color: "#000000",
-              fontWeight: 500,
-              fontSize: 28,
-              letterSpacing: 0.25,
-              marginBottom: 8,
-            },
-            cardBottomText: {
-              color: "#000000",
-              fontWeight: "400",
-              fontSize: 24,
-              letterSpacing: 0.25,
-            },
-          }}
-          id={1}
-          date={showCamaing?.start_date}
-          discount={showCamaing?.discount}
-          title={showCamaing?.text}
-          text={"20-30 Noyabr fürsətləri"}
-          HomeHeroCard={showCamaing?.cover_image || "fallback-image-path.jpg"} // Fallback şəkil
-        />
+        <div className={styles.heroSwiper}>
+          <div className={styles.heroSwiperSlide}>
+            <div className={styles.card}>
+              <div className={styles.cardDate}>{showCamaing?.start_date}</div>
+              <div className={styles.img}>
+                <img src={showCamaing?.cover_image} alt="hero" />
+              </div>
+              {(showCamaing?.discount ?? 0) > 0 ? (
+                <div className={styles.cardDiscount}>
+                  <p className={styles.discount}>{showCamaing?.discount}</p>
+                </div>
+              ) : null}
+
+              <div className={styles.cardBottom}>
+                <p className={styles.cardBottomTitle}>{showCamaing?.name}</p>
+                {showCamaing?.description && (
+                  <p className={styles.cardBottomText}>
+                    {showCamaing?.description}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-
       <OffersWeek isControlBtnsVisible={false} />
-
       <div className="container">
         {products.length > 0 ? (
           <SwipperComponent
