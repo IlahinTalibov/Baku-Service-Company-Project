@@ -28,7 +28,6 @@ export default function BasketComponet() {
       try {
         await dispatch(fetchBasketData());
       } catch (error) {
-        console.error("Səbət məlumatları alınmadı:", error);
       } finally {
         setLoading(false);
       }

@@ -45,6 +45,16 @@
 
     }
 
+    @media only screen and (max-width: 875px) {
+      .phoneCodeSelect {
+        background-image: url("../../assets//images/login/Vector.png");
+        background-size: 10px 10px;
+        background-repeat: no-repeat;
+        background-position: calc(100% - 5px) center;
+
+      }
+    }
+
     .phoneCodeSelect::after {
       color: red;
     }

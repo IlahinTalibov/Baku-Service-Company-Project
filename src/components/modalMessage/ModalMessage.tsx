@@ -1,13 +1,32 @@
-import React from 'react'
-import ModalComponent from '../ui/modal-component/ModalComponent'
+import { Modal } from 'antd';
+import { ReactNode, useEffect } from 'react';
 
-const ModalMessage = () => {
-    return (
-        <ModalComponent
-            title='lorem'
-            subTitle='ipsum'
-        >salam</ModalComponent>
-    )
-}
+type ModalMessageProps = {
+  type?: 'success' | 'error' | 'warning' | 'info';
+  title: string;
+  okText?: string;
+  onOk?: () => void;
+  children: ReactNode; 
+};
 
-export default ModalMessage
+const ModalMessage = ({ type = 'info', title, okText, onOk, children }: ModalMessageProps) => {
+  useEffect(() => {
+    const modalFn = {
+      success: Modal.success,
+      error: Modal.error,
+      warning: Modal.warning,
+      info: Modal.info,
+    }[type];
+
+    modalFn({
+      title,
+      content: children,
+      okText,
+      onOk,
+    });
+  }, [type, title, okText, onOk, children]);
+
+  return null;
+};
+
+export default ModalMessage;

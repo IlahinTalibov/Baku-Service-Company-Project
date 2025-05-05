@@ -9,6 +9,8 @@ import SelectedServices from "../../services/ServicesServices/ServicesServis";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../../redux/store";
 import { fetchUserData } from "../../../../redux/Slices/userSlice";
+import SuccessModalMessage from "../../../modalMessage/SuccesModalMessage";
+import InfoModalComponent from "../../../modalMessage/InfoModalMessage";
 
 const options = [
   { value: "1", label: "Texnikanın quraşdırılması" },
@@ -144,7 +146,11 @@ export default function AccessoryOrderForm({
       const response = await ServicesProvider.PostOrder(postData);
       console.log("Order successful", response);
       setIsLoading(false);
-      showSuccessModal(response.data.message);
+      SuccessModalMessage({
+        message: response.data.message ?? "Müraciətiniz uğurla göndərildi!",
+        title: translations.success ?? "",
+        okText: translations.okay ?? "oxudum",
+     });
     } catch (error: any) {
       console.error("Error submitting order", error);
       setIsLoading(false);
@@ -160,13 +166,13 @@ export default function AccessoryOrderForm({
 
         setErrors(newErrors);
       } else {
-        // Handle other types of errors
-        // setErrors({
-        //   general: "Göndərilmə zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin."
-        // });
-        showWarningModalForlogin(
-          "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun"
-        );
+       
+        InfoModalComponent({
+          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          title: translations.info,
+          okText: translations.okay,
+          loginText: translations.login,
+        });
       }
     }
   };
@@ -175,41 +181,9 @@ export default function AccessoryOrderForm({
     (state: RootState) => state.translations.data
   );
 
-  const showSuccessModal = (message: any) => {
-    Modal.success({
-      title: translations.success,
-      content: message,
-      okText: translations.okay,
-      onOk() {},
-    });
-  };
+ 
 
-  const showWarningModalForlogin = (message: string) => {
-    Modal.warning({
-      title: "Məlumat",
-      content: (
-        <div className={style.ModalErrorLogout}>
-          <p>{message}</p>
-          <div>
-            <button
-              onClick={() => (window.location.href = "/login")}
-              style={{
-                color: "blue",
-                cursor: "pointer",
-                border: "none",
-                background: "none",
-                marginTop: "",
-              }}
-            >
-              Daxil ol
-            </button>
-          </div>
-        </div>
-      ),
-      okText: translations.okay,
-      onOk() {},
-    });
-  };
+ 
   const [servicesOrder, setServicesOrder] = useState<
     { id: number; name?: string }[]
   >([]);
@@ -217,11 +191,8 @@ export default function AccessoryOrderForm({
   const fetchData = async () => {
     try {
       const res = await SelectedServices.ServicesOrder();
-      // setServicesOrder(res);
-      // console.log(res.data)
-      setServicesOrder(res.data);
+      setServicesOrder(res.data.data);
     } catch (error) {
-      // console.log(error)
     }
   };
   useEffect(() => {

@@ -7,6 +7,7 @@ import { Modal } from "antd"; // Ant Design Modal'ı import et
 import { fetchUserData } from "../../../../redux/Slices/userSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../../redux/store";
+import SuccessModalMessage from "../../../modalMessage/SuccesModalMessage";
 
 interface OfferComplaintFormProps {
   handleInputChange: (
@@ -132,7 +133,11 @@ export default function OfferComplaintForm({
       });
       console.log("Response:", response);
       setLoading(false);
-      showSuccessModal(response.data.message);
+      SuccessModalMessage({
+        message: response.data.message ?? "Müraciətiniz uğurla göndərildi!",
+        title: translations.success ?? "",
+        okText: translations.okay ?? "oxudum",
+     });
     } catch (error: any) {
       console.error("Error:", error);
       setLoading(false);
@@ -158,14 +163,7 @@ export default function OfferComplaintForm({
     (state: RootState) => state.translations.data
   );
 
-  const showSuccessModal = (message: any) => {
-    Modal.success({
-      title: translations.success,
-      content: message,
-      okText: translations.okay,
-      onOk() {},
-    });
-  };
+ 
   return (
     <form onSubmit={handleSubmit} className={style.form_content}>
       <div className={style.display_flex}>

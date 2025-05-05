@@ -8,6 +8,7 @@ import { Modal } from "antd"; // Ant Design Modal'ı import et
 import { fetchUserData } from "../../../../redux/Slices/userSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../../redux/store";
+import SuccessModalMessage from "../../../modalMessage/SuccesModalMessage";
 const productOptions = [
   { value: 1, label: "Texnikanın quraşdırılması" },
   { value: 2, label: "Texnikanın təmiri" },
@@ -89,7 +90,7 @@ RepairFormProps) {
       handleInputChange({
         target: {
           name: "full_name",
-          value: `${userData.name} ${userData.surname}` || "",
+          value: `${userData.name} ` || "",
         },
       } as React.ChangeEvent<HTMLInputElement>);
 
@@ -132,7 +133,12 @@ RepairFormProps) {
       setSuccessMessage(
         apiResponse.message || "Müraciətiniz uğurla göndərildi!"
       );
-      showSuccessModal(apiResponse.message);
+      // showSuccessModal(apiResponse.message);
+      SuccessModalMessage({
+         message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
+         title: translations.success ?? "",
+         okText: translations.okay ?? "oxudum",
+      });
     } catch (error: any) {
       if (error.response?.data?.errors) {
         const backendErrors = error.response.data.errors;
@@ -162,8 +168,8 @@ RepairFormProps) {
     try {
       const res = await SelectedServices.ServicesOrder();
       // setServicesOrder(res);
-      // console.log(res.data)
-      setServicesOrder(res.data);
+      console.log("salam",res.data.data)
+      setServicesOrder(res.data.data);
     } catch (error) {
       // console.log(error)
     }
@@ -176,13 +182,7 @@ RepairFormProps) {
     (state: RootState) => state.translations.data
   );
 
-  const showSuccessModal = (message: any) => {
-    Modal.success({
-      title: translations.success,
-      content: message,
-      onOk() {},
-    });
-  };
+  
 
   const showWarningModalForlogin = (message: string) => {
     Modal.warning({
