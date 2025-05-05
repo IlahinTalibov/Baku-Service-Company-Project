@@ -11,7 +11,7 @@ import HomeServices from "../../../pages/home/homeService/HomeService";
 import BasketServices from "../../basket/basketService/BasketService";
 import { fetchBasketData } from "../../../redux/Slices/BasketSlice";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
-import { Link } from "react-router-dom"; 
+import { Link } from "react-router-dom";
 import EmptyData from "../../emptyData/emptyData";
 import {
   clearFavorites,
@@ -52,9 +52,9 @@ const FavoritesComponent = () => {
     setLoading(true);
     try {
       const response = await HomeServices.removeFromWishlist(productId);
-
       if (response.status === true) {
-        dispatch(removeFavorite(productId)); 
+        dispatch(removeFavorite(productId));
+        setFavorites(prev => prev.filter(item => item.id !== productId)); // <-- burası əlavə olundu
       }
     } catch (error) {
       console.error("Xəta baş verdi:", error);
@@ -63,10 +63,11 @@ const FavoritesComponent = () => {
     }
   };
 
+
   const handleClearFavorites = async () => {
     try {
       await HomeServices.clearWishlist();
-      dispatch(clearFavorites()); 
+      dispatch(clearFavorites());
       setFavorites([]);
     } catch (error) {
       console.error("Tüm favoriler silinirken xəta oluştu:", error);
@@ -76,7 +77,7 @@ const FavoritesComponent = () => {
   const handleAddToBasket = async (id: number) => {
     setLoadingBasketAdd((prevState: any) => ({
       ...prevState,
-      [id]: true, 
+      [id]: true,
     }));
 
     try {
@@ -118,9 +119,11 @@ const FavoritesComponent = () => {
           </div>
         </div>
 
-        {item.is_new === 1 && (
+      <div className={styles.oldAndNewText}>
+      {item.is_new === 1 && (
           <p className={styles.item_text}>{translations.new}</p>
         )}
+      </div>
 
         <p className={styles.item_title}>{item.name}</p>
 
