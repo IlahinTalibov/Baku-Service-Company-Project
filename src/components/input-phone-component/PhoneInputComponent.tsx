@@ -33,7 +33,13 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
       try {
         const res = await HomeServices.PhonePrefixData();
         if (res.status && Array.isArray(res.prefix)) {
-          setPhonePrefixes(res.prefix.map((item: any) => item.phone_code));
+          const codes = res.prefix.map((item: any) => item.phone_code);
+          setPhonePrefixes(codes);
+          if (!selectedCode && codes.length > 0) {
+            onCodeChange({
+              target: { value: codes[0], name: "number_prefix" },
+            } as React.ChangeEvent<HTMLSelectElement>);
+          }
         }
       } catch (error) {}
     };

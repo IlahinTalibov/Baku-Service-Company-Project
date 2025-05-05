@@ -4,18 +4,11 @@ import InputComponent from "../../../input/InputComponent";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import SelectComponent from "../../../select/SelectComponent";
 import { ServicesProvider } from "../../services/ServicrsProvider/ServicesProvider";
-import { Modal } from "antd"; // Ant Design Modal'ı import et
 import SelectedServices from "../../services/ServicesServices/ServicesServis";
-import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "../../../../redux/store";
-import { fetchUserData } from "../../../../redux/Slices/userSlice";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../../redux/store";
 import SuccessModalMessage from "../../../modalMessage/SuccesModalMessage";
 import InfoModalComponent from "../../../modalMessage/InfoModalMessage";
-
-const options = [
-  { value: "1", label: "Texnikanın quraşdırılması" },
-  { value: "2", label: "Texnikanın təmiri" },
-];
 
 interface AccessoryOrderFormProps {
   handleInputChange: (
@@ -37,6 +30,7 @@ interface AccessoryOrderFormProps {
     service_type?: any;
     address?: string;
   };
+  userData: any;
 }
 
 interface FormErrors {
@@ -57,23 +51,16 @@ export default function AccessoryOrderForm({
   handleInputChange,
   handleSelectChange,
   formValues,
+  userData,
 }: AccessoryOrderFormProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
-
-  const dispatch = useDispatch<AppDispatch>(); // `AppDispatch` tipini əlavə edirik
-  const userData = useSelector((state: RootState) => state.user.userData);
-
-  useEffect(() => {
-    dispatch(fetchUserData()); // `fetchUserData` action-u ilə məlumatları çəkmək
-  }, [dispatch]);
-
   useEffect(() => {
     if (userData) {
       handleInputChange({
         target: {
           name: "full_name",
-          value: `${userData.name} ${userData.surname}` || "",
+          value: userData.name || "",
         },
       } as React.ChangeEvent<HTMLInputElement>);
 
@@ -127,8 +114,7 @@ export default function AccessoryOrderForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    setErrors({}); // Clear previous errors
-
+    setErrors({}); 
     const postData = {
       full_name: formValues.full_name,
       email: formValues.email,
@@ -150,7 +136,7 @@ export default function AccessoryOrderForm({
         message: response.data.message ?? "Müraciətiniz uğurla göndərildi!",
         title: translations.success ?? "",
         okText: translations.okay ?? "oxudum",
-     });
+      });
     } catch (error: any) {
       console.error("Error submitting order", error);
       setIsLoading(false);
@@ -166,9 +152,9 @@ export default function AccessoryOrderForm({
 
         setErrors(newErrors);
       } else {
-       
         InfoModalComponent({
-          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message:
+            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
           title: translations.info,
           okText: translations.okay,
           loginText: translations.login,
@@ -181,9 +167,6 @@ export default function AccessoryOrderForm({
     (state: RootState) => state.translations.data
   );
 
- 
-
- 
   const [servicesOrder, setServicesOrder] = useState<
     { id: number; name?: string }[]
   >([]);
@@ -192,8 +175,7 @@ export default function AccessoryOrderForm({
     try {
       const res = await SelectedServices.ServicesOrder();
       setServicesOrder(res.data.data);
-    } catch (error) {
-    }
+    } catch (error) {}
   };
   useEffect(() => {
     fetchData();

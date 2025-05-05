@@ -9,6 +9,7 @@ import { RootState } from "../../../redux/store";
 import { useAppDispatch } from "../../../hooks/hook";
 import { getTranslations } from "../../../redux/Slices/dictionarySlice";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
+import { fetchUserData } from "../../../redux/Slices/userSlice";
 interface Service {
   // Define the properties of a service object here
   id: number;
@@ -52,6 +53,7 @@ export default function ElectronicApplicationForm() {
       }));
     }
   };
+  const userData = useSelector((state: RootState) => state.user.userData);
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
@@ -60,7 +62,9 @@ export default function ElectronicApplicationForm() {
   );
 
   const dispatch = useAppDispatch();
-
+  useEffect(() => {
+    dispatch(fetchUserData());
+  }, [dispatch]);
   useEffect(() => {
     dispatch(getTranslations());
   }, [dispatch]);
@@ -78,25 +82,6 @@ export default function ElectronicApplicationForm() {
     }));
   };
 
-  useEffect(() => {
-    setFormValues({
-      full_name: "",
-      email: "",
-      subcategory_id: undefined,
-      model: "",
-      // deviceProblem: "",
-      service_type: null,
-      note: "",
-      number_prefix: "994",
-      number: "",
-      address: "",
-      problem: "",
-      category_id: 1,
-      model_number: "",
-      image: "",
-      text: "",
-    });
-  }, [activeTab]);
   if (translationsLoading) {
     return <LoadingComponent bgColor="#fff" />;
   }
@@ -138,6 +123,7 @@ export default function ElectronicApplicationForm() {
             handleInputChange={handleInputChange}
             handleSelectChange={handleSelectChange}
             formValues={formValues}
+            userData={userData}
           />
         )}
 
@@ -146,6 +132,7 @@ export default function ElectronicApplicationForm() {
             handleInputChange={handleInputChange}
             handleSelectChange={handleSelectChange}
             formValues={formValues}
+            userData={userData}
           />
         )}
 
@@ -154,6 +141,7 @@ export default function ElectronicApplicationForm() {
             handleInputChange={handleInputChange}
             handleSelectChange={handleSelectChange}
             formValues={formValues}
+            userData={userData}
           />
         )}
       </div>

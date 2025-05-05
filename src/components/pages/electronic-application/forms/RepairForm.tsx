@@ -46,6 +46,7 @@ interface RepairFormProps {
     text: string;
     // servicesOrder: { id: number; name?: string }[];
   };
+  userData: any;
 }
 
 interface FormErrors {
@@ -73,24 +74,18 @@ export default function RepairForm({
   handleInputChange,
   handleSelectChange,
   formValues,
+  userData,
 }: // servicesOrder
 RepairFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const dispatch = useDispatch<AppDispatch>(); // `AppDispatch` tipini əlavə edirik
-  const userData = useSelector((state: RootState) => state.user.userData);
-
-  useEffect(() => {
-    dispatch(fetchUserData()); // `fetchUserData` action-u ilə məlumatları çəkmək
-  }, [dispatch]);
-
   useEffect(() => {
     if (userData) {
       handleInputChange({
         target: {
           name: "full_name",
-          value: `${userData.name} ` || "",
+          value: userData.name || "",
         },
       } as React.ChangeEvent<HTMLInputElement>);
 
@@ -135,9 +130,9 @@ RepairFormProps) {
       );
       // showSuccessModal(apiResponse.message);
       SuccessModalMessage({
-         message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
-         title: translations.success ?? "",
-         okText: translations.okay ?? "oxudum",
+        message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
+        title: translations.success ?? "",
+        okText: translations.okay ?? "oxudum",
       });
     } catch (error: any) {
       if (error.response?.data?.errors) {
@@ -168,7 +163,7 @@ RepairFormProps) {
     try {
       const res = await SelectedServices.ServicesOrder();
       // setServicesOrder(res);
-      console.log("salam",res.data.data)
+      console.log("salam", res.data.data);
       setServicesOrder(res.data.data);
     } catch (error) {
       // console.log(error)
@@ -181,8 +176,6 @@ RepairFormProps) {
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
-
-  
 
   const showWarningModalForlogin = (message: string) => {
     Modal.warning({
@@ -236,7 +229,7 @@ RepairFormProps) {
             onChange={handleInputChange}
             selectedCode={formValues.number_prefix}
             onCodeChange={handleInputChange}
-            error={errors.number}
+            error={errors.number || errors.number_prefix}
           />
         </div>
 
