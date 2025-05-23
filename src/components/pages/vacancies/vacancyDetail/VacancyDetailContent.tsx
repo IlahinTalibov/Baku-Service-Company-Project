@@ -10,7 +10,9 @@ export default function VacancyDetailContent() {
   useEffect(() => {
     const fetchVacancy = async () => {
       try {
-        const response = await VacanciesServices.Vacancies({ vacancies_id: id });
+        const response = await VacanciesServices.Vacancies({
+          vacancies_id: id,
+        });
         if (response.status && response.data.length > 0) {
           setDescription(response.data[0].description);
         } else {
@@ -28,7 +30,7 @@ export default function VacancyDetailContent() {
   return (
     <div className={styles.vacancy_detail_container}>
       <h1>Vakansiya Təfərrüatı</h1>
-      <p>{description}</p>
+      <p dangerouslySetInnerHTML={{ __html: description }} />
 
       <Link to={`/career/apply/${id}`} className={styles.apply_btn}>
         Müraciət
