@@ -24,7 +24,7 @@ export default function ElectronicApplicationForm() {
     subcategory_id: undefined,
     model: "",
     // deviceProblem: "",
-    service_type: null,
+    service_type: "",
     note: "",
     number_prefix: "994",
     number: "",
@@ -34,6 +34,7 @@ export default function ElectronicApplicationForm() {
     model_number: "",
     image: "",
     text: "",
+    brand_id:undefined
   });
 
   const handleInputChange = (

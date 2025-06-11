@@ -27,15 +27,13 @@ interface ErrorMessages {
 }
 
 function ContactFormComponent() {
-  // Redux-dan istifadəçi məlumatlarını oxuyuruq
-  const dispatch = useDispatch<AppDispatch>();  // `AppDispatch` tipini əlavə edirik
+  const dispatch = useDispatch<AppDispatch>(); 
   const userData = useSelector((state: RootState) => state.user.userData);
 
   useEffect(() => {
-    dispatch(fetchUserData());  // `fetchUserData` action-u ilə məlumatları çəkmək
+    dispatch(fetchUserData()); 
   }, [dispatch]);
 
-  console.log("userDataaaa", userData);
   const [formData, setFormData] = useState({
     name: userData?.name || "",
     surname: userData?.surname || "",
@@ -80,7 +78,6 @@ function ContactFormComponent() {
       [name]: value,
     }));
 
-    // Ad ve Soyad için yazmaya başlandıkça hata mesajını sıfırlıyoruz
     if (name === "name" || name === "surname") {
       setErrorMessages((prev: ErrorMessages) => ({
         ...prev,
@@ -101,7 +98,6 @@ function ContactFormComponent() {
       number_prefix: "",
     });
 
-    // Ad ve Soyad kontrolü: Eğer boşsa hata mesajı göster
     if (!formData.name) {
       setErrorMessages((prev: ErrorMessages) => ({
         ...prev,

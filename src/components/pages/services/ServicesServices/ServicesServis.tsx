@@ -31,5 +31,9 @@ export default class SelectedServices {
     const res = await ServicesProvider.getOrderCategory();
     return res;
   }
+  static async ServicesOrderBrands(){
+    const res=await ServicesProvider.getServicesBrands()
+    return res
+  }
 
 }

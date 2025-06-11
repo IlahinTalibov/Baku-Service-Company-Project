@@ -54,7 +54,7 @@ const FavoritesComponent = () => {
       const response = await HomeServices.removeFromWishlist(productId);
       if (response.status === true) {
         dispatch(removeFavorite(productId));
-        setFavorites(prev => prev.filter(item => item.id !== productId)); // <-- burası əlavə olundu
+        setFavorites((prev) => prev.filter((item) => item.id !== productId)); // <-- burası əlavə olundu
       }
     } catch (error) {
       console.error("Xəta baş verdi:", error);
@@ -62,7 +62,6 @@ const FavoritesComponent = () => {
       setLoading(false);
     }
   };
-
 
   const handleClearFavorites = async () => {
     try {
@@ -105,7 +104,11 @@ const FavoritesComponent = () => {
       <div className={styles.swiper_item_service} key={item.id}>
         <div className={styles.swiper_image}>
           <Link to={`/productDetail/${item.id}`}>
-            <img src={item.cover_image || HomeHeroCard} alt={item.title} />
+            <img
+              className={styles.cover_image}
+              src={item.cover_image || HomeHeroCard}
+              alt={item.title}
+            />
           </Link>
           {item.discount_percentage && (
             <div className={styles.percent}>-{item.discount_percentage}%</div>
@@ -119,11 +122,11 @@ const FavoritesComponent = () => {
           </div>
         </div>
 
-      <div className={styles.oldAndNewText}>
-      {item.is_new === 1 && (
-          <p className={styles.item_text}>{translations.new}</p>
-        )}
-      </div>
+        <div className={styles.oldAndNewText}>
+          {item.is_new === 1 && (
+            <p className={styles.item_text}>{translations.new}</p>
+          )}
+        </div>
 
         <p className={styles.item_title}>{item.name}</p>
 
