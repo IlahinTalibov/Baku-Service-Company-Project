@@ -26,8 +26,12 @@ export default function CampaignComp() {
   const [loadingProductIds, setLoadingProductIds] = useState<Set<number>>(
     new Set()
   );
-  const [wishlistStatuses, setWishlistStatuses] = useState<Record<number, boolean>>({});
-  const [wishlistLoading, setWishlistLoading] = useState<Record<number, boolean>>({});
+  const [wishlistStatuses, setWishlistStatuses] = useState<
+    Record<number, boolean>
+  >({});
+  const [wishlistLoading, setWishlistLoading] = useState<
+    Record<number, boolean>
+  >({});
 
   useEffect(() => {
     fetchLastViewedProducts();
@@ -45,10 +49,13 @@ export default function CampaignComp() {
       if (response.success && response.related_products) {
         setProducts(response.related_products);
         // İlk yüklənmədə wishlist statuslarını təyin et
-        const initialStatuses = response.related_products.reduce((acc: Record<number, boolean>, product: any) => {
-          acc[product.id] = product.wishlistStatus || false;
-          return acc;
-        }, {});
+        const initialStatuses = response.related_products.reduce(
+          (acc: Record<number, boolean>, product: any) => {
+            acc[product.id] = product.wishlistStatus || false;
+            return acc;
+          },
+          {}
+        );
         setWishlistStatuses(initialStatuses);
       } else {
         setProducts([]);
@@ -71,7 +78,8 @@ export default function CampaignComp() {
     } catch (error) {
       if (error instanceof AxiosError) {
         InfoModalComponent({
-          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message:
+            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
           title: translations.info,
           okText: translations.okay,
           loginText: translations.login,
@@ -108,9 +116,11 @@ export default function CampaignComp() {
         )
       );
 
-      const response = await HomeServices.addProductToWishlist({ product_id: id });
+      const response = await HomeServices.addProductToWishlist({
+        product_id: id,
+      });
       if (response.status) {
-        dispatch(fetchFavorites()); 
+        dispatch(fetchFavorites());
       } else {
         setProducts((prevProducts) =>
           prevProducts.map((product) =>
@@ -134,7 +144,10 @@ export default function CampaignComp() {
           title: translations.info,
           content: (
             <div className={styles.ModalErrorLogout}>
-              <p>Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun</p>
+              <p>
+                Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl
+                kabinetinizə daxil olun
+              </p>
               <div>
                 <button
                   onClick={() => (window.location.href = "/login")}
@@ -198,7 +211,6 @@ export default function CampaignComp() {
               <img src={HeartIcon} alt="Heart Icon" />
             )}
           </div>
-
 
           <p className={styles.item_title}>{item.name}</p>
 

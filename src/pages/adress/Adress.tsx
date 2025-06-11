@@ -5,6 +5,7 @@ import searchIcon from "../../assets/images/pages/contact/searchIcon.svg";
 import location from "../../assets/images/pages/contact/location.svg";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
+import { Link } from "react-router-dom";
 
 function Adress() {
   const [adress, setAdress] = useState<any[]>([]);
@@ -64,7 +65,10 @@ function Adress() {
                   <p>{element.email}</p>
                 </div>
                 <button className={styles.show_map}>
+                  <Link to={element.filial_url}>
                   {translations.show_in_map}
+                  
+                  </Link>
                 </button>
               </div>
             );

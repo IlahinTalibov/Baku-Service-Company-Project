@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import InputComponent from "../../../input/InputComponent";
 import SelectComponent from "../../../select/SelectComponent";
 import style from "../ElectronicApplication.module.scss";
@@ -45,6 +45,8 @@ interface RepairFormProps {
     number: string;
     address: string;
     text: string;
+    brand_id?: number | undefined;
+
     // servicesOrder: { id: number; name?: string }[];
   };
   userData: any;
@@ -70,6 +72,10 @@ interface FormData {
   email: string;
   text: string;
 }
+interface BrandsData {
+  id: number;
+  name: string;
+}
 
 export default function RepairForm({
   handleInputChange,
@@ -77,10 +83,11 @@ export default function RepairForm({
   formValues,
   userData,
 }: // servicesOrder
-  RepairFormProps) {
+RepairFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [brands, setBrands] = useState<BrandsData[]>([]);
   useEffect(() => {
     if (userData) {
       handleInputChange({
@@ -117,7 +124,7 @@ export default function RepairForm({
     e.preventDefault();
     setIsSubmitting(true);
     setErrors({});
-    setSuccessMessage(null); // Reset success message on new submission
+    setSuccessMessage(null);
 
     try {
       const response = await SelectedServices.PostRepair({
@@ -129,7 +136,6 @@ export default function RepairForm({
       setSuccessMessage(
         apiResponse.message || "Müraciətiniz uğurla göndərildi!"
       );
-      // showSuccessModal(apiResponse.message);
       SuccessModalMessage({
         message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
         title: translations.success ?? "",
@@ -149,7 +155,8 @@ export default function RepairForm({
         setSuccessMessage(null);
 
         InfoModalComponent({
-          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message:
+            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
           title: translations.info,
           okText: translations.okay,
           loginText: translations.login,
@@ -168,10 +175,9 @@ export default function RepairForm({
     try {
       const res = await SelectedServices.ServicesOrder();
       // setServicesOrder(res);
-      console.log("salam", res.data.data);
+      // console.log("salam", res.data.data);
       setServicesOrder(res.data.data);
-    } catch (error) {
-    }
+    } catch (error) {}
   };
   useEffect(() => {
     fetchData();
@@ -181,7 +187,20 @@ export default function RepairForm({
     (state: RootState) => state.translations.data
   );
 
-  
+  const uniqueServicesOrder = useMemo(() => {
+    const seen = new Set<number>();
+    return servicesOrder.filter((service) => {
+      if (seen.has(service.id)) return false;
+      seen.add(service.id);
+      return true;
+    });
+  }, [servicesOrder]);
+  useEffect(() => {
+    SelectedServices.ServicesOrderBrands().then((res) => {
+      console.log(res.data.data);
+      setBrands(res.data.data);
+    });
+  }, []);
 
   return (
     <form onSubmit={handleSubmit} className={style.form_content}>
@@ -229,7 +248,7 @@ export default function RepairForm({
         <SelectComponent
           label="Cihazın növü"
           name="subcategory_id"
-          options={servicesOrder.map((service) => ({
+          options={uniqueServicesOrder.map((service) => ({
             value: service.id,
             label: service.name || "Ad yoxdur",
           }))}
@@ -252,7 +271,7 @@ export default function RepairForm({
         />
 
         <InputComponent
-          label="Problemi"
+          label="Məhsulun qüsuru "
           type="text"
           name="problem"
           placeholder=""
@@ -275,7 +294,7 @@ export default function RepairForm({
           error={errors.service_type}
         />
 
-        <InputComponent
+        {/* <InputComponent
           label="Qeyd"
           type="text"
           name="text"
@@ -283,7 +302,7 @@ export default function RepairForm({
           value={formValues.text}
           onChange={handleInputChange}
           error={errors.text}
-        />
+        /> */}
 
         <InputComponent
           label="Ünvan"
@@ -294,6 +313,40 @@ export default function RepairForm({
           onChange={handleInputChange}
           error={errors.address}
         />
+      </div>
+      <div className={style.display_flex} style={{ alignItems: "flex-end" }}>
+        <SelectComponent
+          label="Cihazin markasi"
+          name="brand_id"
+          options={brands.map((brand) => ({
+            value: brand.id,
+            label: brand.name || "Ad yoxdur",
+          }))}
+          value={formValues.brand_id}
+          onChange={(value) => handleSelectChange({ name: "brand_id", value })}
+          placeholder="Seçin"
+          error={errors.brand_id}
+        />
+
+        <InputComponent
+          label="Qeyd"
+          type="text"
+          name="text"
+          placeholder=""
+          value={formValues.text}
+          onChange={handleInputChange}
+          error={errors.text}
+        />
+
+        {/* <InputComponent
+          label="Ünvan"
+          type="text"
+          name="address"
+          placeholder=""
+          value={formValues.address}
+          onChange={handleInputChange}
+          error={errors.address}
+        /> */}
       </div>
 
       <button

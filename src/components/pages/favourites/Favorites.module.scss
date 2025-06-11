@@ -1,5 +1,4 @@
-
-.favorites_title_Cont{
+.favorites_title_Cont {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -32,6 +31,14 @@
     background-color: #f5f5f5;
     padding: 12px 16px;
     border-radius: 28px;
+    &:hover .swiper_image img {
+      transform: scale(1.05);
+    }
+    .swiper_image {
+      .cover_image {
+        transition: transform 0.3s ease-in-out ;
+      }
+    }
 
     .item_text {
       color: #f44336;
@@ -90,8 +97,6 @@
       }
     }
 
-   
-
     .swiper_image {
       // width: 248px;
       height: 200px;
@@ -135,10 +140,9 @@
         }
       }
     }
-    .oldAndNewText{
+    .oldAndNewText {
       min-height: 45px;
       // border: 3px solid red;
     }
   }
 }
-
