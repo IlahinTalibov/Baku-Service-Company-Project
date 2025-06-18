@@ -18,6 +18,7 @@ export default function StocksSwipper() {
       try {
         const res = await HomeServices.allServices();
         setAllServicesData(res.data);
+        console.log("object", res.data);
       } catch (error) {
         console.log(error, " data error");
       } finally {
@@ -26,9 +27,9 @@ export default function StocksSwipper() {
     };
     fetchData();
   }, []);
-    const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const handleNavigateToRepairScreen = (serviceId: number) => {
     navigate(`/itemRepair/${serviceId}`);
   };
@@ -44,7 +45,13 @@ export default function StocksSwipper() {
       >
         <div className={styles.swiper_image}>
           <img src={item.cover_image} alt={item.title} />
-          <div className={styles.percent}>-50%</div>
+          <div
+            className={
+              item.discount_percentage ? styles.percent : styles.hidden
+            }
+          >
+            {item.discount_percentage ? `-${item.discount_percentage}%` : null}
+          </div>
         </div>
 
         <p className={styles.item_text}>Yeni</p>
@@ -52,8 +59,16 @@ export default function StocksSwipper() {
         <p className={styles.item_title}>{item.name}</p>
 
         <div className={styles.price_container}>
-          <span>{item.price} azn</span>
-          <p className={styles.current_price}>{item.discounted_price} azn</p>
+          {item.discounted_price ? (
+            <>
+              <span className={styles.original_price}>{item.price} azn</span>{" "}
+              <p className={styles.current_price}>
+                {item.discounted_price} azn
+              </p>{" "}
+            </>
+          ) : (
+            <span className={styles.current_price}>{item.price} azn</span>
+          )}
         </div>
 
         <button className={styles.order_btn}>

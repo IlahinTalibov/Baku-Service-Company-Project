@@ -23,20 +23,17 @@
 
   .price_container {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 12px;
+    align-items: start;
+    gap: 5px;
+  }
 
-    .current_price {
-      color: #000000de;
-      font-weight: 600;
-    }
+  .original_price {
+    text-decoration: line-through; 
+    color: #888; 
+  }
 
-    span {
-      font-size: 14px;
-      text-decoration: line-through;
-      color: #00000061;
-    }
+  .current_price {
+    font-weight: bold; 
   }
 
   .order_btn {
@@ -110,21 +107,12 @@
 .swiper_image {
   width: 100%;
   height: 200px;
-  /* Bu yüksekliği ayarlayabilirsiniz */
   object-fit: contain;
-  /* Bu satır ile resmin tamamı görünecek */
-  // border: 5px solid green;
-  // background-color: white;
 
   img {
     width: 100% !important;
-    /* Resmi kapsayıcıya tam sığdır */
     height: 100% !important;
-    /* Resmi kapsayıcıya tam sığdır */
     border-radius: 16px;
     object-fit: contain !important;
-    // background-color: white;
-    // max-height: 200px;
-    /* Resmin tamamı görünsün */
   }
 }
