@@ -404,6 +404,19 @@
   background: rgba(0, 0, 0, 0.5);
   z-index: 999;
 }
+.detailImageModal__imageContainer {
+  position: relative;
+  display: inline-block;
+  // overflow: hidden;
+}
+.detailImageModal__imageContainer:hover {
+  cursor: pointer;
+}
+.detailImageModal__image {
+  transition: transform 0.3s ease;
+  object-fit: contain;
+  transform-origin: center center; /* Mərkəzdən böyüməsini təmin edir */
+}
 
 @media (max-width: 993px) {
   .product_detail_section {
@@ -437,7 +450,8 @@
     width: 90%;
   }
 }
-
+@media (max-width: 576px) {
+}
 @media (max-width: 576px) {
   .image_section {
     .main_image {
@@ -535,6 +549,157 @@
       p {
         font-size: 16px !important;
       }
+    }
+  }
+}
+
+.detailImageModal {
+  // Ağ overlay üçün
+  :global(.ant-modal-wrap) {
+    background-color: #fff !important;
+  }
+
+  :global(.ant-modal-content) {
+    background-color: #fff !important;
+    padding: 0 !important;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  :global(.ant-modal-body) {
+    width: 100%;
+    padding: 0;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-color: #fff !important;
+  }
+
+  &Container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  &__title {
+    width: 80%;
+    margin-top: 50px;
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.03em;
+    color: #323232;
+    font-size: 20px;
+  }
+  &__wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  &__image {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+  }
+
+  &__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    background: transparent;
+    color: #333;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+
+    &--prev {
+      left: 30px;
+    }
+
+    &--next {
+      right: 30px;
+    }
+
+    &:hover {
+      color: #000;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .detailImageModal {
+    :global(.ant-modal-wrap) {
+      background-color: #fff !important;
+    }
+
+    :global(.ant-modal-content) {
+      background-color: #fff !important;
+      padding: 0 !important;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    :global(.ant-modal-body) {
+      width: 100%;
+      padding: 0;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      background-color: #fff !important;
+    }
+
+    &Container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    &__title {
+      width: 80%;
+      margin-top: 50px;
+      font-family: "Montserrat";
+      font-style: normal;
+      font-weight: 600;
+      line-height: 20px;
+      letter-spacing: -0.03em;
+      color: #323232;
+      font-size: 20px;
+    }
+    &__wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    &__image {
+      max-width: 50vw;
+      max-height: 90vh;
+      object-fit: contain;
     }
   }
 }

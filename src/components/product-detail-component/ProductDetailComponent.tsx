@@ -1,14 +1,9 @@
 import React, { useEffect, useState } from "react";
 import style from "../product-detail/productDetail.module.scss";
 import arrow_right from "../../assets/images/product-detail/ArrowRight.svg";
-// import star_icon from "../../assets/images/product-detail/starIcon.svg";
-// import start_icon_fill from "../../assets/images/product-detail/starIconFill.svg";
 import heart_icon from "../../assets/images/product-detail/heartIcon.svg";
-// import HeartIcon from "../../assets/images/product-section/icon/heart.svg";
 import HeartIconLight from "../../assets/images/product-section/icon/heartLight.svg";
 import ReactLoading from "react-loading";
-// import share_icon from "../../assets/images/product-detail/shareIcon.svg";
-// import basketIcon from "../../assets/images/header/icons/basket.svg";
 
 import { useNavigate, useParams } from "react-router-dom";
 import { IColor, IProductDetail, IProductImg, IProductInfo } from "./type/Type";
@@ -64,14 +59,19 @@ export default function ProductDetailComponent() {
 
   const [productColor, setProductColor] = useState<IColor[]>([]);
   const [loading, setLoading] = useState(true);
-  // const [error, setError] = useState<any | null>(null);
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+  const [activeModalIndex, setActiveModalIndex] = useState(0);
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loadingWishlist, setLoadingWishlist] = useState(false);
   const [loadingBasketAdd, setLoadingBasketAdd] = useState(false);
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+
+  const [scale, setScale] = useState(1);
+
+  const handleImageClick = () => {
+    setScale((prev) => (prev === 1 ? 1.5 : 1));
+  };
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
   const handleAddBasket = async (id: number, event: React.MouseEvent) => {
@@ -87,7 +87,8 @@ export default function ProductDetailComponent() {
     } catch (error) {
       if (error instanceof AxiosError) {
         InfoModalComponent({
-          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message:
+            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
           title: translations.info,
           okText: translations.okay,
           loginText: translations.login,
@@ -115,7 +116,8 @@ export default function ProductDetailComponent() {
 
       if (error instanceof AxiosError) {
         InfoModalComponent({
-          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message:
+            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
           title: translations.info,
           okText: translations.okay,
           loginText: translations.login,
@@ -143,10 +145,6 @@ export default function ProductDetailComponent() {
     fetchProductData(productId);
   }, [productId]);
 
-  const handleThumbnailClick = (index: number) => {
-    setCurrentIndex(index);
-  };
-
   const handleNext = () => {
     if (productImg) {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % productImg.length);
@@ -169,7 +167,6 @@ export default function ProductDetailComponent() {
     return <LoadingComponent bgColor={"#fff"} />;
   }
 
-
   return (
     <div className={style.product_detail}>
       <div className={style.image_section}>
@@ -177,6 +174,9 @@ export default function ProductDetailComponent() {
           <img
             src={productImg[currentIndex]?.path || product.cover_image}
             alt="Product"
+            onClick={() => {
+              setIsImageModalOpen(true);
+            }}
           />
           <button className={style.heart_btn}>
             <img src={heart_icon} className={style.heart_icon} alt="" />
@@ -202,7 +202,9 @@ export default function ProductDetailComponent() {
                       className={`${style.thumbnail_image} ${
                         currentIndex === index ? style.active_img : ""
                       }`}
-                      onClick={() => handleThumbnailClick(index)}
+                      onClick={() => {
+                        setActiveModalIndex(index);
+                      }}
                     />
                   ))}
                 </div>
@@ -347,6 +349,61 @@ export default function ProductDetailComponent() {
 
         <Comments isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
       </div>
+
+      <Modal
+        open={isImageModalOpen}
+        onCancel={() => {
+          setIsImageModalOpen(false);
+          setScale(1);
+        }}
+        footer={null}
+        centered
+        width={"100%"}
+        className={style.detailImageModal}
+      >
+        <div className={style.detailImageModalContainer}>
+          <div className={style.detailImageModal__title}>{product.name}</div>
+
+          <div className={style.detailImageModal__wrapper}>
+            <button
+              className={`${style["detailImageModal__nav"]} ${style["detailImageModal__nav--prev"]}`}
+              onClick={() =>
+                setActiveModalIndex((prev) =>
+                  prev === 0 ? productImg.length - 1 : prev - 1
+                )
+              }
+            >
+              ‹
+            </button>
+
+            <div
+              className={style.detailImageModal__imageContainer}
+              onClick={handleImageClick}
+            >
+              <img
+                src={productImg[activeModalIndex]?.path}
+                alt="Product Large"
+                className={style.detailImageModal__image}
+                style={{
+                  transform: `scale(${scale})`,
+                  transition: "transform 0.3s ease",
+                }}
+              />
+            </div>
+
+            <button
+              className={`${style["detailImageModal__nav"]} ${style["detailImageModal__nav--next"]}`}
+              onClick={() =>
+                setActiveModalIndex((prev) =>
+                  prev === productImg.length - 1 ? 0 : prev + 1
+                )
+              }
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }
