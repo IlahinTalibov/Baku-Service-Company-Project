@@ -381,7 +381,12 @@ export default function ProductDetailComponent() {
               onClick={handleImageClick}
             >
               <img
-                src={productImg[activeModalIndex]?.path}
+                // Cover image-yi göstərin, əgər şəkil yoxdursa.
+                src={
+                  productImg.length === 0
+                    ? product.cover_image // cover_image əgər productImg array boşdursa
+                    : productImg[activeModalIndex]?.path
+                }
                 alt="Product Large"
                 className={style.detailImageModal__image}
                 style={{
