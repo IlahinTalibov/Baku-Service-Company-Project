@@ -25,14 +25,12 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<any>(null);
   const [selectedSubCategory, setSelectedSubCategory] = useState<any>(null);
 
-  // Reset state when path changes
   useEffect(() => {
     setCurrentStep(1);
     setSelectedCategory(null);
     setSelectedSubCategory(null);
   }, [path]);
 
-  // Initialize first category when dropdown opens
   useEffect(() => {
     if (
       isMobileDropdownOpen &&
