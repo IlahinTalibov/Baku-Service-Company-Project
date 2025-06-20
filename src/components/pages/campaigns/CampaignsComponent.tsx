@@ -23,19 +23,29 @@ import { fetchFavorites } from "../../../redux/Slices/FavoriteSlice";
 export default function CampaignsComponent() {
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [loadingProductIds, setLoadingProductIds] = useState<Set<number>>(new Set());
-  const [wishlistLoading, setWishlistLoading] = useState<Record<number, boolean>>({});
+  const [loadingProductIds, setLoadingProductIds] = useState<Set<number>>(
+    new Set()
+  );
+  const [imageLoading, setImageLoading] = useState<boolean>(true);
+
+  const [wishlistLoading, setWishlistLoading] = useState<
+    Record<number, boolean>
+  >({});
   const [showCamaing, setShowCamaing] = useState<any>();
 
   const { id } = useParams();
   const dispatch = useDispatch<AppDispatch>();
 
-  const translations = useSelector((state: RootState) => state.translations.data);
-  const favorites = useSelector((state: RootState) => state.favorites.favorites);
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
+  const favorites = useSelector(
+    (state: RootState) => state.favorites.favorites
+  );
 
   useEffect(() => {
     fetchLastViewedProducts();
-    dispatch(fetchFavorites()); // Refresh sonrası wishlist data gəlsin
+    dispatch(fetchFavorites());
   }, []);
 
   const fetchLastViewedProducts = async () => {
@@ -70,12 +80,16 @@ export default function CampaignsComponent() {
   const handleAddBasket = async (id: number) => {
     setLoadingProductIds((prev) => new Set(prev).add(id));
     try {
-      const response = await BasketServices.AddBasket({ product_id: id, quantity: 1 });
+      const response = await BasketServices.AddBasket({
+        product_id: id,
+        quantity: 1,
+      });
       dispatch(fetchBasketData());
     } catch (error) {
       if (error instanceof AxiosError) {
         InfoModalComponent({
-          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message:
+            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
           title: translations.info,
           okText: translations.okay,
           loginText: translations.login,
@@ -95,7 +109,7 @@ export default function CampaignsComponent() {
     Modal.error({
       title: translations.error,
       content: message,
-      onOk() { },
+      onOk() {},
     });
   };
 
@@ -106,7 +120,6 @@ export default function CampaignsComponent() {
     setWishlistLoading((prev) => ({ ...prev, [id]: true }));
 
     try {
-      // Optimistik update
       setProducts((prevProducts) =>
         prevProducts.map((product) =>
           product.id === id
@@ -115,9 +128,11 @@ export default function CampaignsComponent() {
         )
       );
 
-      const response = await HomeServices.addProductToWishlist({ product_id: id });
+      const response = await HomeServices.addProductToWishlist({
+        product_id: id,
+      });
       if (response.status) {
-        dispatch(fetchFavorites()); 
+        dispatch(fetchFavorites());
       } else {
         setProducts((prevProducts) =>
           prevProducts.map((product) =>
@@ -141,7 +156,10 @@ export default function CampaignsComponent() {
           title: translations.info,
           content: (
             <div className={styles.ModalErrorLogout}>
-              <p>Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun</p>
+              <p>
+                Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl
+                kabinetinizə daxil olun
+              </p>
               <div>
                 <button
                   onClick={() => (window.location.href = "/login")}
@@ -172,7 +190,6 @@ export default function CampaignsComponent() {
   };
 
   const renderItem = (item: any) => {
-    // const isInWishlist = favorites?.some((fav: any) => fav.id === item.id);
     const isWishlistLoading = wishlistLoading[item.id] || false;
     const isInWishlist = item.wishlist_status;
     return (
@@ -208,13 +225,14 @@ export default function CampaignsComponent() {
             )}
           </div>
 
-
           <p className={styles.item_title}>{item.name}</p>
 
           <div className={styles.price_container}>
             {item.discount_price > 0 ? (
               <>
-                <p className={styles.current_price}>{item.discount_price} AZN</p>
+                <p className={styles.current_price}>
+                  {item.discount_price} AZN
+                </p>
                 {item.price !== item.discount_price && (
                   <>
                     <span>{item.price} AZN</span>
@@ -269,10 +287,26 @@ export default function CampaignsComponent() {
         <div className={styles.heroSwiper}>
           <div className={styles.heroSwiperSlide}>
             <div className={styles.card}>
-              <div className={styles.cardDate}>{showCamaing?.start_date}</div>
-              <div className={styles.img}>
+              <div className={styles.cardDate}>{showCamaing?.start_date} </div>
+              {/* <div className={styles.img}>
                 <img src={showCamaing?.cover_image} alt="hero" />
+              </div> */}
+
+              <div className={styles.img}>
+                {imageLoading && (
+                  <div className={styles.imageLoadingSpinner}>
+                    <LoadingComponent bgColor={"#fff"} />
+                  </div>
+                )}
+                <img
+                  src={showCamaing?.cover_image}
+                  alt="hero"
+                  style={imageLoading ? { display: "none" } : {}}
+                  onLoad={() => setImageLoading(false)}
+                  onError={() => setImageLoading(false)} 
+                />
               </div>
+
               {(showCamaing?.discount ?? 0) > 0 && (
                 <div className={styles.cardDiscount}>
                   <p className={styles.discount}>{showCamaing?.discount}</p>
@@ -281,11 +315,16 @@ export default function CampaignsComponent() {
               <div className={styles.cardBottom}>
                 <p className={styles.cardBottomTitle}>{showCamaing?.name}</p>
                 {showCamaing?.description && (
-                  <p className={styles.cardBottomText}>{showCamaing?.description}</p>
+                  <p className={styles.cardBottomText}>
+                    {showCamaing?.description}
+                  </p>
                 )}
               </div>
             </div>
           </div>
+        </div>
+        <div className={styles.HeroBottomContainer}>
+          <p className={styles.cardBottomDescription}>{showCamaing?.text}</p>
         </div>
       </div>
 

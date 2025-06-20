@@ -258,7 +258,7 @@ const DeliveryDetails = ({
                 name="finCode"
                 value={formData.finCode}
                 onChange={handleInputChange}
-                error={formErrors.finCode}
+                // error={formErrors.finCode}
               />
             </div>
 

@@ -96,6 +96,7 @@ const SelectedServicesSection = () => {
                       <div
                         className={styles.slide_card}
                         style={{ background: slide.bg_color_code }}
+                        onClick={handleNavigateToServices}
                       >
                         <div className={styles.card_head}>
                           <h3 className={styles.card_title}>{slide.name}</h3>

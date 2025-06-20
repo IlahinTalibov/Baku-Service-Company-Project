@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import styles from "./HeroSection.module.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
+import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import { Link } from "react-router-dom";
@@ -49,10 +49,14 @@ const HeroSection: React.FC = () => {
           loop={cardData.length > 3}
           loopAdditionalSlides={cardData.length > 3 ? 3 : 0}
           navigation={true}
-          modules={[Navigation]}
+          modules={[Navigation, Autoplay]}
           slidesPerView={"auto"}
           spaceBetween={30}
           allowTouchMove={true}
+          autoplay={{
+            delay: 3000,
+            disableOnInteraction: false,
+          }}
           breakpoints={{
             1200: {
               slidesPerView: 1.5,
@@ -85,7 +89,6 @@ const HeroSection: React.FC = () => {
                         <p className={styles.discount}>{card.discount}</p>
                       </div>
                     ) : null}
-
                     <div className={styles.cardBottom}>
                       <p className={styles.cardBottomTitle}>{card.name}</p>
                       {card.description && (

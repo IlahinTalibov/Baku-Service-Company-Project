@@ -72,7 +72,6 @@ export default function AccountInfoForm() {
         confirmPassword: "",
       });
     } catch (error) {
-      console.error("Məlumat alınmadı", error);
     }
   };
 
