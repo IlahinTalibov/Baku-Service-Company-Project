@@ -228,6 +228,23 @@
       }
     }
   }
+  .HeroBottomContainer {
+    width: 100%;
+    // border: 1px solid red;
+    margin-top: 20px;
+    background-color: rgba(206, 204, 204, 0.594);
+    min-height: 150px;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding: 20px;
+    border-radius: 30px;
+    .cardBottomDescription {
+      color: black;
+      font-weight: 500;
+      font-size: 20px;
+    }
+  }
 
   @media (max-width: 993px) {
     .heroSwiper {

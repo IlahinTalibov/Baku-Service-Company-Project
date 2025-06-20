@@ -24,7 +24,6 @@ const BranchModal = ({
         setBranches(response.data.data);
         setLoading(false);
       } catch (error) {
-        console.log("Məlumat alınmadı:", error);
         setLoading(false);
       }
     };

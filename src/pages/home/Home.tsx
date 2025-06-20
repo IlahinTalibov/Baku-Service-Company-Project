@@ -10,8 +10,8 @@ const Home = () => {
   return (
     <div>
       <HeroSection />
-      <OffersWeek />
       <SelectedServicesSection />
+      <OffersWeek />
       <ProductSection />
       <FactsCounterSection />
       <ContactSection />

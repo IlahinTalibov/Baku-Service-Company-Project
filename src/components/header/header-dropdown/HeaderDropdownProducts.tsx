@@ -46,7 +46,7 @@ const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
         {path === "services" ? (
           <>
             <div className={styles.servicesLeftContent}>
-              <Link to={'services'} className={styles.servicesLeftTitle}>
+              <Link to={"services"} className={styles.servicesLeftTitle}>
                 {translations?.services}
               </Link>
               <div
@@ -71,7 +71,8 @@ const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
                     {category.services?.map((service: any) => (
                       <div key={service.id} className={styles.serviceItem}>
                         <NavLink
-                          to={`/itemRepair/${service.id}`}
+                          // to={`/itemRepair/${service.id}`}
+                          to="/applyService"
                           className={styles.serviceLink}
                         >
                           {service.name}

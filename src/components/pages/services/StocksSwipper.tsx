@@ -31,7 +31,7 @@ export default function StocksSwipper() {
     (state: RootState) => state.translations.data
   );
   const handleNavigateToRepairScreen = (serviceId: number) => {
-    navigate(`/itemRepair/${serviceId}`);
+    navigate(`/applyService`);
   };
   if (loading) {
     return <LoadingComponent bgColor="#fff" />;

@@ -115,9 +115,7 @@ const Header: React.FC = () => {
       try {
         const data = await HeaderProductCategories.AllHeaderServices();
         setServices(data.data.data);
-      } catch (error) {
-        console.error("Məlumat alınmadı:", error);
-      }
+      } catch (error) {}
     };
 
     fetchData();
@@ -356,6 +354,23 @@ const Header: React.FC = () => {
                     className={({ isActive }) =>
                       `${styles.link} ${
                         isActive ||
+                        location.pathname.startsWith("/itemRepair") ||
+                        (mobileNavbar && path === "services")
+                          ? styles.active
+                          : ""
+                      }`
+                    }
+                    to="/services"
+                    onClick={(e) => handleDropdownClick(e, "services")}
+                  >
+                    {translations?.services}
+                  </NavLink>
+                </li>
+                <li className={styles.nav_list}>
+                  <NavLink
+                    className={({ isActive }) =>
+                      `${styles.link} ${
+                        isActive ||
                         location.pathname.startsWith("/products") ||
                         (mobileNavbar && path === "products")
                           ? styles.active
@@ -381,23 +396,6 @@ const Header: React.FC = () => {
                   </li>
                 )}
 
-                <li className={styles.nav_list}>
-                  <NavLink
-                    className={({ isActive }) =>
-                      `${styles.link} ${
-                        isActive ||
-                        location.pathname.startsWith("/itemRepair") ||
-                        (mobileNavbar && path === "services")
-                          ? styles.active
-                          : ""
-                      }`
-                    }
-                    to="/services"
-                    onClick={(e) => handleDropdownClick(e, "services")}
-                  >
-                    {translations?.services}
-                  </NavLink>
-                </li>
                 {!otherLinks && (
                   <li className={styles.nav_list}>
                     <NavLink

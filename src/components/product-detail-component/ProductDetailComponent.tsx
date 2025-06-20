@@ -204,12 +204,12 @@ export default function ProductDetailComponent() {
                       }`}
                       onClick={() => {
                         setActiveModalIndex(index);
+                        setCurrentIndex(index);
                       }}
                     />
                   ))}
                 </div>
               </div>
-
               <button className={style.next_button} onClick={handleNext}>
                 <img src={arrow_right} alt="" />
               </button>
