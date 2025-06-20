@@ -293,17 +293,17 @@ export default function CampaignsComponent() {
               </div> */}
 
               <div className={styles.img}>
-                {imageLoading && (
+                {showCamaing?.image && imageLoading && (
                   <div className={styles.imageLoadingSpinner}>
                     <LoadingComponent bgColor={"#fff"} />
                   </div>
                 )}
                 <img
-                  src={showCamaing?.cover_image}
+                  src={showCamaing?.image}
                   alt="hero"
                   style={imageLoading ? { display: "none" } : {}}
                   onLoad={() => setImageLoading(false)}
-                  onError={() => setImageLoading(false)} 
+                  onError={() => setImageLoading(false)}
                 />
               </div>
 
