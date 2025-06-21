@@ -55,6 +55,7 @@ const HeroSection: React.FC = () => {
           autoplay={{
             delay: 2000,
             disableOnInteraction: false,
+            
           }}
           breakpoints={{
             1200: {
