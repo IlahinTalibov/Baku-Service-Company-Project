@@ -288,12 +288,10 @@ export default function CampaignsComponent() {
           <div className={styles.heroSwiperSlide}>
             <div className={styles.card}>
               <div className={styles.cardDate}>{showCamaing?.start_date} </div>
-              {/* <div className={styles.img}>
-                <img src={showCamaing?.cover_image} alt="hero" />
-              </div> */}
+             
 
               <div className={styles.img}>
-                {showCamaing?.image && imageLoading && (
+                {imageLoading && (
                   <div className={styles.imageLoadingSpinner}>
                     <LoadingComponent bgColor={"#fff"} />
                   </div>
