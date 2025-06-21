@@ -55,10 +55,10 @@ const HeroSection: React.FC = () => {
           slidesPerView={"auto"}
           spaceBetween={30}
           allowTouchMove={true}
-          autoplay={{
-            delay: 1500,
-            disableOnInteraction: false,
-          }}
+          // autoplay={{
+          //   delay: 1500,
+          //   disableOnInteraction: false,
+          // }}
           breakpoints={{
             1200: {
               slidesPerView: 1.5,
