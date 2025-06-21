@@ -26,7 +26,8 @@
           width: 100%;
           height: 580px;
           border-radius: 20px;
-          object-fit: cover;
+          object-fit: fill;
+          margin: 10px;
         }
       }
       .cardDiscount {
@@ -81,11 +82,11 @@
       .heroSwiperSlide {
         .img {
           img {
-            height: 350px;
+            height: 450px;
           }
         }
         .cardBottom {
-          width: 420px;
+          width: auto;
           .cardBottomTitle {
             font-size: 28px;
           }
@@ -102,7 +103,7 @@
       .heroSwiperSlide {
         .img {
           img {
-            height: 152px;
+            height: 252px;
           }
         }
         .cardDate {
@@ -111,7 +112,6 @@
           font-size: 12px;
           line-height: 16px;
           padding: 4px 8px;
-
         }
         .cardDiscount {
           top: 16px;
@@ -131,6 +131,7 @@
           bottom: 16px;
           border-radius: 12px;
           gap: 0;
+          margin: 10px;
           .cardBottomTitle {
             font-size: 14px;
             line-height: 20px;
