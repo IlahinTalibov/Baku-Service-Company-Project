@@ -45,6 +45,7 @@ const CampaginHero = () => {
         <div className={styles.campanigsHeroImg}>
           <img src={card.cover_image || HomeHeroCard} alt="hero" />
         </div>
+
         {card.discount > 0 && (
           <div className={styles.campanigsHeroCardDiscount}>
             <p className={styles.campanigsHeroDiscount}>{card.discount}</p>
@@ -55,7 +56,6 @@ const CampaginHero = () => {
           {card.description && (
             <p className={styles.campanigsHeroCardBottomText}>
               {card.description}
-
             </p>
           )}
         </div>
@@ -75,7 +75,7 @@ const CampaginHero = () => {
             data={cardData}
             title={translations.campaigns}
             renderItem={renderItem}
-            slidesPerView={4}
+            slidesPerView={3.2}
           />
         ) : (
           <div className={styles.campanigsHeroLoading}>Yüklənir...</div>
