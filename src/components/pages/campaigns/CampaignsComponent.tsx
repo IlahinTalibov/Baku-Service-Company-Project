@@ -288,7 +288,6 @@ export default function CampaignsComponent() {
           <div className={styles.heroSwiperSlide}>
             <div className={styles.card}>
               <div className={styles.cardDate}>{showCamaing?.start_date} </div>
-             
 
               <div className={styles.img}>
                 {imageLoading && (
