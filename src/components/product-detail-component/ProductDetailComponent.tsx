@@ -226,16 +226,7 @@ export default function ProductDetailComponent() {
         <p className={style.product_code}>{product.model_code}</p>
         <p className={style.description}>{product.description}</p>
 
-        {/* <div className={style.rating}>
-          <img src={start_icon_fill} />
-          <img src={start_icon_fill} />
-          <img src={start_icon_fill} />
-          <img src={start_icon_fill} />
-          <img src={star_icon} />
-          <button className={style.comment_btn} onClick={toggleModal}>
-            <span>10 Rəy</span>
-          </button>
-        </div> */}
+       
 
         {productColor &&
           productColor.some((item) => item.color_code && item.name) && (
@@ -381,10 +372,9 @@ export default function ProductDetailComponent() {
               onClick={handleImageClick}
             >
               <img
-                // Cover image-yi göstərin, əgər şəkil yoxdursa.
                 src={
                   productImg.length === 0
-                    ? product.cover_image // cover_image əgər productImg array boşdursa
+                    ? product.cover_image 
                     : productImg[activeModalIndex]?.path
                 }
                 alt="Product Large"

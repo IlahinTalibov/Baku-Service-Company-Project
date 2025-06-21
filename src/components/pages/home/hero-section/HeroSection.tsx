@@ -46,15 +46,17 @@ const HeroSection: React.FC = () => {
         <Swiper
           className={styles.heroSwiper}
           rewind={true}
-          loop={cardData.length > 3}
-          loopAdditionalSlides={cardData.length > 3 ? 3 : 0}
+          // loop={cardData.length > 3}
+          loopAdditionalSlides={
+            cardData.length > 3 ? Math.min(cardData.length, 3) : 0
+          }
           navigation={true}
           modules={[Navigation, Autoplay]}
           slidesPerView={"auto"}
           spaceBetween={30}
           allowTouchMove={true}
           autoplay={{
-            delay: 3000,
+            delay: 1500,
             disableOnInteraction: false,
           }}
           breakpoints={{
