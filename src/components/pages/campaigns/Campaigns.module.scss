@@ -18,7 +18,7 @@
       width: 100%;
       height: 100% !important;
       display: block;
-      object-fit: contain;
+      object-fit: fill;
       transition: transform 0.3s ease-in-out;
     }
   }
@@ -200,6 +200,7 @@
         position: absolute;
         bottom: 24px;
         left: 24px;
+        right: 10px;
         background: #ffffffcc;
         color: #000000de;
         border-radius: 24px;
@@ -246,6 +247,28 @@
     }
   }
 
+  @media (max-width: 1343px) {
+    .heroSwiper {
+      .heroSwiperSlide {
+        .img {
+          img {
+            height: 550px;
+          }
+        }
+      }
+    }
+  }
+  @media (max-width: 1100px) {
+    .heroSwiper {
+      .heroSwiperSlide {
+        .img {
+          img {
+            height: 500px;
+          }
+        }
+      }
+    }
+  }
   @media (max-width: 993px) {
     .heroSwiper {
       .heroSwiperSlide {
@@ -256,7 +279,8 @@
         }
 
         .cardBottom {
-          width: 420px;
+          // width: 420px;
+          margin-left: 10px;
 
           .cardBottomTitle {
             font-size: 28px;
@@ -270,60 +294,118 @@
     }
   }
 
-  @media (max-width: 576px) {
+  @media (max-width: 700px) {
     .heroSwiper {
       .heroSwiperSlide {
         .img {
           img {
-            height: 152px;
+            object-fit: cover;
+            height: 292px;
           }
         }
-
-        .cardDate {
-          left: 16px;
-          top: 16px;
-          font-size: 12px;
-          line-height: 16px;
-          padding: 4px 8px;
-        }
-
-        .cardDiscount {
-          top: 16px;
-          right: 16px;
-          width: 40px;
-          height: 40px;
-
-          .discount {
-            font-size: 14px;
-            line-height: 24px;
-            font-weight: 400;
-          }
-        }
-
         .cardBottom {
-          width: fit-content;
-          padding: 4px 8px;
-          left: 16px;
-          bottom: 16px;
-          border-radius: 12px;
-          gap: 0;
-
-          .cardBottomTitle {
-            font-size: 14px;
-            line-height: 20px;
-            margin: 0;
-          }
-
-          .cardBottomText {
-            width: 200px;
-            font-size: 12px;
-            line-height: 16px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+          p {
+            font-size: 18px !important;
           }
         }
       }
     }
   }
+
+  @media (max-width: 600px) {
+    .heroSwiper {
+      .heroSwiperSlide {
+        .img {
+          img {
+            object-fit: cover;
+            height: 192px;
+          }
+        }
+        .cardBottom {
+          padding: 10px;
+          p {
+            line-height: 10px !important;
+            font-size: 18px !important;
+          }
+        }
+        .cardDate {
+          position: absolute;
+          top: 10px !important;
+          left: 10px;
+          background: #de3d31;
+          border-radius: 16px;
+          color: #fff;
+          font-weight: 500;
+          font-size: 20px;
+          line-height: 24px;
+          display: flex;
+          align-items: "center";
+          justify-content: "center";
+          padding: 8px 16px;
+        }
+      }
+    }
+    .HeroBottomContainer {
+      .cardBottomDescription {
+        font-size: 14px !important;
+      }
+    }
+  }
+
+  // @media (max-width: 576px) {
+  //   .heroSwiper {
+  //     .heroSwiperSlide {
+  //       .img {
+  //         img {
+  //           height: 152px;
+  //         }
+  //       }
+
+  //       .cardDate {
+  //         left: 16px;
+  //         top: 16px;
+  //         font-size: 12px;
+  //         line-height: 16px;
+  //         padding: 4px 8px;
+  //       }
+
+  //       .cardDiscount {
+  //         top: 16px;
+  //         right: 16px;
+  //         width: 40px;
+  //         height: 40px;
+
+  //         .discount {
+  //           font-size: 14px;
+  //           line-height: 24px;
+  //           font-weight: 400;
+  //         }
+  //       }
+
+  //       .cardBottom {
+  //         width: fit-content;
+  //         padding: 4px 8px;
+  //         left: 16px;
+  //         bottom: 16px;
+  //         border-radius: 12px;
+  //         gap: 0;
+
+  //         .cardBottomTitle {
+  //           font-size: 14px;
+  //           line-height: 20px;
+  //           margin: 0;
+  //         }
+
+  //         .cardBottomText {
+  //           width: 200px;
+  //           font-size: 12px;
+  //           line-height: 16px;
+  //           white-space: nowrap;
+  //           overflow: hidden;
+  //           text-overflow: ellipsis;
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
 }
