@@ -55,6 +55,7 @@ const CampaginHero = () => {
           {card.description && (
             <p className={styles.campanigsHeroCardBottomText}>
               {card.description}
+
             </p>
           )}
         </div>
