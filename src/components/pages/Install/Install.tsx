@@ -93,7 +93,7 @@ export default function Install() {
                             }`}
                         onClick={() => setActiveTab("installation")}
                     >
-                        {translations.repair_install}
+                        {translations.install}
                     </button>
 
                 </div>

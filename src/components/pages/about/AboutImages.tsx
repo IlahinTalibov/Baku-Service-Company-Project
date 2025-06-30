@@ -15,7 +15,6 @@ const AboutImages: React.FC<AboutImagesProps> = ({ about }) => {
         <div className={styles.images_container}>
           <div className={styles.three_images}>
             <div className={styles.two_images}>
-              {/* Dinamik olarak resimleri alıyoruz ve sırasıyla gösteriyoruz */}
               {about.images &&
                 about.images.slice(0, 2).map((image, index) => (
                   <div key={index} className={styles.image}>

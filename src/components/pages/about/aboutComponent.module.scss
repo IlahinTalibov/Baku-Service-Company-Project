@@ -8,7 +8,8 @@
   .images_container {
     display: flex;
     gap: 24px;
-margin-bottom: 40px;
+    margin-bottom: 40px;
+
     .three_images {
       flex: 1;
       display: flex;
@@ -20,6 +21,10 @@ margin-bottom: 40px;
         flex-direction: column;
         justify-content: space-between;
         gap: 24px;
+
+        img {
+          max-height: 300px;
+        }
       }
 
       .image {
@@ -53,12 +58,14 @@ margin-bottom: 40px;
     display: none;
   }
 }
+
 .image_service {
   height: 300px;
   width: 100%;
   display: flex;
   justify-content: center;
   margin-bottom: 40px;
+
   .img {
     border-radius: 24px;
     width: 100%;
