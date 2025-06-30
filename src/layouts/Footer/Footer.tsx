@@ -10,13 +10,22 @@ import { useEffect, useState } from "react";
 import HomeServices from "../../pages/home/homeService/HomeService";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
+import FooterService from "./footerServices/FooterServices";
 interface Partner {
   id: number;
   name: string;
   logo: string;
 }
+interface SocialItem {
+  id: number;
+  key: string;
+  value: string;
+}
+
 const Footer = () => {
   const [allPartners, setAllPartners] = useState<Partner[]>([]);
+  const [socialAccounts, setSocialAccount] = useState<SocialItem[]>([]);
+
   const location = useLocation();
 
   useEffect(() => {
@@ -25,7 +34,17 @@ const Footer = () => {
         const res = await HomeServices.AllPartners();
         setAllPartners(res.partners);
       } catch (error) {
-        console.log(error, " data error");
+      }
+    };
+
+    fetchData();
+  }, []);
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await FooterService.AllFooterSocialAccounts();
+        setSocialAccount(res.data.data);
+      } catch (error) {
       }
     };
 
@@ -92,6 +111,17 @@ const Footer = () => {
       ],
     },
   ];
+
+
+  const whatsapp = socialAccounts.find((item: any) =>
+    item.key.toLowerCase().includes("whatsap")
+  );
+  const instagram = socialAccounts.find((item: any) =>
+    item.key.toLowerCase().includes("instagram")
+  );
+  const facebook = socialAccounts.find((item: any) =>
+    item.key.toLowerCase().includes("facebook")
+  );
 
   return (
     <footer id={styles.footer}>
@@ -205,7 +235,7 @@ const Footer = () => {
                 </ul>
               </div>
               <div className={styles.category}>
-                <h2 className={styles.category_title}>BSC</h2>
+                <h2 className={styles.category_title}>Baku Service Company </h2>
                 <ul className={styles.navlinks_lists}>
                   {footer_links
                     .find((section) => section.category === "BSC")
@@ -231,7 +261,7 @@ const Footer = () => {
               </Link>
             </div>
             <div className={styles.smedia_rights}>
-              <div className={styles.social_media}>
+              {/* <div className={styles.social_media}>
                 <div className={styles.icon_box}>
                   <img src={wp} alt="" />
                 </div>
@@ -241,7 +271,31 @@ const Footer = () => {
                 <div className={styles.icon_box}>
                   <img src={faceb} alt="" />
                 </div>
+              </div> */}
+              <div className={styles.social_media}>
+                {whatsapp?.value && (
+                  <a href={whatsapp.value} target="_blank" rel="noopener noreferrer">
+                    <div className={styles.icon_box}>
+                      <img src={wp} alt="whatsapp" />
+                    </div>
+                  </a>
+                )}
+                {instagram?.value && (
+                  <a href={instagram.value} target="_blank" rel="noopener noreferrer">
+                    <div className={styles.icon_box}>
+                      <img src={insta} alt="instagram" />
+                    </div>
+                  </a>
+                )}
+                {facebook?.value && (
+                  <a href={facebook.value} target="_blank" rel="noopener noreferrer">
+                    <div className={styles.icon_box}>
+                      <img src={faceb} alt="facebook" />
+                    </div>
+                  </a>
+                )}
               </div>
+
               <div className={styles.copy_rights}>
                 <p>{translations.copy_right_text}</p>
                 <p>© Baku Service Comp 2024</p>

@@ -31,6 +31,8 @@ import OrderAccessoryHistory from "../components/pages/order-accessory-history/O
 import ErrorPage from "../pages/error/ErrorPageClient";
 import News from "../pages/news/News";
 import NewsDetail from "../pages/newsDetail/newsDetail";
+import Repair from "../components/pages/Repair/Repair";
+import Install from "../components/pages/Install/Install";
 
 const ROUTES: RouteObject[] = [
   {
@@ -141,6 +143,14 @@ const ROUTES: RouteObject[] = [
       {
         path: "/news",
         element: <News/>
+      },
+      {
+        path: "/repair",
+        element: <Repair/>
+      },
+      {
+        path: "/install",
+        element: <Install/>
       },
     ],
   },

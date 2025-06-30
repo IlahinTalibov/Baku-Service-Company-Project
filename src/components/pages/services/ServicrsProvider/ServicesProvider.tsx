@@ -15,6 +15,9 @@ export class ServicesProvider {
   static async PostRepair(postData: any) {
     return await $axios.post($api("post_repair"), postData);
   }
+  static async PostAssembling(postData: any) {
+    return await $axios.post($api("post_assembling"), postData);
+  }
   static async PostOrder(postData: any) {
     return await $axios.post($api("post_order"), postData);
   }
@@ -23,6 +26,6 @@ export class ServicesProvider {
   }
   static async getServicesBrands() {
     return await $axios.get($api("get_ServicesBrands"));
-    
+
   }
 }

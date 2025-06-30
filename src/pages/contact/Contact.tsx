@@ -48,7 +48,7 @@ const Contact = () => {
                   <p className={styles.info}>*991</p>
                 </div>
               </div>
-              <div className={styles.locations_section}>
+              {/* <div className={styles.locations_section}>
                 <div className={styles.location}>
                   <div className={styles.icon_box}>
                     <img src={location} alt="location" />
@@ -67,7 +67,7 @@ const Contact = () => {
                     <p>Əhməd Rəcəbli 177</p>
                   </div>
                 </div>
-              </div>
+              </div> */}
             </div>
             <ContactFormComponent />
           </div>

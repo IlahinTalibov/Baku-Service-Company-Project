@@ -10,11 +10,10 @@ import { useAppDispatch } from "../../../hooks/hook";
 import { getTranslations } from "../../../redux/Slices/dictionarySlice";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import { fetchUserData } from "../../../redux/Slices/userSlice";
+import InstallForm from "./forms/Installation";
 interface Service {
-  // Define the properties of a service object here
   id: number;
   name: string;
-  // other properties
 }
 export default function ElectronicApplicationForm() {
   const [activeTab, setActiveTab] = useState("repair");
@@ -23,7 +22,6 @@ export default function ElectronicApplicationForm() {
     email: "",
     subcategory_id: undefined,
     model: "",
-    // deviceProblem: "",
     service_type: "",
     note: "",
     number_prefix: "994",
@@ -34,9 +32,11 @@ export default function ElectronicApplicationForm() {
     model_number: "",
     image: "",
     text: "",
-    brand_id:undefined
+    brand_id: undefined,
   });
 
+
+  
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
@@ -91,7 +91,6 @@ export default function ElectronicApplicationForm() {
       <h2>{translations.apply_services}</h2>
       <p>{translations.apply_services_info}</p>
 
-      {/* Tab Buttons */}
       <div className={style.tabs}>
         <button
           className={`${style.tab_button} ${
@@ -101,6 +100,17 @@ export default function ElectronicApplicationForm() {
         >
           {translations.repair_install}
         </button>
+
+
+        <button
+          className={`${style.tab_button} ${
+            activeTab === "installation" ? style.active : ""
+          }`}
+          onClick={() => setActiveTab("installation")}
+        >
+          {translations.install}
+        </button>
+
         <button
           className={`${style.tab_button} ${
             activeTab === "accessory" ? style.active : ""
@@ -121,6 +131,14 @@ export default function ElectronicApplicationForm() {
       <div className={style.form}>
         {activeTab === "repair" && (
           <RepairForm
+            handleInputChange={handleInputChange}
+            handleSelectChange={handleSelectChange}
+            formValues={formValues}
+            userData={userData}
+          />
+        )}
+        {activeTab === "installation" && (
+          <InstallForm
             handleInputChange={handleInputChange}
             handleSelectChange={handleSelectChange}
             formValues={formValues}
