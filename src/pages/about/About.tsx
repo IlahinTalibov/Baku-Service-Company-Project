@@ -39,7 +39,19 @@ const About = () => {
         <AboutImages about={about} />
         <div className="container">
           <div className={styles.our_mission_box}>
+
+            <div className={styles.our_mission_text_description}>
+
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: about.description || "",
+                }}
+              />
+            </div>
+
+
             <div className={styles.our_mission_text}>
+
               <div
                 dangerouslySetInnerHTML={{
                   __html: about.content || "",
@@ -48,7 +60,6 @@ const About = () => {
             </div>
           </div>
           <FactsCounterSection />
-          <ProfessionalService />
         </div>
       </section>
       <div style={{ marginBottom: 100 }}>

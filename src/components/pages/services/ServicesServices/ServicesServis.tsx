@@ -16,6 +16,15 @@ export default class SelectedServices {
       throw error;
     }
   }
+  static async PostAssembling(postData: any) {
+    try {
+      const response = await ServicesProvider.PostAssembling(postData);
+      console.log("feedback", response);
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }
 
   static async PostOrder(postData: any) {
     try {

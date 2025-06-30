@@ -55,7 +55,6 @@ const HeroSection: React.FC = () => {
           autoplay={{
             delay: 2000,
             disableOnInteraction: false,
-
           }}
           breakpoints={{
             1200: {
@@ -80,7 +79,7 @@ const HeroSection: React.FC = () => {
               <SwiperSlide className={styles.heroSwiperSlide} key={index}>
                 <Link to={`/campaigns/${card.id}`}>
                   <div className={styles.card}>
-                    <div className={styles.cardDate}>{card.start_date}</div>
+                    {/* <div className={styles.cardDate}>{card.start_date}</div> */}
                     <div className={styles.img}>
                       <img src={card.cover_image || HomeHeroCard} alt="hero" />
                     </div>

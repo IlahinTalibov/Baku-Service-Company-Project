@@ -4,12 +4,11 @@ import SelectComponent from "../../../select/SelectComponent";
 import style from "../ElectronicApplication.module.scss";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import SelectedServices from "../../services/ServicesServices/ServicesServis";
-import { Modal } from "antd"; // Ant Design Modal'ı import et
-import { fetchUserData } from "../../../../redux/Slices/userSlice";
 import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "../../../../redux/store";
+import { RootState } from "../../../../redux/store";
 import SuccessModalMessage from "../../../modalMessage/SuccesModalMessage";
 import InfoModalComponent from "../../../modalMessage/InfoModalMessage";
+
 const productOptions = [
   { value: 1, label: "Texnikanın quraşdırılması" },
   { value: 2, label: "Texnikanın təmiri" },
@@ -22,7 +21,6 @@ const serviceTypeOptions = [
 
 interface ApiResponse {
   message?: string;
-  // digər fieldlər
 }
 
 interface RepairFormProps {
@@ -47,7 +45,6 @@ interface RepairFormProps {
     text: string;
     brand_id?: number | undefined;
 
-    // servicesOrder: { id: number; name?: string }[];
   };
   userData: any;
 }
@@ -82,12 +79,14 @@ export default function RepairForm({
   handleSelectChange,
   formValues,
   userData,
-}: // servicesOrder
-RepairFormProps) {
+}: 
+  RepairFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [brands, setBrands] = useState<BrandsData[]>([]);
+  const [resetKey, setResetKey] = useState(0); 
+
   useEffect(() => {
     if (userData) {
       handleInputChange({
@@ -119,53 +118,87 @@ RepairFormProps) {
       } as React.ChangeEvent<HTMLInputElement>);
     }
   }, [userData]);
+  useEffect(() => {
+    handleInputChange({
+      target: {
+        name: "service_type",
+        value: 2,
+      },
+    } as unknown as React.ChangeEvent<HTMLInputElement>);
+  }, []);
+
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setErrors({});
-    setSuccessMessage(null);
+  e.preventDefault();
+  setIsSubmitting(true);
+  setErrors({});
+  setSuccessMessage(null);
 
-    try {
-      const response = await SelectedServices.PostRepair({
-        ...formValues,
-        service_type: String(formValues.service_type),
-      });
+  try {
+    const response = await SelectedServices.PostRepair({
+      ...formValues,
+      service_type: String(formValues.service_type),
+    });
 
-      const apiResponse = response.data as ApiResponse;
-      setSuccessMessage(
-        apiResponse.message || "Müraciətiniz uğurla göndərildi!"
-      );
-      SuccessModalMessage({
-        message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
-        title: translations.success ?? "",
-        okText: translations.okay ?? "oxudum",
-      });
-    } catch (error: any) {
-      if (error.response?.data?.errors) {
-        const backendErrors = error.response.data.errors;
-        const newErrors: FormErrors = {};
+    const apiResponse = response.data as ApiResponse;
+    setSuccessMessage(apiResponse.message || "Müraciətiniz uğurla göndərildi!");
+    SuccessModalMessage({
+      message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
+      title: translations.success ?? "",
+      okText: translations.okay ?? "oxudum",
+    });
 
-        Object.keys(backendErrors).forEach((key) => {
-          newErrors[key] = backendErrors[key][0];
-        });
+    const currentServiceType = formValues.service_type;
 
-        setErrors(newErrors);
+    const resetValues = {
+      full_name: "",
+      email: "",
+      subcategory_id: undefined, 
+      model: "",
+      problem: "",
+      note: "",
+      number_prefix: "994",
+      number: "",
+      address: "",
+      text: "",
+      brand_id: undefined, 
+      service_type: currentServiceType, 
+    };
+
+    Object.entries(resetValues).forEach(([fieldName, value]) => {
+      if (fieldName === "subcategory_id" || fieldName === "brand_id") {
+        // Select elementləri üçün handleSelectChange istifadə et
+        handleSelectChange({ name: fieldName, value });
       } else {
-        setSuccessMessage(null);
-
-        InfoModalComponent({
-          message:
-            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
-          title: translations.info,
-          okText: translations.okay,
-          loginText: translations.login,
-        });
+        // Input elementləri üçün handleInputChange istifadə et
+        handleInputChange({
+          target: { name: fieldName, value },
+        } as React.ChangeEvent<HTMLInputElement>);
       }
-    } finally {
-      setIsSubmitting(false);
+    });
+ setResetKey(prev => prev + 1);
+  } catch (error: any) {
+    if (error.response?.data?.errors) {
+      const backendErrors = error.response.data.errors;
+      const newErrors: FormErrors = {};
+      Object.keys(backendErrors).forEach((key) => {
+        newErrors[key] = backendErrors[key][0];
+      });
+      setErrors(newErrors);
+    } else {
+      setSuccessMessage(null);
+      InfoModalComponent({
+        message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+        title: translations.info,
+        okText: translations.okay,
+        loginText: translations.login,
+      });
     }
-  };
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   const [servicesOrder, setServicesOrder] = useState<
     { id: number; name?: string }[]
@@ -174,10 +207,8 @@ RepairFormProps) {
   const fetchData = async () => {
     try {
       const res = await SelectedServices.ServicesOrder();
-      // setServicesOrder(res);
-      // console.log("salam", res.data.data);
       setServicesOrder(res.data.data);
-    } catch (error) {}
+    } catch (error) { }
   };
   useEffect(() => {
     fetchData();
@@ -246,6 +277,7 @@ RepairFormProps) {
 
       <div className={style.display_flex}>
         <SelectComponent
+         key={`subcategory-${resetKey}`}
           label="Cihazın növü"
           name="subcategory_id"
           options={uniqueServicesOrder.map((service) => ({
@@ -281,41 +313,10 @@ RepairFormProps) {
         />
       </div>
 
+
       <div className={style.display_flex} style={{ alignItems: "flex-end" }}>
         <SelectComponent
-          label="Xidmət növü"
-          name="service_type"
-          options={serviceTypeOptions}
-          value={formValues.service_type}
-          onChange={(value) =>
-            handleSelectChange({ name: "service_type", value })
-          }
-          placeholder="Seçin"
-          error={errors.service_type}
-        />
-
-        {/* <InputComponent
-          label="Qeyd"
-          type="text"
-          name="text"
-          placeholder=""
-          value={formValues.text}
-          onChange={handleInputChange}
-          error={errors.text}
-        /> */}
-
-        <InputComponent
-          label="Ünvan"
-          type="text"
-          name="address"
-          placeholder=""
-          value={formValues.address}
-          onChange={handleInputChange}
-          error={errors.address}
-        />
-      </div>
-      <div className={style.display_flex} style={{ alignItems: "flex-end" }}>
-        <SelectComponent
+          key={`brand-${resetKey}`}
           label="Cihazin markasi"
           name="brand_id"
           options={brands.map((brand) => ({
@@ -336,6 +337,16 @@ RepairFormProps) {
           value={formValues.text}
           onChange={handleInputChange}
           error={errors.text}
+        />
+
+        <InputComponent
+          label="Ünvan"
+          type="text"
+          name="address"
+          placeholder=""
+          value={formValues.address}
+          onChange={handleInputChange}
+          error={errors.address}
         />
 
         {/* <InputComponent

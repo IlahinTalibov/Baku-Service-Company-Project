@@ -4,11 +4,11 @@ import { Link, NavLink } from "react-router-dom";
 import LogoIcon from "../../../assets/images/header/icons/LogoDropDownpng.png";
 
 interface HeaderDropdownProps {
-  activeCategory: any[]; // Changed to any to accommodate both product and service data
+  activeCategory: any[];
   hoveredCategory: string | null;
-  activeItems: any[] | null; // Changed to any
+  activeItems: any[] | null;
   setHoveredCategory: (name: string | null) => void;
-  setActiveItems: (items: any[] | null) => void; // Changed to any
+  setActiveItems: (items: any[] | null) => void;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   path: string;
@@ -57,9 +57,9 @@ const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
                   src={LogoIcon}
                   alt={LogoIcon}
                 />
-                <p className={styles.servicesLeftText}>
+                {/* <p className={styles.servicesLeftText}>
                   {translations?.our_slogan}
-                </p>
+                </p> */}
               </div>
             </div>
 
@@ -70,13 +70,21 @@ const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
                   <div className={styles.serviceItemsContainer}>
                     {category.services?.map((service: any) => (
                       <div key={service.id} className={styles.serviceItem}>
-                        <NavLink
+                        {/* <NavLink
                           // to={`/itemRepair/${service.id}`}
-                          to="/applyService"
+                          to="/repair"
+                          className={styles.serviceLink}
+                        >
+                          {service.name}
+                        </NavLink> */}
+
+                        <NavLink
+                          to={category.name === "Təmir" ? "/repair" : "/install"}
                           className={styles.serviceLink}
                         >
                           {service.name}
                         </NavLink>
+
                       </div>
                     ))}
                   </div>

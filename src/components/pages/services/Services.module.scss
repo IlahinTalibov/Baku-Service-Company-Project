@@ -28,12 +28,12 @@
   }
 
   .original_price {
-    text-decoration: line-through; 
-    color: #888; 
+    text-decoration: line-through;
+    color: #888;
   }
 
   .current_price {
-    font-weight: bold; 
+    font-weight: bold;
   }
 
   .order_btn {
@@ -113,6 +113,6 @@
     width: 100% !important;
     height: 100% !important;
     border-radius: 16px;
-    object-fit: contain !important;
+    object-fit: cover !important;
   }
 }
