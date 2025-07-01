@@ -50,4 +50,18 @@ export class HeaderProvide {
       throw error;
     }
   }
+  static async getLanguages() {
+    try {
+      const response = await $axios.get($api("get_languages"), {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("BscToken")}`,  // Tokeni başlıqda əlavə edirik
+        },
+      });
+      return response;
+    } catch (error) {
+      console.error("API request error:", error);
+      throw error;
+    }
+  }
+
 }

@@ -114,7 +114,7 @@ export default function AccessoryOrderForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    setErrors({}); 
+    setErrors({});
     const postData = {
       full_name: formValues.full_name,
       email: formValues.email,
@@ -134,8 +134,8 @@ export default function AccessoryOrderForm({
       setIsLoading(false);
       SuccessModalMessage({
         message: response.data.message ?? "Müraciətiniz uğurla göndərildi!",
-        title: translations.success ?? "",
-        okText: translations.okay ?? "oxudum",
+        title: translations?.success ?? "",
+        okText: translations?.okay ?? "oxudum",
       });
     } catch (error: any) {
       console.error("Error submitting order", error);
@@ -155,17 +155,17 @@ export default function AccessoryOrderForm({
         InfoModalComponent({
           message:
             "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
-          title: translations.info,
-          okText: translations.okay,
-          loginText: translations.login,
+          title: translations?.info,
+          okText: translations?.okay,
+          loginText: translations?.login,
         });
       }
     }
   };
 
   const translations = useSelector(
-    (state: RootState) => state.translations.data
-  );
+      (state: RootState) => state.translations.data
+    );
 
   const [servicesOrder, setServicesOrder] = useState<
     { id: number; name?: string }[]
@@ -175,7 +175,7 @@ export default function AccessoryOrderForm({
     try {
       const res = await SelectedServices.ServicesOrder();
       setServicesOrder(res.data.data);
-    } catch (error) {}
+    } catch (error) { }
   };
   useEffect(() => {
     fetchData();

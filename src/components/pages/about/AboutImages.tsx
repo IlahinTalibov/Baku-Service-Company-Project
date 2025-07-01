@@ -5,6 +5,7 @@ interface AboutImagesProps {
     description?: string;
     content?: string;
     images?: string[];
+    title?: string;
   };
 }
 
@@ -15,7 +16,6 @@ const AboutImages: React.FC<AboutImagesProps> = ({ about }) => {
         <div className={styles.images_container}>
           <div className={styles.three_images}>
             <div className={styles.two_images}>
-              {/* Dinamik olarak resimleri alıyoruz ve sırasıyla gösteriyoruz */}
               {about.images &&
                 about.images.slice(0, 2).map((image, index) => (
                   <div key={index} className={styles.image}>
@@ -60,10 +60,10 @@ const AboutImages: React.FC<AboutImagesProps> = ({ about }) => {
         </div>
 
         <div className={styles.text_container}>
-          <h2>Haqqımızda</h2>
+          <h2>{about.title}</h2>
           <p>
-            1995-ci ildən öz fəaliyyətinə başlayan BAKU SERVICE COMPANY şirkəti
-            artıq 23 ildən çoxdur ki, müştərilərin xidmətindədir.
+
+            {about.description}
           </p>
         </div>
       </div>

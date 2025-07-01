@@ -91,9 +91,9 @@ export default function AccountInfoForm() {
       [name]: value
     }));
   };
-  const translations = useSelector(
-    (state: RootState) => state.translations.data
-  );
+ const translations = useSelector(
+      (state: RootState) => state.translations.data
+    );
   const handleSubmit = async () => {
     setErrors({
       name: "",
@@ -139,8 +139,8 @@ export default function AccountInfoForm() {
       if (response.success) {
         SuccessModalMessage({
           message: response.message,
-          title: translations.success,
-          okText: translations.okay,
+          title: translations?.success,
+          okText: translations?.okay,
         });
       } else {
         const backendErrors = response.errors || {};

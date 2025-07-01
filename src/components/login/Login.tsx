@@ -5,7 +5,7 @@ import CloseIcon from "../../assets/images/login/CloseButton.png";
 import Logo from "../../assets/images/header/icons/LogoDropDownpng.png";
 import CheckBox from "../../assets/images/login/checkBox.png";
 import Button from "../shared/Button/MainButton";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {
   setIsRegister,
   setIsLogin,
@@ -18,6 +18,7 @@ import LoginService from "../../pages/login/loginService/LoginService";
 import LoadingComponent from "../LodingComponent/LoadingComponent";
 import { setIsUser } from "../../redux/Slices/userSlice";
 import { AxiosError } from "axios";
+import { RootState } from "../../redux/store";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -36,6 +37,11 @@ const Login = () => {
     password: "",
     general: "",
   });
+
+   const translations = useSelector(
+      (state: RootState) => state.translations.data
+    );
+
 
   const LoginNavigation = () => {
     dispatch(setIsRegister(true));
@@ -92,7 +98,7 @@ const Login = () => {
       } else if (res.message) {
         setErrorMessages((prev) => ({
           ...prev,
-          general: res.message, 
+          general: res.message,
         }));
       }
     } catch (err) {
@@ -104,7 +110,7 @@ const Login = () => {
             password: errorData.errors.password
               ? errorData.errors.password[0]
               : "",
-            general: "", 
+            general: "",
           });
         }
         else if (errorData?.message) {
@@ -113,7 +119,7 @@ const Login = () => {
             password: errorData.message.includes("password")
               ? errorData.message
               : "",
-            general: errorData.message, 
+            general: errorData.message,
           });
         }
       } else {
@@ -133,46 +139,46 @@ const Login = () => {
       {loading ? <LoadingComponent /> : null}
       <div className={styles.welcomeLoginContentContainer}>
         <div className={styles.welcomeLoginContent}>
-          <h3 className={styles.welcomeLoginTitle}>Xoş gəlmisiniz!</h3>
+          <h3 className={styles.welcomeLoginTitle}>{translations.welcome_message}</h3>
           <div className={styles.titleImg}>
             <img className={styles.logoIcon} src={Logo} alt="Logo" />
           </div>
           <p className={styles.registerNowText}>
-            Hesabınız yoxdur?
+            {translations.no_account}
             <p className={styles.registerNowLink} onClick={LoginNavigation}>
-              Qeydiyyatdan keçin
+              {translations.register}
             </p>
           </p>
         </div>
         <div className={styles.welcomeLoginContent}>
           <div className={styles.welcomeHeader}>
-            <h3 className={styles.welcomeLoginTitle}>Daxil ol</h3>
+            <h3 className={styles.welcomeLoginTitle}>{translations.login}</h3>
             <Link to={"/"} onClick={LoginClose} className={styles.closeButton}>
               <img src={CloseIcon} alt="CloseIcon" />
             </Link>
           </div>
           <form action="" className={styles.form}>
             <InputComponent
-              label="Email"
+              label={translations.email}
               type="text"
               name="email"
-              placeholder="Email"
+              placeholder={translations.email}
               value={formValues.email}
               onChange={handleInputChange}
-              error={errorMessages.email} 
+              error={errorMessages.email}
             />
 
             <InputComponent
-              label="Şifrə"
+              label={translations.password}
               type="password"
               name="password"
-              placeholder="Şifrə"
+              placeholder={translations.password}
               isPassword={true}
               isShowPassword={isShowPassword}
               toggleShowPassword={() => setIsShowPassword(!isShowPassword)}
               value={formValues.password}
               onChange={handleInputChange}
-              error={errorMessages.password} 
+              error={errorMessages.password}
             />
 
             <div className={styles.checkBoxContainer}>
@@ -187,11 +193,11 @@ const Login = () => {
                   className={styles.checkBoxText}
                   onClick={() => setIsCheck(!isCheck)}
                 >
-                  Şifrəni yadda saxla
+                  {translations.remember_password}
                 </p>
               </div>
               <p onClick={ForgetPassword} className={styles.forgetPasswordBtn}>
-                Şifrəni unutdunmu?
+                {translations.forgot_password}
               </p>
             </div>
             {errorMessages.general && (
@@ -203,7 +209,7 @@ const Login = () => {
             <div className={styles.send_button}>
               <Button
                 className={styles.send_btn}
-                text="Daxil ol"
+                text={translations.login}
                 onClick={login}
               ></Button>
             </div>
@@ -212,9 +218,9 @@ const Login = () => {
       </div>
 
       <p className={styles.registerNowTextBottom}>
-        Hesabınız yoxdur?
+        {translations.no_account}
         <p className={styles.registerNowLink} onClick={LoginNavigation}>
-          Qeydiyyatdan keçin
+          {translations.register}
         </p>
       </p>
     </div>

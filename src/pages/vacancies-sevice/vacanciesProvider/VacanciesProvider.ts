@@ -9,4 +9,9 @@ export class VacanciesProvider {
   static async postVacancies(payload: IVacanci, id?: string) {
     return await $axios.post($api("create_vacancy", { id }), payload);
   }
+     static async getVacancyDetail(id: string) {
+    // URL-i dinamik tərtib edirik
+    const url = `/vacancy/${id}`;  // Burada id path parametr kimi istifadə olunur
+    return await $axios.get(url); // Düzgün URL ilə sorğu göndəririk
+  }
 }

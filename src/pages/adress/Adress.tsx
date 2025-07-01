@@ -30,7 +30,7 @@ function Adress() {
     fetchBranches();
   }, []);
 
-  const translations = useSelector(
+ const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
 
@@ -66,8 +66,8 @@ function Adress() {
                 </div>
                 <button className={styles.show_map}>
                   <Link to={element.filial_url}>
-                  {translations.show_in_map}
-                  
+                    {translations.show_in_map}
+
                   </Link>
                 </button>
               </div>

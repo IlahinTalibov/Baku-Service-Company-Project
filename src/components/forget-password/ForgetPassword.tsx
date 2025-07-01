@@ -12,12 +12,13 @@ import {
 import BackIcon from "../../assets/images/login/backIcon.png";
 import Logo from "../../assets/images/login/LogoLogin.png";
 import CloseIcon from "../../assets/images/login/CloseButton.png";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import InputComponent from "../input/InputComponent";
 import Button from "../shared/Button/MainButton";
 import { sendForgetPassword } from "../../api/authApi";
 import PasswordRecovery from "../password-recovery/PasswordRecovery";
+import { RootState } from "../../redux/store";
 
 const ForgetPassword = () => {
   const dispatch = useDispatch();
@@ -26,6 +27,9 @@ const ForgetPassword = () => {
     countryCode: "",
     phone: "",
   });
+  const translations = useSelector(
+      (state: RootState) => state.translations.data
+    );
   const [loading, setLoading] = useState(false);
   const [showRecovery, setShowRecovery] = useState(false);
   const [responseEmailData, setResponseEmailData] = useState<string>("");
@@ -96,15 +100,15 @@ const ForgetPassword = () => {
         </Link>
       </div>
       <div className={styles.forgetPasswordContend}>
-        <h3 className={styles.forgetPasswordTitle}>Şifrə bərpası</h3>
+        <h3 className={styles.forgetPasswordTitle}>{translations.password_recovery}</h3>
         <p className={styles.forgetPasswordText}>
-          Qeydiyyatdan keçdiyiniz e-poçt adresini zəhmət olmas qeyd edin
+          {translations.enter_registered_email}
         </p>
         <InputComponent
-          label="E-poçt"
+          label={translations.email}
           type="email"
           name="email"
-          placeholder="E-poçt"
+          placeholder={translations.email}
           value={formValues.email}
           onChange={handleInputChange}
           error={errorMessages}
@@ -115,7 +119,8 @@ const ForgetPassword = () => {
         <Button
           onClick={GoToRecoveryPassword}
           className={styles.send_btn}
-          text={loading ? "Yüklənir..." : "Davam et"}
+          text={loading ? translations?.loading : translations?.continue}
+
         />
       </div>
     </div>

@@ -35,7 +35,7 @@ export default function BasketComponet() {
 
     fetchBasket();
   }, [dispatch]);
-  const translations = useSelector(
+ const translations = useSelector(
     (state: RootState) => state.translations.data
   );
   const toggleAggreement = () => {

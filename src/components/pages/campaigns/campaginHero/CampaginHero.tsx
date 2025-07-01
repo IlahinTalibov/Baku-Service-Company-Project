@@ -15,7 +15,7 @@ const CampaginHero = () => {
   const [cardData, setCardData] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch<AppDispatch>();
-  const translations = useSelector(
+  const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
   useEffect(() => {
@@ -41,7 +41,7 @@ const CampaginHero = () => {
   const renderItem = (card: any) => (
     <Link to={`/campaigns/${card.id}`}>
       <div className={styles.campanigsHeroCard}>
-        <div className={styles.campanigsHeroCardDate}>{card.start_date}</div>
+        {/* <div className={styles.campanigsHeroCardDate}>{card.start_date}</div> */}
         <div className={styles.campanigsHeroImg}>
           <img src={card.cover_image || HomeHeroCard} alt="hero" />
         </div>

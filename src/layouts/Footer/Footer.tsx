@@ -53,42 +53,41 @@ const Footer = () => {
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
-
   const footer_links = [
     {
-      category: translations.informations,
+      category: translations?.informations,
       items: [
         {
-          name: translations.blog,
+          name: translations?.blog,
           path: "blog",
         },
         {
-          name: translations.campaigns,
+          name: translations?.campaigns,
           path: "campaigns",
         },
         {
-          name: translations.news,
+          name: translations?.news,
           path: "/news",
         },
         {
-          name: translations.videoTutorials,
+          name: translations?.videoTutorials,
           path: "videoTutorials",
         },
       ],
     },
     {
-      category: translations.services,
+      category: translations?.services,
       items: [
         {
-          name: translations.services,
+          name: translations?.services,
           path: "services",
         },
         {
-          name: translations.apply,
+          name: translations?.apply,
           path: "applyService",
         },
         {
-          name: translations.warrantyTerms,
+          name: translations?.warrantyTerms,
           path: "warrantyTerms",
         },
       ],
@@ -97,15 +96,15 @@ const Footer = () => {
       category: "BSC",
       items: [
         {
-          name: translations.contact,
+          name: translations?.contact,
           path: "/contact",
         },
         {
-          name: translations.about_us,
+          name: translations?.about_us,
           path: "about",
         },
         {
-          name: translations.career,
+          name: translations?.career,
           path: "career",
         },
       ],
@@ -205,7 +204,7 @@ const Footer = () => {
                   {footer_links
                     .find(
                       (section) =>
-                        section.category === translations.informations
+                        section.category === translations?.informations
                     )
                     ?.items.map((item, idx) => (
                       <li key={idx} className={styles.nav_item}>
@@ -223,7 +222,7 @@ const Footer = () => {
                 <ul className={styles.navlinks_lists}>
                   {footer_links
                     .find(
-                      (section) => section.category === translations.services
+                      (section) => section.category === translations?.services
                     )
                     ?.items.map((item, idx) => (
                       <li key={idx} className={styles.nav_item}>

@@ -64,8 +64,8 @@ export default function BasketDrawer({
     }
   };
  const translations = useSelector(
-    (state: RootState) => state.translations.data
-  );
+      (state: RootState) => state.translations.data
+    );
   const handleAddToWishlist = async (id: number, event: React.MouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
@@ -82,10 +82,11 @@ export default function BasketDrawer({
       if (error instanceof AxiosError) {
         InfoModalComponent({
           message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
-          title: translations.info,
-          okText: translations.okay,
-          loginText: translations.login,
-        });      } else {
+          title: translations?.info,
+          okText: translations?.okay,
+          loginText: translations?.login,
+        });
+      } else {
         console.error("Wishlist error:", error);
       }
     } finally {
@@ -134,7 +135,7 @@ export default function BasketDrawer({
           </div>
         ) : (
           <>
-            <h2 style={{ fontWeight: "550"}}>Səbət</h2>
+            <h2 style={{ fontWeight: "550" }}>Səbət</h2>
             <div className={styles.cart_items}>
               <button className={styles.clearItems} onClick={() => ClearItem()}>
                 <img src={trushIcon} alt="Remove from Cart" />

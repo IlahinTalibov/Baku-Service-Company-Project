@@ -12,8 +12,8 @@ const ProductSection = () => {
   const [error, setError] = useState<string | null>(null);
   const [moreProduct, setMoreProduct] = useState(12);
   const translations = useSelector(
-    (state: RootState) => state.translations.data
-  );
+      (state: RootState) => state.translations.data
+    );
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -80,11 +80,10 @@ const ProductSection = () => {
         <div className={styles.more_btn}>
           {bestSelData.length > 12 && (
             <Button
-              text={`${
-                moreProduct >= bestSelData.length
-                  ? translations.show_less
-                  : translations.show_more
-              }`}
+              text={`${moreProduct >= bestSelData.length
+                ? translations?.show_less
+                : translations?.show_more
+                }`}
               onClick={handleMoreData}
             />
           )}

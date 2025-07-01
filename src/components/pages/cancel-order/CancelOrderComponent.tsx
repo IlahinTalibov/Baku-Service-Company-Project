@@ -23,15 +23,15 @@ export default function CancelOrderComponent({
   const [otherReason, setOtherReason] = useState<string>("");
   const [step, setStep] = useState<"initial" | "reason" | "success">("initial");
   const [errMessage, setErrMessage] = useState("");
-  const translations = useSelector(
-    (state: RootState) => state.translations.data
-  );
+ const translations = useSelector(
+     (state: RootState) => state.translations.data
+   );
   const reasonData = [
-    { text: translations.cancel_raeson_1 },
-    { text: translations.cancel_raeson_2 },
-    { text: translations.cancel_raeson_3 },
-    { text: translations.cancel_raeson_4 },
-    { text: translations.cancel_other_raeson },
+    { text: translations?.cancel_raeson_1 },
+    { text: translations?.cancel_raeson_2 },
+    { text: translations?.cancel_raeson_3 },
+    { text: translations?.cancel_raeson_4 },
+    { text: translations?.cancel_other_raeson },
   ];
   const handleCancel = async () => {
     if (selectedIndex === null) {

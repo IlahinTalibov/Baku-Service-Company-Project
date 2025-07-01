@@ -42,7 +42,7 @@ const SelectedServicesSection = () => {
     };
     fetchData();
   }, []);
-  const translations = useSelector(
+  const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
   return (

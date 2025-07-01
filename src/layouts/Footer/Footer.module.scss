@@ -2,14 +2,17 @@
   background: #191b32;
   color: #fff;
   padding-top: 32px;
+
   .partners_section {
     padding-bottom: 60px;
     border-bottom: 2px solid #f0f5fd;
     margin-bottom: 38px;
+
     .our_partners {
       width: 100%;
       display: flex;
       justify-content: space-between;
+
       .content {
         .partners_title {
           font-size: 32px;
@@ -18,6 +21,7 @@
           letter-spacing: 0.25px;
           color: #fff;
         }
+
         .partners_subtitle {
           font-size: 20px;
           line-height: 24px;
@@ -28,14 +32,17 @@
           margin-top: 10px;
         }
       }
+
       .partners {
         display: flex;
         align-items: center;
         column-gap: 120px;
+
         .spare_partners {
           display: flex;
           flex-direction: column;
           row-gap: 60px;
+
           .partner_card {
             img {
               object-fit: cover;
@@ -46,6 +53,7 @@
       }
     }
   }
+
   .footer_top {
     .footer_top_content {
       width: 100%;
@@ -53,24 +61,29 @@
       justify-content: space-between;
       column-gap: 32px;
       margin-bottom: 60px;
+
       .subscribe_us {
         width: 45%;
         display: flex;
         flex-direction: column;
         row-gap: 24px;
+
         .subscribe_title {
           font-size: 24px;
           line-height: 32px;
           font-weight: 500;
           color: #fff;
         }
+
         .subscribe_form {
           display: flex;
           align-items: center;
           column-gap: 16px;
           width: 100%;
+
           .input_control {
             width: 100%;
+
             input {
               width: 100%;
               border: 1.5px solid #eef2ff;
@@ -80,11 +93,13 @@
               background: transparent;
               font-size: 20px;
               outline: 0;
+
               &::placeholder {
                 color: #fff;
               }
             }
           }
+
           .form_btn {
             .subscribe_btn {
               width: 125px;
@@ -99,14 +114,17 @@
             }
           }
         }
+
         .footerPhone {
           display: flex;
           gap: 10px;
           align-items: center;
+
           .phoneIconFooter {
             width: 44px;
             height: 44px;
           }
+
           .headerPhone_num {
             font-size: 48px;
             line-height: 56px;
@@ -114,21 +132,28 @@
           }
         }
       }
+
       .footer_navlinks {
         display: flex;
         column-gap: 60px;
+
         .category {
           width: 100%;
+
           .category_title {
             font-size: 20px;
             font-weight: 550;
             margin-bottom: 8px;
+            white-space: nowrap;
+
           }
+
           .navlinks_lists {
             width: 150%;
             display: flex;
             flex-direction: column;
             row-gap: 8px;
+
             .nav_item {
               .footer_link {
                 font-size: 14px;
@@ -141,21 +166,34 @@
       }
     }
   }
+
   .footer_bottom {
     padding-bottom: 20px;
+
     .footer_bottom_content {
       display: flex;
       justify-content: space-between;
       align-items: end;
+
+      .footer_logo {
+        cursor: none !important;
+
+        img {
+          cursor: default !important;
+        }
+      }
+
       .smedia_rights {
         display: flex;
         flex-direction: column;
         row-gap: 12px;
+
         .social_media {
           display: flex;
           align-items: center;
           justify-content: flex-end;
           column-gap: 12px;
+
           .icon_box {
             width: 40px;
             height: 40px;
@@ -167,6 +205,7 @@
             cursor: pointer;
           }
         }
+
         .copy_rights {
           display: flex;
           align-items: center;
@@ -176,17 +215,21 @@
       }
     }
   }
+
   @media (max-width: 993px) {
     padding-top: 40px;
+
     .partners_section {
       padding-bottom: 30px;
       margin-bottom: 38px;
+
       .our_partners {
         .content {
           .partners_title {
             font-size: 26px;
             line-height: 36px;
           }
+
           .partners_subtitle {
             font-size: 18px;
             font-weight: 400;
@@ -195,35 +238,44 @@
         }
       }
     }
+
     .footer_top {
       .footer_top_content {
         flex-direction: column;
         margin-bottom: 0px;
+
         .subscribe_us {
           width: 100%;
           align-items: center;
+
           .footerPhone {
             margin-top: 10px;
             margin-bottom: 50px;
           }
+
           .subscribe_form {
             flex-direction: column;
             align-items: center;
             row-gap: 16px;
+
             .form_btn {
               width: 100%;
+
               .subscribe_btn {
                 width: 100%;
               }
             }
           }
         }
+
         .footer_navlinks {
           margin-bottom: 40px;
+
           .category {
             display: flex;
             flex-direction: column;
             align-items: center;
+
             .navlinks_lists {
               align-items: center;
             }
@@ -231,11 +283,14 @@
         }
       }
     }
+
     .footer_bottom {
       margin-top: 20px;
+
       .footer_bottom_content {
         .smedia_rights {
           align-items: end;
+
           .copy_rights {
             flex-direction: column-reverse;
             align-items: end;
@@ -246,18 +301,22 @@
       }
     }
   }
+
   @media (max-width: 768px) {
     .partners_section {
       .our_partners {
         flex-direction: column;
         row-gap: 60px;
         align-items: center;
+
         .content {
           text-align: center;
+
           .partners_title {
             font-size: 26px;
             line-height: 36px;
           }
+
           .partners_subtitle {
             font-size: 18px;
             font-weight: 400;
@@ -277,6 +336,7 @@
       }
     }
   }
+
   @media (max-width: 576px) {
     .partners_section {
       .our_partners {
@@ -286,50 +346,62 @@
             line-height: 24px;
             font-weight: 500;
           }
+
           .partners_subtitle {
             font-size: 13px;
             line-height: 18px;
           }
         }
+
         .partners {
           column-gap: 60px;
         }
       }
     }
+
     .footer_top {
       .footer_top_content {
         flex-direction: column;
         align-items: center;
+
         .subscribe_us {
           align-items: center;
           row-gap: 12px;
+
           .footerPhone {
             margin-top: 32px;
             margin-bottom: 40px;
           }
+
           .subscribe_title {
             text-align: center;
           }
+
           .subscribe_form {
             flex-direction: column;
             align-items: center;
             row-gap: 16px;
+
             .form_btn {
               width: 100%;
+
               .subscribe_btn {
                 width: 100%;
               }
             }
           }
         }
+
         .footer_navlinks {
           flex-direction: column;
           align-items: center;
           row-gap: 36px;
+
           .category {
             display: flex;
             flex-direction: column;
             align-items: center;
+
             .navlinks_lists {
               align-items: center;
             }
@@ -337,22 +409,32 @@
         }
       }
     }
+
     .footer_bottom {
       margin-top: -20px;
+
       .footer_bottom_content {
         flex-direction: column;
         align-items: center;
+
         .footer_logo {
+          cursor: default !important;
+
+
+
           img {
             margin-left: 36px;
           }
         }
+
         .smedia_rights {
           align-items: center;
+
           .social_media {
             margin-top: 24px;
             margin-bottom: 12px;
           }
+
           .copy_rights {
             text-align: center;
             align-items: center;

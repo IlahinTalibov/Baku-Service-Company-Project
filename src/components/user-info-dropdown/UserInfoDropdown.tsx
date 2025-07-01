@@ -15,7 +15,7 @@ interface HeaderDropdownProps {
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   user: any;
-  translations: any;
+  translations?: any;
 }
 
 const UserInfoDropdown: React.FC<HeaderDropdownProps> = ({

@@ -3,9 +3,11 @@
   padding: 12px 16px;
   border-radius: 24px;
   display: block;
+
   &:hover .swiper_image img {
     transform: scale(1.05);
   }
+
   .swiper_image {
     height: 200px;
     width: 100%;
@@ -34,7 +36,6 @@
     font-weight: 600;
     text-align: start;
     height: 50px;
-    // border: 3px solid red;
   }
 
   .homeProductCardImg {
@@ -122,6 +123,7 @@
     padding: 4px 8px;
     color: #fff;
   }
+
   @media (max-width: 576px) {
     .order_btn {
       display: flex;
@@ -228,6 +230,7 @@
       }
     }
   }
+
   .HeroBottomContainer {
     width: 100%;
     // border: 1px solid red;
@@ -239,10 +242,35 @@
     align-items: center;
     padding: 20px;
     border-radius: 24px;
+
     .cardBottomDescription {
       color: black;
       font-weight: 500;
       font-size: 20px;
+    }
+  }
+
+  @media (max-width: 1373px) {
+    .heroSwiper {
+      .heroSwiperSlide {
+        .img {
+          img {
+            height: 500px;
+          }
+        }
+
+        .cardBottom {
+          width: 420px;
+
+          .cardBottomTitle {
+            font-size: 28px;
+          }
+
+          .cardBottomText {
+            font-size: 20px;
+          }
+        }
+      }
     }
   }
 

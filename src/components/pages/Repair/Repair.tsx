@@ -51,9 +51,9 @@ export default function Repair() {
         }
     };
     const userData = useSelector((state: RootState) => state.user.userData);
-    const translations = useSelector(
-        (state: RootState) => state.translations.data
-    );
+    const translations  = useSelector(
+    (state: RootState) => state.translations.data
+  );
     const translationsLoading = useSelector(
         (state: RootState) => state.translations.loading
     );

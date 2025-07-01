@@ -16,6 +16,7 @@ import { OtpInput } from "reactjs-otp-input";
 import { Link } from "react-router-dom";
 import Button from "../shared/Button/MainButton";
 import { verifyOtp } from "../../api/authApi";
+import { RootState } from "../../redux/store";
 
 interface propsTypes {
   email?: string;
@@ -27,8 +28,9 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>("");
   const email = useSelector((state: any) => state.user.ForgetPasswordEmail);
-
-  console.log("email", email);
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   const handleChange = (otp: string) => setOtp(Number(otp));
 
@@ -64,18 +66,16 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
 
     try {
       const response = await verifyOtp(email, otp!);
-      console.log("OTP təsdiq olundu:", response);
 
       dispatch(setIsRecoveryPassword(false));
       dispatch(setIsForgetPassword(false));
       dispatch(setIsLogin(false));
       dispatch(setChangePassword(true));
     } catch (error: any) {
-      console.error("OTP təsdiq edilərkən xəta:", error);
       // Assuming the error response has a message property
       setError(
         error.response?.data?.message ||
-          "Xəta baş verdi, zəhmət olmasa yenidən cəhd edin"
+        "Xəta baş verdi, zəhmət olmasa yenidən cəhd edin"
       );
     } finally {
       setLoading(false);
@@ -112,9 +112,9 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
         </Link>
       </div>
       <div className={styles.otpCodeContend}>
-        <h3 className={styles.otpCodeTitle}>Şifrə bərpası</h3>
+        <h3 className={styles.otpCodeTitle}>{translations.password_recovery}</h3>
         <p className={styles.otpCodeText}>
-          Qeydiyyatdan keçdiyiniz e-poçt adresini zəhmət olmas qeyd edin
+          {translations.enter_registered_email}
         </p>
         <div className={styles.otpCodeContent}>
           <OtpInput
@@ -133,14 +133,15 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
             {`00:${timer < 10 ? `0${timer}` : timer}`}
           </span>
           <p className={styles.resendPassword} onClick={handleResendPassword}>
-            Yenidən şifrə göndər
+            {translations.resend_password}
           </p>
         </div>
 
         <div className={styles.send_button}>
           <Button
             className={styles.send_btn}
-            text={loading ? "Yüklenir..." : "Təsdiqlə"}
+            text={loading ? translations?.loading : translations?.confirm}
+
             onClick={handleVerifyOtp}
             disabled={loading}
           />

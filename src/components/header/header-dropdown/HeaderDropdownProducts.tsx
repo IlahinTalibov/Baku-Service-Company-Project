@@ -12,7 +12,7 @@ interface HeaderDropdownProps {
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   path: string;
-  translations: any;
+  translations?: any;
 }
 
 const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({

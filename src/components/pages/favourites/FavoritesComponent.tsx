@@ -43,8 +43,7 @@ const FavoritesComponent = () => {
 
     fetchFavorites();
   }, []);
-
-  const translations = useSelector(
+ const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
 

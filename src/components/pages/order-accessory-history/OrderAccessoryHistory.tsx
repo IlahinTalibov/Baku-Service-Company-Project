@@ -37,16 +37,16 @@ export default function OrderAccessoryHistory() {
   const [statusFilters, setStatusFilters] = useState<Status[]>([]);
   const [loading, setLoading] = useState(false);
   const [reload, setReload] = useState(false);
-  const translations = useSelector(
-    (state: RootState) => state.translations.data
-  );
+ const translations = useSelector(
+      (state: RootState) => state.translations.data
+    );
 
   const columns = [
-    { key: "order_code", label: translations.order_code },
-    { key: "date", label: translations.date },
-    { key: "address", label: translations.address },
-    { key: "status", label: translations.status },
-    { key: "edit", label: translations.edit },
+    { key: "order_code", label: translations?.order_code },
+    { key: "date", label: translations?.date },
+    { key: "address", label: translations?.address },
+    { key: "status", label: translations?.status },
+    { key: "edit", label: translations?.edit },
   ];
 
   const fetchData = async () => {

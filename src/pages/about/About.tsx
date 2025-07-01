@@ -18,6 +18,7 @@ const About = () => {
     try {
       const response = await AboutServices.allAbout();
       setAbout(response.data.data);
+      console.log(response.data.data);
     } catch (error) {
       setAbout({});
     } finally {
@@ -42,11 +43,11 @@ const About = () => {
 
             <div className={styles.our_mission_text_description}>
 
-              <div
+              {/* <div
                 dangerouslySetInnerHTML={{
                   __html: about.description || "",
                 }}
-              />
+              /> */}
             </div>
 
 

@@ -27,18 +27,18 @@ interface ErrorMessages {
 }
 
 function ContactFormComponent() {
-  const dispatch = useDispatch<AppDispatch>(); 
+  const dispatch = useDispatch<AppDispatch>();
   const userData = useSelector((state: RootState) => state.user.userData);
 
   useEffect(() => {
-    dispatch(fetchUserData()); 
+    dispatch(fetchUserData());
   }, [dispatch]);
 
   const [formData, setFormData] = useState({
     name: userData?.name || "",
     surname: userData?.surname || "",
     email: userData?.email || "",
-    number_prefix:  "994",
+    number_prefix: "994",
     number: userData?.number || "",
     message: "",
   });
@@ -127,9 +127,9 @@ function ContactFormComponent() {
 
       if (response.status === 200) {
         SuccessModalMessage({
-          message: "Mesajınız uğurla göndərildi",
-          title: translations.success,
-          okText: translations.okay,
+          message: "Mesajınız uğurla göndərilfdi",
+          title: translations?.success,
+          okText: translations?.okay,
         });
         setFormData({
           name: "",
@@ -160,10 +160,9 @@ function ContactFormComponent() {
       }
     }
   };
-  const translations = useSelector(
-    (state: RootState) => state.translations.data
-  );
-
+ const translations = useSelector(
+      (state: RootState) => state.translations.data
+    );
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {

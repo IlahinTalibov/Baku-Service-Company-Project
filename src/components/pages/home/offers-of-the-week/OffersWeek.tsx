@@ -24,8 +24,7 @@ const OffersWeek = ({
       swiperRef.current.swiper.slidePrev();
     }
   };
-
-  const translations = useSelector(
+ const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
 

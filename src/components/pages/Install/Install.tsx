@@ -50,10 +50,10 @@ export default function Install() {
         }
     };
     const userData = useSelector((state: RootState) => state.user.userData);
-    const translations = useSelector(
-        (state: RootState) => state.translations.data
-    );
-    const translationsLoading = useSelector(
+    const translations  = useSelector(
+    (state: RootState) => state.translations.data
+  );
+    const translationLoading = useSelector(
         (state: RootState) => state.translations.loading
     );
 
@@ -78,14 +78,14 @@ export default function Install() {
         }));
     };
 
-    if (translationsLoading) {
+    if (translationLoading) {
         return <LoadingComponent bgColor="#fff" />;
     }
     return (
         <div className="container">
             <div className={style.form_container}>
-                <h2>{translations.apply_services}</h2>
-                <p>{translations.apply_services_info}</p>
+                <h2>{translations.apply_installation}</h2>
+                <p>{translations.apply_installation_info}</p>
 
                 <div className={style.tabs}>
                     <button
@@ -93,7 +93,7 @@ export default function Install() {
                             }`}
                         onClick={() => setActiveTab("installation")}
                     >
-                        {translations.repair_install}
+                        {translations.install}
                     </button>
 
                 </div>
