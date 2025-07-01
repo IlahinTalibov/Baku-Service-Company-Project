@@ -10,7 +10,7 @@ interface HeaderDropdownProps {
   path: string;
   isMobileDropdownOpen: boolean;
   setMobileNavbar: (value: boolean) => void;
-  translations: any;
+  translations?: any;
 }
 
 const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({

@@ -79,13 +79,13 @@ export default function RepairForm({
   handleSelectChange,
   formValues,
   userData,
-}: 
+}:
   RepairFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [brands, setBrands] = useState<BrandsData[]>([]);
-  const [resetKey, setResetKey] = useState(0); 
+  const [resetKey, setResetKey] = useState(0);
 
   useEffect(() => {
     if (userData) {
@@ -129,75 +129,75 @@ export default function RepairForm({
 
 
   const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-  setIsSubmitting(true);
-  setErrors({});
-  setSuccessMessage(null);
+    e.preventDefault();
+    setIsSubmitting(true);
+    setErrors({});
+    setSuccessMessage(null);
 
-  try {
-    const response = await SelectedServices.PostRepair({
-      ...formValues,
-      service_type: String(formValues.service_type),
-    });
+    try {
+      const response = await SelectedServices.PostRepair({
+        ...formValues,
+        service_type: String(formValues.service_type),
+      });
 
-    const apiResponse = response.data as ApiResponse;
-    setSuccessMessage(apiResponse.message || "Müraciətiniz uğurla göndərildi!");
-    SuccessModalMessage({
-      message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
-      title: translations.success ?? "",
-      okText: translations.okay ?? "oxudum",
-    });
+      const apiResponse = response.data as ApiResponse;
+      setSuccessMessage(apiResponse.message || "Müraciətiniz uğurla göndərildi!");
+      SuccessModalMessage({
+        message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
+        title: translations?.success ?? "",
+        okText: translations?.okay ?? "oxudum",
+      });
 
-    const currentServiceType = formValues.service_type;
+      const currentServiceType = formValues.service_type;
 
-    const resetValues = {
-      full_name: "",
-      email: "",
-      subcategory_id: undefined, 
-      model: "",
-      problem: "",
-      note: "",
-      number_prefix: "994",
-      number: "",
-      address: "",
-      text: "",
-      brand_id: undefined, 
-      service_type: currentServiceType, 
-    };
+      const resetValues = {
+        full_name: "",
+        email: "",
+        subcategory_id: undefined,
+        model: "",
+        problem: "",
+        note: "",
+        number_prefix: "994",
+        number: "",
+        address: "",
+        text: "",
+        brand_id: undefined,
+        service_type: currentServiceType,
+      };
 
-    Object.entries(resetValues).forEach(([fieldName, value]) => {
-      if (fieldName === "subcategory_id" || fieldName === "brand_id") {
-        // Select elementləri üçün handleSelectChange istifadə et
-        handleSelectChange({ name: fieldName, value });
+      Object.entries(resetValues).forEach(([fieldName, value]) => {
+        if (fieldName === "subcategory_id" || fieldName === "brand_id") {
+          // Select elementləri üçün handleSelectChange istifadə et
+          handleSelectChange({ name: fieldName, value });
+        } else {
+          // Input elementləri üçün handleInputChange istifadə et
+          handleInputChange({
+            target: { name: fieldName, value },
+          } as React.ChangeEvent<HTMLInputElement>);
+        }
+      });
+      setResetKey(prev => prev + 1);
+    } catch (error: any) {
+      if (error.response?.data?.errors) {
+        const backendErrors = error.response.data.errors;
+        const newErrors: FormErrors = {};
+        Object.keys(backendErrors).forEach((key) => {
+          newErrors[key] = backendErrors[key][0];
+        });
+        setErrors(newErrors);
       } else {
-        // Input elementləri üçün handleInputChange istifadə et
-        handleInputChange({
-          target: { name: fieldName, value },
-        } as React.ChangeEvent<HTMLInputElement>);
+        setSuccessMessage(null);
+        InfoModalComponent({
+          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          title: translations?.info,
+          okText: translations?.okay,
+          loginText: translations?.login,
+        });
       }
-    });
- setResetKey(prev => prev + 1);
-  } catch (error: any) {
-    if (error.response?.data?.errors) {
-      const backendErrors = error.response.data.errors;
-      const newErrors: FormErrors = {};
-      Object.keys(backendErrors).forEach((key) => {
-        newErrors[key] = backendErrors[key][0];
-      });
-      setErrors(newErrors);
-    } else {
-      setSuccessMessage(null);
-      InfoModalComponent({
-        message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
-        title: translations.info,
-        okText: translations.okay,
-        loginText: translations.login,
-      });
+    } finally {
+      setIsSubmitting(false);
     }
-  } finally {
-    setIsSubmitting(false);
-  }
-};
+  };
 
 
   const [servicesOrder, setServicesOrder] = useState<
@@ -215,9 +215,8 @@ export default function RepairForm({
   }, []);
 
   const translations = useSelector(
-    (state: RootState) => state.translations.data
-  );
-
+      (state: RootState) => state.translations.data
+    );
   const uniqueServicesOrder = useMemo(() => {
     const seen = new Set<number>();
     return servicesOrder.filter((service) => {
@@ -277,7 +276,7 @@ export default function RepairForm({
 
       <div className={style.display_flex}>
         <SelectComponent
-         key={`subcategory-${resetKey}`}
+          key={`subcategory-${resetKey}`}
           label="Cihazın növü"
           name="subcategory_id"
           options={uniqueServicesOrder.map((service) => ({

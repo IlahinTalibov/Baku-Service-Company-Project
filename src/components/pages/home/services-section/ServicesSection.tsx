@@ -21,7 +21,7 @@ interface Partner {
 const ServicesSection = () => {
   const [activeIndexes, setActiveIndexes] = useState<number[]>([]);
   const [allPartners, setAllPartners] = useState<Partner[]>([]);
-  const translations = useSelector(
+   const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
   const handleSlideChange = (swiper: any) => {

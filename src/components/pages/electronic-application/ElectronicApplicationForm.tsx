@@ -36,7 +36,7 @@ export default function ElectronicApplicationForm() {
   });
 
 
-  
+
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
@@ -55,7 +55,7 @@ export default function ElectronicApplicationForm() {
     }
   };
   const userData = useSelector((state: RootState) => state.user.userData);
-  const translations = useSelector(
+   const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
   const translationsLoading = useSelector(
@@ -93,9 +93,8 @@ export default function ElectronicApplicationForm() {
 
       <div className={style.tabs}>
         <button
-          className={`${style.tab_button} ${
-            activeTab === "repair" ? style.active : ""
-          }`}
+          className={`${style.tab_button} ${activeTab === "repair" ? style.active : ""
+            }`}
           onClick={() => setActiveTab("repair")}
         >
           {translations.repair_install}
@@ -103,26 +102,23 @@ export default function ElectronicApplicationForm() {
 
 
         <button
-          className={`${style.tab_button} ${
-            activeTab === "installation" ? style.active : ""
-          }`}
+          className={`${style.tab_button} ${activeTab === "installation" ? style.active : ""
+            }`}
           onClick={() => setActiveTab("installation")}
         >
           {translations.install}
         </button>
 
         <button
-          className={`${style.tab_button} ${
-            activeTab === "accessory" ? style.active : ""
-          }`}
+          className={`${style.tab_button} ${activeTab === "accessory" ? style.active : ""
+            }`}
           onClick={() => setActiveTab("accessory")}
         >
           {translations.order_buy_accessory}
         </button>
         <button
-          className={`${style.tab_button} ${
-            activeTab === "complaint" ? style.active : ""
-          }`}
+          className={`${style.tab_button} ${activeTab === "complaint" ? style.active : ""
+            }`}
           onClick={() => setActiveTab("complaint")}
         >
           {translations.suggest_complaint}

@@ -117,8 +117,8 @@ export default function BasketTotalPrice({
           >
             <p>
               {discountedPrice !== 0
-                ? translations.final_price
-                : translations.sum_data}
+                ?translations?.final_price
+                :translations?.sum_data}
             </p>
             <span>{totalDiscount === 0 ? totalPrice : totalDiscount} azn</span>
           </div>

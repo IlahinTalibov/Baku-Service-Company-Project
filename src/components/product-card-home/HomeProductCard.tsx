@@ -79,9 +79,9 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       if (error instanceof AxiosError) {
         InfoModalComponent({
           message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
-          title: translations.info,
-          okText: translations.okay,
-          loginText: translations.login,
+          title: translations?.info,
+          okText: translations?.okay,
+          loginText: translations?.login,
         });
       } else {
         showErrorModal("Bir hata oluştu.");
@@ -104,14 +104,14 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       dispatch(fetchBasketData());
     } catch (error) {
       if (error instanceof AxiosError) {
-       
-InfoModalComponent({
-  message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
-  title: translations.info,
-  okText: translations.okay,
-  loginText: translations.login,
-});
-        
+
+        InfoModalComponent({
+          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          title: translations?.info,
+          okText: translations?.okay,
+          loginText: translations?.login,
+        });
+
       } else {
         showErrorModal("Bir hata oluştu.");
       }
@@ -121,14 +121,14 @@ InfoModalComponent({
   };
   const showErrorModal = (message: string) => {
     Modal.error({
-      title: translations.error,
+      title: translations?.error,
       content: message,
-      onOk() {},
+      onOk() { },
     });
   };
 
 
-  
+
 
   return (
     <div className={styles.homeProductCard} style={customStyle}>

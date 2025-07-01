@@ -16,6 +16,7 @@ $api = (service: string, params?: { [key: string]: any }): string => {
     get_all_videos: "/videos",
     get_adress: "/branches",
     get_vacancies: "/vacancy",
+    get_vacancies_Detail: "/vacancy./{id}",
     create_vacancy: "/vacancy/{id}",
     show_product: "/products/{id}",
     get_all_partners: "/partners",
@@ -57,7 +58,8 @@ $api = (service: string, params?: { [key: string]: any }): string => {
     get_officialServices: "/official-services",
     get_ServicesBrands: "/order-brands",
     social_accounts: "/social-accounts",
-    post_assembling: "/apply-assembling-service"
+    post_assembling: "/apply-assembling-service",
+    get_languages: "/languages/"
   };
   if (typeof services[service] === "string") {
     services[service] = { path: String(services[service]) };

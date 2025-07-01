@@ -37,7 +37,7 @@ const NewsComponent = () => {
   useEffect(() => {
     console.log("Updated news:", news);
   }, [news]);
-  const translations = useSelector(
+  const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
   if (loading) {

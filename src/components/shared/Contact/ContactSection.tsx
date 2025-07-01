@@ -4,15 +4,16 @@ import contact_bg from "../../../assets/images/contact-section/contact_section_b
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
+import BcgImg from "../../../assets/images/contact-section/WhatsApp Image 2025-07-01 at 12.11.31_2ae43c94.jpg"
 const ContactSection = () => {
   const navigate = useNavigate();
-  const translations = useSelector(
+   const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
   return (
     <section id={styles.contact_section}>
       <div className={styles.background_image}>
-        <img src={contact_bg} alt="" />
+        <img src={BcgImg} alt="" />
         <div className={styles.gradient}></div>
         <div className="container">
           <div className={styles.contact_section}>

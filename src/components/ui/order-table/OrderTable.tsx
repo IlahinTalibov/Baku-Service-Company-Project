@@ -75,7 +75,7 @@ export default function OrderTable({
     order_code: "",
     status_history: [],
   });
-  const translations = useSelector(
+   const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
   const applyFilter = (statusId: number | null) => {
@@ -96,9 +96,8 @@ export default function OrderTable({
           {/* Filter buttons */}
           <div className={style.filter_buttons}>
             <button
-              className={`${style.filter_btn} ${
-                !selectedStatusId ? style.active_filter_btn : ""
-              }`}
+              className={`${style.filter_btn} ${!selectedStatusId ? style.active_filter_btn : ""
+                }`}
               onClick={() => applyFilter(null)}
             >
               Bütün sifarişlər
@@ -106,9 +105,8 @@ export default function OrderTable({
             {statusFilters?.map((status) => (
               <button
                 key={status.id}
-                className={`${style.filter_btn} ${
-                  selectedStatusId === status.id ? style.active_filter_btn : ""
-                }`}
+                className={`${style.filter_btn} ${selectedStatusId === status.id ? style.active_filter_btn : ""
+                  }`}
                 onClick={() => applyFilter(status.id)}
               >
                 {status.name}

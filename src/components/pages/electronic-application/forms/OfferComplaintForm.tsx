@@ -3,7 +3,7 @@ import InputComponent from "../../../input/InputComponent";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
 import ContactServices from "../../../../pages/contact/ContactServices/ContactServices";
 import style from "../ElectronicApplication.module.scss";
-import {useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../../../redux/store";
 import SuccessModalMessage from "../../../modalMessage/SuccesModalMessage";
 
@@ -128,8 +128,8 @@ export default function OfferComplaintForm({
       setLoading(false);
       SuccessModalMessage({
         message: response.data.message ?? "Müraciətiniz uğurla göndərildi!",
-        title: translations.success ?? "",
-        okText: translations.okay ?? "oxudum",
+        title: translations?.success ?? "",
+        okText: translations?.okay ?? "oxudum",
       });
     } catch (error: any) {
       console.error("Error:", error);
@@ -152,9 +152,9 @@ export default function OfferComplaintForm({
       }
     }
   };
-  const translations = useSelector(
-    (state: RootState) => state.translations.data
-  );
+ const translations = useSelector(
+      (state: RootState) => state.translations.data
+    );
 
   return (
     <form onSubmit={handleSubmit} className={style.form_content}>

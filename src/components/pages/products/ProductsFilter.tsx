@@ -49,7 +49,7 @@ export default function ProductsFilter({
 
     return sections;
   };
-  const translations = useSelector(
+  const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
   const [openSections, setOpenSections] = useState(createInitialOpenSections);
@@ -155,7 +155,7 @@ export default function ProductsFilter({
     <div className={style.filter_container}>
       {subcategories.length > 0 && (
         <div>
-          <p className={style.title}> {translations.subcategories }</p>
+          <p className={style.title}> {translations.subcategories}</p>
           <div className={style.subtitle}>
             {subcategories.map((item: any) => {
               return (

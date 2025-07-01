@@ -4,37 +4,54 @@ import styles from "../Vacancies.module.scss";
 import VacanciesServices from "../../../../pages/vacancies-sevice/vacanciesService/VacanciesService";
 
 export default function VacancyDetailContent() {
-  const { id } = useParams();
+  const { id } = useParams();  // Parametri alırıq
   const [description, setDescription] = useState("");
+  const [title, setTitle] = useState("");
+  const [img, setImg] = useState("");
 
   useEffect(() => {
-    const fetchVacancy = async () => {
+    const fetchVacancyDetail = async () => {
+      if (!id) {
+        console.error("Vacancy ID not found");
+        setDescription("Vakansiya tapılmadı");
+        return;
+      }
       try {
-        const response = await VacanciesServices.Vacancies({
-          vacancies_id: id,
-        });
-        if (response.status && response.data.length > 0) {
-          setDescription(response.data[0].description);
+        const response = await VacanciesServices.VacancyDetail(id); // Burada id parametri birbaşa göndəririk
+
+        if (response.status && response.data) {
+          setDescription(response.data.description);
+          setTitle(response.data.title);
+          setImg(response.data.image);
+          console.log('Vacancy Detail Title:', response.data.title); // Title düzgün gəlir
+          console.log('Vacancy Detail Image URL:', response.data.image);
         } else {
           setDescription("Təsvir mövcud deyil");
         }
       } catch (error) {
         setDescription("Xəta baş verdi");
-        console.error("Vakansiya çəkilmədi:", error);
+        console.error("Vakansiya detalları çəkilmədi:", error);
       }
     };
 
-    fetchVacancy();
-  }, [id]);
+    fetchVacancyDetail();
+  }, []);
 
   return (
-    <div className={styles.vacancy_detail_container}>
-      <h1>Vakansiya Təfərrüatı</h1>
-      <p dangerouslySetInnerHTML={{ __html: description }} />
+    <>
+      <div className={styles.vacancy_detail_img}>
+        <img src={img} alt={title || "Vakansiya Şəkili"} />
+      </div>
 
-      <Link to={`/career/apply/${id}`} className={styles.apply_btn}>
-        Müraciət
-      </Link>
-    </div>
+      <div className={styles.vacancy_detail_container}>
+        <h1 dangerouslySetInnerHTML={{ __html: title }} />
+
+        <p dangerouslySetInnerHTML={{ __html: description }} />
+
+        <Link to={`/career/apply/${id}`} className={styles.apply_btn}>
+          Müraciət
+        </Link>
+      </div>
+    </>
   );
 }

@@ -38,8 +38,8 @@ export default function CampaignComp() {
   }, []);
 
   const translations = useSelector(
-    (state: RootState) => state.translations.data
-  );
+      (state: RootState) => state.translations.data
+    );
 
   const dispatch = useDispatch<AppDispatch>();
 
@@ -80,15 +80,15 @@ export default function CampaignComp() {
         InfoModalComponent({
           message:
             "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
-          title: translations.info,
-          okText: translations.okay,
-          loginText: translations.login,
+          title: translations?.info,
+          okText: translations?.okay,
+          loginText: translations?.login,
         });
       } else {
         Modal.error({
-          title: translations.error,
+          title: translations?.error,
           content: "Nə isə səhv getdi",
-          okText: translations.okay,
+          okText: translations?.okay,
         });
       }
     } finally {
@@ -141,7 +141,7 @@ export default function CampaignComp() {
 
       if (error instanceof AxiosError) {
         Modal.warning({
-          title: translations.info,
+          title: translations?.info,
           content: (
             <div className={styles.ModalErrorLogout}>
               <p>
@@ -163,13 +163,13 @@ export default function CampaignComp() {
               </div>
             </div>
           ),
-          okText: translations.okay,
+          okText: translations?.okay,
         });
       } else {
         Modal.error({
-          title: translations.error,
+          title: translations?.error,
           content: "Bir xəta baş verdi",
-          okText: translations.okay,
+          okText: translations?.okay,
         });
       }
     } finally {

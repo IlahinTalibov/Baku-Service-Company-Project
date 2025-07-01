@@ -28,7 +28,7 @@ const renderItem = (item: any) => {
 };
 
 export default function ProfessionalService() {
-  const translations = useSelector(
+  const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
 

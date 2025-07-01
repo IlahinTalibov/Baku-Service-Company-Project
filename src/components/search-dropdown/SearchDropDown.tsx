@@ -8,7 +8,7 @@ import { Link } from "react-router-dom"; // Link import edilir
 interface HeaderDropdownProps {
   onMouseEnter: () => void;
   onMouseLeave: () => void;
-  translations: any;
+  translations?: any;
 }
 
 const SearchDropDown: React.FC<HeaderDropdownProps> = ({

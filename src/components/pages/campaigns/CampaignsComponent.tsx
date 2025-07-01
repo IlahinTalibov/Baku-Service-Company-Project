@@ -37,8 +37,8 @@ export default function CampaignsComponent() {
   const dispatch = useDispatch<AppDispatch>();
 
   const translations = useSelector(
-    (state: RootState) => state.translations.data
-  );
+      (state: RootState) => state.translations.data
+    );
   const favorites = useSelector(
     (state: RootState) => state.favorites.favorites
   );
@@ -90,9 +90,9 @@ export default function CampaignsComponent() {
         InfoModalComponent({
           message:
             "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
-          title: translations.info,
-          okText: translations.okay,
-          loginText: translations.login,
+          title: translations?.info,
+          okText: translations?.okay,
+          loginText: translations?.login,
         });
       } else {
         showErrorModal("Bir hata oluştu.");
@@ -107,9 +107,9 @@ export default function CampaignsComponent() {
 
   const showErrorModal = (message: string) => {
     Modal.error({
-      title: translations.error,
+      title: translations?.error,
       content: message,
-      onOk() {},
+      onOk() { },
     });
   };
 
@@ -153,7 +153,7 @@ export default function CampaignsComponent() {
 
       if (error instanceof AxiosError) {
         Modal.warning({
-          title: translations.info,
+          title: translations?.info,
           content: (
             <div className={styles.ModalErrorLogout}>
               <p>
@@ -175,13 +175,13 @@ export default function CampaignsComponent() {
               </div>
             </div>
           ),
-          okText: translations.okay,
+          okText: translations?.okay,
         });
       } else {
         Modal.error({
-          title: translations.error,
+          title: translations?.error,
           content: "Bir xəta baş verdi",
-          okText: translations.okay,
+          okText: translations?.okay,
         });
       }
     } finally {
@@ -287,7 +287,7 @@ export default function CampaignsComponent() {
         <div className={styles.heroSwiper}>
           <div className={styles.heroSwiperSlide}>
             <div className={styles.card}>
-              <div className={styles.cardDate}>{showCamaing?.start_date} </div>
+              {/* <div className={styles.cardDate}>{showCamaing?.start_date} </div> */}
 
               <div className={styles.img}>
                 {imageLoading && (

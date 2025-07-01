@@ -89,9 +89,9 @@ export default function ProductDetailComponent() {
         InfoModalComponent({
           message:
             "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
-          title: translations.info,
-          okText: translations.okay,
-          loginText: translations.login,
+          title: translations?.info,
+          okText: translations?.okay,
+          loginText: translations?.login,
         });
       } else {
       }
@@ -118,9 +118,9 @@ export default function ProductDetailComponent() {
         InfoModalComponent({
           message:
             "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
-          title: translations.info,
-          okText: translations.okay,
-          loginText: translations.login,
+          title: translations?.info,
+          okText: translations?.okay,
+          loginText: translations?.login,
         });
       }
     } finally {
@@ -158,10 +158,9 @@ export default function ProductDetailComponent() {
       );
     }
   };
-  const translations = useSelector(
+  const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
-
   const translateValue = -currentIndex * 20;
   if (loading) {
     return <LoadingComponent bgColor={"#fff"} />;
@@ -199,9 +198,8 @@ export default function ProductDetailComponent() {
                       key={index}
                       src={image.path}
                       alt={`Thumbnail ${index + 1}`}
-                      className={`${style.thumbnail_image} ${
-                        currentIndex === index ? style.active_img : ""
-                      }`}
+                      className={`${style.thumbnail_image} ${currentIndex === index ? style.active_img : ""
+                        }`}
                       onClick={() => {
                         setActiveModalIndex(index);
                         setCurrentIndex(index);
@@ -226,7 +224,7 @@ export default function ProductDetailComponent() {
         <p className={style.product_code}>{product.model_code}</p>
         <p className={style.description}>{product.description}</p>
 
-       
+
 
         {productColor &&
           productColor.some((item) => item.color_code && item.name) && (
@@ -374,7 +372,7 @@ export default function ProductDetailComponent() {
               <img
                 src={
                   productImg.length === 0
-                    ? product.cover_image 
+                    ? product.cover_image
                     : productImg[activeModalIndex]?.path
                 }
                 alt="Product Large"

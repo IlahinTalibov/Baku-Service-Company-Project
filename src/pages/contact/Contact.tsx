@@ -12,7 +12,7 @@ import { getTranslations } from "../../redux/Slices/dictionarySlice";
 import LoadingComponent from "../../components/LodingComponent/LoadingComponent";
 
 const Contact = () => {
-  const translations = useSelector(
+  const translations  = useSelector(
     (state: RootState) => state.translations.data
   );
   const translationsLoading = useSelector(

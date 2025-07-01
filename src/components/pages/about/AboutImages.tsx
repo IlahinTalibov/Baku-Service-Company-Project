@@ -5,6 +5,7 @@ interface AboutImagesProps {
     description?: string;
     content?: string;
     images?: string[];
+    title?: string;
   };
 }
 
@@ -59,10 +60,10 @@ const AboutImages: React.FC<AboutImagesProps> = ({ about }) => {
         </div>
 
         <div className={styles.text_container}>
-          <h2>Haqqımızda</h2>
+          <h2>{about.title}</h2>
           <p>
-            1995-ci ildən öz fəaliyyətinə başlayan BAKU SERVICE COMPANY şirkəti
-            artıq 23 ildən çoxdur ki, müştərilərin xidmətindədir.
+
+            {about.description}
           </p>
         </div>
       </div>
