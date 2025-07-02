@@ -37,11 +37,11 @@ const DeliveryDetails = ({
     phone: "",
   });
 
-  const dispatch = useDispatch<AppDispatch>(); // `AppDispatch` tipini əlavə edirik
+  const dispatch = useDispatch<AppDispatch>();
   const userData = useSelector((state: RootState) => state.user.userData);
 
   useEffect(() => {
-    dispatch(fetchUserData()); // `fetchUserData` action-u ilə məlumatları çəkmək
+    dispatch(fetchUserData());
   }, [dispatch]);
 
   useEffect(() => {
@@ -73,13 +73,12 @@ const DeliveryDetails = ({
   };
   const validateForm = () => {
     const errMsg = "Bu xananı doldurmaq tələb olunur";
+    const finCode = formData.finCode?.trim();
     const errors = {
       name: formData.name.trim() ? "" : errMsg,
       finCode:
-        formData.finCode && formData.finCode.length > 0
-          ? !formData.finCode
-            ? "Fin kod yalnız hərflərdən ibarət olmalıdır (7 simvol)"
-            : ""
+        finCode.length > 0 && finCode.length !== 7
+          ? "Fin kod 7 simvoldan ibarət olmalıdır"
           : "",
       address: formData.address.trim() ? "" : errMsg,
       phone: formData.phone.trim() ? "" : errMsg,
@@ -144,7 +143,7 @@ const DeliveryDetails = ({
         <div className={style.form_header}>
           <div
             className={style.delivery_options}
-          // style={{ display: "flex", alignItems: "center", gap: "14px" }}
+            style={{ display: "flex", alignItems: "center", gap: "14px" }}
           >
             <div className={style.basket_common_cont}>
               <button
@@ -152,8 +151,7 @@ const DeliveryDetails = ({
                 onClick={() => setModalOpen(true)}
               >
                 <div
-                  className={style.branch_address_btn_inner}
-                // style={{ display: "flex", alignItems: "center", gap: "14px" }}
+                  style={{ display: "flex", alignItems: "center", gap: "14px" }}
                 >
                   <div className={style.check_box}>
                     {deliveryOption === "branch" && (
@@ -242,9 +240,9 @@ const DeliveryDetails = ({
         {isAddressModal && (
           <div
             className={style.basket_common_cont}
-          // style={{ display: "flex", flexDirection: "column", gap: "16px" }}
+            style={{ display: "flex", flexDirection: "column", gap: "16px" }}
           >
-            <div className={style.basket_common_cont_first} style={{}}>
+            <div style={{ display: "flex", gap: "24px", width: "100%" }}>
               <InputComponent
                 label="Ad, Soyad"
                 type="text"
@@ -260,11 +258,20 @@ const DeliveryDetails = ({
                 name="finCode"
                 value={formData.finCode}
                 onChange={handleInputChange}
-                 maxLength={7}
-              // error={formErrors.finCode}
+                error={formErrors.finCode}
               />
             </div>
-            <div className={`${style.basket_common_cont_first} custom-class`}>
+
+            <InputComponent
+              label="Ünvan"
+              type="text"
+              name="address"
+              value={formData.address}
+              onChange={handleInputChange}
+              error={formErrors.address}
+            />
+
+            <div className={style.phone_number_submit}>
               <PhoneInputComponent
                 label="Nömrə"
                 id="phone"
@@ -275,18 +282,6 @@ const DeliveryDetails = ({
                 onCodeChange={handleInputChange}
                 error={formErrors.phone}
               />
-              <InputComponent
-                label="Ünvan"
-                type="text"
-                name="address"
-                value={formData.address}
-                onChange={handleInputChange}
-                error={formErrors.address}
-              />
-            </div>
-
-
-            <div className={style.phone_number_submit}>
 
               <button
                 onClick={handleSubmit}

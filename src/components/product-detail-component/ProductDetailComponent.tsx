@@ -19,8 +19,8 @@ import { fetchFavorites } from "../../redux/Slices/FavoriteSlice";
 import { Modal } from "antd";
 import { AxiosError } from "axios";
 import InfoModalComponent from "../modalMessage/InfoModalMessage";
-import { Swiper, SwiperSlide } from 'swiper/react';
-import 'swiper/css';
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
 
 export default function ProductDetailComponent() {
   const { productId } = useParams();
@@ -173,6 +173,8 @@ export default function ProductDetailComponent() {
       <div className={style.image_section}>
         <div className={style.main_image}>
           <Swiper
+            key={currentIndex} // currentIndex dəyişdikdə Swiper yenidən render olur
+            initialSlide={currentIndex}
             spaceBetween={10} // Şəkillər arasındakı boşluq
             slidesPerView={1} // Bir anda bir şəkil görünsün
             onSlideChange={(swiper: any) => setCurrentIndex(swiper.activeIndex)} // Hər şəkil dəyişəndə indeks yenilənir
@@ -182,7 +184,7 @@ export default function ProductDetailComponent() {
                 <SwiperSlide key={index}>
                   <img
                     src={image.path}
-                    alt={`Product Image ${index + 1}`}
+                    alt={`Product ${index + 1}`}
                     onClick={() => setIsImageModalOpen(true)}
                   />
                 </SwiperSlide>
@@ -202,8 +204,6 @@ export default function ProductDetailComponent() {
           </button>
         </div>
 
-
-
         <div className={style.thumbnail_images}>
           {productImg && productImg.length > 0 && (
             <>
@@ -220,8 +220,9 @@ export default function ProductDetailComponent() {
                       key={index}
                       src={image.path}
                       alt={`Thumbnail ${index + 1}`}
-                      className={`${style.thumbnail_image} ${currentIndex === index ? style.active_img : ""
-                        }`}
+                      className={`${style.thumbnail_image} ${
+                        currentIndex === index ? style.active_img : ""
+                      }`}
                       onClick={() => {
                         setActiveModalIndex(index);
                         setCurrentIndex(index);
@@ -238,7 +239,6 @@ export default function ProductDetailComponent() {
         </div>
       </div>
 
-
       <div className={style.details_section}>
         <div className={style.new_badge}>
           {product.is_new === 1 && <p className={style.item_text}>Yeni</p>}
@@ -246,8 +246,6 @@ export default function ProductDetailComponent() {
         <h1>{product.name}</h1>
         <p className={style.product_code}>{product.model_code}</p>
         <p className={style.description}>{product.description}</p>
-
-
 
         {productColor &&
           productColor.some((item) => item.color_code && item.name) && (
