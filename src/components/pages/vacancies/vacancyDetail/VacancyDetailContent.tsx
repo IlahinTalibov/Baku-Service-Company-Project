@@ -2,18 +2,21 @@ import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import styles from "../Vacancies.module.scss";
 import VacanciesServices from "../../../../pages/vacancies-sevice/vacanciesService/VacanciesService";
+import LoadingComponent from "../../../LodingComponent/LoadingComponent";
 
 export default function VacancyDetailContent() {
   const { id } = useParams();  // Parametri alırıq
   const [description, setDescription] = useState("");
   const [title, setTitle] = useState("");
   const [img, setImg] = useState("");
+  const [loading, setLoading] = useState(true);  // Loading vəziyyəti əlavə et
 
   useEffect(() => {
     const fetchVacancyDetail = async () => {
       if (!id) {
         console.error("Vacancy ID not found");
         setDescription("Vakansiya tapılmadı");
+        setLoading(false);  // Loading bitir
         return;
       }
       try {
@@ -28,14 +31,20 @@ export default function VacancyDetailContent() {
         } else {
           setDescription("Təsvir mövcud deyil");
         }
+        setLoading(false);  // Məlumatlar gəldi, loading bitdi
       } catch (error) {
         setDescription("Xəta baş verdi");
+        setLoading(false);  // Loading bitdi
         console.error("Vakansiya detalları çəkilmədi:", error);
       }
     };
 
     fetchVacancyDetail();
-  }, []);
+  }, [id]);  // `id` dəyişəndə yenidən işləsin
+
+  if (loading) {
+    return <LoadingComponent bgColor={"#fff"} />; // Məlumatlar gələnə qədər Spinner göstər
+  }
 
   return (
     <>

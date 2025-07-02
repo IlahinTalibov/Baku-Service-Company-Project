@@ -14,6 +14,7 @@
 
   .image_section {
     width: 40%;
+
     .main_image {
       border: 2px solid #c7c7c7;
       height: 560px;
@@ -24,9 +25,10 @@
       .heart_btn {
         display: none;
       }
+
       img {
         width: 100%;
-        height: 100%;
+        max-height: 600px;
         object-fit: contain;
       }
     }
@@ -162,6 +164,7 @@
           display: flex;
           flex-direction: column;
           gap: 10px;
+
           button {
             width: 40px;
             height: 40px;
@@ -185,6 +188,7 @@
       gap: 10px;
       font-size: 18px;
       margin-bottom: 20px;
+
       .old_price {
         font-size: 24px;
         color: #00000061;
@@ -245,6 +249,7 @@
         width: 50px;
         align-items: center;
         justify-content: center;
+
         .loadingHeartIcon {
           background: #f44336;
           width: 100%;
@@ -254,6 +259,7 @@
           align-items: center;
           justify-content: center;
         }
+
         .basket_icon {
           display: none;
         }
@@ -271,6 +277,7 @@
           color: #000000de;
           font-weight: 500;
         }
+
         span {
           font-size: 12px;
         }
@@ -283,6 +290,7 @@
         display: flex;
         flex-direction: column;
         gap: 16px;
+
         .collapse_content {
           background-color: #fff;
           border-radius: 12px;
@@ -368,6 +376,7 @@
       color: #00000099;
     }
   }
+
   .icon_text {
     display: flex;
     align-items: center;
@@ -404,18 +413,22 @@
   background: rgba(0, 0, 0, 0.5);
   z-index: 999;
 }
+
 .detailImageModal__imageContainer {
   position: relative;
   display: inline-block;
   // overflow: hidden;
 }
+
 .detailImageModal__imageContainer:hover {
   cursor: pointer;
 }
+
 .detailImageModal__image {
   transition: transform 0.3s ease;
   object-fit: contain;
-  transform-origin: center center; /* Mərkəzdən böyüməsini təmin edir */
+  transform-origin: center center;
+  /* Mərkəzdən böyüməsini təmin edir */
 }
 
 @media (max-width: 993px) {
@@ -428,6 +441,7 @@
 
     .image_section {
       width: 100%;
+
       .thumbnail_images {
         .thumbnails {
           gap: 5px;
@@ -450,13 +464,15 @@
     width: 90%;
   }
 }
-@media (max-width: 576px) {
-}
+
+@media (max-width: 576px) {}
+
 @media (max-width: 576px) {
   .image_section {
     .main_image {
       height: 200px !important;
       position: relative;
+
       .heart_btn {
         background-color: #fff;
         padding: 4px;
@@ -509,9 +525,11 @@
 
         .color_container {
           align-items: center;
+
           p {
             font-size: 12px;
           }
+
           button {
             width: 30px !important;
             height: 30px !important;
@@ -534,6 +552,7 @@
       .add_to_cart_button {
         display: none;
       }
+
       .heart_icon {
         display: none;
       }
@@ -554,6 +573,7 @@
 }
 
 .detailImageModal {
+
   // Ağ overlay üçün
   :global(.ant-modal-wrap) {
     background-color: #fff !important;
@@ -600,6 +620,7 @@
     color: #323232;
     font-size: 20px;
   }
+
   &__wrapper {
     width: 100%;
     height: 100%;
@@ -687,6 +708,7 @@
       color: #323232;
       font-size: 20px;
     }
+
     &__wrapper {
       width: 100%;
       height: 100%;

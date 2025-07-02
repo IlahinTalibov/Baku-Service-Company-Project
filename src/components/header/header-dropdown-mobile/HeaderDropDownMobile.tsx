@@ -142,7 +142,7 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
           {selectedCategory.services?.map((service: any) => (
             <li key={service.id}>
               <NavLink
-                to={`/itemRepair/${service.id}`}
+                to={selectedCategory.name === "Təmir" ? "/repair" : "/install"}
                 className={styles.dropdown_category}
                 onClick={() => setMobileNavbar(false)}
               >

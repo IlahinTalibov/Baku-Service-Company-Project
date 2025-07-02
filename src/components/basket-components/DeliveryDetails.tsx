@@ -260,6 +260,7 @@ const DeliveryDetails = ({
                 name="finCode"
                 value={formData.finCode}
                 onChange={handleInputChange}
+                 maxLength={7}
               // error={formErrors.finCode}
               />
             </div>
