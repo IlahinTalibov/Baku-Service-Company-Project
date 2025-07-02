@@ -65,10 +65,10 @@ const Footer = () => {
           name: translations?.campaigns,
           path: "campaigns",
         },
-        {
-          name: translations?.news,
-          path: "/news",
-        },
+        // {
+        //   name: translations?.news,
+        //   path: "/news",
+        // },
         {
           name: translations?.videoTutorials,
           path: "videoTutorials",

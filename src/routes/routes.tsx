@@ -140,10 +140,10 @@ const ROUTES: RouteObject[] = [
         path: "/favourites",
         element: <Favorites />,
       },
-      {
-        path: "/news",
-        element: <News/>
-      },
+      // {
+      //   path: "/news",
+      //   element: <News/>
+      // },
       {
         path: "/repair",
         element: <Repair/>
