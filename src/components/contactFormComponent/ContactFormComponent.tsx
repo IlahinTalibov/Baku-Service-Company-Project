@@ -106,13 +106,13 @@ function ContactFormComponent() {
       return;
     }
 
-    if (!formData.surname) {
-      setErrorMessages((prev: ErrorMessages) => ({
-        ...prev,
-        surname: "Soyad sahəsi mütləq doldurulmalıdır",
-      }));
-      return;
-    }
+    // if (!formData.surname) {
+    //   setErrorMessages((prev: ErrorMessages) => ({
+    //     ...prev,
+    //     surname: "Soyad hjhjhsahəsi mütləq doldurulmalıdır",
+    //   }));
+    //   return;
+    // }
 
     try {
       const postData: FormData = {
@@ -160,9 +160,9 @@ function ContactFormComponent() {
       }
     }
   };
- const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {

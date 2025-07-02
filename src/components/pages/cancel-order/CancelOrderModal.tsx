@@ -22,7 +22,7 @@ export default function CancelOrderModal() {
 
           <button
             className={styles.payment_done_btn}
-            onClick={() => navigate(-1)} // əvvəlki səhifəyə qaytarır
+            onClick={() => navigate(-1)}
           >
             Geri qayıt
           </button>

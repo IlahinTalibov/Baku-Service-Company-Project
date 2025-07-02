@@ -19,6 +19,8 @@ import { fetchFavorites } from "../../redux/Slices/FavoriteSlice";
 import { Modal } from "antd";
 import { AxiosError } from "axios";
 import InfoModalComponent from "../modalMessage/InfoModalMessage";
+import { Swiper, SwiperSlide } from 'swiper/react';
+import 'swiper/css';
 
 export default function ProductDetailComponent() {
   const { productId } = useParams();
@@ -158,7 +160,7 @@ export default function ProductDetailComponent() {
       );
     }
   };
-  const translations  = useSelector(
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
   const translateValue = -currentIndex * 20;
@@ -170,17 +172,37 @@ export default function ProductDetailComponent() {
     <div className={style.product_detail}>
       <div className={style.image_section}>
         <div className={style.main_image}>
-          <img
-            src={productImg[currentIndex]?.path || product.cover_image}
-            alt="Product"
-            onClick={() => {
-              setIsImageModalOpen(true);
-            }}
-          />
+          <Swiper
+            spaceBetween={10} // Şəkillər arasındakı boşluq
+            slidesPerView={1} // Bir anda bir şəkil görünsün
+            onSlideChange={(swiper: any) => setCurrentIndex(swiper.activeIndex)} // Hər şəkil dəyişəndə indeks yenilənir
+          >
+            {productImg && productImg.length > 0 ? (
+              productImg.map((image, index) => (
+                <SwiperSlide key={index}>
+                  <img
+                    src={image.path}
+                    alt={`Product Image ${index + 1}`}
+                    onClick={() => setIsImageModalOpen(true)}
+                  />
+                </SwiperSlide>
+              ))
+            ) : (
+              <SwiperSlide>
+                <img
+                  src={product.cover_image}
+                  alt="Product Cover"
+                  onClick={() => setIsImageModalOpen(true)}
+                />
+              </SwiperSlide>
+            )}
+          </Swiper>
           <button className={style.heart_btn}>
             <img src={heart_icon} className={style.heart_icon} alt="" />
           </button>
         </div>
+
+
 
         <div className={style.thumbnail_images}>
           {productImg && productImg.length > 0 && (
@@ -215,6 +237,7 @@ export default function ProductDetailComponent() {
           )}
         </div>
       </div>
+
 
       <div className={style.details_section}>
         <div className={style.new_badge}>
