@@ -1,6 +1,6 @@
 .basket_section {
   padding: 20px;
-  
+
   .title {
     color: #1f1b4b;
     font-size: 40px;
@@ -149,9 +149,11 @@
 
       // border: 3px solid red;
       .phone_number_submit {
-        display: flex;
+        display: flex !important;
         align-items: flex-end;
+        justify-content: end;
         gap: 23px;
+        width: 100%;
       }
 
       .discount_cont {
@@ -170,6 +172,7 @@
           border-radius: 16px;
           padding: 12px 0;
           width: 100px;
+
           span {
             color: #3983f4;
           }
@@ -220,10 +223,12 @@
         display: flex;
         justify-content: space-between;
         font-weight: 700;
+
         p {
           font-weight: 500;
         }
       }
+
       .total_cont {
         border-radius: 12px;
         padding: 10px 12px;
@@ -231,10 +236,12 @@
         justify-content: space-between;
         align-items: center;
         font-weight: 700;
+
         p {
           font-size: 18px;
           font-weight: 600;
         }
+
         span {
           color: #2767e9;
           font-size: 24px;
@@ -275,6 +282,7 @@
 
           .check_box_text {
             cursor: pointer;
+
             a {
               font-weight: 700;
             }
@@ -291,12 +299,40 @@
           color: #fff;
           display: flex;
           justify-content: center;
-          &:disabled{
+
+          &:disabled {
             background: #3984f495;
           }
         }
       }
+
+      .basket_common_cont_first {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        // border: 2px solid red !important;
+      }
+
+      .basket_common_cont_first>* {
+        width: 50%;
+        /* Hər iki komponentə 50% en təyin edilir */
+      }
+
     }
+  }
+}
+
+@media (max-width: 576px) {
+  .basket_common_cont_first {
+    display: flex;
+    flex-direction: column;
+    width: 100% !important;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .basket_common_cont_first>* {
+    width: 100% !important;
   }
 }
 
@@ -323,7 +359,11 @@
     gap: 16px;
 
     .delivery_options {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       width: 100%;
+
       .basket_common_cont {
         width: 50%;
       }
@@ -342,6 +382,12 @@
       justify-content: space-between;
       align-items: center;
       width: 100%;
+
+      .branch_address_btn_inner {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
     }
   }
 
@@ -393,7 +439,7 @@
   }
 
   .submit_button {
-    width: 50%;
+    width: 49%;
     padding: 12px 24px;
     background-color: #3983f4;
     color: white;
@@ -580,6 +626,16 @@
       }
 
       .basket_common_cont {
+        // display: "flex";
+        // flex-direction: "column";
+        display: flex;
+        flex-direction: column;
+        gap: "16px";
+        // border: 3px solid red !important;
+
+
+
+
         h1 {
           font-size: 16px;
         }
@@ -609,9 +665,9 @@
           }
         }
 
-        .phone_number_submit {
-          flex-direction: column;
-        }
+        // .phone_number_submit {
+        //   flex-direction: column;
+        // }
 
         .discount_text {
           font-size: 16px;
@@ -631,8 +687,12 @@
             }
           }
         }
+
+
       }
     }
+
+
 
     .modal_content {
       width: 90%;
@@ -658,7 +718,9 @@
         row-gap: 10px;
         column-gap: 10px;
       }
+
       .branch_address_btn {
+
         p,
         span {
           font-size: 14px;
@@ -711,6 +773,7 @@
   left: 0;
   z-index: 9999;
 }
+
 .err_message {
   color: red;
   font-size: 12px;

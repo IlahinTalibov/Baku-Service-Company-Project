@@ -38,6 +38,7 @@ const BlogComponent = () => {
 
   const renderBlogItem = (item: any) => {
     return (
+     <Link to={`/blogDetail/${item.id}`}>
       <div className={styles.blog_item} key={item.id}>
         <div className={styles.blog_image}>
           <img src={item.image} alt={item.title} />
@@ -54,6 +55,7 @@ const BlogComponent = () => {
           </Link>
         </div>
       </div>
+     </Link>
     );
   };
 

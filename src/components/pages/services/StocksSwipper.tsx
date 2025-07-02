@@ -18,20 +18,26 @@ export default function StocksSwipper() {
       try {
         const res = await HomeServices.allServices();
         setAllServicesData(res.data);
-        console.log("object", res.data);
       } catch (error) {
-        console.log(error, " data error");
       } finally {
         setLoading(false);
       }
     };
     fetchData();
   }, []);
-  const translations  = useSelector(
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
-  const handleNavigateToRepairScreen = (serviceId: number) => {
-    navigate(`/applyService`);
+
+
+  const handleNavigateToServiceScreen = (serviceId: number, serviceGroupId: number) => {
+    if (serviceGroupId === 25) {
+      navigate(`/repair`);
+    } else if (serviceGroupId === 26) {
+      navigate(`/install`);
+    } else {
+      navigate(`/applyService`);
+    }
   };
   if (loading) {
     return <LoadingComponent bgColor="#fff" />;
@@ -40,7 +46,8 @@ export default function StocksSwipper() {
     return (
       <button
         id={`service-item-${item.id}`}
-        onClick={() => handleNavigateToRepairScreen(item.id)}
+        onClick={() => handleNavigateToServiceScreen(item.id, item.service_group_id)}
+
         className={styles.swiper_item_service}
       >
         <div className={styles.swiper_image}>

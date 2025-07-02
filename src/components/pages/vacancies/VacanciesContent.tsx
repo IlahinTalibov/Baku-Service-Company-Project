@@ -33,7 +33,9 @@ export default function VacanciesContent() {
   };
 
   return (
-    <div className={styles.content_container}>
+    <div className={styles.content_container}
+
+    >
       <div className={styles.content_header}>
         <h1>Hazırda aktiv vakansiyalar</h1>
 
@@ -46,7 +48,9 @@ export default function VacanciesContent() {
 
       <div className={styles.job_list}>
         {vacancies?.map((vacancy) => (
-          <div key={vacancy.id} className={styles.job_item}>
+          <div
+            onClick={() => handleNavigateToDetail(vacancy)}
+            key={vacancy.id} className={styles.job_item}>
             <p className={styles.job_title}>{vacancy.title}</p>
             <p className={styles.job_duration}>Tam gün</p>
 

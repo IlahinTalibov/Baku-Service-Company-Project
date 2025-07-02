@@ -156,7 +156,7 @@ export default function OrderTable({
                   {order.total_price && <td>{order.total_price}</td>}
                   {order.total_quantity && <td>{order.total_quantity}</td>}
                   {(order.filial || order.address) && (
-                    <td>{order.filial ? order.filial?.name : order.address}</td>
+                    <td className={style.adressTable}>{order.filial ? order.filial?.name : order.address}</td>
                   )}
                   <td>
                     <div

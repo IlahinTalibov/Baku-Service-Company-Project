@@ -14,6 +14,7 @@
     border-radius: 12px;
     border: 2px solid #3983f4;
   }
+
   .active_filter_btn {
     color: #fff;
     background-color: #3983f4;
@@ -51,6 +52,7 @@
   border-collapse: collapse;
   margin-bottom: 60px;
   margin-top: 60px;
+
   thead {
     tr {
       th {
@@ -58,6 +60,7 @@
         color: #00000099;
         font-weight: 600;
         padding: 10px;
+
         div {
           border: 2px solid #f0f0f2;
           border-inline-width: 0px;
@@ -71,16 +74,22 @@
   tbody {
     tr {
       padding: 4px;
+
       &:nth-child(even) {
         background-color: #f0f5fd;
       }
     }
+
     td {
       font-family: "TT Hoves", sans-serif;
       color: #1d1c2b;
       font-weight: 500;
       padding: 12px 8px;
       text-align: center;
+    }
+
+    .adressTable {
+      max-width: 200px;
     }
   }
 
@@ -105,6 +114,7 @@
   display: none;
   flex-direction: column;
   gap: 20px;
+
   .order_card {
     background-color: #eff6ff;
     padding: 20px 16px;
@@ -121,10 +131,12 @@
       .display_flex {
         display: flex;
         align-items: flex-start;
+
         .order_card_column_item {
           display: flex;
           gap: 8px;
           width: 50%;
+
           span {
             color: #3c3c4399;
             font-size: 12px;

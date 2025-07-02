@@ -4,6 +4,8 @@ import MinusIcon from "../../../assets/images/product-detail/Minus.svg";
 import PlusIcon from "../../../assets/images/product-detail/Plus.svg";
 import SearchIcon from "../../../assets/images/pages/products/SearchIcon.svg";
 import CheckedIcon from "../../../assets/images/product-filter/checked.svg";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
 export default function FilterSection({
   title,
@@ -31,6 +33,10 @@ export default function FilterSection({
     item[fieldName]?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
+
   return (
     <div>
       <div
@@ -53,7 +59,7 @@ export default function FilterSection({
             <img src={SearchIcon} alt=""/>
             <input
               type="text"
-              placeholder="Axtar"
+              placeholder={translations.search}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>

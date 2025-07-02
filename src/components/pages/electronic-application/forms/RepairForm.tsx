@@ -215,8 +215,8 @@ export default function RepairForm({
   }, []);
 
   const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
+    (state: RootState) => state.translations.data
+  );
   const uniqueServicesOrder = useMemo(() => {
     const seen = new Set<number>();
     return servicesOrder.filter((service) => {
@@ -237,7 +237,7 @@ export default function RepairForm({
       <div className={style.display_flex}>
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="Ad, soyad"
+            label={translations.fullname}
             type="text"
             name="full_name"
             placeholder=""
@@ -249,7 +249,7 @@ export default function RepairForm({
 
         <div style={{ flex: 1 }}>
           <PhoneInputComponent
-            label="Nömrə"
+            label={translations.phone_number}
             id="phone"
             name="number"
             placeholder="00 000 00 00"
@@ -263,7 +263,7 @@ export default function RepairForm({
 
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="E-poçt"
+            label={translations.email}
             type="email"
             name="email"
             placeholder=""
@@ -277,7 +277,7 @@ export default function RepairForm({
       <div className={style.display_flex}>
         <SelectComponent
           key={`subcategory-${resetKey}`}
-          label="Cihazın növü"
+          label={translations.device_type}
           name="subcategory_id"
           options={uniqueServicesOrder.map((service) => ({
             value: service.id,
@@ -292,7 +292,7 @@ export default function RepairForm({
         />
 
         <InputComponent
-          label="Cihazın modeli"
+          label={translations.device_model}
           type="text"
           name="model"
           placeholder=""
@@ -302,7 +302,7 @@ export default function RepairForm({
         />
 
         <InputComponent
-          label="Məhsulun qüsuru "
+          label={translations.product_defect}
           type="text"
           name="problem"
           placeholder=""
@@ -316,7 +316,7 @@ export default function RepairForm({
       <div className={style.display_flex} style={{ alignItems: "flex-end" }}>
         <SelectComponent
           key={`brand-${resetKey}`}
-          label="Cihazin markasi"
+          label={translations.device_brand}
           name="brand_id"
           options={brands.map((brand) => ({
             value: brand.id,
@@ -329,7 +329,7 @@ export default function RepairForm({
         />
 
         <InputComponent
-          label="Qeyd"
+          label={translations.note}
           type="text"
           name="text"
           placeholder=""
@@ -339,7 +339,7 @@ export default function RepairForm({
         />
 
         <InputComponent
-          label="Ünvan"
+          label={translations.address}
           type="text"
           name="address"
           placeholder=""

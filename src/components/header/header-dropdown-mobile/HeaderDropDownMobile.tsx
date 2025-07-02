@@ -194,6 +194,7 @@ const HeaderDropDownMobile: React.FC<HeaderDropdownProps> = ({
   return (
     <div className={styles.mobile_dropdown} onClick={onClick}>
       <div className={styles.dropdown_content}>
+        
         {path === "products" && renderProducts()}
         {path === "services" && renderServices()}
         {path === "others" && renderOtherPages()}
