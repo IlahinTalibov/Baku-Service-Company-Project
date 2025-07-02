@@ -19,14 +19,14 @@ export default function CompleteOrderComponent() {
   const [isPaymentTypeSelected, setIsPaymentTypeSelected] = useState(false);
   const { state: orderData } = useLocation();
 
-  console.log(orderData);
+  console.log("orderData", orderData);
 
   const handleCreateOrder = () => {
     BasketServices.CreateOrder(orderData)
       .then((res) => {
         console.log("Sifariş göndərildi:", res);
         setIsPaymentTypeSelected(true); // BUNU ƏLAVƏ ET
-        setIsPaymentSuccess(true)
+        setIsPaymentSuccess(true);
       })
       .catch((err) => {
         console.error("Sifariş uğursuz oldu:", err);

@@ -59,8 +59,6 @@ const DeliveryDetails = ({
     }
   }, [userData]);
 
-  console.log(userData);
-
   const [formData, setFormData] = useState({
     name: "",
     finCode: "",
@@ -75,12 +73,11 @@ const DeliveryDetails = ({
   };
   const validateForm = () => {
     const errMsg = "Bu xananı doldurmaq tələb olunur";
-    const finCodeRegex = /^[a-zA-Z]{7}$/;
     const errors = {
       name: formData.name.trim() ? "" : errMsg,
       finCode:
         formData.finCode && formData.finCode.length > 0
-          ? !finCodeRegex.test(formData.finCode)
+          ? !formData.finCode
             ? "Fin kod yalnız hərflərdən ibarət olmalıdır (7 simvol)"
             : ""
           : "",
@@ -129,10 +126,14 @@ const DeliveryDetails = ({
   };
 
   const handleSelectBranch = (branch: any) => {
-    setSelectedBranch(branch);
+    const selected = {
+      ...branch,
+      full_name: `${userData?.name || ""} ${userData?.surname || ""}`,
+    };
+    setSelectedBranch(selected);
     setDeliveryOption("branch");
     setModalOpen(false);
-    localStorage.setItem("selectedBranch", JSON.stringify(branch));
+    localStorage.setItem("selectedBranch", JSON.stringify(selected));
   };
 
   return (

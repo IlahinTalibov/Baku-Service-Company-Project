@@ -60,13 +60,17 @@ export default function BasketTotalPrice({
     const deliveryDetails = JSON.parse(
       localStorage.getItem("deliveryDetails") || "{}"
     );
+    const selectedBracnh = JSON.parse(
+      localStorage.getItem("selectedBranch") || "{}"
+    );
+
     const products = basketItems.map((item) => ({
       product_id: item.id,
       quantity: item.quantity,
       price: item.price,
     }));
     const orderData = {
-      full_name: deliveryDetails.name || "",
+      full_name: deliveryDetails.name || selectedBracnh.full_name,
       fin_code: deliveryDetails.finCode || "",
       number_prefix: deliveryDetails.countryCode || "+994",
       number: deliveryDetails.phone || "",
@@ -75,7 +79,7 @@ export default function BasketTotalPrice({
       products: products,
       isAggreementTrue: isAggreementTrue,
     };
-    console.log(deliveryDetails.address);
+
     if (isAggreementTrue || deliveryOption) {
       navigate("/completeOrder", { state: orderData });
     }
@@ -133,7 +137,8 @@ export default function BasketTotalPrice({
             </div>
             <p onClick={toggleAggreement} className={style.check_box_text}>
               {translations.accept_delivery_rules_part1}{" "}
-              <Link to={"/warrantyTerms"}>{translations.terms_}</Link> {translations.and}{" "}
+              <Link to={"/warrantyTerms"}>{translations.terms_}</Link>{" "}
+              {translations.and}{" "}
               <Link to={"/warrantyTerms"}>{translations.instructions_}</Link>{" "}
               {translations.accept_delivery_rules_part2}
             </p>
