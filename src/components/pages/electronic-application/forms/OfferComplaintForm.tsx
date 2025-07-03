@@ -152,9 +152,9 @@ export default function OfferComplaintForm({
       }
     }
   };
- const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   return (
     <form onSubmit={handleSubmit} className={style.form_content}>
@@ -191,7 +191,8 @@ export default function OfferComplaintForm({
             error={errors.number || errors.number_prefix}
           />
         </div>
-
+      </div>
+      <div className={style.display_flex}>
         <div style={{ flex: 1 }}>
           <InputComponent
             label="E-poçt"
@@ -203,19 +204,19 @@ export default function OfferComplaintForm({
             error={errors.email}
           />
         </div>
+        <div style={{ flex: 1 }}>
+          <InputComponent
+            label="Təklif və ya şikayətin məzmunu"
+            type="text"
+            name="note"
+            placeholder=""
+            value={formValues.note}
+            onChange={handleInputChange}
+            error={errors.text}
+          />
+        </div>
       </div>
-
-      <div className={style.display_flex} style={{ alignItems: "flex-end" }}>
-        <InputComponent
-          label="Təklif və ya şikayətin məzmunu"
-          type="text"
-          name="note"
-          placeholder=""
-          value={formValues.note}
-          onChange={handleInputChange}
-          error={errors.text}
-        />
-
+      <div className={style.btn}>
         <button
           type="submit"
           className={style.submit_button}

@@ -68,10 +68,14 @@ export default function InstallForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [brands, setBrands] = useState<BrandsData[]>([]);
-  const [servicesOrder, setServicesOrder] = useState<{ id: number; name?: string }[]>([]);
+  const [servicesOrder, setServicesOrder] = useState<
+    { id: number; name?: string }[]
+  >([]);
   const [resetKey, setResetKey] = useState(0); // For forcing select components to reset
-  
-  const translations = useSelector((state: RootState) => state.translations.data);
+
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   useEffect(() => {
     handleInputChange({
@@ -85,7 +89,7 @@ export default function InstallForm({
       handleInputChange({
         target: { name: "full_name", value: userData.name || "" },
       } as React.ChangeEvent<HTMLInputElement>);
-      
+
       handleInputChange({
         target: { name: "email", value: userData.email || "" },
       } as React.ChangeEvent<HTMLInputElement>);
@@ -113,8 +117,10 @@ export default function InstallForm({
       });
 
       const apiResponse = response.data as ApiResponse;
-      setSuccessMessage(apiResponse.message || "Müraciətiniz uğurla göndərildi!");
-      
+      setSuccessMessage(
+        apiResponse.message || "Müraciətiniz uğurla göndərildi!"
+      );
+
       SuccessModalMessage({
         message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
         title: translations.success ?? "",
@@ -147,8 +153,7 @@ export default function InstallForm({
         }
       });
 
-      setResetKey(prev => prev + 1);
-
+      setResetKey((prev) => prev + 1);
     } catch (error: any) {
       if (error.response?.data?.errors) {
         const backendErrors = error.response.data.errors;
@@ -160,7 +165,8 @@ export default function InstallForm({
       } else {
         setSuccessMessage(null);
         InfoModalComponent({
-          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message:
+            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
           title: translations.info,
           okText: translations.okay,
           loginText: translations.login,
@@ -178,7 +184,7 @@ export default function InstallForm({
         setServicesOrder(res.data.data);
       } catch (error) {}
     };
-    
+
     fetchData();
     SelectedServices.ServicesOrderBrands().then((res) => {
       setBrands(res.data.data);
@@ -238,74 +244,86 @@ export default function InstallForm({
       </div>
 
       <div className={style.display_flex}>
-        <SelectComponent
-          key={`subcategory-${resetKey}`}
-          label="Cihazın növü"
-          name="subcategory_id"
-          options={uniqueServicesOrder.map((service) => ({
-            value: service.id,
-            label: service.name || "Ad yoxdur",
-          }))}
-          value={formValues.subcategory_id}
-          onChange={(value) => handleSelectChange({ name: "subcategory_id", value })}
-          placeholder="Seçin"
-          error={errors.subcategory_id}
-        />
-
-        <InputComponent
-          label="Cihazın modeli"
-          type="text"
-          name="model"
-          placeholder=""
-          value={formValues.model}
-          onChange={handleInputChange}
-          error={errors.model}
-        />
-
-        <InputComponent
-          label="Ünvan"
-          type="text"
-          name="address"
-          placeholder=""
-          value={formValues.address}
-          onChange={handleInputChange}
-          error={errors.address}
-        />
+        <div style={{ flex: 1 }}>
+          <SelectComponent
+            key={`subcategory-${resetKey}`}
+            label="Cihazın növü"
+            name="subcategory_id"
+            options={uniqueServicesOrder.map((service) => ({
+              value: service.id,
+              label: service.name || "Ad yoxdur",
+            }))}
+            value={formValues.subcategory_id}
+            onChange={(value) =>
+              handleSelectChange({ name: "subcategory_id", value })
+            }
+            placeholder="Seçin"
+            error={errors.subcategory_id}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          <InputComponent
+            label="Cihazın modeli"
+            type="text"
+            name="model"
+            placeholder=""
+            value={formValues.model}
+            onChange={handleInputChange}
+            error={errors.model}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          <InputComponent
+            label="Ünvan"
+            type="text"
+            name="address"
+            placeholder=""
+            value={formValues.address}
+            onChange={handleInputChange}
+            error={errors.address}
+          />
+        </div>
       </div>
 
-      <div className={style.display_flex} style={{ alignItems: "flex-end" }}>
-        <SelectComponent
-          key={`brand-${resetKey}`}
-          label="Cihazin markasi"
-          name="brand_id"
-          options={brands.map((brand) => ({
-            value: brand.id,
-            label: brand.name || "Ad yoxdur",
-          }))}
-          value={formValues.brand_id}
-          onChange={(value) => handleSelectChange({ name: "brand_id", value })}
-          placeholder="Seçin"
-          error={errors.brand_id}
-        />
-
-        <InputComponent
-          label="Qeyd"
-          type="text"
-          name="text"
-          placeholder=""
-          value={formValues.text}
-          onChange={handleInputChange}
-          error={errors.text}
-        />
+      <div className={style.display_flex}>
+        <div style={{ flex: 1 }}>
+          <SelectComponent
+            key={`brand-${resetKey}`}
+            label="Cihazin markasi"
+            name="brand_id"
+            options={brands.map((brand) => ({
+              value: brand.id,
+              label: brand.name || "Ad yoxdur",
+            }))}
+            value={formValues.brand_id}
+            onChange={(value) =>
+              handleSelectChange({ name: "brand_id", value })
+            }
+            placeholder="Seçin"
+            error={errors.brand_id}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          <InputComponent
+            label="Qeyd"
+            type="text"
+            name="text"
+            placeholder=""
+            value={formValues.text}
+            onChange={handleInputChange}
+            error={errors.text}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          <button
+            type="submit"
+            className={style.submit_button}
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Göndərilir..." : "Göndər"}
+          </button>
+        </div>
       </div>
-
-      <button
-        type="submit"
-        className={style.submit_button}
-        disabled={isSubmitting}
-      >
-        {isSubmitting ? "Göndərilir..." : "Göndər"}
-      </button>
     </form>
   );
 }

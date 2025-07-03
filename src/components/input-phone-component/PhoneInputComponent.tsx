@@ -85,8 +85,8 @@ const PhoneInputComponent: React.FC<PhoneInputProps> = ({
           {error}
         </p>
       ) : (
-        <p style={{ visibility: "hidden" }}>em</p>
-      )}{" "}
+        <p className={styles.hidden}>empty</p>
+      )}
     </div>
   );
 };

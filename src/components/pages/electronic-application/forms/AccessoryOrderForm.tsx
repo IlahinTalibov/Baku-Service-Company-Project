@@ -164,8 +164,8 @@ export default function AccessoryOrderForm({
   };
 
   const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
+    (state: RootState) => state.translations.data
+  );
 
   const [servicesOrder, setServicesOrder] = useState<
     { id: number; name?: string }[]
@@ -175,7 +175,7 @@ export default function AccessoryOrderForm({
     try {
       const res = await SelectedServices.ServicesOrder();
       setServicesOrder(res.data.data);
-    } catch (error) { }
+    } catch (error) {}
   };
   useEffect(() => {
     fetchData();
@@ -186,7 +186,7 @@ export default function AccessoryOrderForm({
       <div className={style.display_flex}>
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="Ad,soyad"
+            label={translations.fullname}
             type="text"
             name="full_name"
             placeholder=""
@@ -198,7 +198,7 @@ export default function AccessoryOrderForm({
 
         <div style={{ flex: 1 }}>
           <PhoneInputComponent
-            label="Nömrə"
+            label={translations.phone_number}
             id="phone"
             name="number"
             placeholder=""
@@ -219,7 +219,7 @@ export default function AccessoryOrderForm({
 
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="E-poçt"
+            label={translations.email}
             type="email"
             name="email"
             placeholder=""
@@ -231,85 +231,96 @@ export default function AccessoryOrderForm({
       </div>
 
       <div className={style.display_flex}>
-        <SelectComponent
-          label="Cihazın növü"
-          name="category_id"
-          options={servicesOrder.map((service) => ({
-            value: service.id,
-            label: service.name || "Ad yoxdur",
-          }))}
-          value={formValues.category_id}
-          onChange={(value) =>
-            handleSelectChange({ name: "category_id", value })
-          }
-          placeholder="Seçin"
-          error={errors.category_id}
-        />
-
-        <InputComponent
-          label="Cihazın modeli"
-          type="text"
-          name="model_number"
-          placeholder=""
-          value={formValues.model_number}
-          onChange={handleInputChange}
-          error={errors.model_number}
-        />
-
-        <div className={style.custom_file_upload}>
-          <span>Tələb olunan aksesuarın şəkli</span>
-          <label>
-            <input
-              id="file-upload"
-              type="file"
-              accept="image/*"
-              onChange={handleImageChange}
-            />
-            Şəkil yükləyin
-          </label>
-          {errors.image && (
-            <p className={style.error_message}>{errors.image}</p>
-          )}
-          {formValues.image && (
-            <div style={{ marginTop: "10px" }}>
-              <img
-                src={formValues.image}
-                alt="Preview"
-                style={{ maxWidth: "100px", maxHeight: "100px" }}
+        <div style={{ flex: 1 }}>
+          {" "}
+          <SelectComponent
+            label="Cihazın növü"
+            name="category_id"
+            options={servicesOrder.map((service) => ({
+              value: service.id,
+              label: service.name || "Ad yoxdur",
+            }))}
+            value={formValues.category_id}
+            onChange={(value) =>
+              handleSelectChange({ name: "category_id", value })
+            }
+            placeholder="Seçin"
+            error={errors.category_id}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          {" "}
+          <InputComponent
+            label="Cihazın modeli"
+            type="text"
+            name="model_number"
+            placeholder=""
+            value={formValues.model_number}
+            onChange={handleInputChange}
+            error={errors.model_number}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          <div className={style.custom_file_upload}>
+            <span>Tələb olunan aksesuarın şəkli</span>
+            <label>
+              <input
+                id="file-upload"
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
               />
-            </div>
-          )}
+              Şəkil yükləyin
+            </label>
+            {errors.image && (
+              <p className={style.error_message}>{errors.image}</p>
+            )}
+            {formValues.image && (
+              <div style={{ marginTop: "10px" }}>
+                <img
+                  src={formValues.image}
+                  alt="Preview"
+                  style={{ maxWidth: "100px", maxHeight: "100px" }}
+                />
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className={style.display_flex} style={{ alignItems: "flex-end" }}>
-        <InputComponent
-          label="Ünvan"
-          type="text"
-          name="address"
-          placeholder=""
-          value={formValues.address || ""}
-          onChange={handleInputChange}
-          error={errors.address}
-        />
-
-        <InputComponent
-          label="Qeyd"
-          type="text"
-          name="note"
-          placeholder=""
-          value={formValues.note}
-          onChange={handleInputChange}
-          error={errors.note}
-        />
-
-        <button
-          type="submit"
-          className={style.submit_button}
-          disabled={isLoading}
-        >
-          {isLoading ? "Yüklənir..." : "Göndər"}
-        </button>
+      <div className={style.display_flex}>
+        <div style={{ flex: 1 }}>
+          <InputComponent
+            label="Ünvan"
+            type="text"
+            name="address"
+            placeholder=""
+            value={formValues.address || ""}
+            onChange={handleInputChange}
+            error={errors.address}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          <InputComponent
+            label="Qeyd"
+            type="text"
+            name="note"
+            placeholder=""
+            value={formValues.note}
+            onChange={handleInputChange}
+            error={errors.note}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          {" "}
+          <button
+            type="submit"
+            className={style.submit_button}
+            disabled={isLoading}
+          >
+            {isLoading ? "Yüklənir..." : "Göndər"}
+          </button>
+        </div>
       </div>
 
       {errors.general && (

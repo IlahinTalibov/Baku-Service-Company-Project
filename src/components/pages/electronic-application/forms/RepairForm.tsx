@@ -44,7 +44,6 @@ interface RepairFormProps {
     address: string;
     text: string;
     brand_id?: number | undefined;
-
   };
   userData: any;
 }
@@ -79,8 +78,7 @@ export default function RepairForm({
   handleSelectChange,
   formValues,
   userData,
-}:
-  RepairFormProps) {
+}: RepairFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -127,7 +125,6 @@ export default function RepairForm({
     } as unknown as React.ChangeEvent<HTMLInputElement>);
   }, []);
 
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -141,7 +138,9 @@ export default function RepairForm({
       });
 
       const apiResponse = response.data as ApiResponse;
-      setSuccessMessage(apiResponse.message || "Müraciətiniz uğurla göndərildi!");
+      setSuccessMessage(
+        apiResponse.message || "Müraciətiniz uğurla göndərildi!"
+      );
       SuccessModalMessage({
         message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
         title: translations?.success ?? "",
@@ -176,7 +175,7 @@ export default function RepairForm({
           } as React.ChangeEvent<HTMLInputElement>);
         }
       });
-      setResetKey(prev => prev + 1);
+      setResetKey((prev) => prev + 1);
     } catch (error: any) {
       if (error.response?.data?.errors) {
         const backendErrors = error.response.data.errors;
@@ -188,7 +187,8 @@ export default function RepairForm({
       } else {
         setSuccessMessage(null);
         InfoModalComponent({
-          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message:
+            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
           title: translations?.info,
           okText: translations?.okay,
           loginText: translations?.login,
@@ -199,7 +199,6 @@ export default function RepairForm({
     }
   };
 
-
   const [servicesOrder, setServicesOrder] = useState<
     { id: number; name?: string }[]
   >([]);
@@ -208,7 +207,7 @@ export default function RepairForm({
     try {
       const res = await SelectedServices.ServicesOrder();
       setServicesOrder(res.data.data);
-    } catch (error) { }
+    } catch (error) {}
   };
   useEffect(() => {
     fetchData();
@@ -275,78 +274,86 @@ export default function RepairForm({
       </div>
 
       <div className={style.display_flex}>
-        <SelectComponent
-          key={`subcategory-${resetKey}`}
-          label={translations.device_type}
-          name="subcategory_id"
-          options={uniqueServicesOrder.map((service) => ({
-            value: service.id,
-            label: service.name || "Ad yoxdur",
-          }))}
-          value={formValues.subcategory_id}
-          onChange={(value) =>
-            handleSelectChange({ name: "subcategory_id", value })
-          }
-          placeholder="Seçin"
-          error={errors.subcategory_id}
-        />
-
-        <InputComponent
-          label={translations.device_model}
-          type="text"
-          name="model"
-          placeholder=""
-          value={formValues.model}
-          onChange={handleInputChange}
-          error={errors.model}
-        />
-
-        <InputComponent
-          label={translations.product_defect}
-          type="text"
-          name="problem"
-          placeholder=""
-          value={formValues.problem}
-          onChange={handleInputChange}
-          error={errors.problem}
-        />
+        <div style={{ flex: 1 }}>
+          <SelectComponent
+            key={`subcategory-${resetKey}`}
+            label={translations.device_type}
+            name="subcategory_id"
+            options={uniqueServicesOrder.map((service) => ({
+              value: service.id,
+              label: service.name || "Ad yoxdur",
+            }))}
+            value={formValues.subcategory_id}
+            onChange={(value) =>
+              handleSelectChange({ name: "subcategory_id", value })
+            }
+            placeholder="Seçin"
+            error={errors.subcategory_id}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          <InputComponent
+            label={translations.device_model}
+            type="text"
+            name="model"
+            placeholder=""
+            value={formValues.model}
+            onChange={handleInputChange}
+            error={errors.model}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          <InputComponent
+            label={translations.product_defect}
+            type="text"
+            name="problem"
+            placeholder=""
+            value={formValues.problem}
+            onChange={handleInputChange}
+            error={errors.problem}
+          />
+        </div>
       </div>
-
-
-      <div className={style.display_flex} style={{ alignItems: "flex-end" }}>
-        <SelectComponent
-          key={`brand-${resetKey}`}
-          label={translations.device_brand}
-          name="brand_id"
-          options={brands.map((brand) => ({
-            value: brand.id,
-            label: brand.name || "Ad yoxdur",
-          }))}
-          value={formValues.brand_id}
-          onChange={(value) => handleSelectChange({ name: "brand_id", value })}
-          placeholder="Seçin"
-          error={errors.brand_id}
-        />
-
-        <InputComponent
-          label={translations.note}
-          type="text"
-          name="text"
-          placeholder=""
-          value={formValues.text}
-          onChange={handleInputChange}
-          error={errors.text}
-        />
-
-        <InputComponent
-          label={translations.address}
-          type="text"
-          name="address"
-          placeholder=""
-          value={formValues.address}
-          onChange={handleInputChange}
-          error={errors.address}
-        />
+      <div className={style.display_flex}>
+        <div style={{ flex: 1 }}>
+          <SelectComponent
+            key={`brand-${resetKey}`}
+            label={translations.device_brand}
+            name="brand_id"
+            options={brands.map((brand) => ({
+              value: brand.id,
+              label: brand.name || "Ad yoxdur",
+            }))}
+            value={formValues.brand_id}
+            onChange={(value) =>
+              handleSelectChange({ name: "brand_id", value })
+            }
+            placeholder="Seçin"
+            error={errors.brand_id}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          <InputComponent
+            label={translations.address}
+            type="text"
+            name="address"
+            placeholder=""
+            value={formValues.address}
+            onChange={handleInputChange}
+            error={errors.address}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          <InputComponent
+            label={translations.note}
+            type="text"
+            name="text"
+            placeholder=""
+            value={formValues.text}
+            onChange={handleInputChange}
+            error={errors.text}
+          />
+        </div>
 
         {/* <InputComponent
           label="Ünvan"
@@ -358,14 +365,15 @@ export default function RepairForm({
           error={errors.address}
         /> */}
       </div>
-
-      <button
-        type="submit"
-        className={style.submit_button}
-        disabled={isSubmitting}
-      >
-        {isSubmitting ? "Göndərilir..." : "Göndər"}
-      </button>
+      <div className={style.btn}>
+        <button
+          type="submit"
+          className={style.submit_button}
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? "Göndərilir..." : "Göndər"}
+        </button>
+      </div>
     </form>
   );
 }

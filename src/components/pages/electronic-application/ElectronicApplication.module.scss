@@ -108,10 +108,8 @@
         cursor: pointer;
       }
     }
-
     .submit_button {
       padding: 10px 15px;
-      margin-bottom: 15px;
       background-color: #3983f4;
       color: #fff;
       border: none;
@@ -128,9 +126,17 @@
 
   .display_flex {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 24px;
-    // border: 3px solid red;
+    flex-wrap: wrap;
+  }
+  .btn {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    .submit_button {
+      width: 50%;
+    }
   }
 }
 
@@ -147,7 +153,7 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 993px) {
   .form_container {
     h2 {
       font-size: 16px;
@@ -169,7 +175,6 @@
         font-weight: 500;
         line-height: 24px;
         letter-spacing: 0.1px;
-        border-radius: 8px;
       }
     }
 
@@ -183,6 +188,12 @@
           p {
             text-align: left;
           }
+        }
+      }
+      .btn {
+        width: 100%;
+        .submit_button {
+          width: 100%;
         }
       }
     }
