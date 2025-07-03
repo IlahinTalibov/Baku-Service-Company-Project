@@ -195,7 +195,7 @@ const renderCard = (item: any) => (
     price={item.price}
     discount_price={item.discount_price}
     discount={item.discount}
-    buttonText={"Səbətə əlavə et"}
+    buttonText={translations?.add_to_cart}
     customStyle={{ display: "block", width: "100%" }}
     discountPosition={columns == 3 ? "top" : "bottom"}
   />

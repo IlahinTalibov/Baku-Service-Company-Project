@@ -63,9 +63,9 @@ export default function BasketDrawer({
       setLoading(false);
     }
   };
- const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const handleAddToWishlist = async (id: number, event: React.MouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
@@ -81,7 +81,7 @@ export default function BasketDrawer({
     } catch (error) {
       if (error instanceof AxiosError) {
         InfoModalComponent({
-          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message: translations?.login_before_adding,
           title: translations?.info,
           okText: translations?.okay,
           loginText: translations?.login,
@@ -124,12 +124,12 @@ export default function BasketDrawer({
         {basketItems?.length === 0 ? (
           <div className={styles.empty_cart}>
             <div>
-              <p className={styles.empty_title}>Səbətinizdə məhsul yoxdur</p>
+              <p className={styles.empty_title}>{translations?.empty_message}</p>
               <button
                 className={styles.continue_shopping}
                 onClick={() => setIsOpen(false)}
               >
-                Alış verişə davam edin
+                {translations?.continue_shopping}
               </button>
             </div>
           </div>
@@ -139,7 +139,7 @@ export default function BasketDrawer({
             <div className={styles.cart_items}>
               <button className={styles.clearItems} onClick={() => ClearItem()}>
                 <img src={trushIcon} alt="Remove from Cart" />
-                <p className={styles.clearText}>Hamısını sil</p>
+                <p className={styles.clearText}>{translations?.clear_all}</p>
               </button>
               {loading ? (
                 <div
@@ -216,13 +216,13 @@ export default function BasketDrawer({
             <div className={styles.cart_summary}>
               {total.total_discount_price !== 0 && (
                 <div className={styles.total}>
-                  <span>Cəmi:</span>
+                  <span>{translations?.total}:</span>
                   <p>{total.total_price} AZN</p>
                 </div>
               )}
               {total.total_discount_price !== 0 && (
                 <div className={styles.discount}>
-                  <span>Endirim: </span>
+                  <span>{translations?.discount}: </span>
                   <p>-{total.discounted_price} AZN</p>
                 </div>
               )}
@@ -243,7 +243,7 @@ export default function BasketDrawer({
               onClick={handleNavigateToBasket}
               className={styles.view_cart_button}
             >
-              Səbəti görüntülə
+              {translations?.view_cart}
             </button>
           </>
         )}
