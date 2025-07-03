@@ -5,45 +5,41 @@ import VacanciesServices from "../../../../pages/vacancies-sevice/vacanciesServi
 import LoadingComponent from "../../../LodingComponent/LoadingComponent";
 
 export default function VacancyDetailContent() {
-  const { id } = useParams();  // Parametri alırıq
+  const { id } = useParams(); 
   const [description, setDescription] = useState("");
   const [title, setTitle] = useState("");
   const [img, setImg] = useState("");
-  const [loading, setLoading] = useState(true);  // Loading vəziyyəti əlavə et
+  const [loading, setLoading] = useState(true);  
 
   useEffect(() => {
     const fetchVacancyDetail = async () => {
       if (!id) {
-        console.error("Vacancy ID not found");
         setDescription("Vakansiya tapılmadı");
-        setLoading(false);  // Loading bitir
+        setLoading(false);  
         return;
       }
       try {
-        const response = await VacanciesServices.VacancyDetail(id); // Burada id parametri birbaşa göndəririk
+        const response = await VacanciesServices.VacancyDetail(id);
 
         if (response.status && response.data) {
           setDescription(response.data.description);
           setTitle(response.data.title);
           setImg(response.data.image);
-          console.log('Vacancy Detail Title:', response.data.title); // Title düzgün gəlir
-          console.log('Vacancy Detail Image URL:', response.data.image);
         } else {
           setDescription("Təsvir mövcud deyil");
         }
-        setLoading(false);  // Məlumatlar gəldi, loading bitdi
+        setLoading(false);  
       } catch (error) {
         setDescription("Xəta baş verdi");
-        setLoading(false);  // Loading bitdi
-        console.error("Vakansiya detalları çəkilmədi:", error);
+        setLoading(false);  
       }
     };
 
     fetchVacancyDetail();
-  }, [id]);  // `id` dəyişəndə yenidən işləsin
+  }, [id]);
 
   if (loading) {
-    return <LoadingComponent bgColor={"#fff"} />; // Məlumatlar gələnə qədər Spinner göstər
+    return <LoadingComponent bgColor={"#fff"} />;
   }
 
   return (
