@@ -5,27 +5,56 @@ import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
 import BcgImg from "../../../assets/images/contact-section/WhatsApp Image 2025-07-01 at 12.11.31_2ae43c94.jpg"
+import { useEffect, useState } from "react";
+import PagesServices from "../../../pages/Pages/PagesServices";
 const ContactSection = () => {
   const navigate = useNavigate();
-   const translations  = useSelector(
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
+
+
+  const [contact, setContact] = useState<{
+    name?: string;
+    text?: string;
+    vip_offer?: string;
+    image?: string;
+  } | null>(null);
+
+  useEffect(() => {
+    const fetchContact = async () => {
+      try {
+        const response = await PagesServices.Pages("59");
+        const data = response.data;
+        if (Array.isArray(data) && data.length > 0) {
+          setContact(data[0]);
+        }
+      } catch (error) {
+      }
+    };
+
+    fetchContact();
+  }, []);
   return (
     <section id={styles.contact_section}>
       <div className={styles.background_image}>
-        <img src={BcgImg} alt="" />
+        {/* <img src={BcgImg} alt="" /> */}
+        {contact?.image && <img src={contact.image} alt="background" />}
         <div className={styles.gradient}></div>
         <div className="container">
           <div className={styles.contact_section}>
             <div className={styles.contact_section_content}>
               <h1 className={styles.contact_title}>
-                {translations.contact_us}
+                {/* {translations.contact_us} */}
+                {contact?.name}
               </h1>
+
               <div className={styles.contact_info}>
-                <p className={styles.contact_text}>
-                  {translations.contact_us_text}
-                </p>
-                <p className={styles.contact_text}>{translations.vip_offer}</p>
+
+                <div
+                  className={styles.contact_text}
+                  dangerouslySetInnerHTML={{ __html: contact?.text || "" }}
+                ></div>
               </div>
               <div className={styles.contact_button}>
                 <Button

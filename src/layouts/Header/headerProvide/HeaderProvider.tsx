@@ -54,7 +54,7 @@ export class HeaderProvide {
     try {
       const response = await $axios.get($api("get_languages"), {
         headers: {
-          Authorization: `Bearer ${localStorage.getItem("BscToken")}`,  // Tokeni başlıqda əlavə edirik
+          Authorization: `Bearer ${localStorage.getItem("BscToken")}`,  
         },
       });
       return response;
