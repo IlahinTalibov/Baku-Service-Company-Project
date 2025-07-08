@@ -43,7 +43,7 @@ const lang = [
 const Header: React.FC = () => {
   const location = useLocation();
   const dispatch = useDispatch();
-  const [lan, setLang] = useState<LanguageDataType[] | null>(null)
+  const [lang, setLang] = useState<LanguageDataType[] | null>(null)
   const [activeCategory, setActiveCategory] = useState<ApiCategory[] | null>(
     null
   );
@@ -53,8 +53,8 @@ const Header: React.FC = () => {
   const [isLangOpen, setLangOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState({
     id: 1,
-    lang: "Az",
-    img: FlagAz,
+    code: "Az",
+    image: FlagAz,
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [otherLinks, setOtherLinks] = useState(false);
@@ -80,14 +80,14 @@ const Header: React.FC = () => {
   );
   const user = useSelector((state: RootState) => state.user.userData);
   const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
-  const handleLanguageSelect = (lang: {
+    (state: RootState) => state.translations.data
+  );
+  const handleLanguageSelect = (code: {
     id: number;
-    lang: string;
-    img: string;
+    code: string;
+    image: string;
   }) => {
-    setSelectedLanguage(lang);
+    setSelectedLanguage(code);
     setIsDropdownOpen(false);
   };
   const dispatch_ = useAppDispatch();
@@ -117,7 +117,7 @@ const Header: React.FC = () => {
       try {
         const data = await HeaderProductCategories.getLanguegs();
         setLang(data.data.data);
-        console.log(data)
+        console.log(data.data.data)
       } catch (error) {
         console.error("Məlumat alınmadı:", error);
       }
@@ -138,6 +138,17 @@ const Header: React.FC = () => {
 
     fetchData();
   }, []);
+
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     try {
+  //       const data = await HeaderProductCategories.AllHeaderServices();
+  //       // setServices(data.data.data);
+  //     } catch (error) { }
+  //   };
+
+  //   fetchData();
+  // }, []);
 
   interface ApiCategory {
     id: number;
@@ -305,24 +316,24 @@ const Header: React.FC = () => {
               <img src={call_icon} alt="call" />
               <p className={styles.end_text}>*991</p>
             </div>
-            {/* <div className={styles.header_top_content}>
+            <div className={styles.header_top_content}>
               <div className={styles.header_end}>
                 <div
                   className={styles.language_button}
                   onClick={toggleDropdown}
                 >
                   <img
-                    src={selectedLanguage.img}
+                    src={selectedLanguage.image}
                     alt="language"
                     className={styles.language_icon}
                   />
                   <span className={styles.selected_text}>
-                    {selectedLanguage.lang}
+                    {selectedLanguage.code}
                   </span>
                 </div>
                 {isLangOpen && (
                   <ul className={styles.language_list}>
-                    {lang.map((item) => (
+                    {lang?.map((item: any) => (
                       <li
                         key={item.id}
                         onClick={() => {
@@ -332,17 +343,17 @@ const Header: React.FC = () => {
                         className={styles.language_item}
                       >
                         <img
-                          src={item.img}
-                          alt={item.lang}
+                          src={item.image}
+                          alt={item.code}
                           className={styles.language_flag}
                         />
-                        {item.lang}
+                        {item.code}
                       </li>
                     ))}
                   </ul>
                 )}
               </div>
-            </div> */}
+            </div>
           </div>
         </div>
       </div>

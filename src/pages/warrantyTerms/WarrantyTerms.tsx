@@ -6,11 +6,7 @@ import WarrantyServices from "./WarrantyTermsServices/WarrantyTermsServices";
 export default function WarrantyTerms() {
   const [warrantry, setWarranry] = useState([])
 
-  // useEffect(() => {
-  //   WarrantyServices.Warrantry().then((data) => {
-  //     console.log(data)
-  //   })
-  // }, [])
+ 
   return (
     <div>
       <WarrantyTermsComponent />

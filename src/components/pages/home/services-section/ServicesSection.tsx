@@ -5,6 +5,7 @@ import "swiper/css";
 import HomeServices from "../../../../pages/home/homeService/HomeService";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../../redux/store";
+import { Autoplay } from "swiper/modules";
 
 interface ServiceSlide {
   id: number;
@@ -21,9 +22,10 @@ interface Partner {
 const ServicesSection = () => {
   const [activeIndexes, setActiveIndexes] = useState<number[]>([]);
   const [allPartners, setAllPartners] = useState<Partner[]>([]);
-   const translations  = useSelector(
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
+
   const handleSlideChange = (swiper: any) => {
     const centerIndex = swiper.activeIndex;
     const newActiveIndexes = [
@@ -39,7 +41,15 @@ const ServicesSection = () => {
     const fetchData = async () => {
       try {
         const res = await HomeServices.getPartnors();
-        setAllPartners(res.services);
+        const partners = res.services;
+
+        const minSlidesForLoop = 7;
+        const extendedPartners =
+          partners.length < minSlidesForLoop
+            ? [...partners, ...partners].slice(0, minSlidesForLoop)
+            : partners;
+
+        setAllPartners(extendedPartners);
         setActiveIndexes([1, 2, 3, 4]);
       } catch (error) {
         console.log(error, " data error");
@@ -63,7 +73,11 @@ const ServicesSection = () => {
               slidesPerView={6}
               className={styles.mySwiper}
               onSlideChange={handleSlideChange}
-              onSwiper={handleSlideChange}
+              onSwiper={(swiper: any) => handleSlideChange(swiper)}
+              loop={true}
+
+              autoplay={{ delay: 1500, disableOnInteraction: false }}
+              modules={[Autoplay]}
               breakpoints={{
                 0: { slidesPerView: 2 },
                 576: { slidesPerView: 3 },
@@ -76,10 +90,10 @@ const ServicesSection = () => {
                 const isActive = activeIndexes.includes(idx);
                 return (
                   <SwiperSlide
-                    key={`service-${slide.id}`}
+                    key={`service-${idx}-${slide.id}`}
                     className={isActive ? styles.active_slide : styles.slide}
                   >
-                    <img src={slide.logo} alt="service" />
+                    <img src={slide.logo} alt={slide.name} />
                   </SwiperSlide>
                 );
               })}

@@ -59,8 +59,8 @@ $api = (service: string, params?: { [key: string]: any }): string => {
     get_ServicesBrands: "/order-brands",
     social_accounts: "/social-accounts",
     post_assembling: "/apply-assembling-service",
-    get_languages: "/languages/",
-    pages: "/pages",
+    get_languages: "/language",
+    pages: "/page/{id}",
   };
   if (typeof services[service] === "string") {
     services[service] = { path: String(services[service]) };
