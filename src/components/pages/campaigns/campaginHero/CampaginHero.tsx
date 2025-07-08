@@ -75,7 +75,7 @@ const CampaginHero = () => {
             data={cardData}
             title={translations.campaigns}
             renderItem={renderItem}
-            slidesPerView={3.2}
+            slidesPerView={2}
           />
         ) : (
           <div className={styles.campanigsHeroLoading}>Yüklənir...</div>
