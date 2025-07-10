@@ -23,8 +23,8 @@ const HeroSection: React.FC = () => {
       setLoading(true);
       try {
         const res = await HomeServices.CampaignData();
-        dispatch(fetchBasketData());
-        dispatch(fetchFavorites());
+        // dispatch(fetchBasketData());
+        // dispatch(fetchFavorites());
         if (res.status && Array.isArray(res.data)) {
           setCardData(res.data);
         }

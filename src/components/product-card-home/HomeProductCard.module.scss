@@ -1,18 +1,21 @@
 .homeProductCard {
-  width: 23.8%;
+  width: 24%;
   background: #f5f5f5;
   border-radius: 28px;
   padding: 20px 16px;
   cursor: pointer;
   position: relative;
+
   .homeProductCardImgContainer {
     width: 100%;
     border-radius: 32px;
-    overflow: hidden; 
+    overflow: hidden;
     position: relative;
+
     &:hover .homeProductCardImg {
-      transform: scale(1.05); 
+      transform: scale(1.05);
     }
+
     .homeProductCardImg {
       position: relative;
       width: 100%;
@@ -32,6 +35,7 @@
         letter-spacing: 0.15px;
       }
     }
+
     .homeProductCardImgIcon {
       width: 48px;
       height: 48px;
@@ -43,6 +47,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+
       .loadingHeartIcon {
         background: #de3d31;
         width: 100%;
@@ -54,8 +59,10 @@
       }
     }
   }
+
   .cardContent {
     position: relative;
+
     .newAndOldText {
       position: absolute;
       top: -30px;
@@ -66,6 +73,7 @@
       letter-spacing: 0.5px;
       margin-top: 10px;
     }
+
     .productTitle {
       min-height: 40px;
       font-size: 16px;
@@ -75,17 +83,20 @@
       letter-spacing: 0.15px;
       margin-bottom: 12px;
     }
+
     .priceContainer {
       display: flex;
       gap: 8px;
       align-items: center;
       margin-bottom: 24px;
+
       .price {
         font-size: 20px;
         font-weight: 500;
         line-height: 24px;
         color: #000;
       }
+
       .oldPrice {
         font-size: 16px;
         line-height: 24px;
@@ -94,6 +105,7 @@
         text-decoration: line-through;
       }
     }
+
     .homeProductCardBtn {
       background: transparent;
       padding: 12px 8px;
@@ -105,6 +117,7 @@
       align-items: center;
       gap: 8px;
       font-size: 15px;
+
       img {
         width: 20px;
       }
@@ -124,76 +137,92 @@
     line-height: 24px;
     letter-spacing: 0.15px;
   }
-  @media (max-width: 1160px) {
+
+  @media (max-width: 1250px) {
     width: 32%;
   }
+
   @media (max-width: 993px) {
     width: 31.8%;
+
     .homeProductCardImgContainer {
       .homeProductCardImgIcon {
         top: 10px;
         right: 10px;
       }
     }
+
     .productCardHeaderDiscount {
       top: 12px;
       left: 10px;
     }
   }
+
   @media (max-width: 768px) {
     width: 48%;
   }
+
   @media (max-width: 576px) {
     border-radius: 16px;
     padding: 8px;
     width: 48%;
+
     .homeProductCardImgContainer {
       .homeProductCardImg {
         border-radius: 12px;
         height: 150px;
       }
+
       .homeProductCardImgIcon {
         width: 28px;
         height: 28px;
         top: 8px;
         right: 8px;
+
         img {
           width: 20px;
         }
       }
     }
+
     .cardContent {
       .newAndOldText {
         font-size: 10px;
         line-height: 16px;
         font-weight: 400;
       }
+
       .priceContainer {
         flex-direction: column;
         align-items: start;
         gap: 4px;
         margin-bottom: 12px;
+
         .oldPrice {
           font-size: 12px;
           line-height: 16px;
           font-weight: 400;
         }
+
         .price {
           font-size: 16px;
           line-height: 20px;
           font-weight: 600;
         }
       }
+
       .homeProductCardBtn {
         border-radius: 8px;
         font-size: 14px;
         gap: 4px;
         padding: 0;
         height: 34px;
+
         img {
           display: none;
         }
       }
+
       .productTitle {
         font-size: 12px;
         line-height: 16px;
@@ -207,6 +236,7 @@
         margin-bottom: 6px;
       }
     }
+
     .productCardHeaderDiscount {
       top: 10px;
       left: 8px;
@@ -216,8 +246,10 @@
       font-weight: 400;
     }
   }
+
   @media (max-width: 410px) {
     width: 46%;
+
     .homeProductCardImgContainer {
       .homeProductCardImg {
         border-radius: 12px;
@@ -226,6 +258,7 @@
     }
   }
 }
+
 .ModalErrorLogout {
   display: flex;
   flex-direction: column;

@@ -1,20 +1,24 @@
 #selected_services_section {
   padding-top: 100px;
+
   .services_container {
     display: none;
   }
+
   .selected_services_section {
     .section_head {
       margin-bottom: 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+
       .title {
         font-size: 32px;
         line-height: 48px;
         font-weight: 600;
         color: #191b32;
       }
+
       .next_prev_buttons {
         display: flex;
         align-items: center;
@@ -22,6 +26,7 @@
         background: #f5f5f5;
         padding: 8px 16px;
         border-radius: 32px;
+
         .next_btn,
         .prev_btn {
           width: 48px;
@@ -32,6 +37,7 @@
           border-radius: 999px;
           background: #fff;
           cursor: pointer;
+
           img {
             width: 40px;
           }
@@ -44,6 +50,7 @@
         }
       }
     }
+
     .subtitle {
       font-weight: 500;
       font-size: 20px;
@@ -52,23 +59,29 @@
       margin-bottom: 24px;
       max-width: 65%;
     }
+
     .selected_services_slider {
       .slider {
         .mySwiper {
           width: 100%;
+
           .slide {
             transition: all 0.5s;
             border-radius: 24px;
+
             .slide_card {
               border-radius: 24px;
               padding: 20px;
               background-color: #e5ecfa;
+              min-height: 270px;
               cursor: pointer;
+
               .card_head {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 margin-bottom: 16px;
+
                 .card_title {
                   font-size: 24px;
                   line-height: 32px;
@@ -107,6 +120,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+
       .apply_btn {
         width: 174px;
         border: 1px solid #3983f4;
@@ -116,8 +130,10 @@
       }
     }
   }
+
   @media (max-width: 1024px) {
     padding-top: 60px;
+
     .selected_services_section {
       .subtitle {
         max-width: 72%;
@@ -125,58 +141,73 @@
       }
     }
   }
+
   @media (max-width: 993px) {
     padding-top: 60px;
+
     .selected_services_section {
       .section_head {
         margin-bottom: 24px;
+
         .title {
           font-size: 26px;
         }
+
         .next_prev_buttons {
           padding: 6px 10px;
+
           .next_btn,
           .prev_btn {
             width: 38px;
             height: 38px;
+
             img {
               width: 32px;
             }
           }
         }
       }
+
       .subtitle {
         max-width: 100%;
         margin-top: -10px;
         font-size: 18px;
       }
+
       .selected_services_slider {
         .slider {
           .apply_button {
             display: none;
           }
+
           .mySwiper {
             .slide {
               border-radius: 16px;
+
               .slide_card {
                 padding: 10px;
                 border-radius: 16px;
+
                 .card_head {
                   margin-bottom: 8px;
+
                   .card_title {
                     font-size: 20px;
                     line-height: 24px;
                   }
                 }
+
                 .card_text {
                   font-size: 14px;
                   line-height: 20px;
                 }
+
                 .slide_change {
                   margin-top: 0;
                 }
               }
             }
+
             img {
               width: 40px;
             }
@@ -188,21 +219,25 @@
 
   @media (max-width: 576px) {
     padding-top: 36px;
+
     .selected_services_section {
       .section_head {
         margin-bottom: 10px;
+
         .title {
           font-size: 20px;
           line-height: 24px;
           font-weight: 500;
         }
       }
+
       .subtitle {
         font-size: 14px;
         line-height: 20px;
         font-weight: 400;
       }
     }
+
     .next_prev_buttons {
       display: none !important;
     }
@@ -210,12 +245,14 @@
     .selected_services_slider {
       display: none;
     }
+
     .services_container {
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
       align-items: center;
       justify-content: center;
+
       .service_item {
         width: calc(50% - 10px);
         height: 180px;
@@ -226,10 +263,12 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+
         .card_head {
           display: flex;
           align-items: start;
           justify-content: space-between;
+
           .card_title {
             color: rgba(0, 0, 0, 0.87);
             font-weight: 500;
@@ -237,6 +276,7 @@
             line-height: 18px;
             letter-spacing: 0.15px;
           }
+
           .card_icon_container {
             background-color: #fff;
             width: 28px;

@@ -36,7 +36,7 @@
       .partners {
         display: flex;
         align-items: center;
-        column-gap: 60px;
+        column-gap: 30px;
 
         .spare_partners {
           display: flex;
@@ -47,6 +47,7 @@
             img {
               object-fit: cover;
               width: 160px;
+              max-height: 100px;
             }
           }
         }

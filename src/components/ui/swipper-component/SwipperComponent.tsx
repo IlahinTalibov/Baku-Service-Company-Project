@@ -9,6 +9,8 @@ interface SwipperComponentProps {
   renderItem: (item: any) => JSX.Element;
   slidesPerView?: number;
   id?: string;
+  MiddlePerView?: number;
+  SmallPerView?: number
 }
 
 export default function SwipperComponent({
@@ -16,6 +18,8 @@ export default function SwipperComponent({
   data,
   renderItem,
   slidesPerView,
+  MiddlePerView,
+  SmallPerView
 }: SwipperComponentProps) {
   const swiperRef = useRef<any>(null);
 
@@ -64,13 +68,13 @@ export default function SwipperComponent({
               slidesPerView: 1,
             },
             480: {
-              slidesPerView: 2,
+              slidesPerView: SmallPerView ?? 1,
             },
             768: {
-              slidesPerView: 2,
+              slidesPerView: SmallPerView ?? 2,
             },
             1024: {
-              slidesPerView: 3,
+              slidesPerView: MiddlePerView || 3,
             },
             1280: {
               slidesPerView: slidesPerView || 3,
