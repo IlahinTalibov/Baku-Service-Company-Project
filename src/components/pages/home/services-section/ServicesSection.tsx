@@ -1,5 +1,5 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import styles from "./ServicesSection.module.scss";
 import "swiper/css";
 import HomeServices from "../../../../pages/home/homeService/HomeService";
@@ -25,17 +25,23 @@ const ServicesSection = () => {
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
+  const swiperRef = useRef<any>(null);
 
   const handleSlideChange = (swiper: any) => {
-    const centerIndex = swiper.activeIndex;
-    const newActiveIndexes = [
-      centerIndex + 1,
-      centerIndex + 2,
-      centerIndex + 3,
-      centerIndex + 4,
-    ].filter((idx) => idx < allPartners.length);
+    const visibleSlides = 6;
+    const centerStart = swiper.activeIndex + 1;
+    const newActiveIndexes: number[] = [];
+
+    for (let i = 0; i < 4; i++) {
+      const realIndex = swiper.slides[(centerStart + i) % swiper.slides.length]?.dataset?.swiperSlideIndex;
+      if (realIndex !== undefined) {
+        newActiveIndexes.push(Number(realIndex));
+      }
+    }
+
     setActiveIndexes(newActiveIndexes);
   };
+
 
   useEffect(() => {
     const fetchData = async () => {
@@ -50,7 +56,7 @@ const ServicesSection = () => {
             : partners;
 
         setAllPartners(extendedPartners);
-        setActiveIndexes([1, 2, 3, 4]);
+        setActiveIndexes([1, 2, 3, 4]); 
       } catch (error) {
         console.log(error, " data error");
       }
@@ -73,9 +79,11 @@ const ServicesSection = () => {
               slidesPerView={6}
               className={styles.mySwiper}
               onSlideChange={handleSlideChange}
-              onSwiper={(swiper: any) => handleSlideChange(swiper)}
+              onSwiper={(swiper: any) => {
+                swiperRef.current = swiper;
+                handleSlideChange(swiper);
+              }}
               loop={true}
-
               autoplay={{ delay: 1500, disableOnInteraction: false }}
               modules={[Autoplay]}
               breakpoints={{
@@ -92,11 +100,13 @@ const ServicesSection = () => {
                   <SwiperSlide
                     key={`service-${idx}-${slide.id}`}
                     className={isActive ? styles.active_slide : styles.slide}
+                    data-swiper-slide-index={idx} // bu vacibdir
                   >
                     <img src={slide.logo} alt={slide.name} />
                   </SwiperSlide>
                 );
               })}
+
             </Swiper>
           </div>
         </div>

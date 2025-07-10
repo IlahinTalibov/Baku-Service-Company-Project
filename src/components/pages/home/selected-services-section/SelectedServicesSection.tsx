@@ -15,9 +15,20 @@ const SelectedServicesSection = () => {
   const swiperRef = useRef<any>(null);
   const navigate = useNavigate();
 
-  const handleNavigateToServices = () => {
-    navigate("/services");
+  // const handleNavigateToServices = () => {
+  //   navigate("/services");
+  // };
+
+  const handleNavigateToServices = (groupId: number) => {
+    if (groupId === 25) {
+      navigate("/repair");
+    } else if (groupId === 26) {
+      navigate("/install");
+    }
   };
+
+
+
 
   const goToNextSlide = () => {
     if (swiperRef.current) {
@@ -42,7 +53,7 @@ const SelectedServicesSection = () => {
     };
     fetchData();
   }, []);
-  const translations  = useSelector(
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
   return (
@@ -96,7 +107,8 @@ const SelectedServicesSection = () => {
                       <div
                         className={styles.slide_card}
                         style={{ background: slide.bg_color_code }}
-                        onClick={handleNavigateToServices}
+                        onClick={() => handleNavigateToServices(slide.service_group_id)}
+
                       >
                         <div className={styles.card_head}>
                           <h3 className={styles.card_title}>{slide.name}</h3>
@@ -110,7 +122,8 @@ const SelectedServicesSection = () => {
                         </p>
                         <div className={styles.slide_change}>
                           <div
-                            onClick={handleNavigateToServices}
+                            onClick={() => handleNavigateToServices(slide.service_group_id)}
+
                             className={styles.change_btn}
                           >
                             <img src={arrow_right} alt="" />
@@ -141,7 +154,8 @@ const SelectedServicesSection = () => {
                   <p className={styles.content_text}>{slide.description}</p>
                   <div className={styles.slide_change}>
                     <div
-                      onClick={handleNavigateToServices}
+                      onClick={() => handleNavigateToServices(slide.service_group_id)}
+
                       className={styles.change_btn}
                     >
                       <img src={arrow_right} alt="" />

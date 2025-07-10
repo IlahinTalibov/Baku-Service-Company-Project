@@ -43,7 +43,7 @@ const FavoritesComponent = () => {
 
     fetchFavorites();
   }, []);
- const translations  = useSelector(
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
 
@@ -53,7 +53,7 @@ const FavoritesComponent = () => {
       const response = await HomeServices.removeFromWishlist(productId);
       if (response.status === true) {
         dispatch(removeFavorite(productId));
-        setFavorites((prev) => prev.filter((item) => item.id !== productId)); 
+        setFavorites((prev) => prev.filter((item) => item.id !== productId));
       }
     } catch (error) {
       console.error("Xəta baş verdi:", error);

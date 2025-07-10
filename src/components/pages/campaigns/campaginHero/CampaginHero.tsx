@@ -76,6 +76,8 @@ const CampaginHero = () => {
             title={translations.campaigns}
             renderItem={renderItem}
             slidesPerView={2}
+            MiddlePerView={2}
+            SmallPerView={1}
           />
         ) : (
           <div className={styles.campanigsHeroLoading}>Yüklənir...</div>

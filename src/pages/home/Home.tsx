@@ -7,7 +7,9 @@ import OffersWeek from "../../components/pages/home/offers-of-the-week/OffersWee
 import ProductSection from "../../components/pages/home/product-section/ProductSection";
 import LiveSupportComponent from "../../components/live-support/LiveSupportComponent";
 import FactsCounterSection from "../../components/facts-counter-section/FactsCounterSection";
+
 const Home = () => {
+ 
   return (
     <div>
       <HeroSection />
