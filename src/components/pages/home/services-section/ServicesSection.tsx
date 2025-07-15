@@ -27,13 +27,23 @@ const ServicesSection = () => {
   );
   const swiperRef = useRef<any>(null);
 
+
+
+
   const handleSlideChange = (swiper: any) => {
-    const visibleSlides = 6;
-    const centerStart = swiper.activeIndex + 1;
+    const slidesToShow = Math.floor(swiper.params.slidesPerView);
+
+    let activeCount = 1;
+    if (slidesToShow >= 6) activeCount = 4;
+    else if (slidesToShow >= 4) activeCount = 2;
+    else if (slidesToShow === 3) activeCount = 2;
+    else activeCount = 1;
+
+    const start = swiper.activeIndex + Math.floor((slidesToShow - activeCount) / 2);
     const newActiveIndexes: number[] = [];
 
-    for (let i = 0; i < 4; i++) {
-      const realIndex = swiper.slides[(centerStart + i) % swiper.slides.length]?.dataset?.swiperSlideIndex;
+    for (let i = 0; i < activeCount; i++) {
+      const realIndex = swiper.slides[(start + i) % swiper.slides.length]?.dataset?.swiperSlideIndex;
       if (realIndex !== undefined) {
         newActiveIndexes.push(Number(realIndex));
       }
@@ -41,7 +51,6 @@ const ServicesSection = () => {
 
     setActiveIndexes(newActiveIndexes);
   };
-
 
   useEffect(() => {
     const fetchData = async () => {
@@ -56,7 +65,7 @@ const ServicesSection = () => {
             : partners;
 
         setAllPartners(extendedPartners);
-        setActiveIndexes([1, 2, 3, 4]); 
+        setActiveIndexes([1, 2, 3, 4]);
       } catch (error) {
         console.log(error, " data error");
       }
