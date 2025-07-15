@@ -8,6 +8,7 @@ import HomeServices from "../../../../pages/home/homeService/HomeService";
 import icon from "../../../../assets/images/pages/home/selected-services-section/stack.svg";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../../redux/store";
+import { Autoplay } from "swiper/modules";
 
 const SelectedServicesSection = () => {
   const [servicesData, setServicesData] = useState<any[]>([]);
@@ -26,9 +27,6 @@ const SelectedServicesSection = () => {
       navigate("/install");
     }
   };
-
-
-
 
   const goToNextSlide = () => {
     if (swiperRef.current) {
@@ -81,7 +79,12 @@ const SelectedServicesSection = () => {
                 loop
                 slidesPerView={3}
                 spaceBetween={24}
+                // modules={[Autoplay]}
                 className={styles.mySwiper}
+                // autoplay={{
+                //   delay: 2000,
+                //   disableOnInteraction: false,
+                // }}
                 breakpoints={{
                   0: {
                     slidesPerView: 1,
@@ -92,8 +95,11 @@ const SelectedServicesSection = () => {
                   768: {
                     slidesPerView: 2,
                   },
+                  1024: {
+                    slidesPerView: 2,
+                  },
                   1100: {
-                    slidesPerView: 3,
+                    slidesPerView: 2,
                   },
                   1280: {
                     slidesPerView: 3,
@@ -101,29 +107,32 @@ const SelectedServicesSection = () => {
                 }}
               >
                 {servicesData.map((slide: any, idx: number) => {
-                  const truncatedText = slide.description.slice(0, 300);
                   return (
                     <SwiperSlide className={`${styles.slide} `} key={idx}>
                       <div
                         className={styles.slide_card}
                         style={{ background: slide.bg_color_code }}
-                        onClick={() => handleNavigateToServices(slide.service_group_id)}
-
+                        onClick={() =>
+                          handleNavigateToServices(slide.service_group_id)
+                        }
                       >
                         <div className={styles.card_head}>
                           <h3 className={styles.card_title}>{slide.name}</h3>
                           <img src={icon} alt="icon" />
                         </div>
                         <p className={styles.card_text}>
-                          {truncatedText}
-                          {slide.description.length > 300 && (
+                          {slide.description.length > 200
+                            ? slide.description?.substring(0, 200)
+                            : slide.description}
+                          {slide.description.length > 200 && (
                             <span className={styles.more_btn}> ...</span>
                           )}
                         </p>
                         <div className={styles.slide_change}>
                           <div
-                            onClick={() => handleNavigateToServices(slide.service_group_id)}
-
+                            onClick={() =>
+                              handleNavigateToServices(slide.service_group_id)
+                            }
                             className={styles.change_btn}
                           >
                             <img src={arrow_right} alt="" />
@@ -144,6 +153,9 @@ const SelectedServicesSection = () => {
                   key={idx}
                   className={styles.service_item}
                   style={{ background: slide.bg_color_code }}
+                  onClick={() =>
+                    handleNavigateToServices(slide.service_group_id)
+                  }
                 >
                   <div className={styles.card_head}>
                     <h3 className={styles.card_title}>{slide.name}</h3>
@@ -154,8 +166,9 @@ const SelectedServicesSection = () => {
                   <p className={styles.content_text}>{slide.description}</p>
                   <div className={styles.slide_change}>
                     <div
-                      onClick={() => handleNavigateToServices(slide.service_group_id)}
-
+                      onClick={() =>
+                        handleNavigateToServices(slide.service_group_id)
+                      }
                       className={styles.change_btn}
                     >
                       <img src={arrow_right} alt="" />

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import styles from "./Services.module.scss";
 import HomeServices from "../../../pages/home/homeService/HomeService";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
@@ -8,6 +8,7 @@ export default function ItemRepairComponent() {
   const { id } = useParams<{ id: string }>();
   const [serviceDetailsData, setserviceDetailsData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
   useEffect(() => {
     setLoading(true);
     const fetchData = async () => {
@@ -22,6 +23,17 @@ export default function ItemRepairComponent() {
     };
     fetchData();
   }, [id]);
+
+  const handleNavigateToServiceScreen = () => {
+    if (serviceDetailsData.service_group_id === 25) {
+      navigate(`/repair`);
+    } else if (serviceDetailsData.service_group_id === 26) {
+      navigate(`/install`);
+    } else {
+      navigate(`/applyService`);
+    }
+  };
+
   if (loading) {
     return <LoadingComponent bgColor="#fff" />;
   }
@@ -41,10 +53,7 @@ export default function ItemRepairComponent() {
           <span>{serviceDetailsData?.description}</span>
         </div>
 
-        <Link to="/applyService">
-          {" "}
-          <button>Müraciət et</button>
-        </Link>
+        <button onClick={handleNavigateToServiceScreen}>Müraciət et</button>
       </div>
     </section>
   );

@@ -216,7 +216,7 @@ function ContactFormComponent() {
 
         <div className={styles.input_control}>
           <PhoneInputComponent
-            label="Telefon Numarası"
+            label="Telefon nömrəsi"
             id="phone"
             name="number"
             placeholder="00 000 00 00"

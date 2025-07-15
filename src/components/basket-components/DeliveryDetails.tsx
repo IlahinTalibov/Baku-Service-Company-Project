@@ -5,7 +5,8 @@ import InputComponent from "../input/InputComponent";
 import PhoneInputComponent from "../input-phone-component/PhoneInputComponent";
 import PlusSvg from "../../assets/images/product-detail/PlusSvg.svg";
 import CaretDown from "../../assets/images/product-detail/CaretDown.svg";
-import CheckBox from "../../assets/images/basket/Checkbox.png";
+import CheckBox from "../../assets/images/basket/Checked.svg";
+import Unchecked from "../../assets/images/basket/unchecked.svg";
 import EditIon from "../../assets/images/basket/edit.svg";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../redux/store";
@@ -17,6 +18,7 @@ interface DeliveryDetailsProps {
   setSelectedBranch: (branch: any) => void;
   addressDetails: any;
   setAddressDetails: (details: any) => void;
+  setIsAddressConfirmed: (isAddressConfirmed: boolean) => void;
 }
 
 const DeliveryDetails = ({
@@ -26,6 +28,7 @@ const DeliveryDetails = ({
   setSelectedBranch,
   addressDetails,
   setAddressDetails,
+  setIsAddressConfirmed,
 }: DeliveryDetailsProps) => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [isAddressModal, setIsAddressModal] = useState(false);
@@ -39,10 +42,6 @@ const DeliveryDetails = ({
 
   const dispatch = useDispatch<AppDispatch>();
   const userData = useSelector((state: RootState) => state.user.userData);
-
-  useEffect(() => {
-    dispatch(fetchUserData());
-  }, [dispatch]);
 
   useEffect(() => {
     dispatch(fetchUserData());
@@ -71,6 +70,10 @@ const DeliveryDetails = ({
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
+  const handleCodeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setFormData({ ...formData, countryCode: e.target.value });
+  };
+
   const validateForm = () => {
     const errMsg = "Bu xananı doldurmaq tələb olunur";
     const finCode = formData.finCode?.trim();
@@ -97,6 +100,7 @@ const DeliveryDetails = ({
           prev.name ||
           `${userData.name || ""} ${userData.surname || ""}`.trim(),
         phone: prev.phone || userData.number || "",
+        address: prev.address || userData.address || "",
         finCode: prev.finCode || userData.fin || "",
       }));
     }
@@ -122,6 +126,7 @@ const DeliveryDetails = ({
     });
     setDeliveryOption("address");
     setIsAddressModal(false);
+    setIsAddressConfirmed(true);
   };
 
   const handleSelectBranch = (branch: any) => {
@@ -134,6 +139,11 @@ const DeliveryDetails = ({
     setModalOpen(false);
     localStorage.setItem("selectedBranch", JSON.stringify(selected));
   };
+  useEffect(() => {
+    if (deliveryOption === "branch") {
+      setIsAddressConfirmed(true);
+    }
+  }, [deliveryOption, setIsAddressConfirmed]);
 
   return (
     <div>
@@ -141,10 +151,7 @@ const DeliveryDetails = ({
 
       <div className={style.delivery_form}>
         <div className={style.form_header}>
-          <div
-            className={style.delivery_options}
-            style={{ display: "flex", alignItems: "center", gap: "14px" }}
-          >
+          <div className={style.delivery_options}>
             <div className={style.basket_common_cont}>
               <button
                 className={style.branch_address_btn}
@@ -154,13 +161,15 @@ const DeliveryDetails = ({
                   style={{ display: "flex", alignItems: "center", gap: "14px" }}
                 >
                   <div className={style.check_box}>
-                    {deliveryOption === "branch" && (
+                    {deliveryOption === "branch" ? (
                       <img src={CheckBox} alt="" />
+                    ) : (
+                      <img src={Unchecked} alt="" />
                     )}
                   </div>
                   <div style={{ textAlign: "start" }}>
                     <p>Filialdan təslim al</p>
-                    <span>
+                    <span style={{ fontSize: 14 }}>
                       {selectedBranch
                         ? selectedBranch.name
                         : "Filialı seçmək üçün klikləyin"}
@@ -176,7 +185,10 @@ const DeliveryDetails = ({
             {!address && (
               <div className={style.basket_common_cont}>
                 <button
-                  onClick={() => setIsAddressModal(!isAddressModal)}
+                  onClick={() => {
+                    setIsAddressModal(!isAddressModal);
+                    setDeliveryOption("address");
+                  }}
                   className={style.branch_address_btn}
                 >
                   <div
@@ -187,13 +199,17 @@ const DeliveryDetails = ({
                     }}
                   >
                     <div className={style.check_box}>
-                      {deliveryOption === "address" && (
+                      {deliveryOption === "address" ? (
                         <img src={CheckBox} alt="" />
+                      ) : (
+                        <img src={Unchecked} alt="" />
                       )}
                     </div>
                     <div style={{ textAlign: "start" }}>
                       <p>Ünvan əlavə et</p>
-                      <span>Ünvan əlavə etmək üçün klikləyin</span>
+                      <span style={{ fontSize: 14 }}>
+                        Ünvan əlavə etmək üçün klikləyin
+                      </span>
                     </div>
                   </div>
                   <div>
@@ -242,7 +258,7 @@ const DeliveryDetails = ({
             className={style.basket_common_cont}
             style={{ display: "flex", flexDirection: "column", gap: "16px" }}
           >
-            <div style={{ display: "flex", gap: "24px", width: "100%" }}>
+            <div className={style.basket_form}>
               <InputComponent
                 label="Ad, Soyad"
                 type="text"
@@ -261,17 +277,16 @@ const DeliveryDetails = ({
                 error={formErrors.finCode}
               />
             </div>
+            <div className={style.basket_form}>
+              <InputComponent
+                label="Ünvan"
+                type="text"
+                name="address"
+                value={formData.address}
+                onChange={handleInputChange}
+                error={formErrors.address}
+              />
 
-            <InputComponent
-              label="Ünvan"
-              type="text"
-              name="address"
-              value={formData.address}
-              onChange={handleInputChange}
-              error={formErrors.address}
-            />
-
-            <div className={style.phone_number_submit}>
               <PhoneInputComponent
                 label="Nömrə"
                 id="phone"
@@ -279,10 +294,11 @@ const DeliveryDetails = ({
                 value={formData.phone}
                 onChange={handleInputChange}
                 selectedCode={formData.countryCode}
-                onCodeChange={handleInputChange}
+                onCodeChange={handleCodeChange}
                 error={formErrors.phone}
               />
-
+            </div>
+            <div className={style.phone_number_submit}>
               <button
                 onClick={handleSubmit}
                 type="submit"

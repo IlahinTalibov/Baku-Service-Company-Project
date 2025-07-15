@@ -20,6 +20,8 @@ export default function BasketComponet() {
   >(null);
   const [selectedBranch, setSelectedBranch] = useState<any>(null);
   const [addressDetails, setAddressDetails] = useState<any>(null);
+  const [isAddressConfirmed, setIsAddressConfirmed] = useState(false);
+
   const [deliveryOptionErrorMessage, setDeliveryOptionErrorMessage] =
     useState("");
   useEffect(() => {
@@ -72,6 +74,7 @@ export default function BasketComponet() {
                 setSelectedBranch={setSelectedBranch}
                 addressDetails={addressDetails}
                 setAddressDetails={setAddressDetails}
+                setIsAddressConfirmed={setIsAddressConfirmed}
               />
               <p className={style.err_message}>{deliveryOptionErrorMessage}</p>
             </div>
@@ -102,6 +105,7 @@ export default function BasketComponet() {
                 selectedBranch={selectedBranch}
                 addressDetails={addressDetails}
                 setDeliveryOptionErrorMessage={setDeliveryOptionErrorMessage}
+                isAddressConfirmed={isAddressConfirmed}
               />
             </div>
           </div>

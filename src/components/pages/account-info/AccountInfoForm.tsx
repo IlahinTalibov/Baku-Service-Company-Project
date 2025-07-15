@@ -71,8 +71,7 @@ export default function AccountInfoForm() {
         newPassword: "",
         confirmPassword: "",
       });
-    } catch (error) {
-    }
+    } catch (error) {}
   };
 
   const handleInputChange = (
@@ -80,20 +79,20 @@ export default function AccountInfoForm() {
   ) => {
     const { name, value } = e.target;
 
-    setErrors(prev => ({
+    setErrors((prev) => ({
       ...prev,
       [name]: "",
-      general: ""
+      general: "",
     }));
 
-    setFormValues(prev => ({
+    setFormValues((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
- const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const handleSubmit = async () => {
     setErrors({
       name: "",
@@ -112,9 +111,9 @@ export default function AccountInfoForm() {
 
     // Check if phone number is empty, if so, show error
     if (!formValues.phoneNumber) {
-      setErrors(prev => ({
+      setErrors((prev) => ({
         ...prev,
-        phoneNumber: "Telefon nömrəsi tələb olunur."
+        phoneNumber: "Telefon nömrəsi tələb olunur.",
       }));
       setIsSubmitting(false);
       return;
@@ -125,7 +124,7 @@ export default function AccountInfoForm() {
         name: formValues.name,
         surname: formValues.surname,
         email: formValues.email,
-        number: `${formValues.number_prefix} ${formValues.phoneNumber}`, // Combine prefix with phone number
+        number: formValues.phoneNumber, // Combine prefix with phone number
         address: formValues.address,
         fin: formValues.fin,
         new_password: formValues.newPassword,
@@ -176,15 +175,15 @@ export default function AccountInfoForm() {
             general: errorResponse.message || "",
           });
         } else {
-          setErrors(prev => ({
+          setErrors((prev) => ({
             ...prev,
-            general: errorResponse?.message || "Xəta baş verdi"
+            general: errorResponse?.message || "Xəta baş verdi",
           }));
         }
       } else {
-        setErrors(prev => ({
+        setErrors((prev) => ({
           ...prev,
-          general: "Gözlənilməz xəta baş verdi"
+          general: "Gözlənilməz xəta baş verdi",
         }));
       }
     } finally {
@@ -238,7 +237,7 @@ export default function AccountInfoForm() {
               onChange={handleInputChange}
               selectedCode={formValues.number_prefix}
               onCodeChange={handleInputChange}
-              error={errors.phoneNumber} // error will only be shown if phone number is empty
+              error={errors.phoneNumber}
             />
 
             <InputComponent
@@ -292,19 +291,12 @@ export default function AccountInfoForm() {
               onChange={handleInputChange}
               error={errors.address}
             />
-
-            {errors.general && (
-              <div className={style.general_error}>
-                <p>{errors.general}</p>
-              </div>
-            )}
-
             <button
               className={style.submit_button}
               onClick={handleSubmit}
               disabled={isSubmitting}
             >
-              {isSubmitting ? <LoadingComponent /> : "Yadda Saxla"}
+              {isSubmitting ? "Yüklənir..." : "Yadda Saxla"}
             </button>
           </div>
         </div>

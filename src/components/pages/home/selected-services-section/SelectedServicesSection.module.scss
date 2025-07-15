@@ -73,7 +73,7 @@
               border-radius: 24px;
               padding: 20px;
               background-color: #e5ecfa;
-              min-height: 270px;
+              min-height: 280px !important;
               cursor: pointer;
 
               .card_head {
@@ -81,6 +81,7 @@
                 justify-content: space-between;
                 align-items: center;
                 margin-bottom: 16px;
+                gap: 8px;
 
                 .card_title {
                   font-size: 24px;
@@ -101,7 +102,6 @@
                 display: flex;
                 justify-content: flex-end;
                 margin-top: 16px;
-
                 .change_btn {
                   cursor: pointer;
                 }
@@ -183,11 +183,10 @@
           .mySwiper {
             .slide {
               border-radius: 16px;
-
               .slide_card {
                 padding: 10px;
                 border-radius: 16px;
-
+                min-height: 200px !important;
                 .card_head {
                   margin-bottom: 8px;
 
@@ -217,7 +216,7 @@
     }
   }
 
-  @media (max-width: 576px) {
+  @media (max-width: 768px) {
     padding-top: 36px;
 
     .selected_services_section {

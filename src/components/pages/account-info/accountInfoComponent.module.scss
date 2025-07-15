@@ -30,18 +30,18 @@
       }
 
       .submit_button {
-        padding: 12px 24px;
+        padding: 9px 24px;
         border-radius: 16px;
         border: none;
         background-color: #3983f4;
         color: #fff;
-        margin-top: 35px;
+        margin-top: 23px;
       }
     }
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 768px) {
   .form_container {
     .form_content {
       flex-direction: column;

@@ -15,6 +15,7 @@ interface BasketTotalPriceProps {
   selectedBranch: any;
   addressDetails: any;
   setDeliveryOptionErrorMessage: (value: string) => void;
+  isAddressConfirmed: boolean;
 }
 
 export default function BasketTotalPrice({
@@ -26,6 +27,7 @@ export default function BasketTotalPrice({
   selectedBranch,
   addressDetails,
   setDeliveryOptionErrorMessage,
+  isAddressConfirmed,
 }: BasketTotalPriceProps) {
   const [totalPrice, setTotalPrice] = useState(0);
   const [totalDiscount, setTotalDiscount] = useState(0);
@@ -48,18 +50,22 @@ export default function BasketTotalPrice({
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
+
   const handleCompleteOrder = () => {
     if (!isAggreementTrue) {
-      setErrorMessage(translations.accept_all_rules);
+      setErrorMessage(translations?.accept_all_rules);
       return;
     }
     if (!deliveryOption) {
-      setDeliveryOptionErrorMessage(translations.choose_address);
+      setDeliveryOptionErrorMessage(translations?.choose_address);
       return;
     }
-    const deliveryDetails = JSON.parse(
-      localStorage.getItem("deliveryDetails") || "{}"
-    );
+
+    if (!isAddressConfirmed) {
+      setDeliveryOptionErrorMessage(translations?.address_confrimed);
+      return;
+    }
+
     const selectedBracnh = JSON.parse(
       localStorage.getItem("selectedBranch") || "{}"
     );
@@ -69,6 +75,11 @@ export default function BasketTotalPrice({
       quantity: item.quantity,
       price: item.price,
     }));
+
+    const deliveryDetails = JSON.parse(
+      localStorage.getItem("deliveryDetails") || "{}"
+    );
+
     const orderData = {
       full_name: deliveryDetails.name || selectedBracnh.full_name,
       fin_code: deliveryDetails.finCode || "",
@@ -84,6 +95,14 @@ export default function BasketTotalPrice({
       navigate("/completeOrder", { state: orderData });
     }
   };
+
+  useEffect(() => {
+    if (isAddressConfirmed) {
+      setDeliveryOptionErrorMessage("");
+      return;
+    }
+  }, [isAddressConfirmed, setDeliveryOptionErrorMessage]);
+
   return (
     <div className={style.basket_common_cont}>
       <h1>{translations.all_data}</h1>
@@ -121,8 +140,8 @@ export default function BasketTotalPrice({
           >
             <p>
               {discountedPrice !== 0
-                ?translations?.final_price
-                :translations?.sum_data}
+                ? translations?.final_price
+                : translations?.sum_data}
             </p>
             <span>{totalDiscount === 0 ? totalPrice : totalDiscount} azn</span>
           </div>

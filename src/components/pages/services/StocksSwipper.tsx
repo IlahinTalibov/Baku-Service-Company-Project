@@ -3,13 +3,11 @@ import styles from "./Services.module.scss";
 import basketIcon from "../../../assets/images/product-section/icon/basket.svg";
 import SwipperComponent from "../../ui/swipper-component/SwipperComponent";
 import HomeServices from "../../../pages/home/homeService/HomeService";
-import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
 
 export default function StocksSwipper() {
-  const navigate = useNavigate();
   const [allServicesData, setAllServicesData] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   useEffect(() => {
@@ -28,26 +26,14 @@ export default function StocksSwipper() {
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
-
-
-  const handleNavigateToServiceScreen = (serviceId: number, serviceGroupId: number) => {
-    if (serviceGroupId === 25) {
-      navigate(`/repair`);
-    } else if (serviceGroupId === 26) {
-      navigate(`/install`);
-    } else {
-      navigate(`/applyService`);
-    }
-  };
   if (loading) {
     return <LoadingComponent bgColor="#fff" />;
   }
   const renderItem = (item: any) => {
     return (
-      <button
+      <a
         id={`service-item-${item.id}`}
-        onClick={() => handleNavigateToServiceScreen(item.id, item.service_group_id)}
-
+        href={`itemRepair/${item.id}`}
         className={styles.swiper_item_service}
       >
         <div className={styles.swiper_image}>
@@ -82,7 +68,7 @@ export default function StocksSwipper() {
           <img src={basketIcon} alt="Basket" />
           {translations.make_order}
         </button>
-      </button>
+      </a>
     );
   };
 

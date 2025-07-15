@@ -12,7 +12,7 @@ const Home = () => {
  
   return (
     <div>
-      <HeroSection />
+      {/* <HeroSection /> */}
       <SelectedServicesSection />
       <OffersWeek />
       <ProductSection />

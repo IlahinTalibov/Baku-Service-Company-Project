@@ -182,7 +182,7 @@ const LiveSupportComponent: React.FC = () => {
           </div>
 
           <h2 className={styles.liveSupportTitle}>Canlı dəstək</h2>
-          <h3 className={styles.liveSupportUserName}>Anar Məmmədov</h3>
+          <h3 className={styles.liveSupportUserName}>Nərmin Əliyeva</h3>
           <p className={styles.liveSupportText}>
             Xoş gəlmisiniz! Söhbətə başlamaq üçün zəhmət olmasa formu doldurun!
           </p>
