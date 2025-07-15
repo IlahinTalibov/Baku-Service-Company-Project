@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import style from "../basket/basketPage.module.scss";
-import CheckBox from "../../assets/images/basket/Checkbox.png";
+import CheckBox from "../../assets/images/basket/Checked.svg";
+import Unchecked from "../../assets/images/basket/unchecked.svg";
 import BasketServices from "../basket/basketService/BasketService";
 
 const BranchModal = ({
@@ -52,8 +53,10 @@ const BranchModal = ({
                   onClick={() => onSelectBranch(branch)}
                   className={style.check_box}
                 >
-                  {selectedBranch?.id === branch.id && (
+                  {selectedBranch?.id === branch.id ? (
                     <img src={CheckBox} alt="" />
+                  ) : (
+                    <img src={Unchecked} alt="" />
                   )}
                 </button>
                 <div onClick={() => onSelectBranch(branch)}>

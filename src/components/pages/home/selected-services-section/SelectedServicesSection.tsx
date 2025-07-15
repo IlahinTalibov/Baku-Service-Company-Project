@@ -79,12 +79,12 @@ const SelectedServicesSection = () => {
                 loop
                 slidesPerView={3}
                 spaceBetween={24}
-                // modules={[Autoplay]}
+                modules={[Autoplay]}
                 className={styles.mySwiper}
-                // autoplay={{
-                //   delay: 2000,
-                //   disableOnInteraction: false,
-                // }}
+                autoplay={{
+                  delay: 2000,
+                  disableOnInteraction: false,
+                }}
                 breakpoints={{
                   0: {
                     slidesPerView: 1,
