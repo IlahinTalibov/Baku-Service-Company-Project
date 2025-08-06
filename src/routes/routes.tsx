@@ -37,7 +37,7 @@ import Install from "../components/pages/Install/Install";
 const ROUTES: RouteObject[] = [
   {
     path: "/",
-    element: <MainRoot/>,
+    element: <MainRoot />,
     children: [
       {
         path: "",
@@ -146,11 +146,11 @@ const ROUTES: RouteObject[] = [
       // },
       {
         path: "/repair",
-        element: <Repair/>
+        element: <Repair />,
       },
       {
         path: "/install",
-        element: <Install/>
+        element: <Install />,
       },
     ],
   },
@@ -171,9 +171,13 @@ const ROUTES: RouteObject[] = [
     element: <CompleteOrder />,
   },
   {
-    path:"*",
-    element:<ErrorPage/>
-  }
+    path: "*",
+    element: <ErrorPage />,
+  },
+  {
+    path: "/not-found",
+    element: <ErrorPage />,
+  },
 ];
 
 export default ROUTES;

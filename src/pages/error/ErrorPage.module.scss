@@ -1,116 +1,68 @@
 .errorPageContainer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background: #1a1a1a;
-    position: relative;
-    overflow: hidden;
-    flex-direction: column;
-  }
-  
-  .errorMessageContainer {
-    text-align: center;
-    color: #fff;
-    font-family: "Roboto", sans-serif;
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  
-  .errorTitle {
-    font-size: 10rem; /* Böyük yazı ölçüsü */
-    font-weight: 700;
-    color: #f0f0f0; /* Açıq ağ rəng */
-    margin: 0;
-    text-transform: uppercase;
-    // border: 1px solid darkblue; /* 404 yazısına sərhəd əlavə edildi */
-    padding: 20px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.1); /* Həssas fon effekti */
-  }
-  
-  .errorSubtitle {
-    font-size: 1.5rem;
-    margin-top: 20px;
-    color: #e0e0e0;
-    opacity: 0.8;
-  }
-  
-  .errorDescription {
-    font-size: 1.1rem;
-    margin-top: 20px;
-    color: #bbb;
-    opacity: 0.9;
-  }
-  
-  .homeLink {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 15px 30px;
-    font-size: 1rem;
-    background-color: #f0f0f0;
-    color: #333;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-  }
-  
-  .homeLink:hover {
-    background-color: #e0e0e0;
-  }
-  
-  /* Sadə, hərəkətsiz 404 yazısı üçün stil */
-  .errorTitle {
-    // border: 1px solid darkblue; /* Dark blue border */
-    padding: 20px;
-    border-radius: 10px;
-    background-color: rgba(240, 240, 240, 0.1);
-  }
-  
-  /* Arxa fon işığı effekti */
-  .errorPageContainer::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(at var(--X) var(--Y), rgba(240, 240, 240, 0.6), rgba(0, 0, 0, 0));
-    pointer-events: none;
-    animation: lightEffect 2s infinite;
-  }
-  
-  /* Arxa fon işığı animasiyası */
-  @keyframes lightEffect {
-    0% {
-      background: radial-gradient(at var(--X) var(--Y), rgba(240, 240, 240, 0.6), rgba(0, 0, 0, 0));
-    }
-    50% {
-      background: radial-gradient(at var(--X) var(--Y), rgba(240, 240, 240, 0.4), rgba(0, 0, 0, 0));
-    }
-    100% {
-      background: radial-gradient(at var(--X) var(--Y), rgba(240, 240, 240, 0.6), rgba(0, 0, 0, 0));
-    }
-  }
-  
-  /* Hover effekti */
-  .homeLink {
-    animation: buttonHover 0.3s ease-in-out;
-  }
-  
-  @keyframes buttonHover {
-    0% {
-      transform: scale(1);
-    }
-    100% {
-      transform: scale(1.1);
-    }
-  }
-  
-  .homeLink:hover {
-    transform: scale(1.1);
-  }
-  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.errorMessageContainer {
+  text-align: center;
+  color: #fff;
+  font-family: "Roboto", sans-serif;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.errorTitle {
+  font-size: 10rem;
+  font-weight: 700;
+  color: #ea0000;
+  margin: 0;
+  text-transform: uppercase;
+  padding: 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.errorSubtitle {
+  font-size: 1.5rem;
+  color: #000000;
+  opacity: 0.8;
+  margin-top: 32px;
+}
+
+.errorDescription {
+  font-size: 1.1rem;
+  margin-top: 20px;
+  color: #bbb;
+  opacity: 0.9;
+}
+
+.homeLink {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 30px;
+  font-size: 1rem;
+  background-color: #3983f4;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.homeLink:hover {
+  background-color: #073f93;
+}
+
+.errorTitle {
+  padding: 20px;
+  border-radius: 10px;
+  background-color: rgba(240, 240, 240, 0.1);
+}

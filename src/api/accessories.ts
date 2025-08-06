@@ -34,12 +34,12 @@ $axios.interceptors.response.use(
 $axios.interceptors.response.use(
   (response: AxiosResponse) => response,
   (error: AxiosError<{ message?: string }>) => {
-    // const status = error.response?.status || 500;
-    // if (status === 401) {
-    //   localStorage.removeItem("BscToken");
-    //   alert("Sizin sessiyanız bitmişdir. Yenidən daxil olun.");
-    //   window.location.href = "/login";
-    // }
+    console.log(error.status);
+
+    if (error.status === 404 && window.location.pathname !== "/") {
+      window.location.href = "/not-found";
+      return;
+    }
     return Promise.reject(error);
   }
 );

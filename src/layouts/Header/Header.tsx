@@ -50,6 +50,7 @@ const Header: React.FC = () => {
   const [services, setServices] = useState([]);
   const userInfoDropdownRef = useRef<HTMLDivElement>(null);
   const searchDropdownRef = useRef<HTMLDivElement>(null);
+  const languageModalRef = useRef<HTMLUListElement>(null);
   const navbarRef = useRef<HTMLDivElement>(null);
   const productsDropdownRef = useRef<HTMLDivElement>(null);
   const totalQuantity = useSelector(
@@ -145,6 +146,12 @@ const Header: React.FC = () => {
         !searchDropdownRef.current.contains(event.target)
       ) {
         setIsSearchDropdown(false);
+      }
+      if (
+        languageModalRef.current &&
+        !languageModalRef.current.contains(event.target)
+      ) {
+        setLangOpen(false);
       }
       if (
         productsDropdownRef.current &&
@@ -289,7 +296,7 @@ const Header: React.FC = () => {
                   </span>
                 </div>
                 {isLangOpen && (
-                  <ul className={styles.language_list}>
+                  <ul className={styles.language_list} ref={languageModalRef}>
                     {lang?.map((item: any) => (
                       <li
                         key={item.id}

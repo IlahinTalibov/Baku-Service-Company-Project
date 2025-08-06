@@ -1,9 +1,10 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import styles from "./ErrorPage.module.scss";
+import Header from "../../layouts/Header/Header";
+import Footer from "../../layouts/Footer/Footer";
 
 const ErrorPage: React.FC = () => {
-
   useEffect(() => {
     const root = document.documentElement;
 
@@ -22,16 +23,18 @@ const ErrorPage: React.FC = () => {
   }, []);
 
   return (
-    <div className={styles.errorPageContainer}>
-      <div className={styles.errorMessageContainer}>
-        <h1 className={styles.errorTitle}>404</h1>
-        <p className={styles.errorSubtitle}>We can't find that page</p>
-       
-        <Link to="/" className={styles.homeLink}>
-          Go to Home
-        </Link>
+    <>
+      <div className={styles.errorPageContainer}>
+        <div className={styles.errorMessageContainer}>
+          <h1 className={styles.errorTitle}>404</h1>
+          <p className={styles.errorSubtitle}>Səhifə tapılmadı</p>
+
+          <Link to="/" className={styles.homeLink}>
+            Əsas səhifəyə qayıt
+          </Link>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 
