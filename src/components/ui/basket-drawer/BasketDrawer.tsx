@@ -34,7 +34,9 @@ export default function BasketDrawer({
   const { basketItems, status } = useSelector(
     (state: RootState) => state.basket
   );
-
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   const handleNavigateToBasket = () => {
     navigate("/basket");
     setIsOpen(false);
@@ -94,8 +96,6 @@ export default function BasketDrawer({
     }
   };
 
-
-
   useEffect(() => {
     const TotalItem = async () => {
       try {
@@ -113,10 +113,8 @@ export default function BasketDrawer({
   }, [basketItems]);
 
   useEffect(() => {
-    if (status === "idle") {
-      dispatch(fetchBasketData());
-    }
-  }, [status, dispatch]);
+    dispatch(fetchBasketData());
+  }, [selectedLanguage]);
 
   return (
     <div className={styles.overlay} onClick={() => setIsOpen(false)}>
@@ -124,7 +122,9 @@ export default function BasketDrawer({
         {basketItems?.length === 0 ? (
           <div className={styles.empty_cart}>
             <div>
-              <p className={styles.empty_title}>{translations?.empty_message}</p>
+              <p className={styles.empty_title}>
+                {translations?.empty_message}
+              </p>
               <button
                 className={styles.continue_shopping}
                 onClick={() => setIsOpen(false)}

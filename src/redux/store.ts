@@ -5,6 +5,8 @@ import userReducer from "./Slices/userSlice";
 import basketReducer from "./Slices/BasketSlice";
 import favoriteReducer from "./Slices/FavoriteSlice";
 import dictionaryReducer from "./Slices/dictionarySlice";
+import languageReducer from "./Slices/languageSlice";
+
 const persistConfig = {
   key: "root",
   storage,
@@ -16,6 +18,7 @@ const rootReducer = combineReducers({
   basket: basketReducer,
   favorites: favoriteReducer,
   translations: dictionaryReducer,
+  language: languageReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

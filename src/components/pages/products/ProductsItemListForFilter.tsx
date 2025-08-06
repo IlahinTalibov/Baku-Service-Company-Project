@@ -50,8 +50,8 @@ export default function ProductsItemListForFilter({
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth <= 993) {
-        setColumnWidth("calc(50% - 30px)");
+      if (window.innerWidth <= 1180) {
+        setColumnWidth("calc(50% - 10px)");
       } else {
         setColumnWidth(`calc(${100 / columns}% - 14px)`);
       }
@@ -64,17 +64,11 @@ export default function ProductsItemListForFilter({
   }, [columns]);
 
   return (
-    <div style={{ width: "100%" }}>
-      <div
-        className={style.cards_box}
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: "20px",
-        }}
-      >
+    <div>
+      <div className={style.cards_box}>
         {data?.map((product: any, index: number) => (
           <div
+          className={style.product_list_wrapper}
             key={index}
             style={{
               flex: `0 0 ${columnWidth}`,

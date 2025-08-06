@@ -25,25 +25,12 @@ import HeaderProductCategories from "./headerServices/HeaderServices";
 import { getTranslations } from "../../redux/Slices/dictionarySlice";
 import { useAppDispatch } from "../../hooks/hook";
 import LoadingComponent from "../../components/LodingComponent/LoadingComponent";
-import FlagAz from '../../assets/images/header/icons/flag_az.svg'
-import FlagTr from '../../assets/images/header/icons/flag_tr.png'
-const lang = [
-  {
-    id: 1,
-    lang: "AZ",
-    img: FlagAz,
-  },
-  {
-    id: 2,
-    lang: "TR",
-    img: FlagTr,
-  },
-];
+import { ApiCategory, ApiSubCategory, LanguageDataType } from "./types/types";
+import { setLanguage } from "../../redux/Slices/languageSlice";
 
 const Header: React.FC = () => {
   const location = useLocation();
   const dispatch = useDispatch();
-  const [lang, setLang] = useState<LanguageDataType[] | null>(null)
   const [activeCategory, setActiveCategory] = useState<ApiCategory[] | null>(
     null
   );
@@ -51,11 +38,7 @@ const Header: React.FC = () => {
   const [activeItems, setActiveItems] = useState<ApiSubCategory[] | null>(null);
   const [isUserInfoDropdown, setIsUserInfoDropdown] = useState(false);
   const [isLangOpen, setLangOpen] = useState(false);
-  const [selectedLanguage, setSelectedLanguage] = useState({
-    id: 1,
-    code: "Az",
-    image: FlagAz,
-  });
+  const [lang, setLang] = useState<LanguageDataType[] | null>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [otherLinks, setOtherLinks] = useState(false);
   const [isSearchDropdown, setIsSearchDropdown] = useState(false);
@@ -72,9 +55,6 @@ const Header: React.FC = () => {
   const totalQuantity = useSelector(
     (state: RootState) => state.basket.totalQuantity
   );
-  // consttranslationss = useSelector(
-  //     (state: RootState) => state.translation.data
-  //   );
   const favoritesCount = useSelector(
     (state: RootState) => state.favorites.favoritesCount
   );
@@ -82,20 +62,27 @@ const Header: React.FC = () => {
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
-  const handleLanguageSelect = (code: {
-    id: number;
-    code: string;
-    image: string;
-  }) => {
-    setSelectedLanguage(code);
+
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage
+  );
+
+  const handleLanguageSelect = (lang: LanguageDataType) => {
     setIsDropdownOpen(false);
+    dispatch(setLanguage(lang));
   };
   const dispatch_ = useAppDispatch();
   const token = localStorage.getItem("BscToken");
+
   useEffect(() => {
-    dispatch_(getTranslations());
     dispatch_(fetchUserData());
-  }, [dispatch_]);
+  }, [dispatch_, selectedLanguage]);
+
+  useEffect(() => {
+    if (selectedLanguage) {
+      dispatch_(getTranslations());
+    }
+  }, [dispatch_, selectedLanguage]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -108,75 +95,42 @@ const Header: React.FC = () => {
     };
 
     fetchData();
-  }, []);
-
-
+  }, [selectedLanguage]);
 
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchLanguages = async () => {
       try {
-        const data = await HeaderProductCategories.getLanguegs();
-        setLang(data.data.data);
-        console.log(data.data.data)
+        const response = await HeaderProductCategories.getLanguegs();
+        const languages = response.data.data;
+        setLang(languages);
+
+        const storedLangCode = localStorage.getItem("bsc-lang");
+        const foundLang = languages.find(
+          (item: LanguageDataType) => item.code === storedLangCode
+        );
+
+        if (foundLang) {
+          dispatch(setLanguage(foundLang));
+        } else {
+          dispatch(setLanguage(languages[0]));
+        }
       } catch (error) {
-        console.error("Məlumat alınmadı:", error);
+        console.error("Dillər alınmadı:", error);
       }
     };
 
-    fetchData();
-  }, []);
-
-
+    fetchLanguages();
+  }, [dispatch]);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const data = await HeaderProductCategories.AllHeaderServices();
         setServices(data.data.data);
-      } catch (error) { }
+      } catch (error) {}
     };
-
     fetchData();
-  }, []);
-
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       const data = await HeaderProductCategories.AllHeaderServices();
-  //       // setServices(data.data.data);
-  //     } catch (error) { }
-  //   };
-
-  //   fetchData();
-  // }, []);
-
-  interface ApiCategory {
-    id: number;
-    name: string;
-    parent_id: number | null;
-    children?: ApiSubCategory[];
-  }
-  interface LanguageDataType {
-    id: number;
-    is_visible: boolean;
-    code: string;
-    name: string;
-    image: string;
-  }
-
-
-  interface ApiSubCategory {
-    id: number;
-    name: string;
-    parent_id: number;
-    children?: ApiItem[];
-  }
-
-  interface ApiItem {
-    id: number;
-    name: string;
-    parent_id: number;
-  }
+  }, [selectedLanguage]);
 
   useEffect(() => {
     const handleClickOutside = (event: any) => {
@@ -218,7 +172,7 @@ const Header: React.FC = () => {
       }
     };
     getToken();
-  }, []);
+  }, [dispatch]);
 
   const toggleDropdown = () => {
     setLangOpen((prevState) => !prevState);
@@ -287,6 +241,7 @@ const Header: React.FC = () => {
       setMobileNavbar(true);
     }
   }, [mobileNavbar]);
+
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 993) {
@@ -322,13 +277,15 @@ const Header: React.FC = () => {
                   className={styles.language_button}
                   onClick={toggleDropdown}
                 >
-                  <img
-                    src={selectedLanguage.image}
-                    alt="language"
-                    className={styles.language_icon}
-                  />
+                  {selectedLanguage?.code && (
+                    <img
+                      src={selectedLanguage.image}
+                      alt="language"
+                      className={styles.language_icon}
+                    />
+                  )}
                   <span className={styles.selected_text}>
-                    {selectedLanguage.code}
+                    {selectedLanguage?.code}
                   </span>
                 </div>
                 {isLangOpen && (
@@ -347,7 +304,9 @@ const Header: React.FC = () => {
                           alt={item.code}
                           className={styles.language_flag}
                         />
-                        {item.code}
+                        <span className={styles.selected_text}>
+                          {item.code}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -379,20 +338,22 @@ const Header: React.FC = () => {
             </div>
             <div
               ref={navbarRef}
-              className={`${mobileNavbar
-                ? `${styles.navbar} ${styles.open} `
-                : styles.navbar
-                }`}
+              className={`${
+                mobileNavbar
+                  ? `${styles.navbar} ${styles.open} `
+                  : styles.navbar
+              }`}
             >
               <ul className={styles.navlink_lists}>
                 <li className={styles.nav_list}>
                   <NavLink
                     className={({ isActive }) =>
-                      `${styles.link} ${isActive ||
+                      `${styles.link} ${
+                        isActive ||
                         location.pathname.startsWith("/itemRepair") ||
                         (mobileNavbar && path === "services")
-                        ? styles.active
-                        : ""
+                          ? styles.active
+                          : ""
                       }`
                     }
                     to="/services"
@@ -404,11 +365,12 @@ const Header: React.FC = () => {
                 <li className={styles.nav_list}>
                   <NavLink
                     className={({ isActive }) =>
-                      `${styles.link} ${isActive ||
+                      `${styles.link} ${
+                        isActive ||
                         location.pathname.startsWith("/products") ||
                         (mobileNavbar && path === "products")
-                        ? styles.active
-                        : ""
+                          ? styles.active
+                          : ""
                       }`
                     }
                     to="/products"

@@ -3,11 +3,16 @@ import { useParams } from "react-router-dom";
 import styles from "./blogDetail.module.scss";
 import BlogServices from "../../../pages/blogDetail/blogService/BlogService";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
 export default function BlogDetailComponent() {
   const { id } = useParams<{ id?: string }>();
   const [blogByIdDetail, setBlogByIdDetail] = useState<any>(null);
   const [loading, setLoading] = useState(false);
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   useEffect(() => {
     if (!id) return;
     setLoading(true);
@@ -25,7 +30,7 @@ export default function BlogDetailComponent() {
       }
     };
     fetchData();
-  }, [id]);
+  }, [id, selectedLanguage]);
 
   if (loading) {
     return <LoadingComponent bgColor="#fff" />;

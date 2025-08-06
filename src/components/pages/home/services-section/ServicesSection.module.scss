@@ -69,4 +69,27 @@
       }
     }
   }
+  @media (max-width: 400px) {
+    padding: 26px 0;
+    .services_section {
+      .services_slider {
+        padding: 0;
+        .container {
+          padding: 0 !important;
+        }
+        .mySwiper {
+          width: 100%;
+          .slide,
+          .active_slide {
+            display: flex;
+            justify-content: flex-start;
+            img {
+              width: 150px !important;
+              // margin-left: 20px;
+            }
+          }
+        }
+      }
+    }
+  }
 }

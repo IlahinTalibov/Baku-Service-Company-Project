@@ -26,6 +26,9 @@ export default function CampaignComp() {
   const [loadingProductIds, setLoadingProductIds] = useState<Set<number>>(
     new Set()
   );
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   const [wishlistStatuses, setWishlistStatuses] = useState<
     Record<number, boolean>
   >({});
@@ -35,11 +38,11 @@ export default function CampaignComp() {
 
   useEffect(() => {
     fetchLastViewedProducts();
-  }, []);
+  }, [selectedLanguage]);
 
   const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
+    (state: RootState) => state.translations.data
+  );
 
   const dispatch = useDispatch<AppDispatch>();
 

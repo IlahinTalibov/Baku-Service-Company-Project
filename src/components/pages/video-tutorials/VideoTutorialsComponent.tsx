@@ -5,11 +5,16 @@ import PlayIcon from "../../../assets/images/pages/blog/PlayIcon.svg";
 import AllVideoServices from "../../../pages/videoTutorials/allVideoService/AllVideoService";
 import VideoTutorialsModal from "./VideoTutorialsModal";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
+import { RootState } from "../../../redux/store";
+import { useSelector } from "react-redux";
 
 export default function VideoTutorialsComponent() {
   const [videos, setVideos] = useState([]);
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   useEffect(() => {
     setLoading(true);
     const fetchVideos = async () => {
@@ -30,7 +35,7 @@ export default function VideoTutorialsComponent() {
     };
 
     fetchVideos();
-  }, []);
+  }, [selectedLanguage]);
 
   if (loading) {
     return <LoadingComponent bgColor="#fff" />;
@@ -41,9 +46,9 @@ export default function VideoTutorialsComponent() {
       <div className={styles.item_image}>
         <img src={item.cover_image} alt={item.title} />
       </div>
-        <p>{item.time}</p>
+      <p>{item.time}</p>
       <div className={styles.title_btn}>
-        <h3 style={{ margin: "12px 0 8px", fontSize: "18px" }}>{item.title}</h3>
+        <h3 className={styles.title}>{item.title}</h3>
         <button onClick={() => setSelectedVideo(item.link)}>
           <img src={PlayIcon} alt="play icon" />
         </button>

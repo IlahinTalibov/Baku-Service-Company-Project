@@ -29,6 +29,9 @@
     font-weight: 600;
   }
 }
+.swiper-button-next {
+  right: -10px !important;
+}
 @media (max-width: 993px) {
   .swiper-button-prev,
   .swiper-button-next {

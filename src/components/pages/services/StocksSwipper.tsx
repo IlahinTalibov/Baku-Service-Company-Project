@@ -10,6 +10,9 @@ import LoadingComponent from "../../LodingComponent/LoadingComponent";
 export default function StocksSwipper() {
   const [allServicesData, setAllServicesData] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   useEffect(() => {
     setLoading(true);
     const fetchData = async () => {
@@ -22,7 +25,7 @@ export default function StocksSwipper() {
       }
     };
     fetchData();
-  }, []);
+  }, [selectedLanguage]);
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );

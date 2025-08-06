@@ -27,7 +27,9 @@ export default function CampaignsComponent() {
     new Set()
   );
   const [imageLoading, setImageLoading] = useState<boolean>(true);
-
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   const [wishlistLoading, setWishlistLoading] = useState<
     Record<number, boolean>
   >({});
@@ -46,7 +48,7 @@ export default function CampaignsComponent() {
   useEffect(() => {
     fetchLastViewedProducts();
     dispatch(fetchFavorites());
-  }, []);
+  }, [selectedLanguage, dispatch]);
 
   const fetchLastViewedProducts = async () => {
     try {
@@ -75,7 +77,7 @@ export default function CampaignsComponent() {
       }
     };
     getShowCampaing(id);
-  }, [id]);
+  }, [id, selectedLanguage]);
 
   const handleAddBasket = async (id: number) => {
     setLoadingProductIds((prev) => new Set(prev).add(id));

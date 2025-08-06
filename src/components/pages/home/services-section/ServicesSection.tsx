@@ -27,9 +27,6 @@ const ServicesSection = () => {
   );
   const swiperRef = useRef<any>(null);
 
-
-
-
   const handleSlideChange = (swiper: any) => {
     const slidesToShow = Math.floor(swiper.params.slidesPerView);
 
@@ -39,11 +36,14 @@ const ServicesSection = () => {
     else if (slidesToShow === 3) activeCount = 2;
     else activeCount = 1;
 
-    const start = swiper.activeIndex + Math.floor((slidesToShow - activeCount) / 2);
+    const start =
+      swiper.activeIndex + Math.floor((slidesToShow - activeCount) / 2);
     const newActiveIndexes: number[] = [];
 
     for (let i = 0; i < activeCount; i++) {
-      const realIndex = swiper.slides[(start + i) % swiper.slides.length]?.dataset?.swiperSlideIndex;
+      const realIndex =
+        swiper.slides[(start + i) % swiper.slides.length]?.dataset
+          ?.swiperSlideIndex;
       if (realIndex !== undefined) {
         newActiveIndexes.push(Number(realIndex));
       }
@@ -83,7 +83,7 @@ const ServicesSection = () => {
           </div>
         </div>
         <div className={styles.services_slider}>
-          <div className="container">
+          <div className="containersss">
             <Swiper
               slidesPerView={6}
               className={styles.mySwiper}
@@ -96,7 +96,8 @@ const ServicesSection = () => {
               autoplay={{ delay: 1500, disableOnInteraction: false }}
               modules={[Autoplay]}
               breakpoints={{
-                0: { slidesPerView: 1.5 },
+                0: { slidesPerView: 1 },
+                400: { slidesPerView: 2 },
                 576: { slidesPerView: 2 },
                 768: { slidesPerView: 3 },
                 993: { slidesPerView: 3 },
@@ -116,7 +117,6 @@ const ServicesSection = () => {
                   </SwiperSlide>
                 );
               })}
-
             </Swiper>
           </div>
         </div>

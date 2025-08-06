@@ -15,8 +15,11 @@ const CampaginHero = () => {
   const [cardData, setCardData] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch<AppDispatch>();
-  const translations  = useSelector(
+  const translations = useSelector(
     (state: RootState) => state.translations.data
+  );
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
   );
   useEffect(() => {
     const fetchData = async () => {
@@ -36,7 +39,7 @@ const CampaginHero = () => {
     };
 
     fetchData();
-  }, [dispatch]);
+  }, [dispatch, selectedLanguage]);
 
   const renderItem = (card: any) => (
     <Link to={`/campaigns/${card.id}`}>
@@ -80,7 +83,7 @@ const CampaginHero = () => {
             SmallPerView={1}
           />
         ) : (
-          <div className={styles.campanigsHeroLoading}>Yüklənir...</div>
+          <LoadingComponent bgColor={"#fff"} />
         )}
       </div>
     </section>

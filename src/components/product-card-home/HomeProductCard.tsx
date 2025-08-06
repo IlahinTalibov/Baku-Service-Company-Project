@@ -78,7 +78,8 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
     } catch (error) {
       if (error instanceof AxiosError) {
         InfoModalComponent({
-          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message:
+            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
           title: translations?.info,
           okText: translations?.okay,
           loginText: translations?.login,
@@ -104,14 +105,13 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
       dispatch(fetchBasketData());
     } catch (error) {
       if (error instanceof AxiosError) {
-
         InfoModalComponent({
-          message: "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message:
+            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
           title: translations?.info,
           okText: translations?.okay,
           loginText: translations?.login,
         });
-
       } else {
         showErrorModal("Bir hata oluştu.");
       }
@@ -123,12 +123,9 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
     Modal.error({
       title: translations?.error,
       content: message,
-      onOk() { },
+      onOk() {},
     });
   };
-
-
-
 
   return (
     <div className={styles.homeProductCard} style={customStyle}>
@@ -187,7 +184,12 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
               <p className={styles.price}>{discount_price} azn</p>
             </>
           ) : (
-            <p className={styles.price}>{price} azn</p>
+            <>
+              <p className={styles.oldPrice} style={{ opacity: 0 }}>
+                .
+              </p>
+              <p className={styles.price}>{price} azn</p>
+            </>
           )}
         </div>
         {loadingBasketAdd ? (

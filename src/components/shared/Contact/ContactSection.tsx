@@ -1,10 +1,8 @@
 import Button from "../Button/MainButton";
 import styles from "./ContactSection.module.scss";
-import contact_bg from "../../../assets/images/contact-section/contact_section_background.png";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
-import BcgImg from "../../../assets/images/contact-section/WhatsApp Image 2025-07-01 at 12.11.31_2ae43c94.jpg"
 import { useEffect, useState } from "react";
 import PagesServices from "../../../pages/Pages/PagesServices";
 const ContactSection = () => {
@@ -12,8 +10,9 @@ const ContactSection = () => {
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
-
-
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage
+  );
   const [contact, setContact] = useState<{
     name?: string;
     text?: string;
@@ -26,20 +25,18 @@ const ContactSection = () => {
       try {
         const response = await PagesServices.Pages("59");
         const data = response.data;
-        if (Array.isArray(data) && data.length > 0) {
-          setContact(data[0]);
-        }
-      } catch (error) {
-      }
+        setContact(data);
+      } catch (error) {}
     };
 
     fetchContact();
-  }, []);
+  }, [selectedLanguage]);
+
   return (
     <section id={styles.contact_section}>
       <div className={styles.background_image}>
         {/* <img src={BcgImg} alt="" /> */}
-        {contact?.image && <img src={contact.image} alt="background" />}
+        {contact?.image && <img src={contact?.image} alt="background" />}
         <div className={styles.gradient}></div>
         <div className="container">
           <div className={styles.contact_section}>
@@ -50,7 +47,6 @@ const ContactSection = () => {
               </h1>
 
               <div className={styles.contact_info}>
-
                 <div
                   className={styles.contact_text}
                   dangerouslySetInnerHTML={{ __html: contact?.text || "" }}

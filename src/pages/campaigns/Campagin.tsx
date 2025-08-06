@@ -8,7 +8,7 @@ export default function Campaign() {
     <div>
       <CampaginHero />
       <CampaignComp />
-      <div style={{ marginBottom: 0 }}>
+      <div style={{ marginBottom: 60 }}>
         <ContactSection />
       </div>
     </div>

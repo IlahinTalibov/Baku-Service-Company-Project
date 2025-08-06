@@ -58,12 +58,13 @@ export default function ProductDetailComponent() {
       info: "",
     },
   ]);
-
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   const [productColor, setProductColor] = useState<IColor[]>([]);
   const [loading, setLoading] = useState(true);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [activeModalIndex, setActiveModalIndex] = useState(0);
-
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loadingWishlist, setLoadingWishlist] = useState(false);
@@ -131,6 +132,7 @@ export default function ProductDetailComponent() {
   };
 
   const fetchProductData = async (product_id: string | undefined) => {
+    setLoading(true);
     try {
       const res = await HomeServices.ShowProduct({ id: product_id });
       setProductColor(res.colors);
@@ -145,7 +147,7 @@ export default function ProductDetailComponent() {
 
   useEffect(() => {
     fetchProductData(productId);
-  }, [productId]);
+  }, [productId, selectedLanguage]);
 
   const handleNext = () => {
     if (productImg) {

@@ -7,7 +7,7 @@ interface  translationsData {
 
 interface translationsState {
   loading: boolean;
-  data: translationsData; // Burada artıq 'data' obyektini dinamik açarlarla qəbul edirik.
+  data: translationsData;
   error: string;
 }
 

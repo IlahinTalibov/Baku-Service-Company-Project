@@ -23,7 +23,9 @@ const FavoritesComponent = () => {
   const [favorites, setFavorites] = useState<any[]>([]);
   const [loadingBasketAdd, setLoadingBasketAdd] = useState<any>({});
   const dispatch = useDispatch<AppDispatch>();
-
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   useEffect(() => {
     setLoading(true);
     const fetchFavorites = async () => {
@@ -42,7 +44,7 @@ const FavoritesComponent = () => {
     };
 
     fetchFavorites();
-  }, []);
+  }, [selectedLanguage]);
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );

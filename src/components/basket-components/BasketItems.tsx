@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import style from "../basket/basketPage.module.scss";
 import trashIcon from "../../assets/images/basket/TrashSimple.svg";
 import BasketServices from "../basket/basketService/BasketService";
@@ -23,7 +23,9 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
   const [loadingStates, setLoadingStates] = useState<{
     [key: number]: boolean;
   }>({});
-
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   const handleIncrement = async (id: number, quantity: number) => {
     setLoadingStates((prev) => ({ ...prev, [id]: true }));
     try {
@@ -85,6 +87,10 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
   //     </div>
   //   );
   // }
+
+  useEffect(() => {
+    dispatch(fetchBasketData());
+  }, [selectedLanguage]);
 
   return (
     <div className={style.container_basket}>

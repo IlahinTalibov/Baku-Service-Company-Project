@@ -3,12 +3,17 @@ import { useNavigate, useParams } from "react-router-dom";
 import styles from "./Services.module.scss";
 import HomeServices from "../../../pages/home/homeService/HomeService";
 import LoadingComponent from "../../LodingComponent/LoadingComponent";
+import { RootState } from "../../../redux/store";
+import { useSelector } from "react-redux";
 
 export default function ItemRepairComponent() {
   const { id } = useParams<{ id: string }>();
   const [serviceDetailsData, setserviceDetailsData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   useEffect(() => {
     setLoading(true);
     const fetchData = async () => {
@@ -22,7 +27,7 @@ export default function ItemRepairComponent() {
       }
     };
     fetchData();
-  }, [id]);
+  }, [id, selectedLanguage]);
 
   const handleNavigateToServiceScreen = () => {
     if (serviceDetailsData.service_group_id === 25) {

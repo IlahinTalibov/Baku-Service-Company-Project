@@ -12,7 +12,9 @@ import { Autoplay } from "swiper/modules";
 
 const SelectedServicesSection = () => {
   const [servicesData, setServicesData] = useState<any[]>([]);
-
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   const swiperRef = useRef<any>(null);
   const navigate = useNavigate();
 
@@ -50,7 +52,8 @@ const SelectedServicesSection = () => {
       }
     };
     fetchData();
-  }, []);
+  }, [selectedLanguage]);
+
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
@@ -79,7 +82,7 @@ const SelectedServicesSection = () => {
                 loop
                 slidesPerView={3}
                 spaceBetween={24}
-                modules={[Autoplay]}
+                // modules={[Autoplay]}
                 className={styles.mySwiper}
                 autoplay={{
                   delay: 2000,
@@ -116,18 +119,20 @@ const SelectedServicesSection = () => {
                           handleNavigateToServices(slide.service_group_id)
                         }
                       >
-                        <div className={styles.card_head}>
-                          <h3 className={styles.card_title}>{slide.name}</h3>
-                          <img src={icon} alt="icon" />
+                        <div>
+                          <div className={styles.card_head}>
+                            <h3 className={styles.card_title}>{slide.name}</h3>
+                            <img src={icon} alt="icon" />
+                          </div>
+                          <p className={styles.card_text}>
+                            {slide.description.length > 200
+                              ? slide.description?.substring(0, 200)
+                              : slide.description}
+                            {slide.description.length > 200 && (
+                              <span className={styles.more_btn}> ...</span>
+                            )}
+                          </p>
                         </div>
-                        <p className={styles.card_text}>
-                          {slide.description.length > 200
-                            ? slide.description?.substring(0, 200)
-                            : slide.description}
-                          {slide.description.length > 200 && (
-                            <span className={styles.more_btn}> ...</span>
-                          )}
-                        </p>
                         <div className={styles.slide_change}>
                           <div
                             onClick={() =>

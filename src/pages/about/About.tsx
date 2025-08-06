@@ -6,6 +6,8 @@ import ContactSection from "../../components/shared/Contact/ContactSection";
 import styles from "./About.module.scss";
 import AboutServices from "./AboutServices/AboutServices";
 import LoadingComponent from "../../components/LodingComponent/LoadingComponent";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 
 const About = () => {
   const [about, setAbout] = useState<{
@@ -13,6 +15,9 @@ const About = () => {
     content?: string;
   }>({});
   const [loading, setLoading] = useState(false);
+    const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage
+  );
   const fetchData = async () => {
     setLoading(true);
     try {
@@ -28,7 +33,7 @@ const About = () => {
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [selectedLanguage]);
 
   if (loading) {
     return <LoadingComponent bgColor="#fff" />;

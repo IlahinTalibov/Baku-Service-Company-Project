@@ -13,6 +13,9 @@ const OffersWeek = ({
 }) => {
   const [offerWeek, setOfferWeek] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   const swiperRef = useRef<any>(null);
   const goToNextSlide = () => {
     if (swiperRef.current) {
@@ -24,7 +27,7 @@ const OffersWeek = ({
       swiperRef.current.swiper.slidePrev();
     }
   };
- const translations  = useSelector(
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
 
@@ -46,7 +49,7 @@ const OffersWeek = ({
       }
     };
     fetchOfferWeek();
-  }, []);
+  }, [selectedLanguage]);
   if (offerWeek.length > 0) {
     return (
       <section id={styles.offers_week_section}>

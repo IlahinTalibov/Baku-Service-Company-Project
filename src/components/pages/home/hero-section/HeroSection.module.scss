@@ -4,6 +4,8 @@
   overflow-x: hidden !important;
   .heroSwiper {
     overflow: unset;
+    margin-left: -20px;
+
     .heroSwiperSlide {
       border-radius: 20px;
       .cardDate {

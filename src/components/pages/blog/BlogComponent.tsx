@@ -11,6 +11,9 @@ import LoadingComponent from "../../LodingComponent/LoadingComponent";
 const BlogComponent = () => {
   const [allBlogs, setAllBlogs] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   useEffect(() => {
     setLoading(true);
     const fetchData = async () => {
@@ -27,8 +30,8 @@ const BlogComponent = () => {
     };
 
     fetchData();
-  }, []);
-  const translations  = useSelector(
+  }, [selectedLanguage]);
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
 
@@ -38,24 +41,24 @@ const BlogComponent = () => {
 
   const renderBlogItem = (item: any) => {
     return (
-     <Link to={`/blogDetail/${item.id}`}>
-      <div className={styles.blog_item} key={item.id}>
-        <div className={styles.blog_image}>
-          <img src={item.image} alt={item.title} />
+      <Link to={`/blogDetail/${item.id}`}>
+        <div className={styles.blog_item} key={item.id}>
+          <div className={styles.blog_image}>
+            <img src={item.image} alt={item.title} />
+          </div>
+          <p>{item.date}</p>
+          <div className={styles.title_btn}>
+            <h3 className={styles.title}>
+              {item.title}
+            </h3>
+            <Link to={`/blogDetail/${item.id}`}>
+              <button className={styles.arrow_btn}>
+                <img src={arrow_right} alt="arrow" />
+              </button>
+            </Link>
+          </div>
         </div>
-        <p>{item.date}</p>
-        <div className={styles.title_btn}>
-          <h3 style={{ margin: "12px 0 8px", fontSize: "18px" }}>
-            {item.title}
-          </h3>
-          <Link to={`/blogDetail/${item.id}`}>
-            <button className={styles.arrow_btn}>
-              <img src={arrow_right} alt="arrow" />
-            </button>
-          </Link>
-        </div>
-      </div>
-     </Link>
+      </Link>
     );
   };
 

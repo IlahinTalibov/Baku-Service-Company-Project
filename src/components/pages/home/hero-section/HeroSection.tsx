@@ -8,15 +8,16 @@ import { Link } from "react-router-dom";
 import HomeHeroCard from "../../../../assets/images/pages/home/hero-section/homeheroCard.jpeg";
 import HomeServices from "../../../../pages/home/homeService/HomeService";
 import LoadingComponent from "../../../LodingComponent/LoadingComponent";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "../../../../redux/store";
-import { fetchBasketData } from "../../../../redux/Slices/BasketSlice";
-import { fetchFavorites } from "../../../../redux/Slices/FavoriteSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../../../redux/store";
 
 const HeroSection: React.FC = () => {
   const [cardData, setCardData] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch<AppDispatch>();
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
 
   useEffect(() => {
     const fetchData = async () => {
@@ -36,7 +37,8 @@ const HeroSection: React.FC = () => {
     };
 
     fetchData();
-  }, [dispatch]);
+  }, [dispatch, selectedLanguage]);
+
   if (loading) {
     return <LoadingComponent bgColor={"#fff"} />;
   }
@@ -48,7 +50,7 @@ const HeroSection: React.FC = () => {
           rewind={true}
           loop
           navigation={true}
-          modules={[Navigation, Autoplay]}
+          // modules={[Navigation, Autoplay]}
           slidesPerView={"auto"}
           spaceBetween={30}
           allowTouchMove={true}

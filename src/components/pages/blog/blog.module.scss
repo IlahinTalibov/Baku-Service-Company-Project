@@ -8,18 +8,29 @@
     display: flex;
     justify-content: center;
     margin-bottom: 24px;
+    border-radius: 24px;
     img {
       border-radius: 24px;
       width: 100%;
       height: 100% !important;
       display: block;
-      object-fit: contain;
+      object-fit: cover;
     }
   }
   .title_btn {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
+    .title {
+      margin: 12px 0 8px;
+      font-size: 18px;
+      color: #191b32;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .arrow_btn {
       width: 40px;
       height: 40px;

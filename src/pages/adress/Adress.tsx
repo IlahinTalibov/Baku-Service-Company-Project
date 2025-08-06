@@ -9,7 +9,9 @@ import { Link } from "react-router-dom";
 
 function Adress() {
   const [adress, setAdress] = useState<any[]>([]);
-
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
   useEffect(() => {
     const fetchBranches = async () => {
       try {
@@ -28,7 +30,7 @@ function Adress() {
     };
 
     fetchBranches();
-  }, []);
+  }, [selectedLanguage]);
 
  const translations  = useSelector(
     (state: RootState) => state.translations.data

@@ -1,5 +1,4 @@
 import axios, { AxiosError, AxiosResponse } from "axios";
-import { eraseCookie, getCookie } from "./utils/utils";
 import { Base_Url } from "./constants/base_url";
 
 const $axios = axios.create({
@@ -9,9 +8,14 @@ const $axios = axios.create({
 $axios.interceptors.request.use(
   async (config) => {
     const token = localStorage.getItem("BscToken");
+    const language = localStorage.getItem("bsc-lang") || "";
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+
+    console.log("language", language);
+
+    config.headers["Accept-Language"] = language.toLocaleLowerCase();
     return config;
   },
   (error: AxiosError) => {
@@ -30,7 +34,7 @@ $axios.interceptors.response.use(
 $axios.interceptors.response.use(
   (response: AxiosResponse) => response,
   (error: AxiosError<{ message?: string }>) => {
-    const status = error.response?.status || 500;
+    // const status = error.response?.status || 500;
     // if (status === 401) {
     //   localStorage.removeItem("BscToken");
     //   alert("Sizin sessiyanız bitmişdir. Yenidən daxil olun.");
@@ -40,4 +44,4 @@ $axios.interceptors.response.use(
   }
 );
 
-export default $axios; 
+export default $axios;
