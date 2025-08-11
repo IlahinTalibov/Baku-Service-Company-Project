@@ -33,6 +33,7 @@ import News from "../pages/news/News";
 import NewsDetail from "../pages/newsDetail/newsDetail";
 import Repair from "../components/pages/Repair/Repair";
 import Install from "../components/pages/Install/Install";
+import PrivacyPolicy from "../pages/privacy-policy/PrivacyPolicy";
 
 const ROUTES: RouteObject[] = [
   {
@@ -95,6 +96,10 @@ const ROUTES: RouteObject[] = [
       {
         path: "/serviceOrders",
         element: <ServiceOrders />,
+      },
+      {
+        path: "/privacy-policy",
+        element: <PrivacyPolicy />,
       },
       {
         path: "/campaigns/:id",

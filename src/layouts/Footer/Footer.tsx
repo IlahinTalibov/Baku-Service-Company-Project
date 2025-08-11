@@ -33,8 +33,7 @@ const Footer = () => {
       try {
         const res = await HomeServices.AllPartners();
         setAllPartners(res.partners);
-      } catch (error) {
-      }
+      } catch (error) {}
     };
 
     fetchData();
@@ -44,8 +43,7 @@ const Footer = () => {
       try {
         const res = await FooterService.AllFooterSocialAccounts();
         setSocialAccount(res.data.data);
-      } catch (error) {
-      }
+      } catch (error) {}
     };
 
     fetchData();
@@ -107,10 +105,13 @@ const Footer = () => {
           name: translations?.career,
           path: "career",
         },
+        {
+          name: translations?.privacy_policy,
+          path: "privacy-policy",
+        },
       ],
     },
   ];
-
 
   const whatsapp = socialAccounts.find((item: any) =>
     item.key.toLowerCase().includes("whatsap")
@@ -273,21 +274,33 @@ const Footer = () => {
               </div> */}
               <div className={styles.social_media}>
                 {whatsapp?.value && (
-                  <a href={whatsapp.value} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={whatsapp.value}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <div className={styles.icon_box}>
                       <img src={wp} alt="whatsapp" />
                     </div>
                   </a>
                 )}
                 {instagram?.value && (
-                  <a href={instagram.value} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={instagram.value}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <div className={styles.icon_box}>
                       <img src={insta} alt="instagram" />
                     </div>
                   </a>
                 )}
                 {facebook?.value && (
-                  <a href={facebook.value} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={facebook.value}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <div className={styles.icon_box}>
                       <img src={faceb} alt="facebook" />
                     </div>
