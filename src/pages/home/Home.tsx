@@ -10,7 +10,7 @@ import LiveSupportComponent from "../../components/live-support/LiveSupportCompo
 const Home = () => {
   return (
     <div>
-      {/* <HeroSection /> */}
+      <HeroSection />
       <SelectedServicesSection />
       <OffersWeek />
       <ProductSection />
