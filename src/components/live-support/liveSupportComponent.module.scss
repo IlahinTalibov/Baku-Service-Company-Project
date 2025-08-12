@@ -12,6 +12,16 @@
   min-width: 400px;
   font-family: Arial, sans-serif;
 }
+.contentMessage a,
+.botMessage a {
+  color: #007bff;
+  text-decoration: underline;
+}
+
+.contentMessage a:hover,
+.botMessage a:hover {
+  text-decoration: none;
+}
 
 .headerLiveSupport {
   display: flex;

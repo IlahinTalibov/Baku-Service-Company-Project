@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "../../components/live-support/liveSupportComponent.module.scss";
 import MessageIcon from "../../assets/images/pages/home/hero-section/messageIcon.png";
 import SupportServices from "./services/SupportService";
@@ -11,14 +11,25 @@ import imgSendIcon from "../../assets/images/pages/home/live-support/icon/img.pn
 interface Template {
   id: number;
   title: string;
+  is_parent: boolean;
+  title_link?: string | null;
+  link_title?: string | null;
   children?: Template[];
+  content?: string;
 }
+
 interface Message {
   id: number;
   message: string;
   isUser: boolean;
   timestamp: string;
+  isParent?: boolean;
+  templateId?: number;
+  hasChildren?: boolean;
+  isContent?: boolean;
+  isLink?: boolean;
 }
+
 const LiveSupportComponent = () => {
   const [isLiveSupport, setIsLiveSupport] = useState(false);
   const [chatBotTemplates, setChatBotTemplates] = useState<Template[]>([]);
@@ -27,9 +38,13 @@ const LiveSupportComponent = () => {
   const [isLiveChat, setIsLiveChat] = useState(false);
   const token = localStorage.getItem("BscToken");
   const [inputMessage, setInputMessage] = useState("");
-
   const [isDropDown, setIsDropDown] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [loadingTemplateId, setLoadingTemplateId] = useState<number | null>(
+    null
+  );
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
   const [preview, setPreview] = useState<{
     file: File | null;
     url: string | null;
@@ -45,6 +60,7 @@ const LiveSupportComponent = () => {
   const removePreview = () => {
     setPreview({ file: null, url: null, name: null });
   };
+
   const handleSendMessage = () => {
     if (!inputMessage.trim()) return;
     const userMessage: Message = {
@@ -70,61 +86,190 @@ const LiveSupportComponent = () => {
 
     setMessages((prev) => [...prev, adminResponse]);
   };
+
   const getChildTemplate = (id: number) => {
+    setLoadingTemplateId(id);
     SupportServices.childChatbotTemplate(id)
       .then((res) => {
         const children = res.data.data;
-        setChildTemplates(children);
+        console.log("eheheheheh");
+
+        setChildTemplates(
+          children.map((child: any) => ({
+            id: child.id,
+            title: child.title,
+            is_parent: child.is_parent,
+            title_link: child.title_link,
+            link_title: child.link_title,
+            children: child.children,
+            content: child.content,
+          }))
+        );
 
         if (children.length > 0) {
-          // Add the child templates as bot messages
-          const botMessages = children.map((child: Template) => ({
-            id: Date.now() + Math.random(),
-            message: child.title,
-            isUser: false,
-            timestamp: new Date().toLocaleTimeString([], {
-              hour: "2-digit",
-              minute: "2-digit",
-            }),
-          }));
-          setMessages((prev) => [...prev, ...botMessages]);
-        } else {
-          // Show "Bağla" when no children
-          const closeMessage: Message = {
-            id: Date.now(),
-            message: "Bağla",
-            isUser: false,
-            timestamp: new Date().toLocaleTimeString([], {
-              hour: "2-digit",
-              minute: "2-digit",
-            }),
-          };
-          setMessages((prev) => [...prev, closeMessage]);
+          const validChildren = children.filter(
+            (child: any) => child.is_parent || child.children?.length
+          );
+
+          if (validChildren.length > 0) {
+            const instructionMessage: Message = {
+              id: validChildren.id,
+              message: "Zəhmət olmasa seçiminizi edin:",
+              isUser: false,
+              timestamp: new Date().toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+              }),
+            };
+
+            const botMessages = validChildren.map((child: Template) => {
+              if (child.title_link && child.link_title) {
+                return {
+                  id: child.id,
+                  message: `${child.title} <a href="${child.title_link}" target="_blank" rel="noopener noreferrer">${child.link_title}</a>`,
+                  isUser: false,
+                  isParent: child.is_parent,
+                  hasChildren:
+                    child.is_parent ||
+                    (child.children && child.children.length > 0),
+                  templateId: child.id,
+                  isLink: true,
+                  timestamp: new Date().toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  }),
+                };
+              } else {
+                return {
+                  id: child.id,
+                  message: child.title,
+                  isUser: false,
+                  isParent: child.is_parent,
+                  hasChildren:
+                    child.is_parent ||
+                    (child.children && child.children.length > 0),
+                  templateId: child.id,
+                  timestamp: new Date().toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  }),
+                };
+              }
+            });
+
+            setMessages((prev) => [
+              ...prev,
+              instructionMessage,
+              ...botMessages,
+            ]);
+          } else {
+            const botMessages = children.map((child: Template) => {
+              if (child.title_link && child.link_title) {
+                return {
+                  id: child.id,
+                  message: `<p>${child.title}</p> <a href="${child.title_link}" rel="noopener noreferrer">${child.link_title}</a>`,
+                  isUser: false,
+                  isParent: child.is_parent,
+                  hasChildren:
+                    child.is_parent ||
+                    (child.children && child.children.length > 0),
+                  templateId: child.id,
+                  isLink: true,
+                  timestamp: new Date().toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  }),
+                };
+              } else {
+                return {
+                  id: Date.now() + Math.random(),
+                  message: child.title,
+                  isUser: false,
+                  isParent: child.is_parent,
+                  hasChildren:
+                    child.is_parent ||
+                    (child.children && child.children.length > 0),
+                  templateId: child.id,
+                  timestamp: new Date().toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  }),
+                };
+              }
+            });
+            showFeedbackQuestion(botMessages[0]);
+          }
         }
       })
       .catch((error) => {
         console.error("Error fetching child templates:", error);
-        // Show "Bağla" on error too
-        const closeMessage: Message = {
+        const errorMessage: Message = {
           id: Date.now(),
-          message: "Bağla",
+          message: "Xəta baş verdi, zəhmət olmasa yenidən cəhd edin.",
           isUser: false,
           timestamp: new Date().toLocaleTimeString([], {
             hour: "2-digit",
             minute: "2-digit",
           }),
         };
-        setMessages((prev) => [...prev, closeMessage]);
+        setMessages((prev) => [...prev, errorMessage]);
+      })
+      .finally(() => {
+        setLoadingTemplateId(null);
       });
   };
 
-  const handleTemplateSelect = (template: Template) => {
-    // Clear previous child templates to prevent duplicates
-    setChildTemplates([]);
-
-    // Add user message (template title)
-    const userMessage: Message = {
+  const showFeedbackQuestion = (botMessages: Message) => {
+    const feedbackMessage: Message = {
       id: Date.now(),
+      message: "Bu faydalı idi?",
+      isUser: false,
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    };
+
+    const yesNoOptions: Message[] = [
+      {
+        id: Date.now() + 1,
+        message: "Bəli",
+        isUser: false,
+        timestamp: new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+      },
+      {
+        id: Date.now() + 2,
+        message: "Xeyr",
+        isUser: false,
+        timestamp: new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+      },
+      {
+        id: Date.now() + 3,
+        message: "Söhbəti bitir",
+        isUser: false,
+        timestamp: new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+      },
+    ];
+    setMessages((prev) => [
+      ...prev,
+      botMessages,
+      feedbackMessage,
+      ...yesNoOptions,
+    ]);
+  };
+
+  const handleTemplateSelect = (template: Template) => {
+    const userMessage: Message = {
+      id: template.id,
       message: template.title,
       isUser: true,
       timestamp: new Date().toLocaleTimeString([], {
@@ -132,24 +277,9 @@ const LiveSupportComponent = () => {
         minute: "2-digit",
       }),
     };
-
     setMessages((prev) => [...prev, userMessage]);
-
-    // Check if template has local children first
-    if (template.children && template.children.length > 0) {
-      const botMessages = template.children.map((child) => ({
-        id: Date.now() + Math.random(),
-        message: child.title,
-        isUser: false,
-        timestamp: new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-      }));
-      setMessages((prev) => [...prev, ...botMessages]);
-      setChildTemplates(template.children);
-    } else {
-      // If no local children, fetch them via API
+    if (template.is_parent) {
+      setChildTemplates([]);
       getChildTemplate(template.id);
     }
   };
@@ -161,17 +291,58 @@ const LiveSupportComponent = () => {
     setIsLiveChat(false);
   };
 
-  // Update your message click handler to handle "Bağla" click
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
   const handleMessageClick = (msg: Message) => {
-    if (!msg.isUser) {
-      if (msg.message === "Bağla") {
+    if (!msg.isUser && !msg.isContent) {
+      if (msg.message === "Bəli") {
+        const feedbackResponse: Message = {
+          id: msg.id,
+          message:
+            "Təşəkkür edirik! Əlavə sualınız yaranarsa əlaqə saxlamaqdan çəkinməyin.",
+          isUser: false,
+          timestamp: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        };
+        setMessages((prev) => [...prev, feedbackResponse]);
+        setTimeout(handleCloseClick, 3000);
+      } else if (msg.message === "Xeyr") {
+        const feedbackResponse: Message = {
+          id: msg.id,
+          message:
+            "Təşəkkür edirik! Canlı dəstəkdən istifadə edərək daha ətraflı məlumat ala və ya bizimlə bir başa əlaqəyə keçə bilərsiniz.",
+          isUser: false,
+          timestamp: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        };
+        setMessages((prev) => [...prev, feedbackResponse]);
+        setTimeout(handleCloseClick, 3000);
+      } else if (msg.message === "Söhbəti bitir") {
         handleCloseClick();
       } else {
         const selectedTemplate = childTemplates.find(
-          (t) => t.title === msg.message
+          (t) => t.title === msg.message || t.id === msg.templateId
         );
         if (selectedTemplate) {
           handleTemplateSelect(selectedTemplate);
+        } else if (msg.templateId) {
+          getChildTemplate(msg.templateId);
+          const userMessage: Message = {
+            id: msg.templateId,
+            message: msg.message,
+            isUser: true,
+            timestamp: new Date().toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
+          };
+          setMessages((prev) => [...prev, userMessage]);
         }
       }
     }
@@ -237,30 +408,77 @@ const LiveSupportComponent = () => {
               <div className={styles.chat}>
                 <div className={styles.messages}>
                   <span className={styles.timestamp}>14:00</span>
-                  {messages?.map((msg, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        display: "flex",
-                        gap: 10,
-                        justifyContent: msg.isUser ? "flex-end" : "flex-start",
-                      }}
-                    >
+                  {messages?.map((msg, idx) => {
+                    return msg.templateId === loadingTemplateId ? (
+                      <div className={styles.message}>....</div>
+                    ) : (
                       <div
-                        className={`${styles.message} ${
-                          msg.isUser ? styles.message : styles.botMessage
-                        }`}
-                        onClick={() => handleMessageClick(msg)}
+                        key={idx}
                         style={{
-                          cursor: !msg.isUser ? "pointer" : "default",
-                          color:
-                            msg.message === "Bağla" ? "#FF0000" : "inherit",
+                          display: "flex",
+                          gap: 10,
+                          justifyContent: msg.isUser
+                            ? "flex-end"
+                            : "flex-start",
                         }}
                       >
-                        {msg.message}
+                        <div
+                          className={`${styles.message} ${
+                            msg.isUser
+                              ? styles.message
+                              : msg.isContent
+                              ? styles.contentMessage
+                              : styles.botMessage
+                          }`}
+                          onClick={() => {
+                            if (
+                              !msg.isUser &&
+                              (msg.hasChildren ||
+                                msg.message === "Bəli" ||
+                                msg.message === "Xeyr" ||
+                                msg.message === "Söhbəti bitir")
+                            ) {
+                              handleMessageClick(msg);
+                            }
+                          }}
+                          style={{
+                            cursor:
+                              (!msg.isUser &&
+                                msg.hasChildren &&
+                                !msg.isContent) ||
+                              msg.message === "Bəli" ||
+                              msg.message === "Xeyr" ||
+                              msg.message === "Söhbəti bitir"
+                                ? "pointer"
+                                : "default",
+                            color:
+                              msg.message === "Bəli" ||
+                              msg.message === "Xeyr" ||
+                              msg.message === "Söhbəti bitir"
+                                ? "#007BFF"
+                                : "inherit",
+                            fontWeight:
+                              msg.message ===
+                                "Zəhmət olmasa seçiminizi edin:" ||
+                              msg.message === "Bu faydalı idi?"
+                                ? "bold"
+                                : "normal",
+                            fontStyle: msg.isContent ? "italic" : "normal",
+                            textAlign: msg.isContent ? "left" : "inherit",
+                          }}
+                        >
+                          {msg.isLink ? (
+                            <div
+                              dangerouslySetInnerHTML={{ __html: msg.message }}
+                            />
+                          ) : (
+                            msg.message
+                          )}
+                        </div>
+                        <div ref={messagesEndRef} />
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 {preview.url || preview.file ? (
