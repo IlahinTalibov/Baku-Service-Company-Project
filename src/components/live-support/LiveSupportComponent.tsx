@@ -3,10 +3,9 @@ import styles from "../../components/live-support/liveSupportComponent.module.sc
 import MessageIcon from "../../assets/images/pages/home/hero-section/messageIcon.png";
 import SupportServices from "./services/SupportService";
 import closeIcon from "../../assets/images/pages/home/live-support/icon/CloseButton.svg";
-import sendIcon from "../../assets/images/pages/home/live-support/icon/sendIcon.svg";
-import plusIcon from "../../assets/images/pages/home/live-support/icon/plus.svg";
-import docSend from "../../assets/images/pages/home/live-support/icon/doc.png";
-import imgSendIcon from "../../assets/images/pages/home/live-support/icon/img.png";
+import LiveChatForm from "./LiveChatForm";
+import LiveChatSection from "./LiveChatSection";
+import { getCookie, setCookie } from "../../api/utils/utils";
 
 interface Template {
   id: number;
@@ -36,9 +35,7 @@ const LiveSupportComponent = () => {
   const [childTemplates, setChildTemplates] = useState<Template[]>([]);
   const [isChatSection, setIsChatSection] = useState(false);
   const [isLiveChat, setIsLiveChat] = useState(false);
-  const token = localStorage.getItem("BscToken");
-  const [inputMessage, setInputMessage] = useState("");
-  const [isDropDown, setIsDropDown] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [loadingTemplateId, setLoadingTemplateId] = useState<number | null>(
     null
@@ -57,34 +54,10 @@ const LiveSupportComponent = () => {
     });
   }, []);
 
+  const token = localStorage.getItem("BscToken");
+
   const removePreview = () => {
     setPreview({ file: null, url: null, name: null });
-  };
-
-  const handleSendMessage = () => {
-    if (!inputMessage.trim()) return;
-    const userMessage: Message = {
-      id: Date.now(),
-      message: inputMessage,
-      isUser: true,
-      timestamp: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-    };
-    setMessages((prev) => [...prev, userMessage]);
-    setInputMessage("");
-    const adminResponse: Message = {
-      id: Date.now() + 1,
-      message: "Təəssüf ki, hal-hazırda xəttə operator yoxdur.",
-      isUser: false,
-      timestamp: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-    };
-
-    setMessages((prev) => [...prev, adminResponse]);
   };
 
   const getChildTemplate = (id: number) => {
@@ -92,8 +65,6 @@ const LiveSupportComponent = () => {
     SupportServices.childChatbotTemplate(id)
       .then((res) => {
         const children = res.data.data;
-        console.log("eheheheheh");
-
         setChildTemplates(
           children.map((child: any) => ({
             id: child.id,
@@ -347,7 +318,6 @@ const LiveSupportComponent = () => {
       }
     }
   };
-
   return (
     <div>
       <img
@@ -367,6 +337,7 @@ const LiveSupportComponent = () => {
                 setMessages([]);
                 setIsLiveChat(false);
                 setIsChatSection(false);
+                setIsLiveChat(false);
               }}
               src={closeIcon}
               alt="Close"
@@ -381,6 +352,7 @@ const LiveSupportComponent = () => {
                     onClick={() => {
                       handleTemplateSelect(item);
                       setIsChatSection(true);
+                      setIsLiveChat(false);
                     }}
                   >
                     {item.title}
@@ -389,25 +361,44 @@ const LiveSupportComponent = () => {
               );
             })}
             <button
+              disabled={isLiveChat}
               className={styles.liveChatButton}
               onClick={() => {
-                setIsChatSection(true);
-                setIsLiveChat(true);
-                setMessages([]);
+                const check = getCookie("bsc-guest-chat-id");
+                const guest_token = getCookie("bsc-guest-token-chat");
                 if (token) {
+                  SupportServices.registerUserForChat().then((res) => {
+                    setCookie("bsc-guest-chat-id", res.data.chat_id);
+                    setIsLiveChat(true);
+                    setMessages([]);
+                  });
+                }
+                if (check || guest_token) {
+                  setMessages([]);
+                  setIsLiveChat(true);
+                  setIsChatSection(true);
+                  setLoggedIn(false);
                 } else {
+                  setIsChatSection(true);
+                  setLoggedIn(true);
+                  setMessages([]);
                 }
               }}
             >
               Canlı dəstək
             </button>
           </div>
+          {isChatSection && loggedIn && !token && (
+            <LiveChatForm
+              setLoggedIn={setLoggedIn}
+              setIsLiveChat={setIsLiveChat}
+            />
+          )}
 
           {isChatSection && (
             <div className={styles.content}>
               <div className={styles.chat}>
                 <div className={styles.messages}>
-                  <span className={styles.timestamp}>14:00</span>
                   {messages?.map((msg, idx) => {
                     return msg.templateId === loadingTemplateId ? (
                       <div className={styles.message}>....</div>
@@ -480,145 +471,51 @@ const LiveSupportComponent = () => {
                     );
                   })}
                 </div>
-
-                {preview.url || preview.file ? (
-                  <div
-                    className={
-                      preview.file
-                        ? styles.previewFileContainer
-                        : styles.previewImageContainer
-                    }
-                  >
-                    <div className={styles.previewContent}>
-                      {preview.url ? (
-                        <img
-                          src={preview.url}
-                          alt={preview.name || "Foto"}
-                          style={{
-                            maxWidth: "80px",
-                            maxHeight: "80px",
-                            borderRadius: "5px",
-                            position: "relative",
-                          }}
-                        />
-                      ) : preview.file ? (
-                        <div className={styles.filePreview}>
-                          <p>{preview.name || "Doc"}</p>
-                        </div>
-                      ) : null}
-                      <p
-                        onClick={removePreview}
-                        className={styles.removePreviewBtn}
-                      >
-                        X
-                      </p>
-                    </div>
-                  </div>
-                ) : null}
-                {isLiveChat && (
-                  <div className={styles.inputArea}>
-                    {isDropDown && (
-                      <div className={styles.dropDown}>
-                        <div className={styles.dropDownContent}>
-                          <label
-                            htmlFor="image-upload"
+                <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                  {preview.url || preview.file ? (
+                    <div
+                      className={
+                        preview.file
+                          ? styles.previewFileContainer
+                          : styles.previewImageContainer
+                      }
+                    >
+                      <div className={styles.previewContent}>
+                        {preview.url ? (
+                          <img
+                            src={preview.url}
+                            alt={preview.name || "Foto"}
                             style={{
-                              cursor: "pointer",
-                              display: "flex",
-                              alignItems: "center",
-                              gap: 10,
-                            }}
-                          >
-                            <img src={docSend} alt="Şəkil göndərin" />
-                            <p>Şəkil göndərin</p>
-                          </label>
-                          <input
-                            id="image-upload"
-                            type="file"
-                            accept="image/*"
-                            style={{ display: "none" }}
-                            onChange={(e) => {
-                              setIsDropDown(false);
-                              if (e.target.files && e.target.files[0]) {
-                                const file = e.target.files[0];
-                                const reader = new FileReader();
-                                reader.onload = (event) => {
-                                  setPreview({
-                                    file,
-                                    url: event.target?.result as string,
-                                    name: file.name,
-                                  });
-                                };
-                                reader.readAsDataURL(file);
-                              }
+                              maxWidth: "80px",
+                              maxHeight: "80px",
+                              borderRadius: "5px",
+                              position: "relative",
                             }}
                           />
-                        </div>
-
-                        <div className={styles.dropDownContent}>
-                          <label
-                            htmlFor="file-upload"
-                            style={{
-                              cursor: "pointer",
-                              display: "flex",
-                              alignItems: "center",
-                              gap: 10,
-                            }}
-                          >
-                            <img src={imgSendIcon} alt="Fayl göndərin" />
-                            <p>Fayl göndərin</p>
-                          </label>
-                          <input
-                            id="file-upload"
-                            type="file"
-                            style={{ display: "none" }}
-                            onChange={(e) => {
-                              setIsDropDown(false);
-                              if (e.target.files && e.target.files[0]) {
-                                const file = e.target.files[0];
-                                const reader = new FileReader();
-                                reader.onload = (event) => {
-                                  setPreview({
-                                    file,
-                                    url: event.target?.result as string,
-                                    name: file.name,
-                                  });
-                                };
-                                reader.readAsDataURL(file);
-                              }
-                            }}
-                          />
-                        </div>
+                        ) : preview.file ? (
+                          <div className={styles.filePreview}>
+                            <p>{preview.name || "Doc"}</p>
+                          </div>
+                        ) : null}
+                        <p
+                          onClick={removePreview}
+                          className={styles.removePreviewBtn}
+                        >
+                          X
+                        </p>
                       </div>
-                    )}
-                    <textarea
-                      value={inputMessage}
-                      onChange={(e) => setInputMessage(e.target.value)}
-                      placeholder="Mesajınızı yazın..."
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" && !e.shiftKey) {
-                          e.preventDefault();
-                          handleSendMessage();
-                        }
-                      }}
-                      className={styles.liveChatInput}
-                    />
-                    <img
-                      onClick={() => setIsDropDown(!isDropDown)}
-                      className={styles.sendButton}
-                      src={plusIcon}
-                      alt="Attach"
-                    />
-                    <img
-                      onClick={handleSendMessage}
-                      className={styles.sendButton}
-                      src={sendIcon}
-                      alt="Send"
-                    />
-                  </div>
-                )}
+                    </div>
+                  ) : null}
+                </div>
               </div>
             </div>
+          )}
+
+          {isLiveChat && (
+            <LiveChatSection
+              setPreview={setPreview}
+              setMessages={setMessages}
+            />
           )}
         </div>
       )}
