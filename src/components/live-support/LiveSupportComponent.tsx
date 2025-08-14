@@ -56,10 +56,6 @@ const LiveSupportComponent = () => {
 
   const token = localStorage.getItem("BscToken");
 
-  const removePreview = () => {
-    setPreview({ file: null, url: null, name: null });
-  };
-
   const getChildTemplate = (id: number) => {
     setLoadingTemplateId(id);
     SupportServices.childChatbotTemplate(id)
@@ -497,12 +493,6 @@ const LiveSupportComponent = () => {
                             <p>{preview.name || "Doc"}</p>
                           </div>
                         ) : null}
-                        <p
-                          onClick={removePreview}
-                          className={styles.removePreviewBtn}
-                        >
-                          X
-                        </p>
                       </div>
                     </div>
                   ) : null}
