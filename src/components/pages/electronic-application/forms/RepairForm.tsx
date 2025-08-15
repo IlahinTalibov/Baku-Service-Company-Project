@@ -138,13 +138,11 @@ export default function RepairForm({
       });
 
       const apiResponse = response.data as ApiResponse;
-      setSuccessMessage(
-        apiResponse.message || "Müraciətiniz uğurla göndərildi!"
-      );
+      setSuccessMessage(apiResponse.message || translations?.request_success);
       SuccessModalMessage({
-        message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
+        message: apiResponse.message ?? translations?.request_success,
         title: translations?.success ?? "",
-        okText: translations?.okay ?? "oxudum",
+        okText: translations?.okay ?? translations?.okay,
       });
 
       const currentServiceType = formValues.service_type;
@@ -187,8 +185,7 @@ export default function RepairForm({
       } else {
         setSuccessMessage(null);
         InfoModalComponent({
-          message:
-            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message: translations?.login_message,
           title: translations?.info,
           okText: translations?.okay,
           loginText: translations?.login,
@@ -287,7 +284,7 @@ export default function RepairForm({
             onChange={(value) =>
               handleSelectChange({ name: "subcategory_id", value })
             }
-            placeholder="Seçin"
+            placeholder={translations?.select}
             error={errors.subcategory_id}
           />
         </div>
@@ -328,7 +325,7 @@ export default function RepairForm({
             onChange={(value) =>
               handleSelectChange({ name: "brand_id", value })
             }
-            placeholder="Seçin"
+            placeholder={translations?.select}
             error={errors.brand_id}
           />
         </div>
@@ -371,7 +368,7 @@ export default function RepairForm({
           className={style.submit_button}
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Göndərilir..." : "Göndər"}
+          {isSubmitting ? translations?.loading : translations?.send}
         </button>
       </div>
     </form>

@@ -210,7 +210,7 @@ export default function ProductsComponent() {
   return (
     <>
       {showFullPageEmptyState ? (
-        <EmptyData title="Heç bir məhsul tapılmadı." />
+        <EmptyData title={translations?.no_products} />
       ) : (
         <div>
           <div className={style.products_page_header}>
@@ -274,8 +274,8 @@ export default function ProductsComponent() {
             {showInContentEmptyState ? (
               <div className={style.empty_state_container}>
                 <EmptyData
-                  title="Heç bir məhsul tapılmadı."
-                  buttonText="Filterləri təmizlə"
+                  title={translations?.no_products}
+                  buttonText={translations?.clear_filters}
                   onButtonClick={() => {
                     setLoading(true);
                     setFilters({

@@ -90,8 +90,7 @@ export default function ProductDetailComponent() {
     } catch (error) {
       if (error instanceof AxiosError) {
         InfoModalComponent({
-          message:
-            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message: translations?.login_message,
           title: translations?.info,
           okText: translations?.okay,
           loginText: translations?.login,
@@ -119,8 +118,7 @@ export default function ProductDetailComponent() {
 
       if (error instanceof AxiosError) {
         InfoModalComponent({
-          message:
-            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message: translations?.login_message,
           title: translations?.info,
           okText: translations?.okay,
           loginText: translations?.login,

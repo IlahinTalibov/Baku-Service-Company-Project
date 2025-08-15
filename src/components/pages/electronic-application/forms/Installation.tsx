@@ -117,14 +117,12 @@ export default function InstallForm({
       });
 
       const apiResponse = response.data as ApiResponse;
-      setSuccessMessage(
-        apiResponse.message || "Müraciətiniz uğurla göndərildi!"
-      );
+      setSuccessMessage(apiResponse.message || translations?.request_success);
 
       SuccessModalMessage({
-        message: apiResponse.message ?? "Müraciətiniz uğurla göndərildi!",
+        message: apiResponse.message ?? translations?.request_success,
         title: translations.success ?? "",
-        okText: translations.okay ?? "oxudum",
+        okText: translations.okay ?? translations?.okay,
       });
 
       const currentServiceType = formValues.service_type;
@@ -165,8 +163,7 @@ export default function InstallForm({
       } else {
         setSuccessMessage(null);
         InfoModalComponent({
-          message:
-            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message: translations?.login_message,
           title: translations.info,
           okText: translations.okay,
           loginText: translations.login,
@@ -206,7 +203,7 @@ export default function InstallForm({
       <div className={style.display_flex}>
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="Ad, soyad"
+            label={translations?.fullname}
             type="text"
             name="full_name"
             placeholder=""
@@ -218,10 +215,10 @@ export default function InstallForm({
 
         <div style={{ flex: 1 }}>
           <PhoneInputComponent
-            label="Nömrə"
+            label={translations?.phone_number}
             id="phone"
             name="number"
-            placeholder="00 000 00 00"
+            placeholder=""
             value={formValues.number}
             onChange={handleInputChange}
             selectedCode={formValues.number_prefix}
@@ -232,7 +229,7 @@ export default function InstallForm({
 
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="E-poçt"
+            label={translations?.email}
             type="email"
             name="email"
             placeholder=""
@@ -247,23 +244,23 @@ export default function InstallForm({
         <div style={{ flex: 1 }}>
           <SelectComponent
             key={`subcategory-${resetKey}`}
-            label="Cihazın növü"
+            label={translations?.device_type}
             name="subcategory_id"
             options={uniqueServicesOrder.map((service) => ({
               value: service.id,
-              label: service.name || "Ad yoxdur",
+              label: service.name || "",
             }))}
             value={formValues.subcategory_id}
             onChange={(value) =>
               handleSelectChange({ name: "subcategory_id", value })
             }
-            placeholder="Seçin"
+            placeholder={translations?.select}
             error={errors.subcategory_id}
           />
         </div>
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="Cihazın modeli"
+            label={translations?.device_model}
             type="text"
             name="model"
             placeholder=""
@@ -274,7 +271,7 @@ export default function InstallForm({
         </div>
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="Ünvan"
+            label={translations?.address}
             type="text"
             name="address"
             placeholder=""
@@ -289,23 +286,23 @@ export default function InstallForm({
         <div style={{ flex: 1 }}>
           <SelectComponent
             key={`brand-${resetKey}`}
-            label="Cihazin markasi"
+            label={translations?.device_brand}
             name="brand_id"
             options={brands.map((brand) => ({
               value: brand.id,
-              label: brand.name || "Ad yoxdur",
+              label: brand.name || "",
             }))}
             value={formValues.brand_id}
             onChange={(value) =>
               handleSelectChange({ name: "brand_id", value })
             }
-            placeholder="Seçin"
+            placeholder={translations?.select}
             error={errors.brand_id}
           />
         </div>
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="Qeyd"
+            label={translations?.note}
             type="text"
             name="text"
             placeholder=""
@@ -320,7 +317,7 @@ export default function InstallForm({
             className={style.submit_button}
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Göndərilir..." : "Göndər"}
+            {isSubmitting ? translations?.loading : translations?.send}
           </button>
         </div>
       </div>

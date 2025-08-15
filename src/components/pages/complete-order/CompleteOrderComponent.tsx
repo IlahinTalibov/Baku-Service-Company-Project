@@ -5,33 +5,35 @@ import ErrorIcon from "../../../assets/images/ErrorIcon.svg";
 import SuccessIcon from "../../../assets/images/SuccessIcon.svg";
 import { Link, useLocation } from "react-router-dom";
 import BasketServices from "../../basket/basketService/BasketService";
-
-const paymentType = [
-  // { typeName: "Apple pay" },
-  // { typeName: "Google pay" },
-  // { typeName: "Kart ilə" },
-  // { typeName: "Köçürmə" },
-  { typeName: "Nağd Ödəniş" },
-];
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
 export default function CompleteOrderComponent() {
   const [isPaymentSuccess, setIsPaymentSuccess] = useState(false);
   const [isPaymentTypeSelected, setIsPaymentTypeSelected] = useState(false);
   const { state: orderData } = useLocation();
+  const translations = useSelector(
+    (state: RootState) => state.translations?.data
+  );
 
+  const paymentType = [
+    // { typeName: "Apple pay" },
+    // { typeName: "Google pay" },
+    // { typeName: "Kart ilə" },
+    // { typeName: "Köçürmə" },
+    { typeName: translations?.pay_cash },
+  ];
   console.log("orderData", orderData);
 
   const handleCreateOrder = () => {
     BasketServices.CreateOrder(orderData)
       .then((res) => {
-        console.log("Sifariş göndərildi:", res);
-        setIsPaymentTypeSelected(true); // BUNU ƏLAVƏ ET
+        setIsPaymentTypeSelected(true);
         setIsPaymentSuccess(true);
       })
       .catch((err) => {
-        console.error("Sifariş uğursuz oldu:", err);
         setIsPaymentSuccess(false);
-        setIsPaymentTypeSelected(true); // ƏLAVƏ BURADA DA ET
+        setIsPaymentTypeSelected(true);
       });
   };
 
@@ -47,14 +49,14 @@ export default function CompleteOrderComponent() {
             <div>
               <p style={{ marginBottom: "8px" }}>
                 {isPaymentSuccess
-                  ? "Sifarişiniz uğurla tamamlandı."
-                  : "Ödəniş uğursuz oldu!"}
+                  ? translations?.order_completesd_success
+                  : translations?.payment_failed}
               </p>
 
               <span>
                 {isPaymentSuccess
-                  ? "Baku Servis Company-nı seçdiyiniz üçün təşəkkür edirik!"
-                  : "Bütün məlumatlarınızı zəhmət olmasa diqqətlə doldurun."}
+                  ? translations?.thanks_chosing_us
+                  : translations?.check_all_data}
               </span>
             </div>
 
@@ -62,12 +64,14 @@ export default function CompleteOrderComponent() {
               className={styles.payment_done_btn}
               to={isPaymentSuccess ? "/" : "/basket"}
             >
-              {isPaymentSuccess ? "Ana səhifəyə qayıt" : "Səbətə dön"}
+              {isPaymentSuccess
+                ? translations?.back_home
+                : translations?.back_basket}
             </Link>
           </>
         ) : (
           <>
-            <p>Ödəniş növü</p>
+            <p>{translations?.payment_type}</p>
 
             <div className={styles.buttons_container}>
               {paymentType?.map((item) => (

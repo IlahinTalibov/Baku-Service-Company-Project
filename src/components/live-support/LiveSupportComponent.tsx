@@ -6,11 +6,14 @@ import closeIcon from "../../assets/images/pages/home/live-support/icon/CloseBut
 import LiveChatForm from "./LiveChatForm";
 import LiveChatSection from "./LiveChatSection";
 import { getCookie, setCookie } from "../../api/utils/utils";
+import { RootState } from "../../redux/store";
+import { useSelector } from "react-redux";
 
 interface Template {
   id: number;
   title: string;
   is_parent: boolean;
+  is_file: number;
   title_link?: string | null;
   link_title?: string | null;
   children?: Template[];
@@ -27,6 +30,7 @@ interface Message {
   hasChildren?: boolean;
   isContent?: boolean;
   isLink?: boolean;
+  is_file: number;
 }
 
 const LiveSupportComponent = () => {
@@ -40,19 +44,18 @@ const LiveSupportComponent = () => {
   const [loadingTemplateId, setLoadingTemplateId] = useState<number | null>(
     null
   );
+  const selectedLanguage = useSelector(
+    (state: RootState) => state.language.selectedLanguage?.code
+  );
+  const translations = useSelector(
+    (state: RootState) => state.translations?.data
+  );
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
-
-  const [preview, setPreview] = useState<{
-    file: File | null;
-    url: string | null;
-    name: string | null;
-  }>({ file: null, url: null, name: null });
-
   useEffect(() => {
     SupportServices.allChatbotTemplate().then((res) => {
       setChatBotTemplates(res.data.data);
     });
-  }, []);
+  }, [selectedLanguage]);
 
   const token = localStorage.getItem("BscToken");
 
@@ -81,7 +84,8 @@ const LiveSupportComponent = () => {
           if (validChildren.length > 0) {
             const instructionMessage: Message = {
               id: validChildren.id,
-              message: "Zəhmət olmasa seçiminizi edin:",
+              message: translations?.please_choose,
+              is_file: 0,
               isUser: false,
               timestamp: new Date().toLocaleTimeString([], {
                 hour: "2-digit",
@@ -172,7 +176,8 @@ const LiveSupportComponent = () => {
         console.error("Error fetching child templates:", error);
         const errorMessage: Message = {
           id: Date.now(),
-          message: "Xəta baş verdi, zəhmət olmasa yenidən cəhd edin.",
+          message: translations?.error_occured,
+          is_file: 0,
           isUser: false,
           timestamp: new Date().toLocaleTimeString([], {
             hour: "2-digit",
@@ -189,7 +194,8 @@ const LiveSupportComponent = () => {
   const showFeedbackQuestion = (botMessages: Message) => {
     const feedbackMessage: Message = {
       id: Date.now(),
-      message: "Bu faydalı idi?",
+      message: translations?.was_it_usefully,
+      is_file: 0,
       isUser: false,
       timestamp: new Date().toLocaleTimeString([], {
         hour: "2-digit",
@@ -200,7 +206,8 @@ const LiveSupportComponent = () => {
     const yesNoOptions: Message[] = [
       {
         id: Date.now() + 1,
-        message: "Bəli",
+        message: translations?.yess,
+        is_file: 0,
         isUser: false,
         timestamp: new Date().toLocaleTimeString([], {
           hour: "2-digit",
@@ -209,7 +216,8 @@ const LiveSupportComponent = () => {
       },
       {
         id: Date.now() + 2,
-        message: "Xeyr",
+        message: translations?.nope,
+        is_file: 0,
         isUser: false,
         timestamp: new Date().toLocaleTimeString([], {
           hour: "2-digit",
@@ -218,7 +226,8 @@ const LiveSupportComponent = () => {
       },
       {
         id: Date.now() + 3,
-        message: "Söhbəti bitir",
+        message: translations?.end_chat,
+        is_file: 0,
         isUser: false,
         timestamp: new Date().toLocaleTimeString([], {
           hour: "2-digit",
@@ -238,6 +247,7 @@ const LiveSupportComponent = () => {
     const userMessage: Message = {
       id: template.id,
       message: template.title,
+      is_file: template.is_file,
       isUser: true,
       timestamp: new Date().toLocaleTimeString([], {
         hour: "2-digit",
@@ -264,11 +274,11 @@ const LiveSupportComponent = () => {
 
   const handleMessageClick = (msg: Message) => {
     if (!msg.isUser && !msg.isContent) {
-      if (msg.message === "Bəli") {
+      if (msg.message === translations?.yess) {
         const feedbackResponse: Message = {
           id: msg.id,
-          message:
-            "Təşəkkür edirik! Əlavə sualınız yaranarsa əlaqə saxlamaqdan çəkinməyin.",
+          message: translations?.yes_helped,
+          is_file: 0,
           isUser: false,
           timestamp: new Date().toLocaleTimeString([], {
             hour: "2-digit",
@@ -277,12 +287,12 @@ const LiveSupportComponent = () => {
         };
         setMessages((prev) => [...prev, feedbackResponse]);
         setTimeout(handleCloseClick, 3000);
-      } else if (msg.message === "Xeyr") {
+      } else if (msg.message === translations?.nope) {
         const feedbackResponse: Message = {
           id: msg.id,
-          message:
-            "Təşəkkür edirik! Canlı dəstəkdən istifadə edərək daha ətraflı məlumat ala və ya bizimlə bir başa əlaqəyə keçə bilərsiniz.",
+          message: translations?.no_not_helped,
           isUser: false,
+          is_file: 0,
           timestamp: new Date().toLocaleTimeString([], {
             hour: "2-digit",
             minute: "2-digit",
@@ -290,7 +300,7 @@ const LiveSupportComponent = () => {
         };
         setMessages((prev) => [...prev, feedbackResponse]);
         setTimeout(handleCloseClick, 3000);
-      } else if (msg.message === "Söhbəti bitir") {
+      } else if (msg.message === translations?.end_chat) {
         handleCloseClick();
       } else {
         const selectedTemplate = childTemplates.find(
@@ -303,6 +313,7 @@ const LiveSupportComponent = () => {
           const userMessage: Message = {
             id: msg.templateId,
             message: msg.message,
+            is_file: msg.is_file,
             isUser: true,
             timestamp: new Date().toLocaleTimeString([], {
               hour: "2-digit",
@@ -381,7 +392,7 @@ const LiveSupportComponent = () => {
                 }
               }}
             >
-              Canlı dəstək
+              {translations?.live_chat}
             </button>
           </div>
           {isChatSection && loggedIn && !token && (
@@ -421,9 +432,9 @@ const LiveSupportComponent = () => {
                             if (
                               !msg.isUser &&
                               (msg.hasChildren ||
-                                msg.message === "Bəli" ||
-                                msg.message === "Xeyr" ||
-                                msg.message === "Söhbəti bitir")
+                                msg.message === translations?.yess ||
+                                msg.message === translations?.nope ||
+                                msg.message === translations?.end_chat)
                             ) {
                               handleMessageClick(msg);
                             }
@@ -433,28 +444,60 @@ const LiveSupportComponent = () => {
                               (!msg.isUser &&
                                 msg.hasChildren &&
                                 !msg.isContent) ||
-                              msg.message === "Bəli" ||
-                              msg.message === "Xeyr" ||
-                              msg.message === "Söhbəti bitir"
+                              msg.message === translations?.yess ||
+                              msg.message === translations?.nope ||
+                              msg.message === translations?.end_chat
                                 ? "pointer"
                                 : "default",
                             color:
-                              msg.message === "Bəli" ||
-                              msg.message === "Xeyr" ||
-                              msg.message === "Söhbəti bitir"
+                              msg.message === translations?.yess ||
+                              msg.message === translations?.nope ||
+                              msg.message === translations?.end_chat
                                 ? "#007BFF"
                                 : "inherit",
                             fontWeight:
-                              msg.message ===
-                                "Zəhmət olmasa seçiminizi edin:" ||
-                              msg.message === "Bu faydalı idi?"
+                              msg.message === translations?.please_choose ||
+                              msg.message === translations?.was_it_usefully
                                 ? "bold"
                                 : "normal",
                             fontStyle: msg.isContent ? "italic" : "normal",
                             textAlign: msg.isContent ? "left" : "inherit",
                           }}
                         >
-                          {msg.isLink ? (
+                          {Number(msg.is_file) === 1 ? (
+                            <div
+                              style={{
+                                display: "flex",
+                                justifyContent: "flex-end",
+                              }}
+                            >
+                              <div>
+                                <div className={styles.previewContent}>
+                                  {msg.message.match(
+                                    /\.(jpeg|jpg|gif|png|webp)$/
+                                  ) ? (
+                                    <img
+                                      src={msg.message}
+                                      alt="preview"
+                                      style={{
+                                        maxWidth: "80px",
+                                        borderRadius: "5px",
+                                      }}
+                                    />
+                                  ) : (
+                                    <a
+                                      href={msg.message}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className={styles.filePreviewLink}
+                                    >
+                                      {msg.message.split("/").pop()}{" "}
+                                    </a>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          ) : msg.isLink ? (
                             <div
                               dangerouslySetInnerHTML={{ __html: msg.message }}
                             />
@@ -467,46 +510,10 @@ const LiveSupportComponent = () => {
                     );
                   })}
                 </div>
-                <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                  {preview.url || preview.file ? (
-                    <div
-                      className={
-                        preview.file
-                          ? styles.previewFileContainer
-                          : styles.previewImageContainer
-                      }
-                    >
-                      <div className={styles.previewContent}>
-                        {preview.url ? (
-                          <img
-                            src={preview.url}
-                            alt={preview.name || "Foto"}
-                            style={{
-                              maxWidth: "80px",
-                              maxHeight: "80px",
-                              borderRadius: "5px",
-                              position: "relative",
-                            }}
-                          />
-                        ) : preview.file ? (
-                          <div className={styles.filePreview}>
-                            <p>{preview.name || "Doc"}</p>
-                          </div>
-                        ) : null}
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
               </div>
             </div>
           )}
-
-          {isLiveChat && (
-            <LiveChatSection
-              setPreview={setPreview}
-              setMessages={setMessages}
-            />
-          )}
+          {isLiveChat && <LiveChatSection setMessages={setMessages} />}
         </div>
       )}
     </div>

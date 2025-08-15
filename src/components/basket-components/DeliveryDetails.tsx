@@ -42,7 +42,9 @@ const DeliveryDetails = ({
 
   const dispatch = useDispatch<AppDispatch>();
   const userData = useSelector((state: RootState) => state.user.userData);
-
+  const translations = useSelector(
+    (state: RootState) => state.translations?.data
+  );
   useEffect(() => {
     dispatch(fetchUserData());
   }, [dispatch]);
@@ -75,13 +77,13 @@ const DeliveryDetails = ({
   };
 
   const validateForm = () => {
-    const errMsg = "Bu xananı doldurmaq tələb olunur";
+    const errMsg = translations?.field_required;
     const finCode = formData.finCode?.trim();
     const errors = {
       name: formData.name.trim() ? "" : errMsg,
       finCode:
         finCode.length > 0 && finCode.length !== 7
-          ? "Fin kod 7 simvoldan ibarət olmalıdır"
+          ? translations?.fin_validation
           : "",
       address: formData.address.trim() ? "" : errMsg,
       phone: formData.phone.trim() ? "" : errMsg,
@@ -147,7 +149,7 @@ const DeliveryDetails = ({
 
   return (
     <div>
-      <p className={style.delivery_title}>Təslimat ünvanı</p>
+      <p className={style.delivery_title}>{translations?.delivery_adress}</p>
 
       <div className={style.delivery_form}>
         <div className={style.form_header}>
@@ -168,11 +170,11 @@ const DeliveryDetails = ({
                     )}
                   </div>
                   <div style={{ textAlign: "start" }}>
-                    <p>Filialdan təslim al</p>
+                    <p>{translations?.take_from_branch}</p>
                     <span style={{ fontSize: 14 }}>
                       {selectedBranch
                         ? selectedBranch.name
-                        : "Filialı seçmək üçün klikləyin"}
+                        : translations?.choose_branch}
                     </span>
                   </div>
                 </div>
@@ -206,9 +208,9 @@ const DeliveryDetails = ({
                       )}
                     </div>
                     <div style={{ textAlign: "start" }}>
-                      <p>Ünvan əlavə et</p>
+                      <p>{translations?.add_address}</p>
                       <span style={{ fontSize: 14 }}>
-                        Ünvan əlavə etmək üçün klikləyin
+                        {translations?.click_add_adress}
                       </span>
                     </div>
                   </div>
@@ -260,7 +262,7 @@ const DeliveryDetails = ({
           >
             <div className={style.basket_form}>
               <InputComponent
-                label="Ad, Soyad"
+                label={translations?.fullname}
                 type="text"
                 name="name"
                 value={formData.name}
@@ -269,7 +271,7 @@ const DeliveryDetails = ({
               />
 
               <InputComponent
-                label="Fin kod"
+                label={translations?.fin}
                 type="text"
                 name="finCode"
                 value={formData.finCode}
@@ -279,7 +281,7 @@ const DeliveryDetails = ({
             </div>
             <div className={style.basket_form}>
               <InputComponent
-                label="Ünvan"
+                label={translations?.address}
                 type="text"
                 name="address"
                 value={formData.address}
@@ -288,7 +290,7 @@ const DeliveryDetails = ({
               />
 
               <PhoneInputComponent
-                label="Nömrə"
+                label={translations?.phone_number}
                 id="phone"
                 name="phone"
                 value={formData.phone}
@@ -304,7 +306,7 @@ const DeliveryDetails = ({
                 type="submit"
                 className={style.submit_button}
               >
-                Təsdiqlə
+                {translations?.confirm}
               </button>
             </div>
           </div>

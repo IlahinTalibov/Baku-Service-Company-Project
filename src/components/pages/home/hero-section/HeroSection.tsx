@@ -50,7 +50,7 @@ const HeroSection: React.FC = () => {
           rewind={true}
           loop
           navigation={true}
-          // modules={[Navigation, Autoplay]}
+          modules={[Navigation, Autoplay]}
           slidesPerView={"auto"}
           spaceBetween={30}
           allowTouchMove={true}

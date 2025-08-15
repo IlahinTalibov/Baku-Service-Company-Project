@@ -39,8 +39,8 @@ export default function CampaignsComponent() {
   const dispatch = useDispatch<AppDispatch>();
 
   const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
+    (state: RootState) => state.translations.data
+  );
   const favorites = useSelector(
     (state: RootState) => state.favorites.favorites
   );
@@ -90,8 +90,7 @@ export default function CampaignsComponent() {
     } catch (error) {
       if (error instanceof AxiosError) {
         InfoModalComponent({
-          message:
-            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message: translations?.login_message,
           title: translations?.info,
           okText: translations?.okay,
           loginText: translations?.login,
@@ -111,7 +110,7 @@ export default function CampaignsComponent() {
     Modal.error({
       title: translations?.error,
       content: message,
-      onOk() { },
+      onOk() {},
     });
   };
 

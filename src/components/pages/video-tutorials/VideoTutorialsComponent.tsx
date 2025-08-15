@@ -15,6 +15,9 @@ export default function VideoTutorialsComponent() {
   const selectedLanguage = useSelector(
     (state: RootState) => state.language.selectedLanguage?.code
   );
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   useEffect(() => {
     setLoading(true);
     const fetchVideos = async () => {
@@ -60,7 +63,7 @@ export default function VideoTutorialsComponent() {
   return (
     <section className="container">
       <SwipperComponent
-        title="Video təlimlər"
+        title={translations?.videoTutorials}
         data={videos}
         renderItem={renderItem}
       />

@@ -2,13 +2,14 @@ import React, { useState } from "react";
 import styles from "../Vacancies.module.scss";
 import InputComponent from "../../../input/InputComponent";
 import PhoneInputComponent from "../../../input-phone-component/PhoneInputComponent";
-import CloseIcon from "../../../../assets/images/login/CloseButton.png";
 import PaperClip from "../../../../assets/images/vacancies/paperclip.svg";
 import ModalComponent from "../../../ui/modal-component/ModalComponent";
 import SuccessIcon from "../../../../assets/images/vacancies/SuccessIcon.svg";
 import { Link, useParams } from "react-router-dom";
 import VacanciesServices from "../../../../pages/vacancies-sevice/vacanciesService/VacanciesService";
 import { IVacanci } from "../../../../pages/vacancies-sevice/type/Type";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../../redux/store";
 
 const VacancyApplyComponent: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
@@ -20,12 +21,14 @@ const VacancyApplyComponent: React.FC = () => {
     email: "",
     phone_prefix: "+1",
     phone: "",
-    cv: "", 
+    cv: "",
   });
 
-
+  const translations = useSelector(
+    (state: RootState) => state.translations?.data
+  );
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]; 
+    const file = e.target.files?.[0];
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
@@ -35,7 +38,7 @@ const VacancyApplyComponent: React.FC = () => {
           cv: base64String,
         }));
       };
-      reader.readAsDataURL(file); 
+      reader.readAsDataURL(file);
     }
   };
 
@@ -64,23 +67,21 @@ const VacancyApplyComponent: React.FC = () => {
     console.log(name, value);
   };
 
-  console.log(formValues, "form values");
-
   return (
-    <ModalComponent title={applyComplate ? "" : "Məlumatları əlavə et"}>
+    <ModalComponent title={applyComplate ? "" : translations?.add_data}>
       {!applyComplate ? (
         <div className={styles.apply_form_container}>
           <InputComponent
-            label="Ad"
+            label={translations?.name}
             type="text"
             name="name"
-            placeholder="example"
+            placeholder=""
             value={formValues.name}
             onChange={handleInputChange}
           />
 
           <InputComponent
-            label="Soyad"
+            label={translations?.surname}
             type="text"
             name="surname"
             placeholder="example"
@@ -89,19 +90,19 @@ const VacancyApplyComponent: React.FC = () => {
           />
 
           <InputComponent
-            label="E-poçt"
+            label={translations?.email}
             type="email"
             name="email"
-            placeholder="example@gmail.com"
+            placeholder=""
             value={formValues.email}
             onChange={handleInputChange}
           />
 
           <PhoneInputComponent
-            label="Nömrə"
+            label={translations?.phone_number}
             id="phone"
             name="phone"
-            placeholder="00 000 00 00"
+            placeholder=""
             value={formValues.phone}
             onChange={handleInputChange}
             selectedCode={formValues.phone_prefix}
@@ -109,16 +110,12 @@ const VacancyApplyComponent: React.FC = () => {
           />
 
           <div className={styles.custom_file_upload}>
-            <span>CV</span>
+            <span>{translations?.resume}</span>
 
             <label>
-              <input
-                id="file-upload"
-                type="file"
-                onChange={handleFileChange}
-              />
-              CV əlavə et
-              <img src={PaperClip} />
+              <input id="file-upload" type="file" onChange={handleFileChange} />
+              {translations?.add_cv}
+              <img src={PaperClip} alt="paper" />
             </label>
           </div>
 
@@ -128,17 +125,17 @@ const VacancyApplyComponent: React.FC = () => {
             onClick={handleAddToWishlist}
             disabled={loading}
           >
-            Təsdiqlə
+            {translations?.confirm}
           </button>
         </div>
       ) : (
         <div className={styles.apply_complate_container}>
-          <img src={SuccessIcon} />
+          <img src={SuccessIcon} alt="success" />
 
           <div className={styles.text_container}>
-            <h2>Müracətiniz uğurla tamamlandı.</h2>
+            <h2>{translations?.request_success}</h2>
 
-            <p>Baku Servis Company-nı seçdiyiniz üçün təşəkkür edirik!</p>
+            <p>{translations?.thanks_chosing_us}</p>
           </div>
 
           <Link
@@ -146,7 +143,7 @@ const VacancyApplyComponent: React.FC = () => {
             className={styles.apply_btn}
             style={{ alignSelf: "normal" }}
           >
-            Ana səhifəyə qayıt
+            {translations?.back_home}
           </Link>
         </div>
       )}

@@ -4,6 +4,8 @@ import errorimage from "../../assets/images/error/ix_box-open (1).png";
 import Button from "../shared/Button/MainButton";
 import { useNavigate } from "react-router-dom";
 import { on } from "events";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 
 interface ErrorType {
   title: string;
@@ -16,6 +18,10 @@ const EmptyData: React.FC<ErrorType> = ({
   onButtonClick,
 }) => {
   const navigate = useNavigate();
+  const translations = useSelector(
+    (state: RootState) => state.translations?.data
+  );
+
   return (
     <div className={style.errorAllContainer}>
       <div className="container">
@@ -24,7 +30,7 @@ const EmptyData: React.FC<ErrorType> = ({
           <img src={errorimage} alt="" />
           <Button
             className={style.emptyButton}
-            text={buttonText ? buttonText : "Ana səhifəyə qayıt"}
+            text={buttonText ? buttonText : translations?.back_home}
             onClick={onButtonClick ? onButtonClick : () => navigate("/")}
           />
         </div>

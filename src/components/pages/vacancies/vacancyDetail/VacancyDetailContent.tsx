@@ -3,19 +3,24 @@ import { Link, useParams } from "react-router-dom";
 import styles from "../Vacancies.module.scss";
 import VacanciesServices from "../../../../pages/vacancies-sevice/vacanciesService/VacanciesService";
 import LoadingComponent from "../../../LodingComponent/LoadingComponent";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../../redux/store";
 
 export default function VacancyDetailContent() {
-  const { id } = useParams(); 
+  const { id } = useParams();
   const [description, setDescription] = useState("");
   const [title, setTitle] = useState("");
   const [img, setImg] = useState("");
-  const [loading, setLoading] = useState(true);  
+  const [loading, setLoading] = useState(true);
+  const translations = useSelector(
+    (state: RootState) => state.translations?.data
+  );
 
   useEffect(() => {
     const fetchVacancyDetail = async () => {
       if (!id) {
         setDescription("Vakansiya tapılmadı");
-        setLoading(false);  
+        setLoading(false);
         return;
       }
       try {
@@ -28,10 +33,10 @@ export default function VacancyDetailContent() {
         } else {
           setDescription("Təsvir mövcud deyil");
         }
-        setLoading(false);  
+        setLoading(false);
       } catch (error) {
         setDescription("Xəta baş verdi");
-        setLoading(false);  
+        setLoading(false);
       }
     };
 
@@ -54,7 +59,7 @@ export default function VacancyDetailContent() {
         <p dangerouslySetInnerHTML={{ __html: description }} />
 
         <Link to={`/career/apply/${id}`} className={styles.apply_btn}>
-          Müraciət
+          {translations?.apply}
         </Link>
       </div>
     </>

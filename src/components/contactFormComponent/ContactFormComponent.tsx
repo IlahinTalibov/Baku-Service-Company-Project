@@ -5,7 +5,6 @@ import styles from "./contactFormComponent.module.scss";
 import ContactServices from "../../pages/contact/ContactServices/ContactServices";
 import InputComponent from "../input/InputComponent";
 import PhoneInputComponent from "../input-phone-component/PhoneInputComponent";
-import { Modal } from "antd";
 import { AppDispatch, RootState } from "../../redux/store"; // RootState tipini import edin
 import { fetchUserData } from "../../redux/Slices/userSlice";
 import SuccessModalMessage from "../modalMessage/SuccesModalMessage";
@@ -22,7 +21,7 @@ interface ErrorMessages {
   surname: string;
   email: string;
   number: string;
-  message: string;
+  text: string;
   number_prefix: string;
 }
 
@@ -50,19 +49,19 @@ function ContactFormComponent() {
     surname: "",
     email: "",
     number: "",
-    message: "",
+    text: "",
     number_prefix: "",
   });
 
   useEffect(() => {
     if (userData) {
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
         name: userData.name || prev.name,
         surname: userData.surname || prev.surname,
         email: userData.email || prev.email,
         number_prefix: userData.number_prefix || prev.number_prefix,
-        number: userData.number || prev.number
+        number: userData.number || prev.number,
       }));
     }
   }, [userData]);
@@ -94,25 +93,9 @@ function ContactFormComponent() {
       surname: "",
       email: "",
       number: "",
-      message: "",
+      text: "",
       number_prefix: "",
     });
-
-    if (!formData.name) {
-      setErrorMessages((prev: ErrorMessages) => ({
-        ...prev,
-        name: "Ad sahəsi mütləq doldurulmalıdır",
-      }));
-      return;
-    }
-
-    // if (!formData.surname) {
-    //   setErrorMessages((prev: ErrorMessages) => ({
-    //     ...prev,
-    //     surname: "Soyad hjhjhsahəsi mütləq doldurulmalıdır",
-    //   }));
-    //   return;
-    // }
 
     try {
       const postData: FormData = {
@@ -127,7 +110,7 @@ function ContactFormComponent() {
 
       if (response.status === 200) {
         SuccessModalMessage({
-          message: "Mesajınız uğurla göndərilfdi",
+          message: translations?.mesagge_sent_success,
           title: translations?.success,
           okText: translations?.okay,
         });
@@ -139,12 +122,8 @@ function ContactFormComponent() {
           number: "",
           message: "",
         });
-      } else {
-        setError("Bir xəta baş verdi, zəhmət olmasa yenidən cəhd edin.");
       }
     } catch (error: any) {
-      setError("Bir xəta baş verdi, zəhmət olmasa yenidən cəhd edin.");
-
       if (error.response && error.response.status === 422) {
         const backendErrors = error.response.data.errors;
         setErrorMessages({
@@ -152,7 +131,7 @@ function ContactFormComponent() {
           surname: backendErrors.surname ? backendErrors.surname[0] : "",
           email: backendErrors.email ? backendErrors.email[0] : "",
           number: backendErrors.number ? backendErrors.number[0] : "",
-          message: backendErrors.text ? backendErrors.text[0] : "",
+          text: backendErrors.text ? backendErrors.text[0] : "",
           number_prefix: backendErrors.number_prefix
             ? backendErrors.number_prefix[0]
             : "",
@@ -161,7 +140,7 @@ function ContactFormComponent() {
     }
   };
   const translations = useSelector(
-    (state: RootState) => state.translations.data
+    (state: RootState) => state.translations?.data
   );
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -173,8 +152,6 @@ function ContactFormComponent() {
     }));
   };
 
-
-
   return (
     <div className={styles.contact_form}>
       <form className={styles.form} onSubmit={handleSubmit}>
@@ -182,7 +159,7 @@ function ContactFormComponent() {
           className={`${styles.input_control} ${styles.name_surname_container}`}
         >
           <InputComponent
-            label="Ad"
+            label={translations?.name}
             type="text"
             name="name"
             placeholder=""
@@ -192,7 +169,7 @@ function ContactFormComponent() {
           />
 
           <InputComponent
-            label="Soyad"
+            label={translations?.surname}
             type="text"
             name="surname"
             placeholder=""
@@ -204,7 +181,7 @@ function ContactFormComponent() {
 
         <div className={styles.input_control}>
           <InputComponent
-            label="E-posta"
+            label={translations?.email}
             type="email"
             name="email"
             placeholder=""
@@ -216,10 +193,10 @@ function ContactFormComponent() {
 
         <div className={styles.input_control}>
           <PhoneInputComponent
-            label="Telefon nömrəsi"
+            label={translations?.phone_number}
             id="phone"
             name="number"
-            placeholder="00 000 00 00"
+            placeholder=""
             value={formData.number}
             onChange={handleChange}
             selectedCode={formData.number_prefix}
@@ -237,22 +214,15 @@ function ContactFormComponent() {
               onChange={handleChange}
             />
           </div>
-          {error ? (
-            <p
-              className={`${styles.errorMessage} ${error ? styles.visible : styles.hidden
-                }`}
-            >
-              {error}
-            </p>
-          ) : (
-            <p style={{ visibility: "hidden" }}>em</p>
-          )}
+          {errorMessages.text ? (
+            <p className={styles.errorMessage}>{errorMessages.text}</p>
+          ) : null}
         </div>
 
         <div className={styles.send_button}>
           <Button
             className={styles.send_btn}
-            text={isSubmitting ? "Gönderiliyor..." : "Gönder"}
+            text={isSubmitting ? translations?.loading : translations?.send}
             disabled={isSubmitting}
             type="submit"
           />

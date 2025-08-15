@@ -91,7 +91,7 @@ export default function AccountInfoForm() {
     }));
   };
   const translations = useSelector(
-    (state: RootState) => state.translations.data
+    (state: RootState) => state.translations?.data
   );
   const handleSubmit = async () => {
     setErrors({
@@ -113,7 +113,7 @@ export default function AccountInfoForm() {
     if (!formValues.phoneNumber) {
       setErrors((prev) => ({
         ...prev,
-        phoneNumber: "Telefon nömrəsi tələb olunur.",
+        phoneNumber: translations?.phone_required,
       }));
       setIsSubmitting(false);
       return;
@@ -177,13 +177,13 @@ export default function AccountInfoForm() {
         } else {
           setErrors((prev) => ({
             ...prev,
-            general: errorResponse?.message || "Xəta baş verdi",
+            general: errorResponse?.message || translations?.error_occured,
           }));
         }
       } else {
         setErrors((prev) => ({
           ...prev,
-          general: "Gözlənilməz xəta baş verdi",
+          general: translations?.error_occured,
         }));
       }
     } finally {
@@ -193,46 +193,46 @@ export default function AccountInfoForm() {
 
   return (
     <div className={style.account_info_container}>
-      <p className={style.title}>Şəxsi məlumatlar</p>
+      <p className={style.title}>{translations?.personal_info}</p>
 
       <div className={style.form_container}>
         <div className={style.form_content}>
           <div className={style.form_column}>
             <InputComponent
-              label="Ad"
+              label={translations?.name}
               type="text"
               name="name"
-              placeholder="Adınız"
+              placeholder=""
               value={formValues.name}
               onChange={handleInputChange}
               error={errors.name}
             />
 
             <InputComponent
-              label="Soyad"
+              label={translations?.surname}
               type="text"
               name="surname"
-              placeholder="Soyadınız"
+              placeholder=""
               value={formValues.surname}
               onChange={handleInputChange}
               error={errors.surname}
             />
 
             <InputComponent
-              label="E-poçt"
+              label={translations?.email}
               type="email"
               name="email"
-              placeholder="example@gmail.com"
+              placeholder=""
               value={formValues.email}
               onChange={handleInputChange}
               error={errors.email}
             />
 
             <PhoneInputComponent
-              label="Nömrə"
+              label={translations?.phone_number}
               id="phone"
               name="phoneNumber"
-              placeholder="00 000 00 00"
+              placeholder=""
               value={formValues.phoneNumber}
               onChange={handleInputChange}
               selectedCode={formValues.number_prefix}
@@ -241,10 +241,10 @@ export default function AccountInfoForm() {
             />
 
             <InputComponent
-              label="FIN kod"
+              label={translations?.fin}
               type="text"
               name="fin"
-              placeholder="FIN kodunuz"
+              placeholder=""
               value={formValues.fin}
               onChange={handleInputChange}
               error={errors.fin}
@@ -253,7 +253,7 @@ export default function AccountInfoForm() {
 
           <div className={style.form_column}>
             <InputComponent
-              label="Mövcud şifrə"
+              label={translations?.current_pasword}
               type="password"
               name="currentPassword"
               placeholder="********"
@@ -263,7 +263,7 @@ export default function AccountInfoForm() {
             />
 
             <InputComponent
-              label="Yeni şifrə"
+              label={translations?.new_password}
               type="password"
               name="newPassword"
               placeholder="********"
@@ -273,7 +273,7 @@ export default function AccountInfoForm() {
             />
 
             <InputComponent
-              label="Şifrə təsdiqi"
+              label={translations?.confrim_password}
               type="password"
               name="confirmPassword"
               placeholder="********"
@@ -283,10 +283,10 @@ export default function AccountInfoForm() {
             />
 
             <InputComponent
-              label="Ünvan"
+              label={translations?.address}
               type="text"
               name="address"
-              placeholder="Yaşadığınız ünvan"
+              placeholder=""
               value={formValues.address}
               onChange={handleInputChange}
               error={errors.address}
@@ -296,7 +296,7 @@ export default function AccountInfoForm() {
               onClick={handleSubmit}
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Yüklənir..." : "Yadda Saxla"}
+              {isSubmitting ? translations?.loading : translations?.save}
             </button>
           </div>
         </div>

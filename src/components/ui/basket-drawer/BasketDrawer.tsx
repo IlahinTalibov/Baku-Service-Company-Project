@@ -135,7 +135,7 @@ export default function BasketDrawer({
           </div>
         ) : (
           <>
-            <h2 style={{ fontWeight: "550" }}>Səbət</h2>
+            <h2 style={{ fontWeight: "550" }}>{translations?.basket}</h2>
             <div className={styles.cart_items}>
               <button className={styles.clearItems} onClick={() => ClearItem()}>
                 <img src={trushIcon} alt="Remove from Cart" />
@@ -228,7 +228,9 @@ export default function BasketDrawer({
               )}
               <div className={styles.total_discount}>
                 <span>
-                  {total.total_discount_price === 0 ? "Cəmi:" : "Yekun məbləğ:"}
+                  {total.total_discount_price === 0
+                    ? `${translations?.total}:`
+                    : `${translations?.final_price}:`}
                 </span>
                 <p style={{ color: "#2767E9" }}>
                   {total.total_discount_price === 0

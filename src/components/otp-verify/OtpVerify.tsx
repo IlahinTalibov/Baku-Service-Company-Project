@@ -11,23 +11,26 @@ import {
 import BackIcon from "../../assets/images/login/backIcon.png";
 import Logo from "../../assets/images/login/LogoLogin.png";
 import CloseIcon from "../../assets/images/login/CloseButton.png";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { OtpInput } from "reactjs-otp-input";
 import { Link } from "react-router-dom";
 import Button from "../shared/Button/MainButton";
+import { RootState } from "../../redux/store";
 
 const OtpVerify: React.FC = () => {
   const dispatch = useDispatch();
   const [otp, setOtp] = useState<string>("");
   const [timer, setTimer] = useState<number>(56);
-
+  const translations = useSelector(
+    (state: RootState) => state.translations?.data
+  );
   const handleChange = (otp: string) => setOtp(otp);
 
   const LoginClose = () => {
     dispatch(setIsForgetPassword(false));
     dispatch(setIsRecoveryPassword(false));
     dispatch(setIsLogin(false));
-    dispatch(setChangePassword(true))
+    dispatch(setChangePassword(true));
   };
 
   const ForgetPasswordNavigation = () => {
@@ -64,9 +67,9 @@ const OtpVerify: React.FC = () => {
         </Link>
       </div>
       <div className={styles.otpCodeContend}>
-        <h3 className={styles.otpCodeTitle}>Otp Kod</h3>
+        <h3 className={styles.otpCodeTitle}>{translations?.otp_code}</h3>
         <p className={styles.otpCodeText}>
-          Qeydiyyatdan keçdiyiniz e-poçt adresini zəhmət olmas qeyd edin
+          {translations?.enter_registered_email}
         </p>
         <div className={styles.otpCodeContent}>
           <OtpInput
@@ -82,12 +85,12 @@ const OtpVerify: React.FC = () => {
             {`00:${timer < 10 ? `0${timer}` : timer}`}
           </span>
           <p className={styles.resendPassword} onClick={handleResendPassword}>
-            Yenidən şifrə göndər
+            {translations?.resend_password}
           </p>
         </div>
 
         <div className={styles.send_button}>
-          <Button className={styles.send_btn} text="Təsdiqlə" />
+          <Button className={styles.send_btn} text={translations?.confirm} />
         </div>
       </div>
     </div>

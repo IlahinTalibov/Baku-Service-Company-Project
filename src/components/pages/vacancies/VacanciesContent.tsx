@@ -40,6 +40,10 @@ export default function VacanciesContent() {
       state: { description: vacancy.description },
     });
   };
+
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   if (loading) {
     return <LoadingComponent bgColor="#fff" />;
   }
@@ -47,13 +51,9 @@ export default function VacanciesContent() {
   return (
     <div className={styles.content_container}>
       <div className={styles.content_header}>
-        <h1>Hazırda aktiv vakansiyalar</h1>
+        <h1>{translations?.active_vavancies}</h1>
 
-        <span>
-          Bizim mehriban müştəri dəstəyi komandamız istənilən problemdə kömək
-          etməyə hazırdır! Kiçik və böyük məişət əşyalarıyla bağlı texniki
-          dəstəyə ehtiyacınız varsa, bizə məlumat verməyiniz kifayədir.
-        </span>
+        <span>{translations?.vacancy_text}</span>
       </div>
 
       <div className={styles.job_list}>

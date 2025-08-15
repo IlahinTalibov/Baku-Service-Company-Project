@@ -133,9 +133,9 @@ export default function AccessoryOrderForm({
       console.log("Order successful", response);
       setIsLoading(false);
       SuccessModalMessage({
-        message: response.data.message ?? "Müraciətiniz uğurla göndərildi!",
+        message: response.data.message ?? translations?.request_success,
         title: translations?.success ?? "",
-        okText: translations?.okay ?? "oxudum",
+        okText: translations?.okay ?? translations?.okay,
       });
     } catch (error: any) {
       console.error("Error submitting order", error);
@@ -153,8 +153,7 @@ export default function AccessoryOrderForm({
         setErrors(newErrors);
       } else {
         InfoModalComponent({
-          message:
-            "Səbətinizə və ya sevimlilərinize məhsul əlavə etməmisdən əvvəl kabinetinizə daxil olun",
+          message: translations?.login_message,
           title: translations?.info,
           okText: translations?.okay,
           loginText: translations?.login,
@@ -234,7 +233,7 @@ export default function AccessoryOrderForm({
         <div style={{ flex: 1 }}>
           {" "}
           <SelectComponent
-            label="Cihazın növü"
+            label={translations?.device_type}
             name="category_id"
             options={servicesOrder.map((service) => ({
               value: service.id,
@@ -244,14 +243,14 @@ export default function AccessoryOrderForm({
             onChange={(value) =>
               handleSelectChange({ name: "category_id", value })
             }
-            placeholder="Seçin"
+            placeholder={translations?.select}
             error={errors.category_id}
           />
         </div>
         <div style={{ flex: 1 }}>
           {" "}
           <InputComponent
-            label="Cihazın modeli"
+            label={translations?.device_model}
             type="text"
             name="model_number"
             placeholder=""
@@ -262,7 +261,7 @@ export default function AccessoryOrderForm({
         </div>
         <div style={{ flex: 1 }}>
           <div className={style.custom_file_upload}>
-            <span>Tələb olunan aksesuarın şəkli</span>
+            <span>{translations?.accessory_img}</span>
             <label>
               <input
                 id="file-upload"
@@ -270,7 +269,7 @@ export default function AccessoryOrderForm({
                 accept="image/*"
                 onChange={handleImageChange}
               />
-              Şəkil yükləyin
+              {translations?.img_upload}
             </label>
             {errors.image && (
               <p className={style.error_message}>{errors.image}</p>
@@ -291,7 +290,7 @@ export default function AccessoryOrderForm({
       <div className={style.display_flex}>
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="Ünvan"
+            label={translations?.address}
             type="text"
             name="address"
             placeholder=""
@@ -302,7 +301,7 @@ export default function AccessoryOrderForm({
         </div>
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="Qeyd"
+            label={translations?.note}
             type="text"
             name="note"
             placeholder=""
@@ -318,7 +317,7 @@ export default function AccessoryOrderForm({
             className={style.submit_button}
             disabled={isLoading}
           >
-            {isLoading ? "Yüklənir..." : "Göndər"}
+            {isLoading ? translations?.loading : translations?.send}
           </button>
         </div>
       </div>

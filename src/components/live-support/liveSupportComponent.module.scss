@@ -182,8 +182,7 @@
 }
 .previewFileContainer {
   position: relative;
-  max-width: 80px;
-  max-height: 80px;
+  max-width: 300px;
   display: flex;
   justify-content: flex-end;
 }
@@ -241,7 +240,12 @@
     }
   }
 }
-
+.form {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+}
 .liveChatInput {
   flex: 1;
   padding: 3px;

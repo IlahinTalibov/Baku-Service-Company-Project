@@ -53,13 +53,13 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
     setError("");
 
     if (!email || email.trim() === "") {
-      setError("Zəhmət olmasa, email daxil edin!");
+      setError(translations?.add_email);
       setLoading(false);
       return;
     }
 
     if (!otp) {
-      setError("Zəhmət olmasa, OTP kodunu daxil edin!");
+      setError(translations?.add_otp_code);
       setLoading(false);
       return;
     }
@@ -73,10 +73,7 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
       dispatch(setChangePassword(true));
     } catch (error: any) {
       // Assuming the error response has a message property
-      setError(
-        error.response?.data?.message ||
-        "Xəta baş verdi, zəhmət olmasa yenidən cəhd edin"
-      );
+      setError(error.response?.data?.message || translations?.error_occured);
     } finally {
       setLoading(false);
     }
@@ -112,7 +109,9 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
         </Link>
       </div>
       <div className={styles.otpCodeContend}>
-        <h3 className={styles.otpCodeTitle}>{translations.password_recovery}</h3>
+        <h3 className={styles.otpCodeTitle}>
+          {translations.password_recovery}
+        </h3>
         <p className={styles.otpCodeText}>
           {translations.enter_registered_email}
         </p>
@@ -141,7 +140,6 @@ const PasswordRecovery: React.FC<propsTypes> = () => {
           <Button
             className={styles.send_btn}
             text={loading ? translations?.loading : translations?.confirm}
-
             onClick={handleVerifyOtp}
             disabled={loading}
           />

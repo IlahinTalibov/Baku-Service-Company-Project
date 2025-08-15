@@ -4,6 +4,8 @@ import PhoneInputComponent from "../input-phone-component/PhoneInputComponent";
 import styles from "../../components/live-support/liveSupportComponent.module.scss";
 import SupportServices from "./services/SupportService";
 import { setCookie } from "../../api/utils/utils";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 
 interface Props {
   setLoggedIn: (loggedIn: boolean) => void;
@@ -22,6 +24,9 @@ const LiveChatForm = ({ setLoggedIn, setIsLiveChat }: Props) => {
     guest_phone: "",
   });
   const [selectedCode, setSelectedCode] = useState("");
+  const translations = useSelector(
+    (state: RootState) => state.translations?.data
+  );
 
   const handleSubmit = () => {
     const payload = {
@@ -43,11 +48,9 @@ const LiveChatForm = ({ setLoggedIn, setIsLiveChat }: Props) => {
 
   return (
     <form className={styles.supportForm}>
-      <span className={styles.timestamp}>
-        Xoş gəlmisiniz! Söhbətə başlamaq üçün zəhmət olmasa formu doldurun!
-      </span>
+      <span className={styles.timestamp}>{translations?.start_chat}</span>
       <InputComponent
-        label="E-poçt"
+        label={translations?.email}
         type="text"
         name="guest_email"
         value={formData.guest_email}
@@ -57,7 +60,7 @@ const LiveChatForm = ({ setLoggedIn, setIsLiveChat }: Props) => {
         error={errors?.guest_email}
       />
       <InputComponent
-        label="Ad"
+        label={translations?.name}
         type="text"
         name="guest_name"
         value={formData.guest_name}
@@ -67,7 +70,7 @@ const LiveChatForm = ({ setLoggedIn, setIsLiveChat }: Props) => {
         error={errors?.guest_name}
       />
       <PhoneInputComponent
-        label="Nömrə"
+        label={translations?.phone_number}
         id="guest_phone"
         name="guest_phone"
         value={formData.guest_phone}

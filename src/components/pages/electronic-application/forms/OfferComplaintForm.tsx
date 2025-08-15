@@ -127,9 +127,9 @@ export default function OfferComplaintForm({
       console.log("Response:", response);
       setLoading(false);
       SuccessModalMessage({
-        message: response.data.message ?? "Müraciətiniz uğurla göndərildi!",
+        message: response.data.message ?? translations?.request_success,
         title: translations?.success ?? "",
-        okText: translations?.okay ?? "oxudum",
+        okText: translations?.okay ?? translations?.okay,
       });
     } catch (error: any) {
       console.error("Error:", error);
@@ -147,7 +147,7 @@ export default function OfferComplaintForm({
       } else {
         // Handle other types of errors
         setErrors({
-          general: "Bir xəta baş verdi, zəhmət olmasa yenidən cəhd edin.",
+          general: translations?.error_occured,
         });
       }
     }
@@ -161,7 +161,7 @@ export default function OfferComplaintForm({
       <div className={style.display_flex}>
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="Ad,soyad"
+            label={translations?.fullname}
             type="text"
             name="full_name"
             placeholder=""
@@ -173,10 +173,10 @@ export default function OfferComplaintForm({
 
         <div style={{ flex: 1 }}>
           <PhoneInputComponent
-            label="Nömrə"
+            label={translations?.phone_number}
             id="phone"
             name="number"
-            placeholder="00 000 00 00"
+            placeholder=""
             value={formValues.number}
             onChange={handleInputChange}
             selectedCode={formValues.number_prefix}
@@ -195,7 +195,7 @@ export default function OfferComplaintForm({
       <div className={style.display_flex}>
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="E-poçt"
+            label={translations?.email}
             type="email"
             name="email"
             placeholder=""
@@ -206,7 +206,7 @@ export default function OfferComplaintForm({
         </div>
         <div style={{ flex: 1 }}>
           <InputComponent
-            label="Təklif və ya şikayətin məzmunu"
+            label={translations?.offer_note}
             type="text"
             name="note"
             placeholder=""
@@ -222,7 +222,7 @@ export default function OfferComplaintForm({
           className={style.submit_button}
           disabled={loading}
         >
-          {loading ? "Yüklənir..." : "Göndər"}
+          {loading ? translations?.loading : translations?.send}
         </button>
       </div>
 

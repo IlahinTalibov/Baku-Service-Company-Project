@@ -24,7 +24,7 @@ const SelectComponent: React.FC<SelectComponentProps> = ({
   options,
   value,
   defaultValue,
-  placeholder = "Seçim yapınız...",
+  placeholder = "Seçin",
   error,
   onChange,
 }) => {
