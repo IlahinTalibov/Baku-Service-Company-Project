@@ -256,24 +256,32 @@ export default function ProductDetailComponent() {
               <div className={style.colors}>
                 {productColor.map((item) =>
                   item.color_code && item.name ? (
-                    <div
-                      key={item.color_id}
-                      className={style.color_container}
-                      style={{
-                        borderRadius: "10px",
-                        border:
-                          item.name.toLowerCase() === "ağ"
-                            ? "1px solid gray"
-                            : "none", // Add border for "Ag"
-                      }}
-                    >
-                      <p>{item.name}</p>
-                      <button
-                        onClick={() =>
-                          fetchProductData(String(item.product_id))
-                        }
-                        style={{ backgroundColor: item.color_code }}
-                      ></button>
+                    <div>
+                      <p
+                        style={{
+                          textAlign: item?.name?.length > 3 ? "left" : "center",
+                          marginBottom: 4,
+                          fontSize: 14,
+                        }}
+                      >
+                        {item.name}
+                      </p>
+                      <div
+                        key={item.color_id}
+                        className={style.color_container}
+                        style={{
+                          borderRadius: "10px",
+                          border:
+                            item.color_id === 15 ? "1px solid gray" : "none",
+                        }}
+                      >
+                        <button
+                          onClick={() =>
+                            fetchProductData(String(item.product_id))
+                          }
+                          style={{ backgroundColor: item.color_code }}
+                        ></button>
+                      </div>
                     </div>
                   ) : null
                 )}
