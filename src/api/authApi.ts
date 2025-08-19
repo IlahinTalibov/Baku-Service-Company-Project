@@ -39,7 +39,6 @@ export const ChangePassword = async (ChangeData: {
   confirm_new_password: string;
   email: string;
   new_password: string;
-
 }) => {
   try {
     const response = await $axios.post($api("post_changepasword"), ChangeData);

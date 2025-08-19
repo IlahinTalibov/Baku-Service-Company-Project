@@ -43,7 +43,6 @@ function ContactFormComponent() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string>("");
   const [errorMessages, setErrorMessages] = useState<ErrorMessages>({
     name: "",
     surname: "",
@@ -87,7 +86,7 @@ function ContactFormComponent() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    setIsSubmitting(true);
     setErrorMessages({
       name: "",
       surname: "",
@@ -137,6 +136,8 @@ function ContactFormComponent() {
             : "",
         });
       }
+    } finally {
+      setIsSubmitting(false);
     }
   };
   const translations = useSelector(
@@ -209,7 +210,7 @@ function ContactFormComponent() {
           <div className={styles.input_control}>
             <textarea
               name="message"
-              placeholder="Mesaj"
+              placeholder={translations?.write_message}
               value={formData.message}
               onChange={handleChange}
             />

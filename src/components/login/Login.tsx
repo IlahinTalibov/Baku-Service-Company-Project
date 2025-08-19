@@ -10,10 +10,8 @@ import {
   setIsRegister,
   setIsLogin,
   setIsForgetPassword,
-  setIsMessage,
 } from "../../redux/Slices/userSlice";
 import InputComponent from "../input/InputComponent";
-import BackIcon from "../../assets/images/login/backIcon.png";
 import LoginService from "../../pages/login/loginService/LoginService";
 import LoadingComponent from "../LodingComponent/LoadingComponent";
 import { setIsUser } from "../../redux/Slices/userSlice";
@@ -24,7 +22,6 @@ const Login = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isCheck, setIsCheck] = useState(false);
-  const [message, setMessage] = useState("");
   const [isShowPassword, setIsShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [formValues, setFormValues] = useState({
@@ -38,10 +35,9 @@ const Login = () => {
     general: "",
   });
 
-   const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
-
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   const LoginNavigation = () => {
     dispatch(setIsRegister(true));
@@ -58,10 +54,10 @@ const Login = () => {
     dispatch(setIsLogin(false));
   };
 
-  const MessageNavigation = () => {
-    dispatch(setIsMessage(true));
-    dispatch(setIsLogin(false));
-  };
+  // const MessageNavigation = () => {
+  //   dispatch(setIsMessage(true));
+  //   dispatch(setIsLogin(false));
+  // };
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -112,8 +108,7 @@ const Login = () => {
               : "",
             general: "",
           });
-        }
-        else if (errorData?.message) {
+        } else if (errorData?.message) {
           setErrorMessages({
             email: errorData.message.includes("email") ? errorData.message : "",
             password: errorData.message.includes("password")
@@ -139,7 +134,9 @@ const Login = () => {
       {loading ? <LoadingComponent /> : null}
       <div className={styles.welcomeLoginContentContainer}>
         <div className={styles.welcomeLoginContent}>
-          <h3 className={styles.welcomeLoginTitle}>{translations.welcome_message}</h3>
+          <h3 className={styles.welcomeLoginTitle}>
+            {translations.welcome_message}
+          </h3>
           <div className={styles.titleImg}>
             <img className={styles.logoIcon} src={Logo} alt="Logo" />
           </div>

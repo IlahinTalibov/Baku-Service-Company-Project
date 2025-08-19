@@ -23,9 +23,9 @@ export default function CancelOrderComponent({
   const [otherReason, setOtherReason] = useState<string>("");
   const [step, setStep] = useState<"initial" | "reason" | "success">("initial");
   const [errMessage, setErrMessage] = useState("");
- const translations = useSelector(
-     (state: RootState) => state.translations.data
-   );
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const reasonData = [
     { text: translations?.cancel_raeson_1 },
     { text: translations?.cancel_raeson_2 },
@@ -113,7 +113,7 @@ export default function CancelOrderComponent({
           )}
 
           <button className={styles.cancel_btn} onClick={handleCancel}>
-            Ləğv et
+            {translations?.cancel}
           </button>
         </div>
       ) : (

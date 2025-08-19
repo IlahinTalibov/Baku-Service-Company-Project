@@ -14,6 +14,9 @@ export default function ItemRepairComponent() {
   const selectedLanguage = useSelector(
     (state: RootState) => state.language.selectedLanguage?.code
   );
+  const translations = useSelector(
+    (state: RootState) => state.translations?.data
+  );
   useEffect(() => {
     setLoading(true);
     const fetchData = async () => {
@@ -58,7 +61,9 @@ export default function ItemRepairComponent() {
           <span>{serviceDetailsData?.description}</span>
         </div>
 
-        <button onClick={handleNavigateToServiceScreen}>Müraciət et</button>
+        <button onClick={handleNavigateToServiceScreen}>
+          {translations?.apply}
+        </button>
       </div>
     </section>
   );

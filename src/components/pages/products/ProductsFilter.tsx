@@ -49,7 +49,7 @@ export default function ProductsFilter({
 
     return sections;
   };
-  const translations  = useSelector(
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
   const [openSections, setOpenSections] = useState(createInitialOpenSections);
@@ -177,7 +177,7 @@ export default function ProductsFilter({
           className={style.filter_header}
           onClick={() => toggleSection("price")}
         >
-          <p className={style.title}>Qiymət</p>
+          <p className={style.title}>{translations?.price}</p>
           <button style={{ width: "28px", height: "28px" }}>
             <img
               style={{ objectFit: "contain", width: "100%", height: "100%" }}
@@ -226,7 +226,7 @@ export default function ProductsFilter({
 
       {colors.length > 0 && (
         <FilterSection
-          title="Rəng"
+          title={translations?.color}
           items={colors}
           selectedItems={selectedColors}
           handleSelect={(item) => handleSelect("color", item)}
@@ -240,7 +240,7 @@ export default function ProductsFilter({
 
       {brands.length > 0 && (
         <FilterSection
-          title="Brand"
+          title={translations?.brand}
           items={brands}
           selectedItems={selectedBrands}
           handleSelect={(item) => handleSelect("brand", item)}

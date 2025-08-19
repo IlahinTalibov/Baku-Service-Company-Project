@@ -1,7 +1,6 @@
 .campanigsHeroSection {
   width: 100%;
   color: #fff;
-  padding: 20px 0;
 }
 
 .swiper {
@@ -51,8 +50,6 @@
     object-fit: initial;
     border-radius: 20px;
     display: block;
-    margin-left: 10px;
-
     @media (max-width: 576px) {
       height: 200px;
     }
@@ -135,7 +132,6 @@
 .swiper-button-prev::after {
   font-size: 16px;
 }
-
 
 @media (max-width: 1440px) {
   .campanigsHeroImg {

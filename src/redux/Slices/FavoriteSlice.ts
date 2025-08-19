@@ -4,14 +4,14 @@ import HomeServices from "../../pages/home/homeService/HomeService";
 
 interface FavoriteState {
   favorites: any[];
-  favoritesCount: number; 
+  favoritesCount: number;
   loading: boolean;
   error: string | null;
 }
 
 const initialState: FavoriteState = {
   favorites: [],
-  favoritesCount: 0,  
+  favoritesCount: 0,
   loading: false,
   error: null,
 };
@@ -30,8 +30,8 @@ const favoriteSlice = createSlice({
   reducers: {
     removeFavorite: (state, action) => {
       const productId = action.payload;
-      state.favorites = state.favorites.filter(item => item.id !== productId);
-      state.favoritesCount = state.favorites.length;  // Yeni count
+      state.favorites = state.favorites.filter((item) => item.id !== productId);
+      state.favoritesCount = state.favorites.length;
     },
     clearFavorites: (state) => {
       state.favorites = [];
@@ -47,7 +47,7 @@ const favoriteSlice = createSlice({
       .addCase(fetchFavorites.fulfilled, (state, action) => {
         state.loading = false;
         state.favorites = action.payload;
-        state.favoritesCount = action.payload.length;  // Favorites count-u yeniləyirik
+        state.favoritesCount = action.payload.length;
       })
       .addCase(fetchFavorites.rejected, (state, action) => {
         state.loading = false;
@@ -58,6 +58,7 @@ const favoriteSlice = createSlice({
 
 export const { removeFavorite, clearFavorites } = favoriteSlice.actions;
 export const selectFavorites = (state: RootState) => state.favorites.favorites;
-export const selectFavoritesCount = (state: RootState) => state.favorites.favoritesCount;
+export const selectFavoritesCount = (state: RootState) =>
+  state.favorites.favoritesCount;
 
 export default favoriteSlice.reducer;

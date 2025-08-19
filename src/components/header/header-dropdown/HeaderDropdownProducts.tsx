@@ -79,12 +79,11 @@ const HeaderDropdownProducts: React.FC<HeaderDropdownProps> = ({
                         </NavLink> */}
 
                         <NavLink
-                          to={category.name === "Təmir" ? "/repair" : "/install"}
+                          to={category.id === 25 ? "/repair" : "/install"}
                           className={styles.serviceLink}
                         >
                           {service.name}
                         </NavLink>
-
                       </div>
                     ))}
                   </div>

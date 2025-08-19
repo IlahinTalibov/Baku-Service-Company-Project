@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setIsLogin, setIsRegister, setIsOtpVerified } from "../../redux/Slices/userSlice";
+import { setIsLogin, setIsRegister } from "../../redux/Slices/userSlice";
 import { registerUser } from "../../api/authApi";
 import styles from "./register.module.scss";
 import InputComponent from "../input/InputComponent";
@@ -18,9 +18,9 @@ const Register = () => {
   const [isCheck, setIsCheck] = useState(false);
   const [isShowPassword, setIsShowPassword] = useState(false);
   const [isShowRepeatPassword, setIsShowRepeatPassword] = useState(false);
-   const translations = useSelector(
-     (state: RootState) => state.translations.data
-   );
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   const [errorMessages, setErrorMessages] = useState({
     name: "",
     email: "",
@@ -29,7 +29,7 @@ const Register = () => {
     confirmPassword: "",
     number_prefix: "",
     terms: "",
-    fin: ""
+    fin: "",
   });
 
   const [formValues, setFormValues] = useState({
@@ -39,77 +39,12 @@ const Register = () => {
     number: "",
     password: "",
     confirmPassword: "",
-    fin: ""
+    fin: "",
   });
 
-  const validateForm = () => {
-    const newErrors = {
-      name: "",
-      email: "",
-      number: "",
-      password: "",
-      confirmPassword: "",
-      number_prefix: "",
-      terms: "",
-      fin: ""
-    };
-
-    let isValid = true;
-
-    if (!formValues.name.trim()) {
-      newErrors.name = "Ad və soyad daxil edilməlidir";
-      isValid = false;
-    }
-
-    if (!formValues.fin.trim()) {
-      newErrors.fin = "Fin kodunu daxil edin";
-      isValid = false;
-    }
-
-    if (!formValues.email.trim()) {
-      newErrors.email = "E-poçt ünvanı daxil edilməlidir";
-      isValid = false;
-    } else if (!/^\S+@\S+\.\S+$/.test(formValues.email)) {
-      newErrors.email = "Düzgün e-poçt ünvanı daxil edin";
-      isValid = false;
-    }
-
-    if (!formValues.number_prefix) {
-      newErrors.number_prefix = "Nömrə prefiksi seçilməlidir";
-      isValid = false;
-    }
-
-    if (!formValues.number) {
-      newErrors.number = "Nömrə daxil edilməlidir";
-      isValid = false;
-    }
-
-    if (!formValues.password) {
-      newErrors.password = "Şifrə daxil edilməlidir";
-      isValid = false;
-    } else if (formValues.password.length < 6) {
-      newErrors.password = "Şifrə ən azı 6 simvol olmalıdır";
-      isValid = false;
-    }
-
-    if (!formValues.confirmPassword) {
-      newErrors.confirmPassword = "Şifrəni təsdiq edin";
-      isValid = false;
-    } else if (formValues.password !== formValues.confirmPassword) {
-      newErrors.confirmPassword = "Şifrələr uyğun deyil";
-      isValid = false;
-    }
-
-    if (!isCheck) {
-      newErrors.terms = "İstifadəçi şərtləri ilə razı olmalısınız";
-      isValid = false;
-    }
-
-    setErrorMessages(newErrors);
-    return isValid;
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
     setFormValues((prevValues) => ({
       ...prevValues,
@@ -117,20 +52,15 @@ const Register = () => {
     }));
 
     if (errorMessages[name as keyof typeof errorMessages]) {
-      setErrorMessages(prev => ({
+      setErrorMessages((prev) => ({
         ...prev,
-        [name]: ""
+        [name]: "",
       }));
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (!validateForm()) {
-      return;
-    }
-
     try {
       const userData = {
         name: formValues.name.trim(),
@@ -139,11 +69,9 @@ const Register = () => {
         number_prefix: parseInt(formValues.number_prefix),
         password: formValues.password,
         confirm_password: formValues.confirmPassword,
-        fin: formValues.fin
+        fin: formValues.fin,
       };
-
-      const result = await registerUser(userData);
-
+      await registerUser(userData);
       setFormValues({
         name: "",
         email: "",
@@ -151,13 +79,11 @@ const Register = () => {
         number: "",
         password: "",
         confirmPassword: "",
-        fin: ""
+        fin: "",
       });
 
       RegisterNavigation();
-
     } catch (error: any) {
-
       if (error.response && error.response.status === 422) {
         const backendErrors = error.response.data.errors;
         setErrorMessages({
@@ -165,9 +91,13 @@ const Register = () => {
           email: backendErrors.email ? backendErrors.email[0] : "",
           number: backendErrors.number ? backendErrors.number[0] : "",
           password: backendErrors.password ? backendErrors.password[0] : "",
-          confirmPassword: backendErrors.confirm_password ? backendErrors.confirm_password[0] : "",
-          number_prefix: backendErrors.number_prefix ? backendErrors.number_prefix[0] : "",
-          terms: errorMessages.terms,
+          confirmPassword: backendErrors.confirm_password
+            ? backendErrors.confirm_password[0]
+            : "",
+          number_prefix: backendErrors.number_prefix
+            ? backendErrors.number_prefix[0]
+            : "",
+          terms: isCheck ? "" : translations?.accept_rules,
           fin: backendErrors.fin ? backendErrors.fin[0] : "",
         });
       } else {
@@ -186,10 +116,10 @@ const Register = () => {
     dispatch(setIsLogin(true));
   };
 
-  const OtpVerification = () => {
-    dispatch(setIsOtpVerified(true));
-    dispatch(setIsRegister(false));
-  };
+  // const OtpVerification = () => {
+  //   dispatch(setIsOtpVerified(true));
+  //   dispatch(setIsRegister(false));
+  // };
 
   return (
     <>
@@ -203,23 +133,37 @@ const Register = () => {
         </Link>
       </div>
       <div className={styles.welcomeRegister}>
-        <div className={`${styles.welcomeRegisterContent} ${styles.welcomeRegisterHeader}`}>
-          <h3 className={styles.welcomeRegisterTitle}>{translations?.welcome_message}</h3>
+        <div
+          className={`${styles.welcomeRegisterContent} ${styles.welcomeRegisterHeader}`}
+        >
+          <h3 className={styles.welcomeRegisterTitle}>
+            {translations?.welcome_message}
+          </h3>
           <img className={styles.logoIcon} src={Logo} alt="Logo" />
           <p className={styles.registerNowText}>
             {translations?.have_account}
-            <a className={styles.registerNowLink} onClick={RegisterNavigation}>
+            <p
+              style={{ cursor: "pointer" }}
+              className={styles.registerNowLink}
+              onClick={RegisterNavigation}
+            >
               {translations?.login}
-            </a>
+            </p>
           </p>
         </div>
         <div className={styles.welcomeRegisterContent}>
-          <h3 className={styles.welcomeRegisterTitle} style={{ marginBottom: 32 }}>
+          <h3
+            className={styles.welcomeRegisterTitle}
+            style={{ marginBottom: 32 }}
+          >
             {translations?.register}
           </h3>
 
           <form className={styles.form} onSubmit={handleSubmit}>
-            <div className={styles.formFlexRow} style={{ display: "flex", gap: 10 }}>
+            <div
+              className={styles.formFlexRow}
+              style={{ display: "flex", gap: 10 }}
+            >
               <InputComponent
                 label={translations?.fullname}
                 type="text"
@@ -249,13 +193,14 @@ const Register = () => {
               value={formValues.email}
               onChange={handleInputChange}
               error={errorMessages.email}
+              autoComplete
             />
 
             <PhoneInputComponent
               label={translations?.number}
               id="phone"
               name="number"
-              placeholder="00 000 00 00"
+              placeholder=""
               value={formValues.number}
               onChange={handleInputChange}
               selectedCode={formValues.number_prefix}
@@ -263,60 +208,78 @@ const Register = () => {
               error={errorMessages.number_prefix || errorMessages.number}
             />
 
-            <div className={styles.formFlexRow} style={{ display: "flex", gap: 10 }}>
+            <div
+              className={styles.formFlexRow}
+              style={{ display: "flex", gap: 10 }}
+            >
               <InputComponent
                 label={translations?.password}
                 type="password"
                 name="password"
-                placeholder=""
+                placeholder="********"
                 isPassword={true}
                 isShowPassword={isShowPassword}
                 toggleShowPassword={() => setIsShowPassword(!isShowPassword)}
                 value={formValues.password}
                 onChange={handleInputChange}
                 error={errorMessages.password}
+                autoComplete
               />
               <InputComponent
                 label={translations?.confirm_password}
                 type="password"
                 name="confirmPassword"
-                placeholder=""
+                placeholder="********"
                 isPassword={true}
                 isShowPassword={isShowRepeatPassword}
-                toggleShowPassword={() => setIsShowRepeatPassword(!isShowRepeatPassword)}
+                toggleShowPassword={() =>
+                  setIsShowRepeatPassword(!isShowRepeatPassword)
+                }
                 value={formValues.confirmPassword}
                 onChange={handleInputChange}
                 error={errorMessages.confirmPassword}
+                autoComplete
               />
             </div>
 
             <div className={styles.checkBoxContainerall}>
               <div className={styles.checkBoxContainer}>
                 <div className={styles.checkBox}>
-                  <span className={styles.checkBoxImg} onClick={() => setIsCheck(!isCheck)}>
+                  <span
+                    className={styles.checkBoxImg}
+                    onClick={() => setIsCheck(!isCheck)}
+                  >
                     {isCheck && <img src={CheckBox} alt="CheckBox" />}
                   </span>
-                  <p className={styles.forgetPasswordBtn}>{translations?.terms_conditions}</p>
+                  <p className={styles.forgetPasswordBtn}>
+                    {translations?.terms_conditions}
+                  </p>
                 </div>
                 <p className={styles.checkBoxText}>{translations?.lorem}</p>
               </div>
               {errorMessages.terms && (
-                <p className={styles.errorMessage}>
-                  {errorMessages.terms}
-                </p>
+                <p className={styles.errorMessage}>{errorMessages.terms}</p>
               )}
             </div>
 
             <div className={styles.send_button}>
-              <Button type="submit" className={styles.send_btn} text="Qeydiyyatdan keç" />
+              <Button
+                type="submit"
+                className={styles.send_btn}
+                text="Qeydiyyatdan keç"
+              />
             </div>
           </form>
 
           <p className={styles.registerNowTextBottom}>
             Hesabınız var?
-            <a className={styles.registerNowLink} onClick={RegisterNavigation}>
+            <p
+              style={{ cursor: "pointer" }}
+              className={styles.registerNowLink}
+              onClick={RegisterNavigation}
+            >
               Daxil ol
-            </a>
+            </p>
           </p>
         </div>
       </div>

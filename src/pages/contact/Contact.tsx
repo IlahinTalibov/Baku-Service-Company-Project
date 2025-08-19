@@ -1,6 +1,5 @@
 import styles from "./Contact.module.scss";
 import email from "../../assets/images/pages/contact/email.svg";
-import location from "../../assets/images/pages/contact/location.svg";
 import phone from "../../assets/images/pages/contact/phone.svg";
 import ContactFormComponent from "../../components/contactFormComponent/ContactFormComponent";
 import Adress from "../adress/Adress";

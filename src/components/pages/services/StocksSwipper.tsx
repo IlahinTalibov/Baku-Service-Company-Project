@@ -50,7 +50,7 @@ export default function StocksSwipper() {
           </div>
         </div>
 
-        <p className={styles.item_text}>Yeni</p>
+        <p className={styles.item_text}>{translations?.new}</p>
 
         <p className={styles.item_title}>{item.name}</p>
 

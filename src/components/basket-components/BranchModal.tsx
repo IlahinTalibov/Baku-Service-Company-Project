@@ -3,6 +3,8 @@ import style from "../basket/basketPage.module.scss";
 import CheckBox from "../../assets/images/basket/Checked.svg";
 import Unchecked from "../../assets/images/basket/unchecked.svg";
 import BasketServices from "../basket/basketService/BasketService";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 
 const BranchModal = ({
   isOpen,
@@ -17,7 +19,9 @@ const BranchModal = ({
 }) => {
   const [branches, setBranches] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   useEffect(() => {
     const getData = async () => {
       try {
@@ -38,7 +42,7 @@ const BranchModal = ({
     <div className={style.modal_overlay}>
       <div className={style.modal_content}>
         <div className={style.modal_header}>
-          <h3>Filialı seç</h3>
+          <h3>{translations?.select_branch}</h3>
           <button onClick={onClose} className={style.close_button}>
             ✕
           </button>

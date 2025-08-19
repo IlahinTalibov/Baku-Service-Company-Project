@@ -3,7 +3,6 @@ import style from "../basket/basketPage.module.scss";
 import trashIcon from "../../assets/images/basket/TrashSimple.svg";
 import BasketServices from "../basket/basketService/BasketService";
 import { useDispatch, useSelector } from "react-redux";
-import ReactLoading from "react-loading";
 import {
   decrementQuantity,
   fetchBasketData,
@@ -19,7 +18,6 @@ type BasketItemsProps = {
 
 const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
   const dispatch = useDispatch<AppDispatch>();
-  const { status } = useSelector((state: RootState) => state.basket);
   const [loadingStates, setLoadingStates] = useState<{
     [key: number]: boolean;
   }>({});
@@ -34,7 +32,7 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
         quantity: quantity + 1,
       });
       dispatch(incrementQuantity(id));
-      await dispatch(fetchBasketData()); // Yenilə
+      await dispatch(fetchBasketData());
     } catch (err) {
       console.error("Məhsul artırılarkən xəta:", err);
     } finally {
@@ -47,7 +45,7 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
     try {
       await BasketServices.DeleteBasket(id);
       dispatch(removeItem(id));
-      await dispatch(fetchBasketData()); // Yenilə
+      await dispatch(fetchBasketData());
     } catch (err: any) {
       console.error("Məhsul silinərkən xəta:", err);
     } finally {
@@ -64,7 +62,7 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
           quantity: quantity - 1,
         });
         dispatch(decrementQuantity(id));
-        await dispatch(fetchBasketData()); // Yenilə
+        await dispatch(fetchBasketData());
       } else {
         await DeletItem(id);
       }
@@ -75,21 +73,9 @@ const BasketItems: React.FC<BasketItemsProps> = ({ items }) => {
     }
   };
 
-  // if (status === "loading") {
-  //   return (
-  //     <div className={style.loading_container}>
-  //       <ReactLoading
-  //         type={"spin"}
-  //         color={"#4B3DE3"}
-  //         height={"50px"}
-  //         width={"50px"}
-  //       />
-  //     </div>
-  //   );
-  // }
-
   useEffect(() => {
     dispatch(fetchBasketData());
+    // eslint-disable-next-line
   }, [selectedLanguage]);
 
   return (

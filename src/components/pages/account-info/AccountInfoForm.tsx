@@ -226,6 +226,7 @@ export default function AccountInfoForm() {
               value={formValues.email}
               onChange={handleInputChange}
               error={errors.email}
+              autoComplete
             />
 
             <PhoneInputComponent
@@ -260,6 +261,7 @@ export default function AccountInfoForm() {
               value={formValues.currentPassword}
               onChange={handleInputChange}
               error={errors.currentPassword}
+              autoComplete
             />
 
             <InputComponent
@@ -270,6 +272,7 @@ export default function AccountInfoForm() {
               value={formValues.newPassword}
               onChange={handleInputChange}
               error={errors.newPassword}
+              autoComplete
             />
 
             <InputComponent
@@ -280,6 +283,7 @@ export default function AccountInfoForm() {
               value={formValues.confirmPassword}
               onChange={handleInputChange}
               error={errors.confirmPassword}
+              autoComplete
             />
 
             <InputComponent

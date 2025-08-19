@@ -14,8 +14,6 @@ import { fetchBasketData } from "../../redux/Slices/BasketSlice";
 import BasketServices from "../basket/basketService/BasketService";
 import { Modal } from "antd";
 import { AxiosError } from "axios";
-import ModalMessage from "../modalMessage/ModalMessage";
-import ModalComponent from "../ui/modal-component/ModalComponent";
 import InfoModalComponent from "../modalMessage/InfoModalMessage";
 
 interface HomeProductCardProps {
@@ -97,7 +95,7 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
   const handleAddBasket = async (id: number) => {
     setLoadingBasketAdd(true);
     try {
-      const response = await BasketServices.AddBasket({
+      await BasketServices.AddBasket({
         product_id: id,
         quantity: 1,
       });
@@ -165,7 +163,9 @@ const HomeProductCard: React.FC<HomeProductCardProps> = ({
         </div>
       </Link>
       <div className={styles.cardContent}>
-        {isNew === 1 && <p className={styles.newAndOldText}>Yeni</p>}
+        {isNew === 1 && (
+          <p className={styles.newAndOldText}>{translations?.new}</p>
+        )}
         <h2 className={styles.productTitle}>{title}</h2>
         <div className={styles.priceContainer}>
           {/* {discount_percentage && discount_percentage > 0 ? (

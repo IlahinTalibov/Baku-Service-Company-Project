@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import styles from "./adress.module.scss";
 import AdressServices from "./adressService/AdressService";
-import searchIcon from "../../assets/images/pages/contact/searchIcon.svg";
 import location from "../../assets/images/pages/contact/location.svg";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
@@ -16,23 +15,18 @@ function Adress() {
     const fetchBranches = async () => {
       try {
         const response = await AdressServices.getAdress();
-        // console.log("Fetched Data:", response);
-
         if (response?.data && Array.isArray(response.data)) {
           setAdress(response.data);
         } else {
-          // console.error("Gələn verilər array deyil:", response);
           setAdress([]);
         }
-      } catch (error) {
-        // console.error("Şöbələri çəkərkən xəta baş verdi:", error);
-      }
+      } catch (error) {}
     };
 
     fetchBranches();
   }, [selectedLanguage]);
 
- const translations  = useSelector(
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
 
@@ -69,7 +63,6 @@ function Adress() {
                 <button className={styles.show_map}>
                   <Link to={element.filial_url}>
                     {translations.show_in_map}
-
                   </Link>
                 </button>
               </div>

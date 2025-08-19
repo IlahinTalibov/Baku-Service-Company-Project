@@ -241,7 +241,9 @@ export default function ProductDetailComponent() {
 
       <div className={style.details_section}>
         <div className={style.new_badge}>
-          {product.is_new === 1 && <p className={style.item_text}>Yeni</p>}
+          {product.is_new === 1 && (
+            <p className={style.item_text}>{translations?.new}</p>
+          )}
         </div>
         <h1>{product.name}</h1>
         <p className={style.product_code}>{product.model_code}</p>
@@ -250,7 +252,7 @@ export default function ProductDetailComponent() {
         {productColor &&
           productColor.some((item) => item.color_code && item.name) && (
             <div className={style.colorOptions}>
-              <h1>Rəng</h1>
+              <h1>{translations?.color}</h1>
               <div className={style.colors}>
                 {productColor.map((item) =>
                   item.color_code && item.name ? (
@@ -265,7 +267,7 @@ export default function ProductDetailComponent() {
                             : "none", // Add border for "Ag"
                       }}
                     >
-                      {/* <p>{item.name}</p> */}
+                      <p>{item.name}</p>
                       <button
                         onClick={() =>
                           fetchProductData(String(item.product_id))

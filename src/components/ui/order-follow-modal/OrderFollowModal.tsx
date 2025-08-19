@@ -6,6 +6,8 @@ import LockIcon from "../../../assets/images/order-history/Lock.svg";
 import order_track_arrow from "../../../assets/images/order-history/order_track_arrow.svg";
 import CancelOrderComponent from "../../pages/cancel-order/CancelOrderComponent";
 import { formatDate } from "../../../extentions/date";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
 interface OrderFollowModalProps {
   statusDetail: {
@@ -30,13 +32,16 @@ export default function OrderFollowModal({
 }: OrderFollowModalProps) {
   const [isConfirmModalVisible, setIsConfirmModalVisible] =
     React.useState(false);
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
   return (
     <>
       {isFollowOrderModal && (
         <div className={styles.overlay}>
           <div className={styles.container}>
             <div className={styles.display_flex}>
-              <h2>Xidmət sifarişinin detalları</h2>
+              <h2>{translations?.order_detail}</h2>
 
               <button onClick={() => setIsModalVisible(false)}>
                 <img src={CloseIcon} alt="" />
@@ -49,7 +54,7 @@ export default function OrderFollowModal({
                   <img src={PackageIcon} alt="" />
 
                   <div>
-                    <p>Sifarişin kodu</p>
+                    <p>{translations?.order_code}</p>
                     <p>{statusDetail.order_code}</p>
                   </div>
                 </div>
@@ -58,7 +63,7 @@ export default function OrderFollowModal({
                     <img src={LockIcon} alt="" />
 
                     <div>
-                      <p>Fin kod</p>
+                      <p>{translations?.fin}</p>
                       <p>{statusDetail.fin}</p>
                     </div>
                   </div>
@@ -73,13 +78,13 @@ export default function OrderFollowModal({
                   }}
                 >
                   <img src={CloseIcon} width={24} alt="" />
-                  <span>Sifarişi ləğv et</span>
+                  <span>{translations?.cancel_order}</span>
                 </div>
               )}
             </div>
 
             <div>
-              <h2>Sifarişinizi izləyin</h2>
+              <h2>{translations?.follow_order}</h2>
 
               <div className={styles.steps_container}>
                 {statusDetail.status_history.map((step: any, index) => (
