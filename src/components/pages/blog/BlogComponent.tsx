@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import SwipperComponent from "../../ui/swipper-component/SwipperComponent";
 import styles from "./blog.module.scss";
-import arrow_right from "../../../assets/images/pages/blog/ArrowRightWhite.png";
+import arrow_right from "../../../assets/images/pages/blog/ArrowRightWhite.svg";
 import HomeServices from "../../../pages/home/homeService/HomeService";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
