@@ -50,19 +50,19 @@ function Adress() {
                     <img src={location} alt="icon" />
                   </div>
                   <div className={styles.branch}>
-                    <p>{element.name}</p>
-                    <p>{element.filial_category}</p>
+                    <p>{element?.name}</p>
+                    <p>{element?.filial_category}</p>
                   </div>
                 </div>
                 <div className={styles.other_infos}>
-                  <p>{element.address}</p>
-                  <p>{element.work_days}</p>
-                  <p>{element.number}</p>
-                  <p>{element.email}</p>
+                  <p>{element?.address}</p>
+                  <p>{element?.open_date}</p>
+                  <p>{element?.number}</p>
+                  <p>{element?.email}</p>
                 </div>
                 <button className={styles.show_map}>
-                  <Link to={element.filial_url}>
-                    {translations.show_in_map}
+                  <Link to={element?.filial_url}>
+                    {translations?.show_in_map}
                   </Link>
                 </button>
               </div>
