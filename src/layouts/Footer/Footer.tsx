@@ -187,14 +187,14 @@ const Footer = () => {
                   ></Button>
                 </div>
               </form>
-              <div className={styles.footerPhone}>
+              <a href="tel:*991" className={styles.footerPhone}>
                 <img
                   className={styles.phoneIconFooter}
                   src={phone_footer}
                   alt="call"
                 />
                 <p className={styles.headerPhone_num}>*991</p>
-              </div>
+              </a>
             </div>
             <div className={styles.footer_navlinks}>
               <div className={styles.category}>

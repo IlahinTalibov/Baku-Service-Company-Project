@@ -5,6 +5,9 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
 import { useEffect, useState } from "react";
 import PagesServices from "../../../pages/Pages/PagesServices";
+
+
+
 const ContactSection = () => {
   const navigate = useNavigate();
   const translations = useSelector(
@@ -26,38 +29,38 @@ const ContactSection = () => {
         const response = await PagesServices.Pages("59");
         const data = response.data;
         setContact(data);
-      } catch (error) {}
+      } catch (error) {
+        console.error("Failed to fetch contact:", error);
+      }
     };
 
     fetchContact();
   }, [selectedLanguage]);
 
+  // 🔑 Əgər contact yoxdur → heç nə göstərmə
+  if (!contact) return null;
+
   return (
     <section id={styles.contact_section}>
       <div className={styles.background_image}>
-        {/* <img src={BcgImg} alt="" /> */}
-        {contact?.image && <img src={contact?.image} alt="background" />}
+        {contact.image && <img src={contact.image} alt="background" />}
         <div className={styles.gradient}></div>
         <div className="container">
           <div className={styles.contact_section}>
             <div className={styles.contact_section_content}>
-              <h1 className={styles.contact_title}>
-                {/* {translations.contact_us} */}
-                {contact?.name}
-              </h1>
-
+              <h1 className={styles.contact_title}>{contact.name}</h1>
               <div className={styles.contact_info}>
                 <div
                   className={styles.contact_text}
-                  dangerouslySetInnerHTML={{ __html: contact?.text || "" }}
-                ></div>
+                  dangerouslySetInnerHTML={{ __html: contact.text || "" }}
+                />
               </div>
               <div className={styles.contact_button}>
                 <Button
                   onClick={() => navigate("/contact")}
                   className={styles.contact_btn}
                   text={translations.contact_us}
-                ></Button>
+                />
               </div>
             </div>
           </div>
@@ -68,3 +71,4 @@ const ContactSection = () => {
 };
 
 export default ContactSection;
+

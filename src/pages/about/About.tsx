@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import FactsCounterSection from "../../components/facts-counter-section/FactsCounterSection";
+// import FactsCounterSection from "../../components/facts-counter-section/FactsCounterSection";
 import AboutImages from "../../components/pages/about/AboutImages";
 import ProfessionalService from "../../components/pages/about/ProfessionalService";
 import ContactSection from "../../components/shared/Contact/ContactSection";
@@ -65,7 +65,7 @@ const About = () => {
               />
             </div>
           </div>
-          <FactsCounterSection />
+          {/* <FactsCounterSection /> */}
         </div>
       </section>
       <div style={{ marginBottom: 100 }}>

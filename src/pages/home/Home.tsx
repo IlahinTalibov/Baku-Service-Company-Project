@@ -4,7 +4,7 @@ import ServicesSection from "../../components/pages/home/services-section/Servic
 import ContactSection from "../../components/shared/Contact/ContactSection";
 import OffersWeek from "../../components/pages/home/offers-of-the-week/OffersWeek";
 import ProductSection from "../../components/pages/home/product-section/ProductSection";
-import FactsCounterSection from "../../components/facts-counter-section/FactsCounterSection";
+// import FactsCounterSection from "../../components/facts-counter-section/FactsCounterSection";
 import LiveSupportComponent from "../../components/live-support/LiveSupportComponent";
 
 const Home = () => {
@@ -14,7 +14,7 @@ const Home = () => {
       <SelectedServicesSection />
       <OffersWeek />
       <ProductSection />
-      <FactsCounterSection />
+      {/* <FactsCounterSection /> */}
       <ContactSection />
       <ServicesSection />
       <LiveSupportComponent />
