@@ -274,10 +274,18 @@ const Header: React.FC = () => {
       <div className={styles.header_top}>
         <div className="container">
           <div className={styles.header_top_content}>
-            <div className={styles.header_end}>
+            <a href="tel:*991" className={styles.header_end}>
               <img src={call_icon} alt="call" />
               <p className={styles.end_text}>*991</p>
-            </div>
+            </a>
+            {/* <a href="tel:*991" className={styles.footerPhone}>
+                    <img
+                      className={styles.phoneIconFooter}
+                      src={phone}
+                      alt="call"
+                    />
+                    <p className={styles.headerPhone_num}>*991</p>
+                  </a> */}
             <div className={styles.header_top_content}>
               <div className={styles.header_end}>
                 <div

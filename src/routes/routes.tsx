@@ -29,7 +29,6 @@ import Exit from "../pages/exit/Exit";
 import CompleteOrder from "../pages/completeOrder/CompleteOrder";
 import OrderAccessoryHistory from "../components/pages/order-accessory-history/OrderAccessoryHistory";
 import ErrorPage from "../pages/error/ErrorPageClient";
-import News from "../pages/news/News";
 import NewsDetail from "../pages/newsDetail/newsDetail";
 import Repair from "../components/pages/Repair/Repair";
 import Install from "../components/pages/Install/Install";
@@ -40,149 +39,41 @@ const ROUTES: RouteObject[] = [
     path: "/",
     element: <MainRoot />,
     children: [
-      {
-        path: "",
-        element: <Home />,
-      },
-      {
-        path: "/about",
-        element: <About />,
-      },
-      {
-        path: "/contact",
-        element: <Contact />,
-      },
-      {
-        path: "/terms",
-        element: <Terms />,
-      },
-      {
-        path: "/products/:id",
-        element: <ProductsPage />,
-      },
-      {
-        path: "/productDetail/:productId",
-        element: <ProductDetail />,
-      },
-      {
-        path: "/basket",
-        element: <BasketPage />,
-      },
-      {
-        path: "/orders",
-        element: <OrderHistory />,
-      },
-      {
-        path: "/accessoryOrders",
-        element: <OrderAccessoryHistory />,
-      },
-      {
-        path: "/applyService",
-        element: <ElectronicApplication />,
-      },
-      {
-        path: "/accountInfo",
-        element: <AccountInfoComponent />,
-      },
-      {
-        path: "/career",
-        element: <Career />,
-      },
-
-      {
-        path: "/career/detail/:id",
-        element: <VacancyDetail />,
-      },
-      {
-        path: "/serviceOrders",
-        element: <ServiceOrders />,
-      },
-      {
-        path: "/privacy-policy",
-        element: <PrivacyPolicy />,
-      },
-      {
-        path: "/campaigns/:id",
-        element: <Campaigns />,
-      },
-      {
-        path: "/campaigns",
-        element: <Campaign />,
-      },
-      {
-        path: "/blog",
-        element: <Blog />,
-      },
-      {
-        path: "/blogDetail/:id",
-        element: <BlogDetail />,
-      },
-      {
-        path: "/newsDetail/:id",
-        element: <NewsDetail />,
-      },
-      {
-        path: "/videoTutorials",
-        element: <VideoTutorials />,
-      },
-      {
-        path: "/serviceSolutions",
-        element: <ServiceSolutions />,
-      },
-      {
-        path: "/warrantyTerms",
-        element: <WarrantyTerms />,
-      },
-      {
-        path: "/services",
-        element: <Services />,
-      },
-      {
-        path: "/itemRepair/:id",
-        element: <ItemRepair />,
-      },
-      {
-        path: "/favourites",
-        element: <Favorites />,
-      },
-      // {
-      //   path: "/news",
-      //   element: <News/>
-      // },
-      {
-        path: "/repair",
-        element: <Repair />,
-      },
-      {
-        path: "/install",
-        element: <Install />,
-      },
+      { path: "", element: <Home /> },
+      { path: "about", element: <About /> },
+      { path: "contact", element: <Contact /> },
+      { path: "terms", element: <Terms /> },
+      { path: "products/:id", element: <ProductsPage /> },
+      { path: "productDetail/:productId", element: <ProductDetail /> },
+      { path: "basket", element: <BasketPage /> },
+      { path: "orders", element: <OrderHistory /> },
+      { path: "accessoryOrders", element: <OrderAccessoryHistory /> },
+      { path: "applyService", element: <ElectronicApplication /> },
+      { path: "accountInfo", element: <AccountInfoComponent /> },
+      { path: "career", element: <Career /> },
+      { path: "career/detail/:id", element: <VacancyDetail /> },
+      { path: "serviceOrders", element: <ServiceOrders /> },
+      { path: "privacy-policy", element: <PrivacyPolicy /> },
+      { path: "campaigns", element: <Campaign /> },
+      { path: "campaigns/:id", element: <Campaigns /> },
+      { path: "blog", element: <Blog /> },
+      { path: "blogDetail/:id", element: <BlogDetail /> },
+      { path: "newsDetail/:id", element: <NewsDetail /> },
+      { path: "videoTutorials", element: <VideoTutorials /> },
+      { path: "serviceSolutions", element: <ServiceSolutions /> },
+      { path: "warrantyTerms", element: <WarrantyTerms /> },
+      { path: "services", element: <Services /> },
+      { path: "itemRepair/:id", element: <ItemRepair /> },
+      { path: "favourites", element: <Favorites /> },
+      { path: "repair", element: <Repair /> },
+      { path: "install", element: <Install /> },
     ],
   },
-  {
-    path: "/login",
-    element: <LoginScreen />,
-  },
-  {
-    path: "/career/apply/:id",
-    element: <VacancyApply />,
-  },
-  {
-    path: "/exit",
-    element: <Exit />,
-  },
-  {
-    path: "/completeOrder",
-    element: <CompleteOrder />,
-  },
-  {
-    path: "*",
-    element: <ErrorPage />,
-  },
-  {
-    path: "/not-found",
-    element: <ErrorPage />,
-  },
+  { path: "/login", element: <LoginScreen /> },
+  { path: "/career/apply/:id", element: <VacancyApply /> },
+  { path: "/exit", element: <Exit /> },
+  { path: "/completeOrder", element: <CompleteOrder /> },
+  { path: "*", element: <ErrorPage /> }, // global Not Found
 ];
 
 export default ROUTES;

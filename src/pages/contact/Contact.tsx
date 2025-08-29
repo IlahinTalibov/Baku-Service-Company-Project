@@ -11,7 +11,7 @@ import { getTranslations } from "../../redux/Slices/dictionarySlice";
 import LoadingComponent from "../../components/LodingComponent/LoadingComponent";
 
 const Contact = () => {
-  const translations  = useSelector(
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
   const translationsLoading = useSelector(
@@ -43,8 +43,14 @@ const Contact = () => {
                   <p className={styles.info}>info@bakuservice.az</p>
                 </div>
                 <div className={styles.info_box}>
-                  <img src={phone} alt="phone number" />
-                  <p className={styles.info}>*991</p>
+                  <a href="tel:*991" className={styles.footerPhone}>
+                    <img
+                      className={styles.phoneIconFooter}
+                      src={phone}
+                      alt="call"
+                    />
+                    <p className={styles.headerPhone_num}>*991</p>
+                  </a>
                 </div>
               </div>
               {/* <div className={styles.locations_section}>

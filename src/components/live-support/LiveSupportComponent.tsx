@@ -81,18 +81,97 @@ const LiveSupportComponent = () => {
             (child: any) => child.is_parent || child.children?.length
           );
 
-          if (validChildren.length > 0) {
-            const instructionMessage: Message = {
-              id: validChildren.id,
-              message: translations?.please_choose,
-              is_file: 0,
-              isUser: false,
-              timestamp: new Date().toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit",
-              }),
-            };
+          // if (validChildren.length > 0) {
+          //   const instructionMessage: Message = {
+          //     id: validChildren.id,
+          //     // message: translations?.please_choose,
+          //     is_file: 0,
+          //     isUser: false,
+          //     timestamp: new Date().toLocaleTimeString([], {
+          //       hour: "2-digit",
+          //       minute: "2-digit",
+          //     }),
+          //   };
 
+          //   const botMessages = validChildren.map((child: Template) => {
+          //     if (child.title_link && child.link_title) {
+          //       return {
+          //         id: child.id,
+          //         message: `${child.title} <a href="${child.title_link}" target="_blank" rel="noopener noreferrer">${child.link_title}</a>`,
+          //         isUser: false,
+          //         isParent: child.is_parent,
+          //         hasChildren:
+          //           child.is_parent ||
+          //           (child.children && child.children.length > 0),
+          //         templateId: child.id,
+          //         isLink: true,
+          //         timestamp: new Date().toLocaleTimeString([], {
+          //           hour: "2-digit",
+          //           minute: "2-digit",
+          //         }),
+          //       };
+          //     } else {
+          //       return {
+          //         id: child.id,
+          //         message: child.title,
+          //         isUser: false,
+          //         isParent: child.is_parent,
+          //         hasChildren:
+          //           child.is_parent ||
+          //           (child.children && child.children.length > 0),
+          //         templateId: child.id,
+          //         timestamp: new Date().toLocaleTimeString([], {
+          //           hour: "2-digit",
+          //           minute: "2-digit",
+          //         }),
+          //       };
+          //     }
+          //   });
+
+          //   setMessages((prev) => [
+          //     ...prev,
+          //     instructionMessage,
+          //     ...botMessages,
+          //   ]);
+          // } else {
+          //   const botMessages = children.map((child: Template) => {
+          //     if (child.title_link && child.link_title) {
+          //       return {
+          //         id: child.id,
+          //         message: `<p>${child.title}</p> <a href="${child.title_link}" rel="noopener noreferrer">${child.link_title}</a>`,
+          //         isUser: false,
+          //         isParent: child.is_parent,
+          //         hasChildren:
+          //           child.is_parent ||
+          //           (child.children && child.children.length > 0),
+          //         templateId: child.id,
+          //         isLink: true,
+          //         timestamp: new Date().toLocaleTimeString([], {
+          //           hour: "2-digit",
+          //           minute: "2-digit",
+          //         }),
+          //       };
+          //     } else {
+          //       return {
+          //         id: Date.now() + Math.random(),
+          //         message: child.title,
+          //         isUser: false,
+          //         isParent: child.is_parent,
+          //         hasChildren:
+          //           child.is_parent ||
+          //           (child.children && child.children.length > 0),
+          //         templateId: child.id,
+          //         timestamp: new Date().toLocaleTimeString([], {
+          //           hour: "2-digit",
+          //           minute: "2-digit",
+          //         }),
+          //       };
+          //     }
+          //   });
+          //   showFeedbackQuestion(botMessages[0]);
+          // }
+
+          if (validChildren.length > 0) {
             const botMessages = validChildren.map((child: Template) => {
               if (child.title_link && child.link_title) {
                 return {
@@ -128,47 +207,8 @@ const LiveSupportComponent = () => {
               }
             });
 
-            setMessages((prev) => [
-              ...prev,
-              instructionMessage,
-              ...botMessages,
-            ]);
-          } else {
-            const botMessages = children.map((child: Template) => {
-              if (child.title_link && child.link_title) {
-                return {
-                  id: child.id,
-                  message: `<p>${child.title}</p> <a href="${child.title_link}" rel="noopener noreferrer">${child.link_title}</a>`,
-                  isUser: false,
-                  isParent: child.is_parent,
-                  hasChildren:
-                    child.is_parent ||
-                    (child.children && child.children.length > 0),
-                  templateId: child.id,
-                  isLink: true,
-                  timestamp: new Date().toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  }),
-                };
-              } else {
-                return {
-                  id: Date.now() + Math.random(),
-                  message: child.title,
-                  isUser: false,
-                  isParent: child.is_parent,
-                  hasChildren:
-                    child.is_parent ||
-                    (child.children && child.children.length > 0),
-                  templateId: child.id,
-                  timestamp: new Date().toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  }),
-                };
-              }
-            });
-            showFeedbackQuestion(botMessages[0]);
+            // instructionMessage-i burda əlavə etmirik
+            setMessages((prev) => [...prev, ...botMessages]);
           }
         }
       })
@@ -192,16 +232,16 @@ const LiveSupportComponent = () => {
   };
 
   const showFeedbackQuestion = (botMessages: Message) => {
-    const feedbackMessage: Message = {
-      id: Date.now(),
-      message: translations?.was_it_usefully,
-      is_file: 0,
-      isUser: false,
-      timestamp: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-    };
+    // const feedbackMessage: Message = {
+    //   id: Date.now(),
+    //   message: translations?.was_it_usefully,
+    //   is_file: 0,
+    //   isUser: false,
+    //   timestamp: new Date().toLocaleTimeString([], {
+    //     hour: "2-digit",
+    //     minute: "2-digit",
+    //   }),
+    // };
 
     const yesNoOptions: Message[] = [
       {
@@ -238,7 +278,7 @@ const LiveSupportComponent = () => {
     setMessages((prev) => [
       ...prev,
       botMessages,
-      feedbackMessage,
+      // feedbackMessage,
       ...yesNoOptions,
     ]);
   };
@@ -406,7 +446,7 @@ const LiveSupportComponent = () => {
             <div className={styles.content}>
               <div className={styles.chat}>
                 <div className={styles.messages}>
-                  {messages?.map((msg, idx) => {
+                  {/* {messages?.map((msg, idx) => {
                     return msg.templateId === loadingTemplateId ? (
                       <div className={styles.message}>....</div>
                     ) : (
@@ -456,7 +496,7 @@ const LiveSupportComponent = () => {
                                 ? "#007BFF"
                                 : "inherit",
                             fontWeight:
-                              msg.message === translations?.please_choose ||
+                              // msg.message === translations?.please_choose ||
                               msg.message === translations?.was_it_usefully
                                 ? "bold"
                                 : "normal",
@@ -492,6 +532,101 @@ const LiveSupportComponent = () => {
                                       className={styles.filePreviewLink}
                                     >
                                       {msg.message.split("/").pop()}{" "}
+                                    </a>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          ) : msg.isLink ? (
+                            <div
+                              dangerouslySetInnerHTML={{ __html: msg.message }}
+                            />
+                          ) : (
+                            msg.message
+                          )}
+                        </div>
+                        <div ref={messagesEndRef} />
+                      </div>
+                    );
+                  })} */}
+
+                  {messages?.map((msg, idx) => {
+                    // Bu mesajlar görünməyəcək
+                    if (
+                      msg.message === translations?.yess ||
+                      msg.message === translations?.nope ||
+                      msg.message === translations?.end_chat
+                    ) {
+                      return null;
+                    }
+
+                    return msg.templateId === loadingTemplateId ? (
+                      <div className={styles.message}>....</div>
+                    ) : (
+                      <div
+                        key={idx}
+                        style={{
+                          display: "flex",
+                          gap: 10,
+                          justifyContent: msg.isUser
+                            ? "flex-end"
+                            : "flex-start",
+                        }}
+                      >
+                        <div
+                          className={`${styles.message} ${
+                            msg.isUser
+                              ? styles.message
+                              : msg.isContent
+                              ? styles.contentMessage
+                              : styles.botMessage
+                          }`}
+                          onClick={() => {
+                            if (!msg.isUser && msg.hasChildren) {
+                              handleMessageClick(msg);
+                            }
+                          }}
+                          style={{
+                            cursor:
+                              !msg.isUser && msg.hasChildren && !msg.isContent
+                                ? "pointer"
+                                : "default",
+                            fontWeight:
+                              msg.message === translations?.was_it_usefully
+                                ? "bold"
+                                : "normal",
+                            fontStyle: msg.isContent ? "italic" : "normal",
+                            textAlign: msg.isContent ? "left" : "inherit",
+                          }}
+                        >
+                          {Number(msg.is_file) === 1 ? (
+                            <div
+                              style={{
+                                display: "flex",
+                                justifyContent: "flex-end",
+                              }}
+                            >
+                              <div>
+                                <div className={styles.previewContent}>
+                                  {msg.message.match(
+                                    /\.(jpeg|jpg|gif|png|webp)$/
+                                  ) ? (
+                                    <img
+                                      src={msg.message}
+                                      alt="preview"
+                                      style={{
+                                        maxWidth: "80px",
+                                        borderRadius: "5px",
+                                      }}
+                                    />
+                                  ) : (
+                                    <a
+                                      href={msg.message}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className={styles.filePreviewLink}
+                                    >
+                                      {msg.message.split("/").pop()}
                                     </a>
                                   )}
                                 </div>

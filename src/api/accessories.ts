@@ -31,15 +31,33 @@ $axios.interceptors.response.use(
   }
 );
 
+// $axios.interceptors.response.use(
+//   (response: AxiosResponse) => response,
+//   (error: AxiosError<{ message?: string }>) => {
+//     console.log(error.status);
+
+//     if (error.status === 404 && window.location.pathname !== "/") {
+//       window.location.href = "/not-found";
+//       return;
+//     }
+//     return Promise.reject(error);
+//   }
+// );
 $axios.interceptors.response.use(
   (response: AxiosResponse) => response,
   (error: AxiosError<{ message?: string }>) => {
-    console.log(error.status);
+    // yalnız müəyyən path-ləri redirect et
+    const path = window.location.pathname;
 
-    if (error.status === 404 && window.location.pathname !== "/") {
+    if (
+      error.response?.status === 404 &&
+      path !== "/" &&
+      path !== "/videoTutorials"
+    ) {
       window.location.href = "/not-found";
       return;
     }
+
     return Promise.reject(error);
   }
 );
