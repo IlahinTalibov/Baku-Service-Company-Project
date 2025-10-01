@@ -4,7 +4,7 @@ import styles from "./VideoTutorials.module.scss";
 import PlayIcon from "../../../assets/images/pages/blog/PlayIcon.svg";
 import AllVideoServices from "../../../pages/videoTutorials/allVideoService/AllVideoService";
 import VideoTutorialsModal from "./VideoTutorialsModal";
-import LoadingComponent from "../../LodingComponent/LoadingComponent";
+// import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import { RootState } from "../../../redux/store";
 import { useSelector } from "react-redux";
 
@@ -40,9 +40,9 @@ export default function VideoTutorialsComponent() {
     fetchVideos();
   }, [selectedLanguage]);
 
-  if (loading) {
-    return <LoadingComponent bgColor="#fff" />;
-  }
+  // if (loading) {
+  //   return <LoadingComponent bgColor="#fff" />;
+  // }
 
   const renderItem = (item: any) => (
     <div className={styles.item}>

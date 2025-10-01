@@ -29,7 +29,7 @@ export default function WarrantyTermsComponent() {
   }, [selectedLanguage]);
 
   if (loading) {
-    return <LoadingComponent bgColor="#fff" />;
+    return <LoadingComponent baseColor="#fff" />;
   }
 
   return (

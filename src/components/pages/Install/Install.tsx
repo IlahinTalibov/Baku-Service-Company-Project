@@ -9,108 +9,117 @@ import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import { fetchUserData } from "../../../redux/Slices/userSlice";
 import InstallForm from "../electronic-application/forms/Installation";
 interface Service {
-    id: number;
-    name: string;
+  id: number;
+  name: string;
 }
 export default function Install() {
-    const [activeTab, setActiveTab] = useState("installation");
-    const [formValues, setFormValues] = useState({
-        full_name: "",
-        email: "",
-        subcategory_id: undefined,
-        model: "",
-        service_type: "",
-        note: "",
-        number_prefix: "994",
-        number: "",
-        address: "",
-        problem: "",
-        category_id: 1,
-        model_number: "",
-        image: "",
-        text: "",
-        brand_id: undefined,
-    });
+  const [activeTab, setActiveTab] = useState("installation");
+  const [formValues, setFormValues] = useState({
+    full_name: "",
+    email: "",
+    subcategory_id: undefined,
+    model: "",
+    service_type: "",
+    note: "",
+    number_prefix: "994",
+    number: "",
+    address: "",
+    problem: "",
+    category_id: 1,
+    model_number: "",
+    image: "",
+    text: "",
+    brand_id: undefined,
+  });
 
-    const handleInputChange = (
-        e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-    ) => {
-        const { name, value } = e.target;
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target;
 
-        if (e.target instanceof HTMLSelectElement) {
-            setFormValues((prevValues) => ({
-                ...prevValues,
-                [name]: value,
-            }));
-        } else {
-            setFormValues((prevValues) => ({
-                ...prevValues,
-                [name]: value,
-            }));
-        }
-    };
-    const userData = useSelector((state: RootState) => state.user.userData);
-    const translations  = useSelector(
+    if (e.target instanceof HTMLSelectElement) {
+      setFormValues((prevValues) => ({
+        ...prevValues,
+        [name]: value,
+      }));
+    } else {
+      setFormValues((prevValues) => ({
+        ...prevValues,
+        [name]: value,
+      }));
+    }
+  };
+  const userData = useSelector((state: RootState) => state.user.userData);
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
-    const translationLoading = useSelector(
-        (state: RootState) => state.translations.loading
+  const translationLoading = useSelector(
+    (state: RootState) => state.translations.loading
+  );
+
+  const dispatch = useAppDispatch();
+  useEffect(() => {
+    dispatch(fetchUserData());
+  }, [dispatch]);
+  useEffect(() => {
+    dispatch(getTranslations());
+  }, [dispatch]);
+
+  const handleSelectChange = ({
+    name,
+    value,
+  }: {
+    name: string;
+    value: any;
+  }) => {
+    setFormValues((prevValues) => ({
+      ...prevValues,
+      [name]: value,
+    }));
+  };
+
+  if (translationLoading) {
+       return (
+      <div style={{ padding: 20 }}>
+        <LoadingComponent
+          baseColor="#e5e7eb"
+          highlightColor="#f3f4f6"
+          height={30}
+          width={200}
+        />
+        <LoadingComponent count={2} />
+      </div>
     );
+  }
 
-    const dispatch = useAppDispatch();
-    useEffect(() => {
-        dispatch(fetchUserData());
-    }, [dispatch]);
-    useEffect(() => {
-        dispatch(getTranslations());
-    }, [dispatch]);
+   
+  return (
+    <div className="container">
+      <div className={style.form_container}>
+        <h2>{translations.apply_installation}</h2>
+        <p>{translations.apply_installation_info}</p>
 
-    const handleSelectChange = ({
-        name,
-        value,
-    }: {
-        name: string;
-        value: any;
-    }) => {
-        setFormValues((prevValues) => ({
-            ...prevValues,
-            [name]: value,
-        }));
-    };
-
-    if (translationLoading) {
-        return <LoadingComponent bgColor="#fff" />;
-    }
-    return (
-        <div className="container">
-            <div className={style.form_container}>
-                <h2>{translations.apply_installation}</h2>
-                <p>{translations.apply_installation_info}</p>
-
-                <div className={style.tabs}>
-                    <button
-                        className={`${style.tab_button} ${activeTab === "installation" ? style.active : ""
-                            }`}
-                        onClick={() => setActiveTab("installation")}
-                    >
-                        {translations.install}
-                    </button>
-
-                </div>
-                <div className={style.form}>
-
-                    {activeTab === "installation" && (
-                        <InstallForm
-                            handleInputChange={handleInputChange}
-                            handleSelectChange={handleSelectChange}
-                            formValues={formValues}
-                            userData={userData}
-                        />
-                    )}
-
-
-                </div>
-            </div>
+        <div className={style.tabs}>
+          <button
+            className={`${style.tab_button} ${
+              activeTab === "installation" ? style.active : ""
+            }`}
+            onClick={() => setActiveTab("installation")}
+          >
+            {translations.install}
+          </button>
         </div>
-    );
+        <div className={style.form}>
+          {activeTab === "installation" && (
+            <InstallForm
+              handleInputChange={handleInputChange}
+              handleSelectChange={handleSelectChange}
+              formValues={formValues}
+              userData={userData}
+            />
+          )}
+        </div>
+      </div>
+    </div>
+  );
 }

@@ -37,11 +37,11 @@ const NewsComponent = () => {
   useEffect(() => {
     console.log("Updated news:", news);
   }, [news]);
-  const translations  = useSelector(
+  const translations = useSelector(
     (state: RootState) => state.translations.data
   );
   if (loading) {
-    return <LoadingComponent bgColor="#fff" />;
+    return <LoadingComponent baseColor="#fff" />;
   }
 
   const renderNewsItem = (item: any) => {

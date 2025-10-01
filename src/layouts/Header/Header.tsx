@@ -24,9 +24,11 @@ import HeaderDropDownMobile from "../../components/header/header-dropdown-mobile
 import HeaderProductCategories from "./headerServices/HeaderServices";
 import { getTranslations } from "../../redux/Slices/dictionarySlice";
 import { useAppDispatch } from "../../hooks/hook";
-import LoadingComponent from "../../components/LodingComponent/LoadingComponent";
+// import LoadingComponent from "../../components/LodingComponent/LoadingComponent";
 import { ApiCategory, ApiSubCategory, LanguageDataType } from "./types/types";
 import { setLanguage } from "../../redux/Slices/languageSlice";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 const Header: React.FC = () => {
   const location = useLocation();
@@ -266,7 +268,7 @@ const Header: React.FC = () => {
   };
 
   if (translations?.Loading) {
-    <LoadingComponent bgColor="#fff" />;
+    return <Skeleton count={5} />;
   }
 
   return (

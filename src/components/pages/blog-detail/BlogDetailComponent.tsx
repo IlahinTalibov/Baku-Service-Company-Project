@@ -32,8 +32,18 @@ export default function BlogDetailComponent() {
     fetchData();
   }, [id, selectedLanguage]);
 
-  if (loading) {
-    return <LoadingComponent bgColor="#fff" />;
+   if (loading) {
+    return (
+      <div style={{ padding: 20 }}>
+        <LoadingComponent
+          baseColor="#e5e7eb"
+          highlightColor="#f3f4f6"
+          height={30}
+          width={200}
+        />
+        <LoadingComponent count={2} />
+      </div>
+    );
   }
 
   return (

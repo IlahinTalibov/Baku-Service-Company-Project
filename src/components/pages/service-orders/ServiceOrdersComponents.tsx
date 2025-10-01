@@ -38,9 +38,9 @@ export default function ServiceOrdersComponents() {
   const [loading, setLoading] = useState(false);
   const [reload, setReload] = useState(false);
 
- const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   const columns = [
     { key: "order_code", label: translations?.order_code },
@@ -72,8 +72,18 @@ export default function ServiceOrdersComponents() {
   useEffect(() => {
     fetchData();
   }, []);
-  if (loading) {
-    return <LoadingComponent bgColor="#fff" />;
+ if (loading) {
+    return (
+      <div style={{ padding: 20 }}>
+        <LoadingComponent
+          baseColor="#e5e7eb"
+          highlightColor="#f3f4f6"
+          height={30}
+          width={200}
+        />
+        <LoadingComponent count={2} />
+      </div>
+    );
   }
   return (
     <section className="container">

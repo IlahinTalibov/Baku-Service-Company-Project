@@ -29,8 +29,18 @@ export default function StocksSwipper() {
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
-  if (loading) {
-    return <LoadingComponent bgColor="#fff" />;
+ if (loading) {
+    return (
+      <div style={{ padding: 20 }}>
+        <LoadingComponent
+          baseColor="#e5e7eb"
+          highlightColor="#f3f4f6"
+          height={30}
+          width={200}
+        />
+        <LoadingComponent count={2} />
+      </div>
+    );
   }
   const renderItem = (item: any) => {
     return (
@@ -63,7 +73,7 @@ export default function StocksSwipper() {
               </p>{" "}
             </>
           ) : (
-            <span className={styles.current_price}>{item.price} azn</span>
+            <span className={styles.current_price}>{item.price}</span>
           )}
         </div>
 

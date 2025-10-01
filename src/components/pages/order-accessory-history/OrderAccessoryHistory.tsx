@@ -37,9 +37,9 @@ export default function OrderAccessoryHistory() {
   const [statusFilters, setStatusFilters] = useState<Status[]>([]);
   const [loading, setLoading] = useState(false);
   const [reload, setReload] = useState(false);
- const translations = useSelector(
-      (state: RootState) => state.translations.data
-    );
+  const translations = useSelector(
+    (state: RootState) => state.translations.data
+  );
 
   const columns = [
     { key: "order_code", label: translations?.order_code },
@@ -73,7 +73,17 @@ export default function OrderAccessoryHistory() {
   }, [reload]);
 
   if (loading) {
-    return <LoadingComponent bgColor="#fff" />;
+    return (
+      <div style={{ padding: 20 }}>
+        <LoadingComponent
+          baseColor="#e5e7eb"
+          highlightColor="#f3f4f6"
+          height={30}
+          width={200}
+        />
+        <LoadingComponent count={2} />
+      </div>
+    );
   }
 
   return (

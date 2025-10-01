@@ -10,7 +10,7 @@ interface SwipperComponentProps {
   slidesPerView?: number;
   id?: string;
   MiddlePerView?: number;
-  SmallPerView?: number
+  SmallPerView?: number;
 }
 
 export default function SwipperComponent({
@@ -19,7 +19,7 @@ export default function SwipperComponent({
   renderItem,
   slidesPerView,
   MiddlePerView,
-  SmallPerView
+  SmallPerView,
 }: SwipperComponentProps) {
   const swiperRef = useRef<any>(null);
 
@@ -60,7 +60,7 @@ export default function SwipperComponent({
           ref={swiperRef}
           loop
           watchSlidesProgress={true}
-          slidesPerView={slidesPerView || 3}
+          slidesPerView={2} // default olaraq 2
           spaceBetween={24}
           className={styles.mySwiper}
           breakpoints={{
@@ -68,16 +68,16 @@ export default function SwipperComponent({
               slidesPerView: 1,
             },
             480: {
-              slidesPerView: SmallPerView ?? 1,
+              slidesPerView: 2,
             },
             768: {
-              slidesPerView: SmallPerView ?? 2,
+              slidesPerView: 2,
             },
             1024: {
-              slidesPerView: MiddlePerView || 3,
+              slidesPerView: 2,
             },
             1280: {
-              slidesPerView: slidesPerView || 3,
+              slidesPerView: 2,
             },
           }}
         >

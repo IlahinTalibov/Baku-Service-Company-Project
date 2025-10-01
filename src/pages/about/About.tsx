@@ -15,7 +15,7 @@ const About = () => {
     content?: string;
   }>({});
   const [loading, setLoading] = useState(false);
-    const selectedLanguage = useSelector(
+  const selectedLanguage = useSelector(
     (state: RootState) => state.language.selectedLanguage
   );
   const fetchData = async () => {
@@ -36,7 +36,17 @@ const About = () => {
   }, [selectedLanguage]);
 
   if (loading) {
-    return <LoadingComponent bgColor="#fff" />;
+    return (
+      <div style={{ padding: 20 }}>
+        <LoadingComponent
+          baseColor="#e5e7eb"
+          highlightColor="#f3f4f6"
+          height={30}
+          width={200}
+        />
+        <LoadingComponent count={2} />
+      </div>
+    );
   }
 
   return (
@@ -45,9 +55,7 @@ const About = () => {
         <AboutImages about={about} />
         <div className="container">
           <div className={styles.our_mission_box}>
-
             <div className={styles.our_mission_text_description}>
-
               {/* <div
                 dangerouslySetInnerHTML={{
                   __html: about.description || "",
@@ -55,9 +63,7 @@ const About = () => {
               /> */}
             </div>
 
-
             <div className={styles.our_mission_text}>
-
               <div
                 dangerouslySetInnerHTML={{
                   __html: about.content || "",

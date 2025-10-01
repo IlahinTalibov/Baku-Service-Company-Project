@@ -171,45 +171,67 @@ const LiveSupportComponent = () => {
           //   showFeedbackQuestion(botMessages[0]);
           // }
 
-          if (validChildren.length > 0) {
-            const botMessages = validChildren.map((child: Template) => {
-              if (child.title_link && child.link_title) {
-                return {
-                  id: child.id,
-                  message: `${child.title} <a href="${child.title_link}" target="_blank" rel="noopener noreferrer">${child.link_title}</a>`,
-                  isUser: false,
-                  isParent: child.is_parent,
-                  hasChildren:
-                    child.is_parent ||
-                    (child.children && child.children.length > 0),
-                  templateId: child.id,
-                  isLink: true,
-                  timestamp: new Date().toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  }),
-                };
-              } else {
-                return {
-                  id: child.id,
-                  message: child.title,
-                  isUser: false,
-                  isParent: child.is_parent,
-                  hasChildren:
-                    child.is_parent ||
-                    (child.children && child.children.length > 0),
-                  templateId: child.id,
-                  timestamp: new Date().toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  }),
-                };
-              }
-            });
+          // if (validChildren.length > 0) {
+          //   const botMessages = validChildren.map((child: Template) => {
+          //     if (child.title_link && child.link_title) {
+          //       return {
+          //         id: child.id,
+          //         message: `${child.title} <a href="${child.title_link}" target="_blank" rel="noopener noreferrer">${child.link_title}</a>`,
+          //         isUser: false,
+          //         isParent: child.is_parent,
+          //         hasChildren:
+          //           child.is_parent ||
+          //           (child.children && child.children.length > 0),
+          //         templateId: child.id,
+          //         isLink: true,
+          //         timestamp: new Date().toLocaleTimeString([], {
+          //           hour: "2-digit",
+          //           minute: "2-digit",
+          //         }),
+          //       };
+          //     } else {
+          //       return {
+          //         id: child.id,
+          //         message: child.title,
+          //         isUser: false,
+          //         isParent: child.is_parent,
+          //         hasChildren:
+          //           child.is_parent ||
+          //           (child.children && child.children.length > 0),
+          //         templateId: child.id,
+          //         timestamp: new Date().toLocaleTimeString([], {
+          //           hour: "2-digit",
+          //           minute: "2-digit",
+          //         }),
+          //       };
+          //     }
+          //   });
 
-            // instructionMessage-i burda əlavə etmirik
-            setMessages((prev) => [...prev, ...botMessages]);
-          }
+          //   // instructionMessage-i burda əlavə etmirik
+          //   setMessages((prev) => [...prev, ...botMessages]);
+          // }
+
+          const botMessages = children.map((child: Template) => {
+            const isLink = !!(child.title_link && child.link_title);
+            return {
+              id: child.id,
+              message: isLink
+                ? `${child.title} <a href="${child.title_link}" target="_blank" rel="noopener noreferrer">${child.link_title}</a>`
+                : child.title,
+              isUser: false,
+              isParent: child.is_parent,
+              hasChildren:
+                child.is_parent ||
+                (child.children && child.children.length > 0),
+              templateId: child.id,
+              isLink,
+              timestamp: new Date().toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+              }),
+            };
+          });
+          setMessages((prev) => [...prev, ...botMessages]);
         }
       })
       .catch((error) => {
@@ -312,6 +334,60 @@ const LiveSupportComponent = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
+  // const handleMessageClick = (msg: Message) => {
+  //   if (!msg.isUser && !msg.isContent) {
+  //     if (msg.message === translations?.yess) {
+  //       const feedbackResponse: Message = {
+  //         id: msg.id,
+  //         message: translations?.yes_helped,
+  //         is_file: 0,
+  //         isUser: false,
+  //         timestamp: new Date().toLocaleTimeString([], {
+  //           hour: "2-digit",
+  //           minute: "2-digit",
+  //         }),
+  //       };
+  //       setMessages((prev) => [...prev, feedbackResponse]);
+  //       setTimeout(handleCloseClick, 3000);
+  //     } else if (msg.message === translations?.nope) {
+  //       const feedbackResponse: Message = {
+  //         id: msg.id,
+  //         message: translations?.no_not_helped,
+  //         isUser: false,
+  //         is_file: 0,
+  //         timestamp: new Date().toLocaleTimeString([], {
+  //           hour: "2-digit",
+  //           minute: "2-digit",
+  //         }),
+  //       };
+  //       setMessages((prev) => [...prev, feedbackResponse]);
+  //       setTimeout(handleCloseClick, 3000);
+  //     } else if (msg.message === translations?.end_chat) {
+  //       handleCloseClick();
+  //     } else {
+  //       const selectedTemplate = childTemplates.find(
+  //         (t) => t.title === msg.message || t.id === msg.templateId
+  //       );
+  //       if (selectedTemplate) {
+  //         handleTemplateSelect(selectedTemplate);
+  //       } else if (msg.templateId) {
+  //         getChildTemplate(msg.templateId);
+  //         const userMessage: Message = {
+  //           id: msg.templateId,
+  //           message: msg.message,
+  //           is_file: msg.is_file,
+  //           isUser: true,
+  //           timestamp: new Date().toLocaleTimeString([], {
+  //             hour: "2-digit",
+  //             minute: "2-digit",
+  //           }),
+  //         };
+  //         setMessages((prev) => [...prev, userMessage]);
+  //       }
+  //     }
+  //   }
+  // };
+
   const handleMessageClick = (msg: Message) => {
     if (!msg.isUser && !msg.isContent) {
       if (msg.message === translations?.yess) {
@@ -347,24 +423,14 @@ const LiveSupportComponent = () => {
           (t) => t.title === msg.message || t.id === msg.templateId
         );
         if (selectedTemplate) {
-          handleTemplateSelect(selectedTemplate);
+          handleTemplateSelect(selectedTemplate); // ✅ userMessage əlavə olunur burada
         } else if (msg.templateId) {
-          getChildTemplate(msg.templateId);
-          const userMessage: Message = {
-            id: msg.templateId,
-            message: msg.message,
-            is_file: msg.is_file,
-            isUser: true,
-            timestamp: new Date().toLocaleTimeString([], {
-              hour: "2-digit",
-              minute: "2-digit",
-            }),
-          };
-          setMessages((prev) => [...prev, userMessage]);
+          getChildTemplate(msg.templateId); // ❌ userMessage əlavə etməyə ehtiyac yoxdur
         }
       }
     }
   };
+
   return (
     <div>
       <img

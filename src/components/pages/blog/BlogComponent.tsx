@@ -36,7 +36,17 @@ const BlogComponent = () => {
   );
 
   if (loading) {
-    return <LoadingComponent bgColor="#fff" />;
+    return (
+      <div style={{ padding: 20 }}>
+        <LoadingComponent
+          baseColor="#e5e7eb"
+          highlightColor="#f3f4f6"
+          height={30}
+          width={200}
+        />
+        <LoadingComponent count={2} />
+      </div>
+    );
   }
 
   const renderBlogItem = (item: any) => {
@@ -48,9 +58,7 @@ const BlogComponent = () => {
           </div>
           <p>{item.date}</p>
           <div className={styles.title_btn}>
-            <h3 className={styles.title}>
-              {item.title}
-            </h3>
+            <h3 className={styles.title}>{item.title}</h3>
             <Link to={`/blogDetail/${item.id}`}>
               <button className={styles.arrow_btn}>
                 <img src={arrow_right} alt="arrow" />

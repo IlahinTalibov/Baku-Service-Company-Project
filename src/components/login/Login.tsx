@@ -131,7 +131,7 @@ const Login = () => {
 
   return (
     <div className={styles.welcomeLogin}>
-      {loading ? <LoadingComponent /> : null}
+      {loading ? <LoadingComponent height={30} width={200} /> : null}
       <div className={styles.welcomeLoginContentContainer}>
         <div className={styles.welcomeLoginContent}>
           <h3 className={styles.welcomeLoginTitle}>

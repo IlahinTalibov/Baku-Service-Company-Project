@@ -2,9 +2,10 @@ import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import styles from "../Vacancies.module.scss";
 import VacanciesServices from "../../../../pages/vacancies-sevice/vacanciesService/VacanciesService";
-import LoadingComponent from "../../../LodingComponent/LoadingComponent";
+
 import { useSelector } from "react-redux";
 import { RootState } from "../../../../redux/store";
+import LoadingComponent from "../../../LodingComponent/LoadingComponent";
 
 export default function VacancyDetailContent() {
   const { id } = useParams();
@@ -44,7 +45,17 @@ export default function VacancyDetailContent() {
   }, [id]);
 
   if (loading) {
-    return <LoadingComponent bgColor={"#fff"} />;
+    return (
+      <div style={{ padding: 20 }}>
+        <LoadingComponent
+          baseColor="#e5e7eb"
+          highlightColor="#f3f4f6"
+          height={30}
+          width={200}
+        />
+        <LoadingComponent count={2} />
+      </div>
+    );
   }
 
   return (

@@ -4,7 +4,7 @@ import InputComponent from "../../input/InputComponent";
 import PhoneInputComponent from "../../input-phone-component/PhoneInputComponent";
 import ProfileServices from "./profileService/ProfileService";
 import { AxiosError } from "axios";
-import LoadingComponent from "../../LodingComponent/LoadingComponent";
+// import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import { Modal } from "antd";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";

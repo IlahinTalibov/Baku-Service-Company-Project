@@ -6,8 +6,7 @@ export default function Campaigns() {
   return (
     <div>
       <CampaignsComponent />
-   
-     
+
       <div style={{ marginBottom: 100 }}>
         <ContactSection />
       </div>

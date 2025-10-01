@@ -10,7 +10,7 @@ import { AppDispatch, RootState } from "../../../redux/store";
 import HomeServices from "../../../pages/home/homeService/HomeService";
 import BasketServices from "../../basket/basketService/BasketService";
 import { fetchBasketData } from "../../../redux/Slices/BasketSlice";
-import LoadingComponent from "../../LodingComponent/LoadingComponent";
+// import LoadingComponent from "../../LodingComponent/LoadingComponent";
 import { Link } from "react-router-dom";
 import EmptyData from "../../emptyData/emptyData";
 import {
@@ -96,9 +96,9 @@ const FavoritesComponent = () => {
     }
   };
 
-  if (loading) {
-    return <LoadingComponent bgColor="#fff" />;
-  }
+  // if (loading) {
+  //   return <LoadingComponent bgColor="#fff" />;
+  // }
 
   const renderItem = (item: any) => {
     return (

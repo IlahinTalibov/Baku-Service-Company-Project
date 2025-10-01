@@ -45,7 +45,17 @@ export default function VacanciesContent() {
     (state: RootState) => state.translations.data
   );
   if (loading) {
-    return <LoadingComponent bgColor="#fff" />;
+    return (
+      <div style={{ padding: 20 }}>
+        <LoadingComponent
+          baseColor="#e5e7eb"
+          highlightColor="#f3f4f6"
+          height={30}
+          width={200}
+        />
+        <LoadingComponent count={2} />
+      </div>
+    );
   }
 
   return (
