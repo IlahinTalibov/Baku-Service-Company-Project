@@ -4,7 +4,7 @@
     .contact_section_box {
       display: flex;
       column-gap: 24px;
-      align-items: center;
+      // align-items: center;
       background-color: #f6f5f3;
       border-radius: 20px;
       padding: 40px 24px;
@@ -35,21 +35,7 @@
           letter-spacing: 0.15px;
           color: #000000de;
         }
-        .email_phone_number {
-          display: flex;
-          align-items: center;
-          column-gap: 48px;
-          margin-top: 48px;
-          .info_box {
-            display: flex;
-            align-items: center;
-            column-gap: 12px;
-            border: 1.5px solid #3983f4;
-            border-radius: 12px;
-            padding: 4px 12px;
-            height: 40px;
-          }
-        }
+
         .locations_section {
           display: flex;
           align-items: center;
@@ -82,7 +68,6 @@
       }
     }
   }
-
 
   @media (max-width: 993px) {
     padding: 0;

@@ -1,40 +1,106 @@
 #header {
   margin-bottom: 32px;
   position: relative;
+
   .header_top {
     background: #f6f5f3;
     padding: 8px 0;
+
     .header_top_content {
       display: flex;
       align-items: center;
-      justify-content: end;
-      column-gap: 24px;
+      justify-content: space-between;
+      height: 80px;
+
       .header_end {
         display: flex;
         column-gap: 8px;
         align-items: center;
-
         .end_text {
           font-weight: 500;
         }
+      }
+
+      // Navlink'lər üçün container
+      .navlink_container {
+        display: flex;
+        align-items: center;
+
+        .navlink_lists {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin: 0;
+          padding: 0;
+          position: relative;
+
+          .nav_list {
+            list-style: none;
+
+            .link {
+              padding: 8px 16px;
+              color: #00000099;
+              font-weight: 550;
+              border-radius: 12px;
+              text-decoration: none;
+              display: block;
+
+              &:hover {
+                background-color: black;
+                color: white;
+                transition: 0.4s ease all;
+              }
+
+              &.active {
+                background-color: black;
+                color: white;
+              }
+            }
+          }
+
+          // Bağlama düyməsi - desktop-da gizli
+          .x_icon {
+            display: none;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            z-index: 1001;
+
+            img {
+              width: 24px;
+              height: 24px;
+            }
+          }
+        }
+      }
+
+      .header_top_right {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+
         .language_button {
           display: flex;
           align-items: center;
           gap: 10px;
           position: relative;
           cursor: pointer;
+
           .language_icon {
             width: 24px;
             height: 24px;
             border-radius: 100px;
             object-fit: cover;
           }
+
           .selected_text {
             font-weight: 500;
             font-size: 16px;
             color: #000000;
           }
         }
+
         .language_list {
           position: absolute;
           width: 100px;
@@ -42,9 +108,11 @@
           background-color: #f5f5f5;
           box-shadow: -9px 11px 39px -4px rgba(0, 0, 0, 0.36);
           top: 45px;
+          right: 0;
           z-index: 100;
           border-radius: 16px;
           padding: 4px;
+
           .language_item {
             padding: 4px 12px;
             display: flex;
@@ -52,17 +120,19 @@
             cursor: pointer;
             gap: 10px;
             border-radius: 16px;
-            cursor: pointer;
+
             &:hover {
               transition: 1s ease all;
               background: #ebebeb;
             }
+
             .language_flag {
               width: 24px;
               height: 24px;
               border-radius: 100px;
               object-fit: cover;
             }
+
             .selected_text {
               font-weight: 500;
               font-size: 16px;
@@ -73,121 +143,117 @@
       }
     }
   }
+
   .header_bottom {
     padding: 16px 0;
-    .menu_icon,
-    .x_icon {
+
+    .menu_icon {
       width: 32px;
       height: 32px;
       background: #f6f5f3;
       padding: 6px;
       border-radius: 999px;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
-      display: none;
+      cursor: pointer;
+
       img {
         width: 24px;
       }
     }
-    .x_icon {
-      width: 40px;
-      height: 40px;
-      margin-top: 2px;
-      img {
-        width: 20px;
-      }
-    }
+
     .header_bottom_content {
       display: flex;
       justify-content: space-between;
       align-items: end;
       position: relative;
+
       .header_bottom_start {
         display: flex;
         justify-content: center;
         align-items: center;
         gap: 12px;
+
         .logo {
           display: block;
         }
+
         .mobile_logo {
           width: 64px;
           height: 30px;
           display: none;
         }
       }
+
       .navbar {
         display: block;
         overflow: hidden;
-        .navlink_lists {
-          padding: 8px 24px;
-          display: flex;
-          align-items: center;
-          background: #f5f5f5;
-          height: 54px;
-          border-radius: 24px;
-          position: relative;
-          .dropdown_navlinks {
-            position: absolute;
-            top: 56px;
-            right: -0px;
-            z-index: 44443;
-            background: #f5f5f5;
-            border-radius: 12px;
-            height: 110px;
-            .nav_list {
-              margin-top: 20px;
-            }
-          }
-          .nav_list {
-            position: relative;
-            .dropdown {
-              display: none;
-              position: absolute;
-              width: 100%;
-              top: 100%;
-              left: 0;
-              background-color: #333;
-              padding: 0;
-              margin: 0;
-              list-style: none;
-              z-index: 1000;
-              box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            }
-            &:hover {
-              .dropdown {
-                display: block;
-              }
-            }
-            .link {
-              padding: 8px 24px;
-              color: #00000099;
-              font-weight: 550;
-              border-radius: 12px;
 
-              &:hover {
-                background-color: black;
-                color: white;
-                transition: 0.4s ease all;
+        .mobile_header {
+          display: none;
+        }
+
+        .mobile_navlinks {
+          display: none;
+        }
+
+        .header_search_wrapper {
+          .search_box {
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            border-radius: 24px;
+            padding: 8px 16px;
+            width: 400px;
+
+            .search_input {
+              flex: 1;
+              border: none;
+              background: transparent;
+              outline: none;
+              padding: 8px;
+              font-size: 16px;
+
+              &::placeholder {
+                color: #00000099;
               }
-              &.active {
-                background-color: black;
-                color: white;
+            }
+
+            .search_button {
+              background: none;
+              border: none;
+              cursor: pointer;
+              padding: 8px;
+
+              img {
+                width: 20px;
+                height: 20px;
               }
             }
           }
         }
+
+        .mobile_header {
+          display: none;
+        }
+
+        .mobile_navlinks {
+          display: none;
+        }
       }
+
       .header_bottom_end {
         display: flex;
         align-items: center;
         column-gap: 16px;
+
         .functional_icons {
           display: flex;
           align-items: center;
           column-gap: 16px;
           cursor: pointer;
+
           .icon_box {
             background: #f6f5f3;
             position: relative;
@@ -201,10 +267,12 @@
               display: flex;
               align-items: center;
               justify-content: center;
+
               img {
                 width: 24px;
               }
             }
+
             .count_wrapper {
               position: absolute;
               top: 0;
@@ -216,6 +284,7 @@
               display: flex;
               align-items: center;
               justify-content: center;
+
               .icon_text {
                 color: #fff;
                 font-size: 12px;
@@ -223,6 +292,7 @@
             }
           }
         }
+
         .header_login_btn {
           .login_btn {
             color: #3983f4;
@@ -238,71 +308,109 @@
     }
   }
 
-  @media (max-width: 1180px) {
-    .header_bottom {
-      .header_bottom_content {
-        gap: 12px;
-        .navbar {
-          .navlink_lists {
-            .nav_list {
-              .link {
-                padding: 6px 12px;
-              }
-            }
-          }
-        }
-        .header_bottom_end {
-          .functional_icons {
-            column-gap: 8px;
-          }
-        }
-      }
-    }
-  }
-  @media (max-width: 1090px) {
-    .header_bottom {
-      .header_bottom_content {
-        .navbar {
-          .navlink_lists {
-            padding: 6px 8px;
-            .nav_list {
-              .link {
-                padding: 6px 8px;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
+  // MEDIA QUERIES - TABLET VƏ MOBİL
   @media (max-width: 1024px) {
     margin-bottom: 17px;
-    position: relative;
+
     .header_top {
       .header_top_content {
-        .header_end {
-          .language_list {
-            right: 20px;
+        .navlink_container {
+          // Mobil navbar üçün tam ekran
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100vh;
+          background: white;
+          z-index: 9999;
+          display: flex !important;
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: flex-start;
+          padding: 80px 20px 20px 20px;
+          transform: translateX(-100%);
+          transition: transform 0.3s ease-in-out;
+          overflow-y: auto;
+          visibility: hidden;
+          opacity: 0;
+
+          &.open {
+            transform: translateX(0);
+            visibility: visible;
+            opacity: 1;
+          }
+
+          .navlink_lists {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            padding: 0;
+            margin: 0;
+
+            .nav_list {
+              width: 100%;
+
+              .link {
+                display: block;
+                width: 100%;
+                padding: 16px 20px;
+                font-size: 18px;
+                text-align: left;
+              }
+            }
+
+            // X ikonu mobil üçün görünür
+            .x_icon {
+              display: flex !important;
+              position: absolute;
+              top: 20px;
+              right: 20px;
+              background: #f6f5f3;
+              width: 40px;
+              height: 40px;
+              border-radius: 50%;
+              align-items: center;
+              justify-content: center;
+
+              img {
+                width: 20px;
+                height: 20px;
+              }
+            }
+          }
+        }
+
+        .header_top_right {
+          .header_end {
+            .language_list {
+              right: 20px;
+            }
           }
         }
       }
     }
+
     .header_bottom {
       padding: 8px 0;
+
       .header_bottom_content {
         align-items: center;
-        .menu_icon,
-        .x_icon {
-          display: flex;
+
+        .menu_icon {
+          display: flex; // Menyu ikonu görünür
         }
+
         .header_bottom_start {
           .logo {
             display: none;
           }
+
           .mobile_logo {
             display: block;
           }
         }
+
         .navbar {
           width: 360px;
           height: 98vh;
@@ -314,54 +422,87 @@
           z-index: 99999;
           background: #fff;
           padding: 20px 16px 16px 16px;
-          transform: translateX(-180%);
-          transition: transform 0s ease-in-out 0s;
-          .navlink_lists {
-            position: relative;
-            background: #fff;
+          transform: translateX(-100%);
+          transition: transform 0.3s ease-in-out;
+
+          &.open {
+            transform: translateX(0);
+          }
+
+          .mobile_header {
             display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 0;
-            .nav_list {
-              .link {
-                padding: 4px 14px;
-                color: #00000099;
-                font-weight: 550;
-                border-radius: 12px;
-                font-size: 14px;
-                display: block;
-                height: 32px;
-                border-radius: 8px;
-                cursor: pointer;
-                &:hover {
-                  background-color: #191b32;
-                  color: white;
-                  transition: 0.4s ease all;
-                }
-                &.active {
-                  background-color: #191b32;
-                  color: white;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+
+            .x_icon {
+              display: flex !important;
+              background: #f6f5f3;
+              width: 40px;
+              height: 40px;
+              border-radius: 50%;
+              align-items: center;
+              justify-content: center;
+              cursor: pointer;
+
+              img {
+                width: 20px;
+                height: 20px;
+              }
+            }
+          }
+
+          .mobile_navlinks {
+            display: block;
+            margin-bottom: 20px;
+
+            .mobile_nav_list {
+              list-style: none;
+              padding: 0;
+              margin: 0;
+
+              li {
+                margin-bottom: 8px;
+
+                .mobile_link {
+                  display: block;
+                  padding: 12px 16px;
+                  color: #00000099;
+                  font-weight: 550;
+                  border-radius: 12px;
+                  text-decoration: none;
+                  font-size: 16px;
+                  background: none;
+                  border: none;
+                  width: 100%;
+                  text-align: left;
+                  cursor: pointer;
+
+                  &:hover,
+                  &.active {
+                    background-color: #191b32;
+                    color: white;
+                  }
                 }
               }
             }
           }
         }
-        .navbar.open {
-          transform: translateX(0);
-          transition: transform 0.8s ease-in-out;
-        }
+
         .header_bottom_end {
           column-gap: 8px;
+
           .functional_icons {
             .icon_box {
               width: 36px;
               height: 36px;
-              img {
+              padding: 8px;
+
+              a img {
                 width: 20px;
               }
             }
           }
+
           .header_login_btn {
             .login_btn {
               width: 80px;
@@ -372,39 +513,52 @@
       }
     }
   }
+
+  // KİÇİK MOBİL EKRANLAR
   @media (max-width: 576px) {
     .header_top {
       .header_top_content {
-        column-gap: 12px;
         .header_end {
-          column-gap: 2px;
+          column-gap: 4px;
+
           img {
             width: 18px;
           }
+
           .end_text {
             font-weight: 500;
             font-size: 14px;
           }
+        }
+
+        .header_top_right {
+          gap: 12px;
+
           .language_button {
             gap: 4px;
+
             .language_icon {
               width: 22px;
               height: 22px;
             }
-            span {
+
+            .selected_text {
               font-size: 14px;
             }
           }
+
           .language_list {
             top: 40px;
             right: 10px;
             width: auto;
             padding: 4px 8px;
             border-radius: 8px;
+
             .language_item {
               padding: 2px 0;
               gap: 8px;
               font-size: 14px;
+
               .language_flag {
                 width: 22px;
                 height: 22px;
@@ -414,28 +568,32 @@
         }
       }
     }
+
     .header_bottom {
       .header_bottom_content {
+        .navbar {
+          width: 100%;
+          max-width: 320px;
+        }
+
         .header_bottom_end {
           .functional_icons {
             .icon_box {
+              width: 32px;
+              height: 32px;
+              padding: 6px;
+
               .count_wrapper {
-                position: absolute;
-                top: 0;
-                left: -4px;
                 width: 14px;
                 height: 14px;
-                border-radius: 999px;
-                background: red;
-                display: flex;
-                align-items: center;
-                justify-content: center;
+
                 .icon_text {
                   font-size: 10px;
                 }
               }
             }
           }
+
           .header_login_btn {
             .login_btn {
               border-width: 1px;
@@ -443,7 +601,7 @@
               width: 100%;
               padding: 6px;
               font-size: 14px;
-              line-height: 20 px;
+              line-height: 20px;
               height: auto;
             }
           }

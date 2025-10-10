@@ -1,0 +1,44 @@
+<div className={styles.comtact_informations}>
+  {/* <h1 className={styles.contact_title}>
+                {translations.contact_us}
+              </h1> */}
+  {/* <p className={styles.contact_text}>{translations.contact_text}</p> */}
+  {/* <p className={styles.guarantee}>{translations.vip_offer}</p> */}
+
+  <div className={styles.email_phone_number}>
+    <div className={styles.info_box}>
+      <img src={email} alt="email" />
+      <p className={styles.info}>info@bakuservice.az</p>
+    </div>
+    <div className={styles.info_box}>
+      <a
+        style={{ display: "flex" }}
+        href="tel:*991"
+        className={styles.footerPhone}
+      >
+        <img className={styles.phoneIconFooter} src={phone} alt="call" />
+        <p className={styles.headerPhone_num}>*991</p>
+      </a>
+    </div>
+  </div>
+  <div className={styles.locations_section}>
+    <div className={styles.location}>
+      <div className={styles.icon_box}>
+        <img src={location} alt="location" />
+      </div>
+      <div className={styles.locate_text}>
+        <p>{translations.digital_repair}</p>
+        <p>Əhməd Rəcəbli 177</p>
+      </div>
+    </div>
+    <div className={styles.location}>
+      <div className={styles.icon_box}>
+        <img src={location} alt="location" />
+      </div>
+      <div className={styles.locate_text}>
+        <p>{translations.appliance_repair}</p>
+        <p>Əhməd Rəcəbli 177</p>
+      </div>
+    </div>
+  </div>
+</div>;

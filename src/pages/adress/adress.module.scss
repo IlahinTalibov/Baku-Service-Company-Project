@@ -1,5 +1,5 @@
 .addresses_section {
-  padding-top: 80px;
+  // padding-top: 80px;
   .row {
     display: flex;
     align-items: center;
@@ -30,7 +30,7 @@
     flex-wrap: wrap;
     gap: 60px 23.5px;
     .address_card {
-      width: 31.5%;
+      // width: 50%;
       .card_head {
         display: flex;
         align-items: center;
@@ -43,6 +43,7 @@
           border-radius: 100px;
           padding: 8px;
         }
+
         .branch {
           p {
             font-weight: 500;
@@ -71,6 +72,23 @@
         color: #3983f4;
         margin-top: 12px;
       }
+    }
+  }
+
+  .email_phone_number {
+    display: flex;
+    align-items: center;
+    column-gap: 48px;
+    margin-top: 48px;
+
+    .info_box {
+      display: flex;
+      align-items: center;
+      column-gap: 12px;
+      border: 1.5px solid #3983f4;
+      border-radius: 12px;
+      padding: 4px 12px;
+      height: 40px;
     }
   }
 }

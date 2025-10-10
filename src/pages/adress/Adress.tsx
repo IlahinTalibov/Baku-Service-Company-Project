@@ -5,6 +5,8 @@ import location from "../../assets/images/pages/contact/location.svg";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { Link } from "react-router-dom";
+import email from "../../assets/images/pages/contact/email.svg";
+import phone from "../../assets/images/pages/contact/phone.svg";
 
 function Adress() {
   const [adress, setAdress] = useState<any[]>([]);
@@ -68,6 +70,22 @@ function Adress() {
               </div>
             );
           })}
+        </div>
+        <div className={styles.email_phone_number}>
+          <div className={styles.info_box}>
+            <img src={email} alt="email" />
+            <p className={styles.info}>info@bakuservice.az</p>
+          </div>
+          <div className={styles.info_box}>
+            <a
+              style={{ display: "flex" }}
+              href="tel:*991"
+              className={styles.footerPhone}
+            >
+              <img className={styles.phoneIconFooter} src={phone} alt="call" />
+              <p className={styles.headerPhone_num}>*991</p>
+            </a>
+          </div>
         </div>
       </div>
     </section>

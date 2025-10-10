@@ -4,6 +4,8 @@ import Button from "../../components/shared/Button/MainButton";
 import light_logo from "../../assets/images/footer/icons/logo_footer.svg";
 import faceb from "../../assets/images/footer/icons/facebook.svg";
 import insta from "../../assets/images/footer/icons/insta.svg";
+import ios from "../../assets/images/qr/iOS.svg";
+import android from "../../assets/images/qr/android.svg";
 import wp from "../../assets/images/footer/icons/whatsapp.svg";
 import phone_footer from "../../assets/images/footer/icons/phone_footer.svg";
 import { useEffect, useState } from "react";
@@ -272,6 +274,25 @@ const Footer = () => {
                   <img src={faceb} alt="" />
                 </div>
               </div> */}
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "justify-between",
+                  alignItems: "center",
+                  border: "1px solid #ccc",
+                  borderRadius: "10px",
+                }}
+              >
+                <div>
+                  <p>
+                    Scan et, tətbiqi yüklə <br /> yeniliklərdən xəbərdar ol
+                  </p>
+                </div>
+                <div>
+                  <img style={{ width: "120px" }} src={ios} alt="ios" />
+                  <img style={{ width: "120px" }} src={android} alt="ios" />
+                </div>
+              </div>
               <div className={styles.social_media}>
                 {whatsapp?.value && (
                   <a

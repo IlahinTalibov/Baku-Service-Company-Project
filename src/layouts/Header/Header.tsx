@@ -24,11 +24,11 @@ import HeaderDropDownMobile from "../../components/header/header-dropdown-mobile
 import HeaderProductCategories from "./headerServices/HeaderServices";
 import { getTranslations } from "../../redux/Slices/dictionarySlice";
 import { useAppDispatch } from "../../hooks/hook";
-// import LoadingComponent from "../../components/LodingComponent/LoadingComponent";
 import { ApiCategory, ApiSubCategory, LanguageDataType } from "./types/types";
 import { setLanguage } from "../../redux/Slices/languageSlice";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import ThemeToggle from "../../components/theme/Theme";
 
 const Header: React.FC = () => {
   const location = useLocation();
@@ -46,7 +46,6 @@ const Header: React.FC = () => {
   const [isSearchDropdown, setIsSearchDropdown] = useState(false);
   const [path, setPath] = useState<string>("");
   const [mobileNavbar, setMobileNavbar] = useState(false);
-  // const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
   const [isBasketOpen, setIsBasketOpen] = useState(false);
   const [categories, setCategories] = useState<ApiCategory[]>([]);
   const [services, setServices] = useState([]);
@@ -65,7 +64,6 @@ const Header: React.FC = () => {
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
-
   const selectedLanguage = useSelector(
     (state: RootState) => state.language.selectedLanguage
   );
@@ -74,6 +72,7 @@ const Header: React.FC = () => {
     setIsDropdownOpen(false);
     dispatch(setLanguage(lang));
   };
+
   const dispatch_ = useAppDispatch();
   const token = localStorage.getItem("BscToken");
 
@@ -96,7 +95,6 @@ const Header: React.FC = () => {
         console.error("Məlumat alınmadı:", error);
       }
     };
-
     fetchData();
   }, [selectedLanguage]);
 
@@ -121,7 +119,6 @@ const Header: React.FC = () => {
         console.error("Dillər alınmadı:", error);
       }
     };
-
     fetchLanguages();
   }, [dispatch]);
 
@@ -147,7 +144,7 @@ const Header: React.FC = () => {
         searchDropdownRef.current &&
         !searchDropdownRef.current.contains(event.target)
       ) {
-        setIsSearchDropdown(false);
+        // setIsSearchDropdown(false);
       }
       if (
         languageModalRef.current &&
@@ -186,12 +183,13 @@ const Header: React.FC = () => {
   const toggleDropdown = () => {
     setLangOpen((prevState) => !prevState);
   };
+
   useEffect(() => {
     if (!mobileNavbar) {
       setPath("");
-      setMobileNavbar(false);
     }
   }, [mobileNavbar]);
+
   const handleDropdownClick = (
     e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
     type: "products" | "services"
@@ -232,13 +230,11 @@ const Header: React.FC = () => {
     setActiveCategory(null);
     setIsDropdownOpen(false);
     setIsUserInfoDropdown(false);
-    setIsSearchDropdown(false);
   };
 
   useEffect(() => {
     setIsDropdownOpen(false);
     setIsUserInfoDropdown(false);
-    setIsSearchDropdown(false);
   }, [location]);
 
   useEffect(() => {
@@ -247,7 +243,6 @@ const Header: React.FC = () => {
       if (firstCategory) {
         setPath("products");
       }
-      setMobileNavbar(true);
     }
   }, [mobileNavbar]);
 
@@ -264,7 +259,7 @@ const Header: React.FC = () => {
 
   const closeMobileNavbar = () => {
     setMobileNavbar(false);
-    setTimeout(() => setOtherLinks(false), 800);
+    setTimeout(() => setOtherLinks(false), 300);
   };
 
   if (translations?.Loading) {
@@ -274,21 +269,83 @@ const Header: React.FC = () => {
   return (
     <header id={styles.header}>
       <div className={styles.header_top}>
+        <ThemeToggle />
         <div className="container">
           <div className={styles.header_top_content}>
+            {/* Sol tərəf - Telefon nömrəsi */}
             <a href="tel:*991" className={styles.header_end}>
               <img src={call_icon} alt="call" />
               <p className={styles.end_text}>*991</p>
             </a>
-            {/* <a href="tel:*991" className={styles.footerPhone}>
-                    <img
-                      className={styles.phoneIconFooter}
-                      src={phone}
-                      alt="call"
-                    />
-                    <p className={styles.headerPhone_num}>*991</p>
-                  </a> */}
-            <div className={styles.header_top_content}>
+
+            {/* Mərkəz - Navlink'lər - YALNIZ DESKTOP */}
+            <div className={styles.navlink_container}>
+              <ul className={styles.navlink_lists}>
+                <li className={styles.nav_list}>
+                  <NavLink
+                    className={({ isActive }) =>
+                      `${styles.link} ${
+                        isActive || location.pathname.startsWith("/itemRepair")
+                          ? styles.active
+                          : ""
+                      }`
+                    }
+                    to="/services"
+                    onClick={(e) => handleDropdownClick(e, "services")}
+                  >
+                    {translations?.services}
+                  </NavLink>
+                </li>
+                <li className={styles.nav_list}>
+                  <NavLink
+                    className={({ isActive }) =>
+                      `${styles.link} ${
+                        isActive || location.pathname.startsWith("/products")
+                          ? styles.active
+                          : ""
+                      }`
+                    }
+                    to="/products"
+                    onClick={(e) => handleDropdownClick(e, "products")}
+                  >
+                    {translations?.products}
+                  </NavLink>
+                </li>
+                <li className={styles.nav_list}>
+                  <NavLink
+                    className={({ isActive }) =>
+                      `${styles.link} ${isActive ? styles.active : ""}`
+                    }
+                    to="/campaigns"
+                  >
+                    {translations?.campaigns}
+                  </NavLink>
+                </li>
+                <li className={styles.nav_list}>
+                  <NavLink
+                    className={({ isActive }) =>
+                      `${styles.link} ${isActive ? styles.active : ""}`
+                    }
+                    to="/about"
+                  >
+                    {translations?.about_us}
+                  </NavLink>
+                </li>
+                <li className={styles.nav_list}>
+                  <NavLink
+                    className={({ isActive }) =>
+                      `${styles.link} ${isActive ? styles.active : ""}`
+                    }
+                    to="/contact"
+                  >
+                    {translations?.contact}
+                  </NavLink>
+                </li>
+              </ul>
+            </div>
+
+            {/* Sağ tərəf - Dil seçimi */}
+            <div className={styles.header_top_right}>
               <div className={styles.header_end}>
                 <div
                   className={styles.language_button}
@@ -333,6 +390,7 @@ const Header: React.FC = () => {
           </div>
         </div>
       </div>
+
       <div className={styles.header_bottom}>
         <div className="container">
           <div className={styles.header_bottom_content}>
@@ -346,112 +404,139 @@ const Header: React.FC = () => {
               >
                 <img src={menu_icon} alt="menu" />
               </div>
-              <a href={"/"} className={styles.logo}>
+              <a href="/" className={styles.logo}>
                 <img src={logo} alt="logo" />
               </a>
-              <a href={"/"} className={styles.mobile_logo}>
+              <a href="/" className={styles.mobile_logo}>
                 <img src={mobile_logo} alt="logo" />
               </a>
             </div>
+
+            {/* NAVBAR - MOBİL VƏ DESKTOP */}
             <div
               ref={navbarRef}
-              className={`${
-                mobileNavbar
-                  ? `${styles.navbar} ${styles.open} `
-                  : styles.navbar
-              }`}
+              className={`${styles.navbar} ${mobileNavbar ? styles.open : ""}`}
             >
-              <ul className={styles.navlink_lists}>
-                <li className={styles.nav_list}>
-                  <NavLink
-                    className={({ isActive }) =>
-                      `${styles.link} ${
-                        isActive ||
-                        location.pathname.startsWith("/itemRepair") ||
-                        (mobileNavbar && path === "services")
-                          ? styles.active
-                          : ""
-                      }`
-                    }
-                    to="/services"
-                    onClick={(e) => handleDropdownClick(e, "services")}
-                  >
-                    {translations?.services}
-                  </NavLink>
-                </li>
-                <li className={styles.nav_list}>
-                  <NavLink
-                    className={({ isActive }) =>
-                      `${styles.link} ${
-                        isActive ||
-                        location.pathname.startsWith("/products") ||
-                        (mobileNavbar && path === "products")
-                          ? styles.active
-                          : ""
-                      }`
-                    }
-                    to="/products"
-                    onClick={(e) => handleDropdownClick(e, "products")}
-                  >
-                    {translations?.products}
-                  </NavLink>
-                </li>
-                {!otherLinks && (
-                  <li className={styles.nav_list}>
-                    <NavLink
-                      className={({ isActive }) =>
-                        `${styles.link} ${isActive ? styles.active : ""}`
-                      }
-                      to={"/campaigns"}
-                    >
-                      {translations?.campaigns}
-                    </NavLink>
-                  </li>
-                )}
-
-                {!otherLinks && (
-                  <li className={styles.nav_list}>
-                    <NavLink
-                      className={({ isActive }) =>
-                        `${styles.link} ${isActive ? styles.active : ""}`
-                      }
-                      to={"/about"}
-                    >
-                      {translations?.about_us}
-                    </NavLink>
-                  </li>
-                )}
-                {!otherLinks && (
-                  <li className={styles.nav_list}>
-                    <NavLink
-                      className={({ isActive }) =>
-                        `${styles.link} ${isActive ? styles.active : ""}`
-                      }
-                      to={"/contact"}
-                    >
-                      {translations?.contact}
-                    </NavLink>
-                  </li>
-                )}
-                {otherLinks && (
-                  <li className={styles.nav_list}>
-                    <p
-                      style={{
-                        backgroundColor: path === "others" ? "black" : "white",
-                        color: path !== "others" ? "#00000099" : "white",
-                      }}
-                      className={styles.link}
-                      onClick={() => setPath("others")}
-                    >
-                      {translations?.others}
-                    </p>
-                  </li>
-                )}
-
-                <div className={styles.x_icon} onClick={closeMobileNavbar}>
-                  <img src={close_icon} alt="menu" />
+              {/* Bağlama düyməsi - yalnız mobil */}
+              {mobileNavbar && (
+                <div className={styles.mobile_header}>
+                  <div className={styles.x_icon} onClick={closeMobileNavbar}>
+                    <img src={close_icon} alt="close" />
+                  </div>
                 </div>
-              </ul>
+              )}
+
+              {/* MOBİL NAVLINKLƏR */}
+              {mobileNavbar && (
+                <div className={styles.mobile_navlinks}>
+                  <ul className={styles.mobile_nav_list}>
+                    <li>
+                      <NavLink
+                        to="/services"
+                        onClick={(e) => {
+                          handleDropdownClick(e, "services");
+                        }}
+                        className={({ isActive }) =>
+                          `${styles.mobile_link} ${
+                            isActive ? styles.active : ""
+                          }`
+                        }
+                      >
+                        {translations?.services}
+                      </NavLink>
+                    </li>
+                    <li>
+                      <NavLink
+                        to="/products"
+                        onClick={(e) => {
+                          handleDropdownClick(e, "products");
+                        }}
+                        className={({ isActive }) =>
+                          `${styles.mobile_link} ${
+                            isActive ? styles.active : ""
+                          }`
+                        }
+                      >
+                        {translations?.products}
+                      </NavLink>
+                    </li>
+                    {otherLinks && (
+                      <>
+                        <li>
+                          <NavLink
+                            to="/campaigns"
+                            onClick={closeMobileNavbar}
+                            className={({ isActive }) =>
+                              `${styles.mobile_link} ${
+                                isActive ? styles.active : ""
+                              }`
+                            }
+                          >
+                            {translations?.campaigns}
+                          </NavLink>
+                        </li>
+                        <li>
+                          <NavLink
+                            to="/about"
+                            onClick={closeMobileNavbar}
+                            className={({ isActive }) =>
+                              `${styles.mobile_link} ${
+                                isActive ? styles.active : ""
+                              }`
+                            }
+                          >
+                            {translations?.about_us}
+                          </NavLink>
+                        </li>
+                        <li>
+                          <NavLink
+                            to="/contact"
+                            onClick={closeMobileNavbar}
+                            className={({ isActive }) =>
+                              `${styles.mobile_link} ${
+                                isActive ? styles.active : ""
+                              }`
+                            }
+                          >
+                            {translations?.contact}
+                          </NavLink>
+                        </li>
+                      </>
+                    )}
+                    {!otherLinks && (
+                      <li>
+                        <button
+                          onClick={() => setOtherLinks(true)}
+                          className={styles.mobile_link}
+                        >
+                          {translations?.others}
+                        </button>
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              )}
+
+              {/* SEARCH BOX - desktop və mobil */}
+              <div className={styles.header_search_wrapper}>
+                <div
+                  className={styles.search_box}
+                  onClick={() => setIsSearchDropdown(!isSearchDropdown)}
+                >
+                  <input
+                    type="text"
+                    placeholder={
+                      translations?.search_placeholder || "Məhsul axtar..."
+                    }
+                    className={styles.search_input}
+                  />
+                  <button className={styles.search_button}>
+                    <img src={search_icon} alt="search" />
+                  </button>
+                </div>
+              </div>
+
+              {/* MOBİL DROPDOWN */}
               {mobileNavbar && (
                 <HeaderDropDownMobile
                   path={path}
@@ -463,21 +548,16 @@ const Header: React.FC = () => {
                 />
               )}
             </div>
+
             <div className={styles.header_bottom_end}>
               <div className={styles.functional_icons}>
-                <div
-                  onClick={() => setIsSearchDropdown(!isSearchDropdown)}
-                  className={styles.icon_box}
-                >
-                  <img src={search_icon} alt="search" />
-                </div>
                 <div className={styles.icon_box}>
                   <div className={styles.count_wrapper}>
                     <p className={styles.icon_text}>
                       {token ? favoritesCount : 0}
                     </p>
                   </div>
-                  <Link to={"/favourites"}>
+                  <Link to="/favourites">
                     <img src={heart_icon} alt="heart" />
                   </Link>
                 </div>
@@ -490,7 +570,6 @@ const Header: React.FC = () => {
                       {token ? totalQuantity : 0}
                     </p>
                   </div>
-
                   <a
                     href="/"
                     className={styles.homeProductCard}
@@ -519,11 +598,11 @@ const Header: React.FC = () => {
                 </div>
               ) : (
                 <div className={styles.header_login_btn}>
-                  <Link to={"/login"}>
+                  <Link to="/login">
                     <Button
                       text={translations?.login}
                       className={styles.login_btn}
-                    ></Button>
+                    />
                   </Link>
                 </div>
               )}
@@ -531,6 +610,8 @@ const Header: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* DESKTOP DROPDOWNS */}
       {isDropdownOpen && activeCategory && !mobileNavbar && (
         <div ref={productsDropdownRef}>
           <HeaderDropdownProducts

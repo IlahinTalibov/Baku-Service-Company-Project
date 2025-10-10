@@ -6,11 +6,12 @@ import basketReducer from "./Slices/BasketSlice";
 import favoriteReducer from "./Slices/FavoriteSlice";
 import dictionaryReducer from "./Slices/dictionarySlice";
 import languageReducer from "./Slices/languageSlice";
+import themeReducer from "./Slices/ThemeSlice";
 
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["basket", "favorites"],
+  whitelist: ["basket", "favorites", "theme"],
 };
 
 const rootReducer = combineReducers({
@@ -19,6 +20,7 @@ const rootReducer = combineReducers({
   favorites: favoriteReducer,
   translations: dictionaryReducer,
   language: languageReducer,
+  theme: themeReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
