@@ -269,16 +269,81 @@ const Header: React.FC = () => {
   return (
     <header id={styles.header}>
       <div className={styles.header_top}>
-        <ThemeToggle />
-        <div className="container">
-          <div className={styles.header_top_content}>
-            {/* Sol tərəf - Telefon nömrəsi */}
-            <a href="tel:*991" className={styles.header_end}>
-              <img src={call_icon} alt="call" />
-              <p className={styles.end_text}>*991</p>
-            </a>
+        <div className={styles.header_top_content}>
+          {/* Sol tərəf - Telefon nömrəsi */}
+          {/* Mərkəz - Navlink'lər - YALNIZ DESKTOP */}
+          {/* Sağ tərəf - Dil seçimi */}
+          <div className={styles.header_top_right}>
+            <div className={styles.end}>
+              <a href="tel:*991" className={styles.header_end}>
+                <img src={call_icon} alt="call" />
+                <p className={styles.end_text}>*991</p>
+              </a>
+            </div>
+            <div className={styles.header_end}>
+              <div
+                className={styles.language_button}
+                onClick={toggleDropdown}
+              >
+                {selectedLanguage?.code && (
+                  <img
+                    src={selectedLanguage.image}
+                    alt="language"
+                    className={styles.language_icon}
+                  />
+                )}
+                <span className={styles.selected_text}>
+                  {selectedLanguage?.code}
+                </span>
+              </div>
+              {isLangOpen && (
+                <ul className={styles.language_list} ref={languageModalRef}>
+                  {lang?.map((item: any) => (
+                    <li
+                      key={item.id}
+                      onClick={() => {
+                        handleLanguageSelect(item);
+                        setLangOpen(!isLangOpen);
+                      }}
+                      className={styles.language_item}
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.code}
+                        className={styles.language_flag}
+                      />
+                      <span className={styles.selected_text}>
+                        {item.code}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
 
-            {/* Mərkəz - Navlink'lər - YALNIZ DESKTOP */}
+      <div className={styles.header_bottom}>
+        <div className="container">
+          <div className={styles.header_bottom_content}>
+            <div className={styles.header_bottom_start}>
+              <div
+                className={styles.menu_icon}
+                onClick={() => {
+                  setMobileNavbar(!mobileNavbar);
+                  setOtherLinks(true);
+                }}
+              >
+                <img src={menu_icon} alt="menu" />
+              </div>
+              <a href="/" className={styles.logo}>
+                <img src={logo} alt="logo" />
+              </a>
+              <a href="/" className={styles.mobile_logo}>
+                <img src={mobile_logo} alt="logo" />
+              </a>
+            </div>
             <div className={styles.navlink_container}>
               <ul className={styles.navlink_lists}>
                 <li className={styles.nav_list}>
@@ -343,75 +408,6 @@ const Header: React.FC = () => {
                 </li>
               </ul>
             </div>
-
-            {/* Sağ tərəf - Dil seçimi */}
-            <div className={styles.header_top_right}>
-              <div className={styles.header_end}>
-                <div
-                  className={styles.language_button}
-                  onClick={toggleDropdown}
-                >
-                  {selectedLanguage?.code && (
-                    <img
-                      src={selectedLanguage.image}
-                      alt="language"
-                      className={styles.language_icon}
-                    />
-                  )}
-                  <span className={styles.selected_text}>
-                    {selectedLanguage?.code}
-                  </span>
-                </div>
-                {isLangOpen && (
-                  <ul className={styles.language_list} ref={languageModalRef}>
-                    {lang?.map((item: any) => (
-                      <li
-                        key={item.id}
-                        onClick={() => {
-                          handleLanguageSelect(item);
-                          setLangOpen(!isLangOpen);
-                        }}
-                        className={styles.language_item}
-                      >
-                        <img
-                          src={item.image}
-                          alt={item.code}
-                          className={styles.language_flag}
-                        />
-                        <span className={styles.selected_text}>
-                          {item.code}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className={styles.header_bottom}>
-        <div className="container">
-          <div className={styles.header_bottom_content}>
-            <div className={styles.header_bottom_start}>
-              <div
-                className={styles.menu_icon}
-                onClick={() => {
-                  setMobileNavbar(!mobileNavbar);
-                  setOtherLinks(true);
-                }}
-              >
-                <img src={menu_icon} alt="menu" />
-              </div>
-              <a href="/" className={styles.logo}>
-                <img src={logo} alt="logo" />
-              </a>
-              <a href="/" className={styles.mobile_logo}>
-                <img src={mobile_logo} alt="logo" />
-              </a>
-            </div>
-
             {/* NAVBAR - MOBİL VƏ DESKTOP */}
             <div
               ref={navbarRef}
@@ -550,12 +546,12 @@ const Header: React.FC = () => {
             </div>
 
             <div className={styles.header_bottom_end}>
+              <ThemeToggle />
+
               <div className={styles.functional_icons}>
                 <div className={styles.icon_box}>
                   <div className={styles.count_wrapper}>
-                    <p className={styles.icon_text}>
-                      {token ? favoritesCount : 0}
-                    </p>
+                    <p className={styles.icon_text}>{token ? favoritesCount : 0}</p>
                   </div>
                   <Link to="/favourites">
                     <img src={heart_icon} alt="heart" />
@@ -566,9 +562,7 @@ const Header: React.FC = () => {
                   onClick={() => setIsBasketOpen(true)}
                 >
                   <div className={styles.count_wrapper}>
-                    <p className={styles.icon_text}>
-                      {token ? totalQuantity : 0}
-                    </p>
+                    <p className={styles.icon_text}>{token ? totalQuantity : 0}</p>
                   </div>
                   <a
                     href="/"
@@ -579,6 +573,7 @@ const Header: React.FC = () => {
                   </a>
                 </div>
               </div>
+
               {token ? (
                 <div className={styles.functional_icons}>
                   <div
@@ -587,9 +582,7 @@ const Header: React.FC = () => {
                   >
                     <a href="/">
                       <img
-                        onClick={() =>
-                          setIsUserInfoDropdown(!isUserInfoDropdown)
-                        }
+                        onClick={() => setIsUserInfoDropdown(!isUserInfoDropdown)}
                         src={PersonIcon}
                         alt="User profile"
                       />
