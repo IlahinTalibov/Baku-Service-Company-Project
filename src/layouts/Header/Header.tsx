@@ -270,15 +270,13 @@ const Header: React.FC = () => {
     <header id={styles.header}>
       <div className={styles.header_top}>
         <div className={styles.header_top_content}>
-          {/* Sol tərəf - Telefon nömrəsi */}
-          {/* Mərkəz - Navlink'lər - YALNIZ DESKTOP */}
-          {/* Sağ tərəf - Dil seçimi */}
           <div className={styles.header_top_right}>
+            <ThemeToggle />
             <div className={styles.end}>
-              <a href="tel:*991" className={styles.header_end}>
-                <img src={call_icon} alt="call" />
-                <p className={styles.end_text}>*991</p>
-              </a>
+     <a href="tel:*991" className={styles.header_end}>
+  <img src={call_icon} alt="call" className={styles.call_icon} />
+  <p className={styles.end_text}>*991</p>
+</a>
             </div>
             <div className={styles.header_end}>
               <div
@@ -408,12 +406,12 @@ const Header: React.FC = () => {
                 </li>
               </ul>
             </div>
+            
             {/* NAVBAR - MOBİL VƏ DESKTOP */}
             <div
               ref={navbarRef}
               className={`${styles.navbar} ${mobileNavbar ? styles.open : ""}`}
             >
-              {/* Bağlama düyməsi - yalnız mobil */}
               {mobileNavbar && (
                 <div className={styles.mobile_header}>
                   <div className={styles.x_icon} onClick={closeMobileNavbar}>
@@ -513,24 +511,26 @@ const Header: React.FC = () => {
                 </div>
               )}
 
-              {/* SEARCH BOX - desktop və mobil */}
-              <div className={styles.header_search_wrapper}>
-                <div
-                  className={styles.search_box}
-                  onClick={() => setIsSearchDropdown(!isSearchDropdown)}
-                >
-                  <input
-                    type="text"
-                    placeholder={
-                      translations?.search_placeholder || "Məhsul axtar..."
-                    }
-                    className={styles.search_input}
-                  />
-                  <button className={styles.search_button}>
-                    <img src={search_icon} alt="search" />
-                  </button>
+              {/* SEARCH BOX - YALNIZ DESKTOP */}
+              {!mobileNavbar && (
+                <div className={styles.header_search_wrapper}>
+                  <div
+                    className={styles.search_box}
+                    onClick={() => setIsSearchDropdown(!isSearchDropdown)}
+                  >
+                    <input
+                      type="text"
+                      placeholder={
+                        translations?.search_placeholder || "Məhsul axtar..."
+                      }
+                      className={styles.search_input}
+                    />
+                    <button className={styles.search_button}>
+                      <img src={search_icon} alt="search" />
+                    </button>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* MOBİL DROPDOWN */}
               {mobileNavbar && (
@@ -546,8 +546,6 @@ const Header: React.FC = () => {
             </div>
 
             <div className={styles.header_bottom_end}>
-              <ThemeToggle />
-
               <div className={styles.functional_icons}>
                 <div className={styles.icon_box}>
                   <div className={styles.count_wrapper}>
@@ -557,6 +555,7 @@ const Header: React.FC = () => {
                     <img src={heart_icon} alt="heart" />
                   </Link>
                 </div>
+                
                 <div
                   className={styles.icon_box}
                   onClick={() => setIsBasketOpen(true)}
@@ -571,6 +570,14 @@ const Header: React.FC = () => {
                   >
                     <img src={basket_icon} alt="basket" />
                   </a>
+                </div>
+
+                {/* AXTARIŞ İKONU - YALNIZ MOBİL VƏ TABLET */}
+                <div 
+                  className={`${styles.icon_box} ${styles.mobile_search_icon}`}
+                  onClick={() => setIsSearchDropdown(!isSearchDropdown)}
+                >
+                  <img src={search_icon} alt="search" />
                 </div>
               </div>
 

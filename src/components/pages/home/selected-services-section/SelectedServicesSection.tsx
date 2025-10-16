@@ -12,15 +12,13 @@ import { Autoplay } from "swiper/modules";
 
 const SelectedServicesSection = () => {
   const [servicesData, setServicesData] = useState<any[]>([]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const selectedLanguage = useSelector(
     (state: RootState) => state.language.selectedLanguage?.code
   );
   const swiperRef = useRef<any>(null);
   const navigate = useNavigate();
-
-  // const handleNavigateToServices = () => {
-  //   navigate("/services");
-  // };
 
   const handleNavigateToServices = (groupId: number) => {
     if (groupId === 25) {
@@ -54,9 +52,25 @@ const SelectedServicesSection = () => {
     fetchData();
   }, [selectedLanguage]);
 
+  useEffect(() => {
+    // Dark mode-u yoxla
+    const checkDarkMode = () => {
+      setIsDarkMode(document.body.classList.contains('dark'));
+    };
+    
+    checkDarkMode();
+    
+    // Dark mode dəyişəndə yenilə
+    const observer = new MutationObserver(checkDarkMode);
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    
+    return () => observer.disconnect();
+  }, []);
+
   const translations = useSelector(
     (state: RootState) => state.translations.data
   );
+
   return (
     <section id={styles.selected_services_section}>
       <div className="container">
@@ -82,7 +96,8 @@ const SelectedServicesSection = () => {
                 loop
                 slidesPerView={3}
                 spaceBetween={24}
-                // modules={[Autoplay]}
+                modules={[Autoplay]}
+                onSlideChange={(swiper: any) => setActiveIndex(swiper.realIndex)}
                 className={styles.mySwiper}
                 autoplay={{
                   delay: 2000,
@@ -110,40 +125,45 @@ const SelectedServicesSection = () => {
                 }}
               >
                 {servicesData.map((slide: any, idx: number) => {
+                  const isActive = activeIndex === idx;
                   return (
-                    <SwiperSlide className={`${styles.slide} `} key={idx}>
-                      <div
-                        className={styles.slide_card}
-                        style={{ background: slide.bg_color_code }}
-                        onClick={() =>
-                          handleNavigateToServices(slide.service_group_id)
-                        }
-                      >
-                        <div>
-                          <div className={styles.card_head}>
-                            <h3 className={styles.card_title}>{slide.name}</h3>
-                            <img src={icon} alt="icon" />
-                          </div>
-                          <p className={styles.card_text}>
-                            {slide.description.length > 200
-                              ? slide.description?.substring(0, 200)
-                              : slide.description}
-                            {slide.description.length > 200 && (
-                              <span className={styles.more_btn}> ...</span>
-                            )}
-                          </p>
-                        </div>
-                        <div className={styles.slide_change}>
-                          <div
-                            onClick={() =>
-                              handleNavigateToServices(slide.service_group_id)
-                            }
-                            className={styles.change_btn}
-                          >
-                            <img src={arrow_right} alt="" />
-                          </div>
-                        </div>
-                      </div>
+                    <SwiperSlide className={`${styles.slide}`} key={idx}>
+  <div
+  className={`${styles.slide_card} ${
+    isDarkMode 
+      ? (isActive ? styles.active_dark : styles.inactive_dark)
+      : ""
+  }`}
+  style={{ background: slide.bg_color_code }}
+  onClick={() => handleNavigateToServices(slide.service_group_id)}
+>
+  <div>
+    <div className={styles.card_head}>
+      <h3 className={styles.card_title}>
+        {slide.name}
+      </h3>
+      <img src={icon} alt="icon" />
+    </div>
+    <p className={styles.card_text}>
+      {slide.description.length > 200
+        ? slide.description.substring(0, 200)
+        : slide.description}
+      {slide.description.length > 200 && (
+        <span className={styles.more_btn}>
+          {" "}...
+        </span>
+      )}
+    </p>
+  </div>
+  <div className={styles.slide_change}>
+    <div
+      onClick={() => handleNavigateToServices(slide.service_group_id)}
+      className={styles.change_btn}
+    >
+      <img src={arrow_right} alt="" />
+    </div>
+  </div>
+</div>
                     </SwiperSlide>
                   );
                 })}
@@ -183,11 +203,14 @@ const SelectedServicesSection = () => {
               );
             })}
           </div>
-          <div className={styles.apply_button}>
-            <Link to={"applyService"}>
-              <Button className={styles.apply_btn} text={translations.apply} />
-            </Link>
-          </div>
+        <div className={styles.apply_button}>
+  <Link to={"applyService"}>
+    <Button 
+      className={`${styles.apply_btn} ${isDarkMode ? styles.apply_btn_dark : ''}`} 
+      text={translations.apply} 
+    />
+  </Link>
+</div>
         </div>
       </div>
     </section>

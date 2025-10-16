@@ -2,17 +2,18 @@
   padding-top: 100px;
   padding-bottom: 50px;
   .offers_week_section {
+  
     .section_head {
       margin-bottom: 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      .title {
-        font-size: 32px;
-        line-height: 48px;
-        font-weight: 600;
-        color: #191b32;
-      }
+   .title {
+  font-size: 32px;
+  line-height: 48px;
+  font-weight: 600;
+  color: var(--title-color);
+}
       .next_prev_buttons {
         display: flex;
         align-items: center;
@@ -63,22 +64,34 @@
             background: #fefefe;
             border: 1px solid #e1e1e1d2;
           }
-          .img {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            object-fit: contain;
-            border: 1px solid #0000001a;
-            border-radius: 24px;
-            height: 242px;
-            overflow: hidden;
-            img {
-              width: 100%;
-              height: 100%;
-              object-fit: contain;
-              border-radius: 0;
-            }
-          }
+        .img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: contain;
+  border: 1px solid #0000001a;
+  border-radius: 24px;
+  height: 242px;
+  overflow: hidden;
+  background: #fff !important; // HƏMİŞƏ AĞ
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0;
+  }
+}
+
+/* DARK MODE OLANDA DA EYNİ QALSIN */
+body.dark .img {
+  background: #fff !important;
+  border: 1px solid #0000001a !important;
+}
+
+body.dark .img img {
+  background: #fff !important;
+}
           .img img {
             transition: transform 0.3s ease;
           }

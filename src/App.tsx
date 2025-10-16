@@ -1,42 +1,39 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./App.scss";
 import ROUTES from "./routes/routes";
-import store, { AppDispatch, persistor, RootState } from "./redux/store";
-import { Provider, useDispatch, useSelector } from "react-redux";
-import "./assets/styles/antd.scss";
-import { PersistGate } from "redux-persist/integration/react";
 import { useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { RootState, AppDispatch } from "./redux/store";
 import { getTranslations } from "./redux/Slices/dictionarySlice";
 
 const router = createBrowserRouter(ROUTES, {
-  future: {
-    v7_startTransition: true,
-  } as any,
+  future: { v7_startTransition: true } as any,
 });
 
 function App() {
   const theme = useSelector((state: RootState) => state.theme.mode);
+  const dispatch = useDispatch<AppDispatch>();
 
+  // Apply dark mode class on body
   useEffect(() => {
     document.body.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
-  const dispatch = useDispatch<AppDispatch>();
+    useEffect(() => {
+    console.log("Theme changed to:", theme); // Debug üçün əlavə et
+    document.body.classList.toggle("dark", theme === "dark");
+    console.log("Body classes:", document.body.className); // Debug üçün əlavə et
+  }, [theme]);
 
+  // Load translations
   useEffect(() => {
     dispatch(getTranslations());
   }, [dispatch]);
+
   return (
-    <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        <div className="App">
-          <RouterProvider
-            router={router}
-            future={{ v7_startTransition: true }}
-          />
-        </div>
-      </PersistGate>
-    </Provider>
+    <div className="App">
+      <RouterProvider router={router} future={{ v7_startTransition: true }} />
+    </div>
   );
 }
 

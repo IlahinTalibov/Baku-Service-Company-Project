@@ -109,3 +109,37 @@ a {
   cursor: pointer;
   color: inherit;
 }
+
+/* index.scss */
+/* index.scss or App.scss */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --link-color: #1a73e8;
+  --paragraph-color: #333333;
+  --card-bg: #f9f9f9;
+}
+
+body.dark {
+  --bg-color: #121212;
+  --text-color: #ffffff;
+  --link-color: #bb86fc;
+  --paragraph-color: #dddddd;
+  --card-bg: #1e1e1e;
+  --active-card-text: #000000; // Yeni dəyişən
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Paragraphs and links */
+p {
+  color: var(--paragraph-color);
+}
+
+a {
+  color: var(--link-color);
+}

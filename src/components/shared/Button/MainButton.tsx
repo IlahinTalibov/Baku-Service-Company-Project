@@ -8,6 +8,7 @@ type ButtonProps = {
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
   icon?:ReactNode
+  
 };
 
 const Button: React.FC<ButtonProps> = ({
@@ -16,6 +17,7 @@ const Button: React.FC<ButtonProps> = ({
   className = "",
   type = "button",
   disabled = false,
+
    icon
 }) => {
   return (

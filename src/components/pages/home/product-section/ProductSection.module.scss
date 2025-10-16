@@ -1,47 +1,72 @@
 .productSection {
   width: 100%;
   padding-top: 100px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
   .titleContent {
     margin-bottom: 36px;
+
     .text {
       font-size: 20px;
       font-weight: 500;
-      color: #00000060;
+      color: var(--paragraph-color);
       line-height: 24px;
       letter-spacing: 0.15px;
       margin-bottom: 4px;
+      transition: color 0.3s ease;
     }
+
     .title {
       font-size: 32px;
       font-weight: 600;
-      color: #191b32;
+      color: var(--text-color);
       line-height: 48px;
       letter-spacing: 0.25px;
+      transition: color 0.3s ease;
     }
   }
+
   .cardBox {
     width: 101.4%;
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
   }
+
   .more_btn {
     display: flex;
     justify-content: center;
     margin-top: 36px;
+
     button {
       border-radius: 16px;
       width: 200px;
+      background-color: var(--link-color);
+      color: var(--bg-color);
+      border: none;
+      cursor: pointer;
+      padding: 12px 24px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+
+      &:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+      }
     }
   }
+
   @media (max-width: 993px) {
     padding-top: 60px;
+
     .titleContent {
       margin-bottom: 24px;
+
       .title {
         font-size: 26px;
         line-height: 32px;
       }
+
       .text {
         font-size: 16px;
         line-height: 20px;
@@ -52,13 +77,16 @@
 
   @media (max-width: 576px) {
     padding-top: 36px;
+
     .titleContent {
       margin-bottom: 16px;
+
       .title {
         font-size: 20px;
         line-height: 24px;
         font-weight: 500;
       }
+
       .text {
         font-size: 14px;
         line-height: 20px;
@@ -66,6 +94,7 @@
       }
     }
   }
+
   @media (max-width: 400px) {
     .cardBox {
       width: 102.5%;
