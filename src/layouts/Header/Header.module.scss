@@ -1,27 +1,10 @@
-// :root {
-//   /* 🌞 Light mode rəngləri */
-//   --card-bg: #ffffff;
-//   --text-color: #191b32;
-//   --paragraph-color: #666666;
-//   --link-color: #1a73e8;
-// }
-
-// @media (prefers-color-scheme: dark) {
-//   :root {
-//     /* 🌙 Dark mode rəngləri */
-//     --card-bg: #ffffff; /* bütün qutu ağ olacaq */
-//     --text-color: #000000; /* yazı qara olacaq */
-//     --paragraph-color: #333333;
-//     --link-color: #8ab4f8;
-//   }
-// }
-
-
-
-
 #header {
   margin-bottom: 32px;
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--bg-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
   .header_top {
     background: var(--card-bg);
@@ -65,8 +48,6 @@
 
         img {
           width: 18px;
-   
-       
 
           @media (min-width: 1025px) {
             width: 20px;
@@ -417,59 +398,59 @@
             margin-top: 16px;
           }
 
-.search_box {
-  display: flex;
-  align-items: center;
-  background: var(--card-bg);
-  border-radius: 24px;
-  padding: 8px 16px;
-  width: 100%;
-  max-width: 500px;
-  border: 1px solid rgba(0, 0, 0, 0.15); /* ✅ Sərhəd hər zaman görünsün */
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* ✅ Kölgə - input effekti üçün */
-  transition: none; /* hover effekti yoxdur */
+          .search_box {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 8px 16px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: none;
 
-  @media (max-width: 1024px) {
-    max-width: none;
-  }
+            @media (max-width: 1024px) {
+              max-width: none;
+            }
 
-  .search_input {
-    flex: 1;
-    border: none;
-    background: transparent;
-    outline: none;
-    padding: 8px;
-    font-size: 14px;
-    min-width: 0;
-    color: var(--text-color);
+            .search_input {
+              flex: 1;
+              border: none;
+              background: transparent;
+              outline: none;
+              padding: 8px;
+              font-size: 14px;
+              min-width: 0;
+              color: var(--text-color);
 
-    @media (min-width: 1025px) {
-      font-size: 16px;
-    }
+              @media (min-width: 1025px) {
+                font-size: 16px;
+              }
 
-    &::placeholder {
-      color: var(--paragraph-color);
-    }
-  }
+              &::placeholder {
+                color: var(--paragraph-color);
+              }
+            }
 
-  .search_button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    flex-shrink: 0;
+            .search_button {
+              background: none;
+              border: none;
+              cursor: pointer;
+              padding: 8px;
+              flex-shrink: 0;
 
-    img {
-      width: 18px;
-      height: 18px;
+              img {
+                width: 18px;
+                height: 18px;
 
-      @media (min-width: 1025px) {
-        width: 20px;
-        height: 20px;
-      }
-    }
-  }
-}
+                @media (min-width: 1025px) {
+                  width: 20px;
+                  height: 20px;
+                }
+              }
+            }
+          }
         }
       }
 
@@ -483,111 +464,110 @@
           gap: 12px;
         }
 
-     .functional_icons {
-  display: flex;
-  align-items: center;
-  column-gap: 8px;
-  cursor: pointer;
+        .functional_icons {
+          display: flex;
+          align-items: center;
+          column-gap: 8px;
+          cursor: pointer;
 
-  @media (min-width: 1025px) {
-    column-gap: 12px;
-  }
+          @media (min-width: 1025px) {
+            column-gap: 12px;
+          }
 
-  .icon_box {
-    background: #fff !important; /* 🔥 hər zaman ağ */
-    position: relative;
-    padding: 8px;
-    border-radius: 999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: none !important; /* hover effekti olmasın */
+          .icon_box {
+            background: #fff !important;
+            position: relative;
+            padding: 8px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: none !important;
 
-    @media (min-width: 1025px) {
-      padding: 12px;
-    }
+            @media (min-width: 1025px) {
+              padding: 12px;
+            }
 
-    &:hover {
-      background: #fff !important;
-    }
+            &:hover {
+              background: #fff !important;
+            }
 
-    a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+            a {
+              display: flex;
+              align-items: center;
+              justify-content: center;
 
-      img {
-        width: 18px;
+              img {
+                width: 18px;
 
-        @media (min-width: 1025px) {
-          width: 24px;
+                @media (min-width: 1025px) {
+                  width: 24px;
+                }
+              }
+            }
+
+            .count_wrapper {
+              position: absolute;
+              top: -2px;
+              left: -4px;
+              width: 16px;
+              height: 16px;
+              border-radius: 999px;
+              background: red;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              @media (min-width: 1025px) {
+                width: 20px;
+                height: 20px;
+              }
+
+              .icon_text {
+                color: #fff;
+                font-size: 10px;
+                font-weight: 600;
+
+                @media (min-width: 1025px) {
+                  font-size: 12px;
+                }
+              }
+            }
+          }
+
+          .mobile_search_icon {
+            display: flex;
+
+            @media (min-width: 1025px) {
+              display: none !important;
+            }
+          }
+        }
+
+        .header_login_btn {
+          .login_btn {
+            color: var(--link-color);
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: var(--bg-color);
+            font-size: 12px;
+            line-height: 20px;
+            letter-spacing: 0.15px;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+
+            @media (min-width: 1025px) {
+              padding: 12px 24px;
+              font-size: 16px;
+              border-radius: 16px;
+            }
+          }
         }
       }
     }
-
-    .count_wrapper {
-      position: absolute;
-      top: -2px;
-      left: -4px;
-      width: 16px;
-      height: 16px;
-      border-radius: 999px;
-      background: red;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      @media (min-width: 1025px) {
-        width: 20px;
-        height: 20px;
-      }
-
-      .icon_text {
-        color: #fff;
-        font-size: 10px;
-        font-weight: 600;
-
-        @media (min-width: 1025px) {
-          font-size: 12px;
-        }
-      }
-    }
-  }
-
-  .mobile_search_icon {
-    display: flex;
-
-    @media (min-width: 1025px) {
-      display: none !important;
-    }
   }
 }
-
-.header_login_btn {
-  .login_btn {
-    color: var(--link-color);
-    padding: 8px 16px;
-    border-radius: 12px;
-    background: var(--bg-color);
-    font-size: 12px;
-    line-height: 20px;
-    letter-spacing: 0.15px;
-    white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* 🌞 Light modda kölgə */
-    transition: all 0.3s ease;
-
-    @media (min-width: 1025px) {
-      padding: 12px 24px;
-      font-size: 16px;
-      border-radius: 16px;
-    }
-  }
-}
-      }
-    }
-  }
-}
-
 
 @keyframes slideInLeft {
   from {
@@ -598,7 +578,6 @@
   }
 }
 
-// Theme Toggle styles
 .themeToggleWrapper {
   display: flex;
   align-items: center;
@@ -657,11 +636,12 @@
 .off {
   background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
 }
+
 @media (prefers-color-scheme: dark) {
   .search_box {
-    background: #ffffff !important; /* Tam ağ input sahəsi */
-    border: 1px solid #ffffff !important; /* Ağ sərhəd */
-    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.3); /* Açıq kölgə ki, qutunun sərhədi görünsün */
+    background: #ffffff !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
   }
 
   .search_box .search_input {
@@ -673,13 +653,12 @@
   }
 }
 
-
 @media (prefers-color-scheme: dark) {
   .header_login_btn .login_btn {
-    background: #ffffff !important; /* 🔹 Tam ağ fon */
-    color: #000000 !important;       /* 🔹 Qara yazı */
-    border: 1px solid #ffffff !important; /* 🔹 Sərhəd ağ fonda itmesin deyə */
-    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2); /* 🔹 Yüngül ağ kölgə */
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
   }
 }
 
@@ -688,12 +667,12 @@
   display: inline-block;
   transition: all 0.3s ease;
   position: relative;
-  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6)); /* 🌞 Light mod üçün kontur */
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6));
 }
 
 @media (prefers-color-scheme: dark) {
   .call_icon {
-    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8)) invert(1); /* 🌙 Dark mod üçün parıltı və invert */
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8)) invert(1);
   }
 }
 
@@ -702,4 +681,3 @@
     width: 20px;
   }
 }
-
